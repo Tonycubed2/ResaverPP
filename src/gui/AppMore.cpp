@@ -9,6 +9,7 @@
 #include "Theme.h"
 #include "Tips.h"
 
+#include "core/PluginDB.h"
 #include "core/Text.h"
 
 #include "imgui.h"
@@ -387,13 +388,33 @@ std::set<std::string> App::selectedPlugins() const
 void App::exportPluginList()
 {
 	auto suggested = _path;
-	suggested.replace_filename(_path.stem().u8string() + u8"_plugins.txt");
+	suggested.replace_filename(_path.stem().u8string() + (sf() ? u8"_Plugins.txt" : u8"_plugins.txt"));
 	std::optional<std::filesystem::path> target =
 		platform::HasNativeDialogs() ? platform::SaveFileDialog(suggested, "txt", tr("Export plugin list")) : std::optional{ suggested };
 	if (!target) {
 		return;
 	}
 	std::ofstream f(*target, std::ios::binary | std::ios::trunc);
+	if (sf()) {
+		// Starfield: a ready Plugins.txt (the game's format: '#' lines are comments, '*' = active). The save keeps its
+		// full, medium and light plugins in three lists, each in load order, which is what gives every form its id;
+		// how the three kinds were mixed in the old Plugins.txt is not in the save. The game's own files
+		// (StarfieldBaseFiles) are always loaded and not listed.
+		const auto& p = _save->plugins;
+		f << "# Plugins.txt made by ReSaver Plus from " << platform::ToUtf8(_path.filename()) << "\r\n";
+		f << "# Full, medium and light plugins each keep the save's order (that is what gives every form its id).\r\n";
+		f << "# The save does not record how the three kinds were mixed: full first, then medium, then light.\r\n";
+		f << "# Copy over %LOCALAPPDATA%\\Starfield\\Plugins.txt (back up the old one first), or import it in your mod manager.\r\n";
+		for (const auto* list : { &p.full, &p.medium, &p.lite }) {
+			for (const auto& name : *list) {
+				if (!IsStarfieldBaseFile(Lower(name))) {
+					f << "*" << name << "\r\n";
+				}
+			}
+		}
+		_status = f ? tr("Plugin list exported to ") + platform::ToUtf8(target->filename()) : tr("Could not write the plugin list");
+		return;
+	}
 	f << "# Plugins of " << platform::ToUtf8(_path.filename()) << "\r\n";
 	for (std::size_t i = 0; i < _save->plugins.full.size(); ++i) {
 		f << Fmt("%02zX      ", i) << _save->plugins.full[i] << "\r\n";

@@ -1188,7 +1188,7 @@ void App::drawMenu()
 			}
 			ImGui::EndMenu();
 		}
-		if (ImGui::MenuItem(tr("Export plugin list..."), nullptr, false, _save != nullptr && !sf())) {
+		if (ImGui::MenuItem(tr("Export plugin list..."), nullptr, false, _save != nullptr)) {
 			exportPluginList();
 		}
 		tips::Tip(tr("Write the save's load order (every plugin it was made with) to a text file, e.g. to share when asking for help."));
@@ -1678,6 +1678,8 @@ void App::drawList()
 		if (sel.size() > 1) {
 			pluginActions(sel);
 		}
+	}
+	if (_cat == Cat::kPlugins) {
 		if (ImGui::Button(tr("Export plugin list..."))) {
 			exportPluginList();
 		}
