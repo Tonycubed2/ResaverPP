@@ -35,9 +35,10 @@ namespace theme
 	{
 		bool          on = false;
 		std::uint32_t good = 0, caution = 0, bad = 0;
+		bool          preset = false;  // the colour-blind preset: its shades follow the theme (light / grey / dark)
 	};
 	RiskColors&   CustomRisk();
-	RiskColors    ColorBlindPreset();  // blue / yellow / vermillion (Okabe-Ito), tuned for the current theme
+	RiskColors    ColorBlindPreset();  // blue / yellow / vermillion (Okabe-Ito), tuned for the current theme (preset = true)
 	RiskColors    DefaultRisk();       // the theme's own colours
 
 	// A risk mark on the current line, so the level can be told apart without colour: a circle for safe, a triangle

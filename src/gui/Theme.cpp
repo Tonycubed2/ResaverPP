@@ -42,9 +42,9 @@ namespace theme
 		// Okabe-Ito colour-blind safe palette: blue for safe, yellow for caution, vermillion for risky. Darker shades on the
 		// light theme so the text stays readable.
 		if (g_kind == Kind::kLight) {
-			return { true, IM_COL32(0, 94, 160, 255), IM_COL32(150, 120, 0, 255), IM_COL32(200, 80, 0, 255) };
+			return { true, IM_COL32(0, 94, 160, 255), IM_COL32(150, 120, 0, 255), IM_COL32(200, 80, 0, 255), true };
 		}
-		return { true, IM_COL32(86, 180, 233, 255), IM_COL32(240, 228, 66, 255), IM_COL32(230, 120, 40, 255) };
+		return { true, IM_COL32(86, 180, 233, 255), IM_COL32(240, 228, 66, 255), IM_COL32(230, 120, 40, 255), true };
 	}
 
 	void RiskMark(int a_level)
@@ -148,7 +148,7 @@ namespace theme
 	std::uint32_t Caution()
 	{
 		if (CustomRisk().on) {
-			return CustomRisk().caution;
+			return CustomRisk().preset ? ColorBlindPreset().caution : CustomRisk().caution;
 		}
 		switch (g_kind) {
 		case Kind::kLight: return IM_COL32(186, 150, 0, 255);  // dark yellow: plain yellow cannot be read on the light background
@@ -159,7 +159,7 @@ namespace theme
 	std::uint32_t Bad()
 	{
 		if (CustomRisk().on) {
-			return CustomRisk().bad;
+			return CustomRisk().preset ? ColorBlindPreset().bad : CustomRisk().bad;
 		}
 		switch (g_kind) {
 		case Kind::kLight: return IM_COL32(190, 28, 28, 255);
@@ -170,7 +170,7 @@ namespace theme
 	std::uint32_t Good()
 	{
 		if (CustomRisk().on) {
-			return CustomRisk().good;
+			return CustomRisk().preset ? ColorBlindPreset().good : CustomRisk().good;
 		}
 		switch (g_kind) {
 		case Kind::kLight: return IM_COL32(16, 128, 40, 255);

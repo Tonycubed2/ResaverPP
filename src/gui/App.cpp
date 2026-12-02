@@ -3099,10 +3099,10 @@ void App::loadSettings()
 			theme::Apply(static_cast<theme::Kind>(k));
 			_editorLight = theme::IsLight();
 		} else if (line.rfind("risk_colors=", 0) == 0) {
-			int          on = 0;
+			int          on = 0, preset = 0;
 			unsigned int g = 0, c = 0, b = 0;
-			if (std::sscanf(line.c_str() + 12, "%d,%x,%x,%x", &on, &g, &c, &b) == 4) {
-				theme::CustomRisk() = { on != 0, g, c, b };
+			if (std::sscanf(line.c_str() + 12, "%d,%x,%x,%x,%d", &on, &g, &c, &b, &preset) >= 4) {
+				theme::CustomRisk() = { on != 0, g, c, b, preset != 0 };
 			}
 		} else if (line.rfind("codepage=", 0) == 0) {
 			text::SetCodePage(static_cast<unsigned>(std::strtoul(line.c_str() + 9, nullptr, 10)));
@@ -3229,7 +3229,7 @@ void App::saveSettings()
 	f << "theme=" << static_cast<int>(theme::Current()) << "\n";
 	{
 		const auto& rc = theme::CustomRisk();
-		f << Fmt("risk_colors=%d,%08X,%08X,%08X\n", rc.on ? 1 : 0, rc.good, rc.caution, rc.bad);
+		f << Fmt("risk_colors=%d,%08X,%08X,%08X,%d\n", rc.on ? 1 : 0, rc.good, rc.caution, rc.bad, rc.preset ? 1 : 0);
 	}
 	f << "language=" << i18n::Current() << "\n";
 	f << "live=" << (_liveEnabled ? 1 : 0) << "\n";

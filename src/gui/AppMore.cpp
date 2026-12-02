@@ -396,6 +396,9 @@ void App::drawRiskColors()
 	}
 	auto&      rc = theme::CustomRisk();
 	bool       changed = false;
+	if (rc.on && rc.preset) {
+		rc = theme::ColorBlindPreset();  // show the shades of the theme in use now
+	}
 	ImGui::TextWrapped("%s", tr("The marks have a different shape as well: a circle is safe, a triangle is caution, a square is risky. Here you can also pick their colours."));
 	ImGui::Spacing();
 	if (ImGui::Checkbox(tr("Use my own colours"), &rc.on)) {
@@ -410,6 +413,7 @@ void App::drawRiskColors()
 		ImGui::BeginDisabled(!rc.on);
 		if (ImGui::ColorEdit3(a_label, f, ImGuiColorEditFlags_NoInputs)) {
 			a_col = ImGui::ColorConvertFloat4ToU32(ImVec4(f[0], f[1], f[2], 1.0f));
+			rc.preset = false;  // the player's own colours stay as picked on every theme
 			changed = true;
 		}
 		ImGui::EndDisabled();
