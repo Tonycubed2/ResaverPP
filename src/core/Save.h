@@ -388,6 +388,8 @@ namespace ess
 		std::uint32_t fid = 0, cell = 0;
 		std::string   name;
 		std::size_t   forms = 0;  // forms the beacon's change form names (the bigger the outpost, the more it links)
+		bool          hasPos = false;  // the beacon's position in its cell (checked: each outpost's storage boxes sit
+		float         pos[3]{};        // within about 200 units of its beacon at the same height)
 		std::vector<SfOutpostStorage> storage;
 	};
 	inline constexpr std::uint32_t kOutpostBeaconSF = 0x002C60E9;

@@ -2709,7 +2709,7 @@ en "Outfit..."
 tr "服装……"
 
 # AppActors.cpp:198  ImGui::SetWindowFocus(trId("Change outfit"));
-# AppStarfield.cpp:1774  if (!ImGui::Begin(trId("Change outfit"), &_showOutfitSF)) {
+# AppStarfield.cpp:1787  if (!ImGui::Begin(trId("Change outfit"), &_showOutfitSF)) {
 en "Change outfit"
 tr "更换服装"
 
@@ -3522,7 +3522,7 @@ en "Diseases and addictions"
 tr "疾病与成瘾"
 
 # AppCharEffects.cpp:57  case chfx::Group::kOthers: return tr("Put on you by others");
-# AppStarfield.cpp:1997  N_("Aid items and food"), N_("Put on you by others"), N_("Not in the plugins read (a mod's, or a mod no longer installed)") };
+# AppStarfield.cpp:2010  N_("Aid items and food"), N_("Put on you by others"), N_("Not in the plugins read (a mod's, or a mod no longer installed)") };
 en "Put on you by others"
 tr "他人施加于你"
 
@@ -3791,7 +3791,7 @@ tr "结合你的穿戴显示这些效果；在你点击那里的「移除」之�
 
 # AppCharEffects.cpp:370  if (!ImGui::Begin(trId("Character effects"), &_showCharFx, ImGuiWindowFlags_NoCollapse)) {
 # AppHome.cpp:345  { Sc::kCharEffects, tr("Character effects"), tr("what you wear; effects stuck on you"),
-# AppStarfield.cpp:1918  if (!ImGui::Begin(trId("Character effects"), &_showCharFx, ImGuiWindowFlags_NoCollapse)) {
+# AppStarfield.cpp:1931  if (!ImGui::Begin(trId("Character effects"), &_showCharFx, ImGuiWindowFlags_NoCollapse)) {
 en "Character effects"
 tr "角色效果"
 
@@ -5479,7 +5479,7 @@ en "Show the items and who holds them."
 tr "显示这些物品及其持有者。"
 
 # AppExtras.cpp:235  who += (who.empty() ? "" : ", ") + (fid == 0x14 ? std::string(tr("you")) : formText(fid));
-# AppStarfield.cpp:2058  ImGui::TextUnformatted(tr("you"));
+# AppStarfield.cpp:2071  ImGui::TextUnformatted(tr("you"));
 en "you"
 tr "你"
 
@@ -6256,7 +6256,7 @@ tr "按模组筛选"
 
 # AppF4Bloat.cpp:463  for (const char* h : { tr("Total"), tr("Script instances"), tr("Threads"), tr("Arrays / structs"), tr("Changed forms"), tr("Created objects"),
 # AppStarfield.cpp:1345  ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, 90);
-# AppStarfield.cpp:1401  ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, 90);
+# AppStarfield.cpp:1402  ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, 90);
 en "Total"
 tr "合计"
 
@@ -10195,8 +10195,8 @@ en "marked \"%s\" completed"
 tr "已标记「%s」为完成"
 
 # AppQuests.cpp:231  f == "?" ? tr("The game is busy; it does it as soon as it can: ") + what + "." :
-# AppStarfield.cpp:1842  _outfitResult = tr("The game is busy; it does it as soon as it can: ") + what + ".";
-# AppStarfield.cpp:1869  _status = tr("The game is busy; it does it as soon as it can: ") + what + ".";
+# AppStarfield.cpp:1855  _outfitResult = tr("The game is busy; it does it as soon as it can: ") + what + ".";
+# AppStarfield.cpp:1882  _status = tr("The game is busy; it does it as soon as it can: ") + what + ".";
 en "The game is busy; it does it as soon as it can: "
 tr "游戏正忙；它会尽快执行： "
 
@@ -11477,7 +11477,7 @@ tr "游戏不认识 %08X（%s）：%s"
 
 # AppSkyFollowers.cpp:170  note = tr("The game refused: ") + LiveLink::Field(r, 1);
 # AppStarfield.cpp:1106  note = tr("The game refused: ") + LiveLink::Field(r, 1);
-# AppStarfield.cpp:1840  _outfitResult = tr("The game refused: ") + LiveLink::Field(r, 1);
+# AppStarfield.cpp:1853  _outfitResult = tr("The game refused: ") + LiveLink::Field(r, 1);
 en "The game refused: "
 tr "游戏拒绝： "
 
@@ -11908,7 +11908,7 @@ tr "基础"
 
 # AppStarfield.cpp:186  _liveQuestSFResult = tr("Asking the game...");
 # AppStarfield.cpp:1100  result = tr("Asking the game...");
-# AppStarfield.cpp:1835  _outfitResult = tr("Asking the game...");
+# AppStarfield.cpp:1848  _outfitResult = tr("Asking the game...");
 en "Asking the game..."
 tr "正在询问游戏……"
 
@@ -12235,7 +12235,7 @@ en "Not connected: start Starfield with SFSE and the Starfield ReSaverHelper.dll
 tr "未连接：请在安装了 SFSE 和《星空》版 ReSaverHelper.dll 的情况下启动《星空》。"
 
 # AppStarfield.cpp:760  : !liveSF()   ? tr("The game connected is not Starfield.")
-# AppStarfield.cpp:1665  a_why = tr("The game connected is not Starfield.");
+# AppStarfield.cpp:1678  a_why = tr("The game connected is not Starfield.");
 en "The game connected is not Starfield."
 tr "连接的游戏不是《星空》。"
 
@@ -12460,7 +12460,7 @@ en "Ship"
 tr "飞船"
 
 # AppStarfield.cpp:1344  ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, 90);
-# AppStarfield.cpp:1400  ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, 90);
+# AppStarfield.cpp:1401  ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, 90);
 en "Cargo items"
 tr "货物件数"
 
@@ -12480,283 +12480,295 @@ tr "展开前哨站可查看其储存（信标所在单元格中所有带物品�
 en "Outpost"
 tr "前哨站"
 
-# AppStarfield.cpp:1409  const bool open = ImGui::TreeNodeEx("##o", r.storage.empty() ? ImGuiTreeNodeFlags_Leaf : 0, "%s", r.name.empty() ? tr("(no name)") : r.name.c_str());
+# AppStarfield.cpp:1400  ImGui::TableSetupColumn(tr("Position"), ImGuiTableColumnFlags_WidthFixed, 150);
+en "Position"
+tr "位置"
+
+# AppStarfield.cpp:1410  const bool open = ImGui::TreeNodeEx("##o", r.storage.empty() ? ImGuiTreeNodeFlags_Leaf : 0, "%s", r.name.empty() ? tr("(no name)") : r.name.c_str());
 # AppTools.cpp:1666  ImGui::TextDisabled("%s", tr("(no name)"));
 en "(no name)"
 tr "（无名称）"
 
-# AppStarfield.cpp:1415  ImGui::TextDisabled(tr("%zu storage"), r.storage.size());
+# AppStarfield.cpp:1420  ImGui::TextDisabled(tr("%zu storage"), r.storage.size());
 en "%zu storage"
 tr "%zu 个储存"
 
-# AppStarfield.cpp:1462  ImGui::SeparatorText(tr("Level and XP"));
+# AppStarfield.cpp:1430  _status = tr("Copied: ") + cmd;
+en "Copied: "
+tr "已复制："
+
+# AppStarfield.cpp:1432  tips::Tip(tr("Copy the console command that moves you to this outpost's beacon (player.moveto). Works in this save."));
+en "Copy the console command that moves you to this outpost's beacon (player.moveto). Works in this save."
+tr "复制将你传送到此前哨站信标的控制台命令（player.moveto）。适用于此存档。"
+
+# AppStarfield.cpp:1475  ImGui::SeparatorText(tr("Level and XP"));
 en "Level and XP"
 tr "等级与经验"
 
-# AppStarfield.cpp:1464  ImGui::Text(tr("Level %u, XP %.0f of %.0f to the next level"), h.playerLevel, h.currentXP, h.neededXP);
+# AppStarfield.cpp:1477  ImGui::Text(tr("Level %u, XP %.0f of %.0f to the next level"), h.playerLevel, h.currentXP, h.neededXP);
 en "Level %u, XP %.0f of %.0f to the next level"
 tr "等级 %u，距离下一级经验 %.0f / %.0f"
 
-# AppStarfield.cpp:1467  ImGui::TextDisabled("%s", tr("To change them, ReSaver Plus needs the names from your plugins: Tools > Read plugin names."));
+# AppStarfield.cpp:1480  ImGui::TextDisabled("%s", tr("To change them, ReSaver Plus needs the names from your plugins: Tools > Read plugin names."));
 en "To change them, ReSaver Plus needs the names from your plugins: Tools > Read plugin names."
 tr "要修改它们，ReSaver Plus 需要插件中的名称：工具 > 读取插件名称。"
 
-# AppStarfield.cpp:1490  ImGui::TextDisabled("%s", (tr("Cannot be changed here: ") + xp.error).c_str());
+# AppStarfield.cpp:1503  ImGui::TextDisabled("%s", (tr("Cannot be changed here: ") + xp.error).c_str());
 en "Cannot be changed here: "
 tr "此处无法修改："
 
-# AppStarfield.cpp:1493  ImGui::TextDisabled(tr("Total experience saved: %.0f"), xp.experience);
+# AppStarfield.cpp:1506  ImGui::TextDisabled(tr("Total experience saved: %.0f"), xp.experience);
 en "Total experience saved: %.0f"
 tr "已保存的总经验：%.0f"
 
-# AppStarfield.cpp:1496  ImGui::InputInt(tr("level"), &wantLevel);
+# AppStarfield.cpp:1509  ImGui::InputInt(tr("level"), &wantLevel);
 en "level"
 tr "等级"
 
-# AppStarfield.cpp:1501  ImGui::InputFloat(tr("XP into it"), &wantXP, 0, 0, "%.0f");
+# AppStarfield.cpp:1514  ImGui::InputFloat(tr("XP into it"), &wantXP, 0, 0, "%.0f");
 en "XP into it"
 tr "本级经验"
 
-# AppStarfield.cpp:1504  ImGui::TextDisabled(tr("(of %.0f)"), need);
+# AppStarfield.cpp:1517  ImGui::TextDisabled(tr("(of %.0f)"), need);
 en "(of %.0f)"
 tr "（共 %.0f）"
 
-# AppStarfield.cpp:1505  if (ImGui::Button(tr("Set level and XP"))) {
+# AppStarfield.cpp:1518  if (ImGui::Button(tr("Set level and XP"))) {
 en "Set level and XP"
 tr "设置等级与经验"
 
-# AppStarfield.cpp:1508  result = Fmt(tr("Level %d, XP %.0f."), wantLevel, wantXP);
+# AppStarfield.cpp:1521  result = Fmt(tr("Level %d, XP %.0f."), wantLevel, wantXP);
 en "Level %d, XP %.0f."
 tr "等级 %d，经验 %.0f。"
 
-# AppStarfield.cpp:1511  result = tr("Not changed: ") + why;
-# AppStarfield.cpp:2083  _status = tr("Not changed: ") + why;
+# AppStarfield.cpp:1524  result = tr("Not changed: ") + why;
+# AppStarfield.cpp:2096  _status = tr("Not changed: ") + why;
 en "Not changed: "
 tr "未修改："
 
-# AppStarfield.cpp:1519  ImGui::TextDisabled("%s", tr("Sets the level and the experience the game keeps for you (and the load menu's). Only these change: nothing else "
+# AppStarfield.cpp:1532  ImGui::TextDisabled("%s", tr("Sets the level and the experience the game keeps for you (and the load menu's). Only these change: nothing else "
 en "Sets the level and the experience the game keeps for you (and the load menu's). Only these change: nothing else the game does at a level-up happens (no skill point is added). Keep the original save."
 tr "设置游戏为你保存的等级和经验（以及读档菜单中的）。只修改这两项：游戏在升级时做的其他事情都不会发生（不会增加技能点）。请保留原始存档。"
 
-# AppStarfield.cpp:1531  if (!ImGui::CollapsingHeader(trId("Actor values"))) {
+# AppStarfield.cpp:1544  if (!ImGui::CollapsingHeader(trId("Actor values"))) {
 en "Actor values"
 tr "角色数值"
 
-# AppStarfield.cpp:1536  ImGui::TextDisabled("%s", tr("Needs the names from your plugins: Tools > Read plugin names."));
+# AppStarfield.cpp:1549  ImGui::TextDisabled("%s", tr("Needs the names from your plugins: Tools > Read plugin names."));
 en "Needs the names from your plugins: Tools > Read plugin names."
 tr "需要插件中的名称：工具 > 读取插件名称。"
 
-# AppStarfield.cpp:1555  ImGui::TextDisabled("%s", (tr("Not found: ") + av.error).c_str());
+# AppStarfield.cpp:1568  ImGui::TextDisabled("%s", (tr("Not found: ") + av.error).c_str());
 en "Not found: "
 tr "未找到："
 
-# AppStarfield.cpp:1559  ImGui::TextDisabled("%s", tr("The values the save keeps for you. A base value is saved only when it is not the game's default; the modifiers "
+# AppStarfield.cpp:1572  ImGui::TextDisabled("%s", tr("The values the save keeps for you. A base value is saved only when it is not the game's default; the modifiers "
 en "The values the save keeps for you. A base value is saved only when it is not the game's default; the modifiers only when not 0: Permanent (scripts and perks, ModValue), Temporary (equipment and active effects) and Damage (DamageValue; 0 = fully restored). Saved numbers can be changed (press Enter). Use with care: keep the original save."
 tr "存档为你保存的数值。基础值只有在不同于游戏默认值时才会保存；修正值只有不为 0 时才保存：永久（脚本和天赋，ModValue）、临时（装备和生效中的效果）和伤害（DamageValue；0 = 完全恢复）。已保存的数字可以修改（按回车）。请谨慎：保留原始存档。"
 
-# AppStarfield.cpp:1564  ImGui::InputTextWithHint("##avf", tr("filter"), filter, sizeof(filter));
+# AppStarfield.cpp:1577  ImGui::InputTextWithHint("##avf", tr("filter"), filter, sizeof(filter));
 en "filter"
 tr "筛选"
 
-# AppStarfield.cpp:1569  n = Fmt(tr("(engine value %X)"), f);
+# AppStarfield.cpp:1582  n = Fmt(tr("(engine value %X)"), f);
 en "(engine value %X)"
 tr "（引擎数值 %X）"
 
-# AppStarfield.cpp:1589  ImGui::TableSetupColumn(tr("Actor value"), ImGuiTableColumnFlags_WidthStretch);
+# AppStarfield.cpp:1602  ImGui::TableSetupColumn(tr("Actor value"), ImGuiTableColumnFlags_WidthStretch);
 # AppTools.cpp:1450  for (const char* h : { tr("Actor value"), tr("Base"), "", tr("Permanent"), tr("Temporary"), tr("Damage"), tr("Now") }) {
 en "Actor value"
 tr "角色数值"
 
-# AppStarfield.cpp:1590  ImGui::TableSetupColumn(tr("Base"), ImGuiTableColumnFlags_WidthFixed, 110);
+# AppStarfield.cpp:1603  ImGui::TableSetupColumn(tr("Base"), ImGuiTableColumnFlags_WidthFixed, 110);
 # AppTools.cpp:1450  for (const char* h : { tr("Actor value"), tr("Base"), "", tr("Permanent"), tr("Temporary"), tr("Damage"), tr("Now") }) {
 en "Base"
 tr "基础"
 
-# AppStarfield.cpp:1591  ImGui::TableSetupColumn(tr("Permanent"), ImGuiTableColumnFlags_WidthFixed, 90);
+# AppStarfield.cpp:1604  ImGui::TableSetupColumn(tr("Permanent"), ImGuiTableColumnFlags_WidthFixed, 90);
 # AppTools.cpp:1450  for (const char* h : { tr("Actor value"), tr("Base"), "", tr("Permanent"), tr("Temporary"), tr("Damage"), tr("Now") }) {
 en "Permanent"
 tr "永久"
 
-# AppStarfield.cpp:1592  ImGui::TableSetupColumn(tr("Temporary"), ImGuiTableColumnFlags_WidthFixed, 90);
+# AppStarfield.cpp:1605  ImGui::TableSetupColumn(tr("Temporary"), ImGuiTableColumnFlags_WidthFixed, 90);
 # AppTools.cpp:1450  for (const char* h : { tr("Actor value"), tr("Base"), "", tr("Permanent"), tr("Temporary"), tr("Damage"), tr("Now") }) {
 en "Temporary"
 tr "临时"
 
-# AppStarfield.cpp:1593  ImGui::TableSetupColumn(tr("Damage"), ImGuiTableColumnFlags_WidthFixed, 90);
+# AppStarfield.cpp:1606  ImGui::TableSetupColumn(tr("Damage"), ImGuiTableColumnFlags_WidthFixed, 90);
 # AppTools.cpp:1450  for (const char* h : { tr("Actor value"), tr("Base"), "", tr("Permanent"), tr("Temporary"), tr("Damage"), tr("Now") }) {
 en "Damage"
 tr "伤害"
 
-# AppStarfield.cpp:1628  markChanged(Fmt(tr("%s set to %.2f"), n.c_str(), v));
+# AppStarfield.cpp:1641  markChanged(Fmt(tr("%s set to %.2f"), n.c_str(), v));
 en "%s set to %.2f"
 tr "%s 设为 %.2f"
 
-# AppStarfield.cpp:1633  ImGui::TextDisabled("%s", tr("default"));
+# AppStarfield.cpp:1646  ImGui::TextDisabled("%s", tr("default"));
 en "default"
 tr "默认"
 
-# AppStarfield.cpp:1644  markChanged(Fmt(tr("%s: %s modifier set to %.2f"), n.c_str(), tr(kModNames[k]), v));
+# AppStarfield.cpp:1657  markChanged(Fmt(tr("%s: %s modifier set to %.2f"), n.c_str(), tr(kModNames[k]), v));
 en "%s: %s modifier set to %.2f"
 tr "%s：%s 修正值设为 %.2f"
 
-# AppStarfield.cpp:1661  a_why = Fmt(tr("Needs the game running with ReSaverHelper for Starfield (version %d or later)."), a_version);
+# AppStarfield.cpp:1674  a_why = Fmt(tr("Needs the game running with ReSaverHelper for Starfield (version %d or later)."), a_version);
 en "Needs the game running with ReSaverHelper for Starfield (version %d or later)."
 tr "需要运行中的游戏并装有 Starfield 版 ReSaverHelper（版本 %d 或更高）。"
 
-# AppStarfield.cpp:1669  a_why = Fmt(tr("Needs ReSaverHelper for Starfield version %d or later (the game has version %s)."), a_version, info.helperVersion.c_str());
+# AppStarfield.cpp:1682  a_why = Fmt(tr("Needs ReSaverHelper for Starfield version %d or later (the game has version %s)."), a_version, info.helperVersion.c_str());
 en "Needs ReSaverHelper for Starfield version %d or later (the game has version %s)."
 tr "需要 Starfield 版 ReSaverHelper 版本 %d 或更高（游戏中是版本 %s）。"
 
-# AppStarfield.cpp:1689  return tr("Open your latest Starfield save first: your followers are read from it (who is following you, and where their actors are).");
+# AppStarfield.cpp:1702  return tr("Open your latest Starfield save first: your followers are read from it (who is following you, and where their actors are).");
 en "Open your latest Starfield save first: your followers are read from it (who is following you, and where their actors are)."
 tr "请先打开你最新的 Starfield 存档：随从从中读取（谁在跟随你，以及他们的角色在哪里）。"
 
-# AppStarfield.cpp:1692  return tr("The plugin names are still being read for the open save: try again in a moment.");
+# AppStarfield.cpp:1705  return tr("The plugin names are still being read for the open save: try again in a moment.");
 en "The plugin names are still being read for the open save: try again in a moment."
 tr "仍在为打开的存档读取插件名称：请稍后再试。"
 
-# AppStarfield.cpp:1702  return tr("CurrentFollowerFaction was not found in Starfield.esm: the plugin names could not be read.");
+# AppStarfield.cpp:1715  return tr("CurrentFollowerFaction was not found in Starfield.esm: the plugin names could not be read.");
 en "CurrentFollowerFaction was not found in Starfield.esm: the plugin names could not be read."
 tr "在 Starfield.esm 中未找到 CurrentFollowerFaction：无法读取插件名称。"
 
-# AppStarfield.cpp:1750  LiveFollower f{ "", edid, name, tr("following"), tr("its actor is not in this save (its mod is not installed?)") };
-# AppStarfield.cpp:1756  LiveFollower f{ Fmt("%08X", r), edid, name, tr("following"), (r >> 24) == 0xFF ? tr("made in game") : "" };
+# AppStarfield.cpp:1763  LiveFollower f{ "", edid, name, tr("following"), tr("its actor is not in this save (its mod is not installed?)") };
+# AppStarfield.cpp:1769  LiveFollower f{ Fmt("%08X", r), edid, name, tr("following"), (r >> 24) == 0xFF ? tr("made in game") : "" };
 en "following"
 tr "跟随中"
 
-# AppStarfield.cpp:1750  LiveFollower f{ "", edid, name, tr("following"), tr("its actor is not in this save (its mod is not installed?)") };
+# AppStarfield.cpp:1763  LiveFollower f{ "", edid, name, tr("following"), tr("its actor is not in this save (its mod is not installed?)") };
 en "its actor is not in this save (its mod is not installed?)"
 tr "此存档中没有其角色（模组未安装？）"
 
-# AppStarfield.cpp:1756  LiveFollower f{ Fmt("%08X", r), edid, name, tr("following"), (r >> 24) == 0xFF ? tr("made in game") : "" };
+# AppStarfield.cpp:1769  LiveFollower f{ Fmt("%08X", r), edid, name, tr("following"), (r >> 24) == 0xFF ? tr("made in game") : "" };
 en "made in game"
 tr "游戏中生成"
 
-# AppStarfield.cpp:1758  f.where = tr("from ") + _db->pluginName(*rf);
+# AppStarfield.cpp:1771  f.where = tr("from ") + _db->pluginName(*rf);
 en "from "
 tr "来自 "
 
-# AppStarfield.cpp:1780  ImGui::TextDisabled("%s", tr("Pick an outfit and press the button: in the running game this NPC gets it as its default outfit and puts "
+# AppStarfield.cpp:1793  ImGui::TextDisabled("%s", tr("Pick an outfit and press the button: in the running game this NPC gets it as its default outfit and puts "
 en "Pick an outfit and press the button: in the running game this NPC gets it as its default outfit and puts it on (the game's own setoutfit). It changes the NPC's base record, so every copy of the same NPC (a generic guard, say) gets it too. Save in the game to keep it."
 tr "选择一套服装并按下按钮：在运行中的游戏里，此 NPC 会将其作为默认服装并穿上（游戏自带的 setoutfit）。这会修改 NPC 的基础记录，因此同一 NPC 的每个副本（例如普通守卫）也会得到它。在游戏中存档以保留。"
 
-# AppStarfield.cpp:1786  ImGui::TextWrapped("%s", tr("Needs the plugin names: Tools > Read plugin names (the Starfield folder must be set in Options > Settings)."));
+# AppStarfield.cpp:1799  ImGui::TextWrapped("%s", tr("Needs the plugin names: Tools > Read plugin names (the Starfield folder must be set in Options > Settings)."));
 en "Needs the plugin names: Tools > Read plugin names (the Starfield folder must be set in Options > Settings)."
 tr "需要插件名称：工具 > 读取插件名称（必须在 选项 > 设置 中设置 Starfield 文件夹）。"
 
-# AppStarfield.cpp:1799  ImGui::InputTextWithHint("##outfitfind", tr("filter (editor ID or form ID)"), _outfitFind, sizeof(_outfitFind));
+# AppStarfield.cpp:1812  ImGui::InputTextWithHint("##outfitfind", tr("filter (editor ID or form ID)"), _outfitFind, sizeof(_outfitFind));
 en "filter (editor ID or form ID)"
 tr "筛选（编辑器 ID 或表单 ID）"
 
-# AppStarfield.cpp:1812  ImGui::TextDisabled(tr("%zu of %zu outfits"), shown.size(), all.size());
+# AppStarfield.cpp:1825  ImGui::TextDisabled(tr("%zu of %zu outfits"), shown.size(), all.size());
 en "%zu of %zu outfits"
 tr "%zu / %zu 套服装"
 
-# AppStarfield.cpp:1833  if (ImGui::Button(tr("Put it on in the running game"))) {
+# AppStarfield.cpp:1846  if (ImGui::Button(tr("Put it on in the running game"))) {
 en "Put it on in the running game"
 tr "在运行中的游戏里穿上"
 
-# AppStarfield.cpp:1834  const std::string what = Fmt(tr("%s now wears %s"), _outfitName.c_str(), _db->describe(_outfitPick).c_str());
+# AppStarfield.cpp:1847  const std::string what = Fmt(tr("%s now wears %s"), _outfitName.c_str(), _db->describe(_outfitPick).c_str());
 en "%s now wears %s"
 tr "%s 现在穿着 %s"
 
-# AppStarfield.cpp:1850  tips::Tip(ready ? tr("The game's own setoutfit on this NPC, in the running game. The save file here is not changed.")
+# AppStarfield.cpp:1863  tips::Tip(ready ? tr("The game's own setoutfit on this NPC, in the running game. The save file here is not changed.")
 en "The game's own setoutfit on this NPC, in the running game. The save file here is not changed."
 tr "在运行中的游戏里对此 NPC 使用游戏自带的 setoutfit。这里的存档文件不会改变。"
 
-# AppStarfield.cpp:1851  : (why + tr("\nOr in game: open the console, type prid followed by its form id, then setoutfit followed by the outfit's form id.")).c_str());
+# AppStarfield.cpp:1864  : (why + tr("\nOr in game: open the console, type prid followed by its form id, then setoutfit followed by the outfit's form id.")).c_str());
 en "\nOr in game: open the console, type prid followed by its form id, then setoutfit followed by the outfit's form id."
 tr "\n或在游戏中：打开控制台，输入 prid 加其表单 ID，然后输入 setoutfit 加服装的表单 ID。"
 
-# AppStarfield.cpp:1861  const std::string what = Fmt(tr("brought %s to you"), a_name.c_str());
+# AppStarfield.cpp:1874  const std::string what = Fmt(tr("brought %s to you"), a_name.c_str());
 en "brought %s to you"
 tr "已把 %s 带到你身边"
 
-# AppStarfield.cpp:1925  ImGui::TextWrapped("%s", tr("Reading the names of your plugins first (they tell which forms are spells, enchantments and aid items)..."));
+# AppStarfield.cpp:1938  ImGui::TextWrapped("%s", tr("Reading the names of your plugins first (they tell which forms are spells, enchantments and aid items)..."));
 en "Reading the names of your plugins first (they tell which forms are spells, enchantments and aid items)..."
 tr "先读取你的插件名称（由此知道哪些表单是法术、附魔和医疗物品）……"
 
-# AppStarfield.cpp:1937  TextColored(theme::Warn(), tr("The save has no record of the player."));
+# AppStarfield.cpp:1950  TextColored(theme::Warn(), tr("The save has no record of the player."));
 en "The save has no record of the player."
 tr "存档中没有玩家的记录。"
 
-# AppStarfield.cpp:1976  TextColored(theme::Warn(), tr("Your active effects were not found in this save: ") + c.fx.error);
+# AppStarfield.cpp:1989  TextColored(theme::Warn(), tr("Your active effects were not found in this save: ") + c.fx.error);
 en "Your active effects were not found in this save: "
 tr "在此存档中未找到你的生效效果："
 
-# AppStarfield.cpp:1977  ImGui::TextDisabled("%s", tr("The part of the save before them is not read yet, so they are found by their shape; this save's did not fit."));
+# AppStarfield.cpp:1990  ImGui::TextDisabled("%s", tr("The part of the save before them is not read yet, so they are found by their shape; this save's did not fit."));
 en "The part of the save before them is not read yet, so they are found by their shape; this save's did not fit."
 tr "它们之前的存档部分尚未读取，因此按形状查找；此存档的形状不符合。"
 
-# AppStarfield.cpp:1981  ImGui::TextWrapped("%s", Fmt(tr("%zu effects run on your character: abilities, your gear's enchantments, aid items and what others put on you."),
+# AppStarfield.cpp:1994  ImGui::TextWrapped("%s", Fmt(tr("%zu effects run on your character: abilities, your gear's enchantments, aid items and what others put on you."),
 en "%zu effects run on your character: abilities, your gear's enchantments, aid items and what others put on you."
 tr "你的角色身上有 %zu 个效果在生效：能力、装备附魔、医疗物品以及别人施加的效果。"
 
-# AppStarfield.cpp:1989  TextColored(theme::Caution(), Fmt(tr("%zu stuck: the enchantment of an item you no longer have is still running. They are ticked; take them "
+# AppStarfield.cpp:2002  TextColored(theme::Caution(), Fmt(tr("%zu stuck: the enchantment of an item you no longer have is still running. They are ticked; take them "
 en "%zu stuck: the enchantment of an item you no longer have is still running. They are ticked; take them out below."
 tr "%zu 个卡住：你已经没有的物品的附魔仍在生效。它们已勾选；请在下方移除。"
 
-# AppStarfield.cpp:1993  TextColored(theme::Good(), tr("Nothing stuck: every enchantment running belongs to an item you have."));
+# AppStarfield.cpp:2006  TextColored(theme::Good(), tr("Nothing stuck: every enchantment running belongs to an item you have."));
 en "Nothing stuck: every enchantment running belongs to an item you have."
 tr "没有卡住的效果：每个生效的附魔都属于你拥有的物品。"
 
-# AppStarfield.cpp:1996  static const char* kGroups[kSfFxCount] = { N_("Stuck: the item is gone"), N_("Your gear's enchantments"), N_("Spells and abilities"),
+# AppStarfield.cpp:2009  static const char* kGroups[kSfFxCount] = { N_("Stuck: the item is gone"), N_("Your gear's enchantments"), N_("Spells and abilities"),
 en "Stuck: the item is gone"
 tr "卡住：物品已不在"
 
-# AppStarfield.cpp:1996  static const char* kGroups[kSfFxCount] = { N_("Stuck: the item is gone"), N_("Your gear's enchantments"), N_("Spells and abilities"),
+# AppStarfield.cpp:2009  static const char* kGroups[kSfFxCount] = { N_("Stuck: the item is gone"), N_("Your gear's enchantments"), N_("Spells and abilities"),
 en "Your gear's enchantments"
 tr "你的装备附魔"
 
-# AppStarfield.cpp:1996  static const char* kGroups[kSfFxCount] = { N_("Stuck: the item is gone"), N_("Your gear's enchantments"), N_("Spells and abilities"),
+# AppStarfield.cpp:2009  static const char* kGroups[kSfFxCount] = { N_("Stuck: the item is gone"), N_("Your gear's enchantments"), N_("Spells and abilities"),
 en "Spells and abilities"
 tr "法术和能力"
 
-# AppStarfield.cpp:1997  N_("Aid items and food"), N_("Put on you by others"), N_("Not in the plugins read (a mod's, or a mod no longer installed)") };
+# AppStarfield.cpp:2010  N_("Aid items and food"), N_("Put on you by others"), N_("Not in the plugins read (a mod's, or a mod no longer installed)") };
 en "Aid items and food"
 tr "医疗物品和食物"
 
-# AppStarfield.cpp:1997  N_("Aid items and food"), N_("Put on you by others"), N_("Not in the plugins read (a mod's, or a mod no longer installed)") };
+# AppStarfield.cpp:2010  N_("Aid items and food"), N_("Put on you by others"), N_("Not in the plugins read (a mod's, or a mod no longer installed)") };
 en "Not in the plugins read (a mod's, or a mod no longer installed)"
 tr "不在已读取的插件中（某个模组的，或已卸载的模组）"
 
-# AppStarfield.cpp:2017  ImGui::TableSetupColumn(tr("Effect of"), ImGuiTableColumnFlags_WidthStretch, 3.0f);
+# AppStarfield.cpp:2030  ImGui::TableSetupColumn(tr("Effect of"), ImGuiTableColumnFlags_WidthStretch, 3.0f);
 en "Effect of"
 tr "效果来源"
 
-# AppStarfield.cpp:2018  ImGui::TableSetupColumn(tr("From item"), ImGuiTableColumnFlags_WidthStretch, 2.0f);
+# AppStarfield.cpp:2031  ImGui::TableSetupColumn(tr("From item"), ImGuiTableColumnFlags_WidthStretch, 2.0f);
 en "From item"
 tr "来自物品"
 
-# AppStarfield.cpp:2019  ImGui::TableSetupColumn(tr("Magnitude"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 5);
+# AppStarfield.cpp:2032  ImGui::TableSetupColumn(tr("Magnitude"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 5);
 en "Magnitude"
 tr "强度"
 
-# AppStarfield.cpp:2020  ImGui::TableSetupColumn(tr("Duration"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 5);
+# AppStarfield.cpp:2033  ImGui::TableSetupColumn(tr("Duration"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 5);
 en "Duration"
 tr "持续时间"
 
-# AppStarfield.cpp:2021  ImGui::TableSetupColumn(tr("By"), ImGuiTableColumnFlags_WidthStretch, 1.0f);
+# AppStarfield.cpp:2034  ImGui::TableSetupColumn(tr("By"), ImGuiTableColumnFlags_WidthStretch, 1.0f);
 en "By"
 tr "施加者"
 
-# AppStarfield.cpp:2043  tips::Tip(tr("You no longer have this item, but its enchantment still runs on you."));
+# AppStarfield.cpp:2056  tips::Tip(tr("You no longer have this item, but its enchantment still runs on you."));
 en "You no longer have this item, but its enchantment still runs on you."
 tr "你已经没有这个物品，但它的附魔仍在你身上生效。"
 
-# AppStarfield.cpp:2054  ImGui::TextDisabled("%s", tr("lasting"));
+# AppStarfield.cpp:2067  ImGui::TextDisabled("%s", tr("lasting"));
 en "lasting"
 tr "持续"
 
-# AppStarfield.cpp:2077  if (ImGui::Button(Fmt(tr("Take out the %zu ticked effects"), picked.size()).c_str())) {
+# AppStarfield.cpp:2090  if (ImGui::Button(Fmt(tr("Take out the %zu ticked effects"), picked.size()).c_str())) {
 en "Take out the %zu ticked effects"
 tr "移除勾选的 %zu 个效果"
 
-# AppStarfield.cpp:2081  markChanged(Fmt(tr("Took %zu effects off your character"), n));
+# AppStarfield.cpp:2094  markChanged(Fmt(tr("Took %zu effects off your character"), n));
 en "Took %zu effects off your character"
 tr "已从你的角色身上移除 %zu 个效果"
 
-# AppStarfield.cpp:2087  tips::Tip(tr("Takes the ticked effects off your character in this save. An ability or a mod's effect taken out comes back if its spell is "
+# AppStarfield.cpp:2100  tips::Tip(tr("Takes the ticked effects off your character in this save. An ability or a mod's effect taken out comes back if its spell is "
 en "Takes the ticked effects off your character in this save. An ability or a mod's effect taken out comes back if its spell is still given to you. Save as a new file and keep the original."
 tr "在此存档中从你的角色身上移除勾选的效果。被移除的能力或模组效果，如果其法术仍会给你，就会再回来。请另存为新文件并保留原文件。"
 

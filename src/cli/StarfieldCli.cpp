@@ -315,7 +315,11 @@ int StarfieldMain(int argc, char** argv)
 			const auto list = OutpostsSF(*save);
 			std::printf("%zu outposts (each is its beacon, OutpostBeaconActivator 002C60E9)\n", list.size());
 			for (const auto& o : list) {
-				std::printf("%08X  cell %08X  linked forms %3zu  %s\n", o.fid, o.cell, o.forms, o.name.empty() ? "(no name)" : o.name.c_str());
+				char pos[64] = "?";
+				if (o.hasPos) {
+					std::snprintf(pos, sizeof(pos), "%.0f, %.0f, %.0f", o.pos[0], o.pos[1], o.pos[2]);
+				}
+				std::printf("%08X  cell %08X  pos %s  linked forms %3zu  %s\n", o.fid, o.cell, pos, o.forms, o.name.empty() ? "(no name)" : o.name.c_str());
 				for (const auto& st : o.storage) {
 					std::printf("    storage %08X  base %08X  items %zu  total %llu  %s\n", st.fid, st.base, st.items, static_cast<unsigned long long>(st.total),
 						db ? db->describe(st.base).c_str() : "");

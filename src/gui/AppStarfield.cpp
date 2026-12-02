@@ -1391,15 +1391,16 @@ void App::drawOutpostsSF()
 	const bool names = _db && _db->loaded();
 	ImGui::TextWrapped(tr("%zu outposts. Each row is the outpost's beacon (its marker): its name, the cell it is in and its reference. Open shows the beacon's change form."), rows.size());
 	ImGui::TextWrapped("%s", tr("Open an outpost to see its storage (everything with an inventory in the beacon's cell, ships landed there included). Open a storage box to change its item counts or add items."));
-	if (ImGui::BeginTable("##outposts", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable,
+	if (ImGui::BeginTable("##outposts", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable,
 			ImVec2(0, -1))) {
 		ImGui::TableSetupScrollFreeze(0, 1);
 		ImGui::TableSetupColumn(tr("Outpost"), ImGuiTableColumnFlags_WidthStretch);
 		ImGui::TableSetupColumn(tr("Reference"), ImGuiTableColumnFlags_WidthFixed, 80);
 		ImGui::TableSetupColumn(tr("Cell"), ImGuiTableColumnFlags_WidthFixed, 80);
+		ImGui::TableSetupColumn(tr("Position"), ImGuiTableColumnFlags_WidthFixed, 150);
 		ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, 90);
 		ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, 90);
-		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 70);
+		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 110);
 		ImGui::TableHeadersRow();
 		for (std::size_t i = 0; i < rows.size(); ++i) {
 			const auto& r = rows[i];
@@ -1412,12 +1413,23 @@ void App::drawOutpostsSF()
 			ImGui::TableNextColumn();
 			ImGui::Text("%08X", r.cell);
 			ImGui::TableNextColumn();
+			if (r.hasPos) {
+				ImGui::Text("%.0f, %.0f, %.0f", r.pos[0], r.pos[1], r.pos[2]);
+			}
+			ImGui::TableNextColumn();
 			ImGui::TextDisabled(tr("%zu storage"), r.storage.size());
 			ImGui::TableNextColumn();
 			ImGui::TableNextColumn();
 			if (ImGui::SmallButton(tr("Open"))) {
 				select(Cat::kChangeForms, r.ref.data);
 			}
+			ImGui::SameLine();
+			if (ImGui::SmallButton(tr("Copy"))) {
+				const auto cmd = Fmt("player.moveto %08X", r.fid);
+				ImGui::SetClipboardText(cmd.c_str());
+				_status = tr("Copied: ") + cmd;
+			}
+			tips::Tip(tr("Copy the console command that moves you to this outpost's beacon (player.moveto). Works in this save."));
 			if (open) {
 				for (std::size_t j = 0; j < r.storage.size(); ++j) {
 					const auto& st = r.storage[j];
@@ -1429,6 +1441,7 @@ void App::drawOutpostsSF()
 					ImGui::Unindent();
 					ImGui::TableNextColumn();
 					ImGui::Text("%08X", st.fid);
+					ImGui::TableNextColumn();
 					ImGui::TableNextColumn();
 					ImGui::TableNextColumn();
 					ImGui::Text("%zu", st.items);

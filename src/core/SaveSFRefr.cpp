@@ -1443,6 +1443,12 @@ namespace ess
 			o.ref = c.refID;
 			o.fid = fid;
 			o.forms = c.sfRefs.size();
+			if (const auto d = DecodeReferenceSF(fid, c); d.hasPosition) {
+				o.hasPos = true;
+				o.pos[0] = d.pos[0];
+				o.pos[1] = d.pos[1];
+				o.pos[2] = d.pos[2];
+			}
 			if (!c.sfRefs.empty()) {
 				o.cell = a_save.formIDOf(c.sfRefs.front());
 			}
