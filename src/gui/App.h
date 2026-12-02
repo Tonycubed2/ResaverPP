@@ -1385,6 +1385,8 @@ private:
 	std::vector<std::string> _log;
 	std::string              _lastLogged, _lastLoggedError;
 	bool                     _showLog = false, _showSettings = false, _showSupport = false;
+	bool                     _showRiskColors = false;  // Options > Safe and risky colours (AppMore.cpp)
+	void                     drawRiskColors();
 	int                      _saveCompression = -1;  // -1 keep, else ess::Compression
 	// script viewer
 	std::vector<std::shared_ptr<ScriptDoc>> _docs;

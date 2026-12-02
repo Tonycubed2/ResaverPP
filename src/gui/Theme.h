@@ -28,4 +28,19 @@ namespace theme
 	ImVec4        BannerBg();  // background of a warning banner
 	ImVec4        Clear();     // behind every window
 	bool          IsLight();   // light backgrounds (the script editor uses its light colours)
+
+	// Safe / caution / risky colours chosen by the player (Options > Safe and risky colours): for colour-blind players.
+	// When on, Good(), Caution() and Bad() return these on every theme. Colours are IM_COL32 values.
+	struct RiskColors
+	{
+		bool          on = false;
+		std::uint32_t good = 0, caution = 0, bad = 0;
+	};
+	RiskColors&   CustomRisk();
+	RiskColors    ColorBlindPreset();  // blue / yellow / vermillion (Okabe-Ito), tuned for the current theme
+	RiskColors    DefaultRisk();       // the theme's own colours
+
+	// A risk mark on the current line, so the level can be told apart without colour: a circle for safe, a triangle
+	// for caution, a square for risky (a small dimmed circle for information). a_level: 0 safe, 1 caution, 2 risky, -1 info.
+	void          RiskMark(int a_level);
 }

@@ -96,11 +96,8 @@ namespace
 	// a filled dot in the risk colour, on the current line
 	void Dot(App::Risk r)
 	{
-		const float sz = ImGui::GetTextLineHeight();
-		const auto  p = ImGui::GetCursorScreenPos();
-		ImGui::GetWindowDrawList()->AddCircleFilled(ImVec2(p.x + sz * 0.5f, p.y + sz * 0.55f), sz * 0.36f, RiskColor(r));
-		ImGui::Dummy(ImVec2(sz, sz));
-		ImGui::SameLine();
+		// a shape as well as a colour (circle / triangle / square), so colour-blind players can tell them apart
+		theme::RiskMark(r == App::Risk::kSafe ? 0 : r == App::Risk::kCaution ? 1 : r == App::Risk::kRisky ? 2 : -1);
 	}
 
 	// a button tinted with the risk colour

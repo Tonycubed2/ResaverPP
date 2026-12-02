@@ -21,6 +21,47 @@ namespace theme
 	}
 
 	Kind Current() { return g_kind; }
+
+	RiskColors& CustomRisk()
+	{
+		static RiskColors c;
+		return c;
+	}
+
+	RiskColors DefaultRisk()
+	{
+		const auto saved = CustomRisk();
+		CustomRisk().on = false;
+		RiskColors r{ false, Good(), Caution(), Bad() };
+		CustomRisk() = saved;
+		return r;
+	}
+
+	RiskColors ColorBlindPreset()
+	{
+		// Okabe-Ito colour-blind safe palette: blue for safe, yellow for caution, vermillion for risky. Darker shades on the
+		// light theme so the text stays readable.
+		if (g_kind == Kind::kLight) {
+			return { true, IM_COL32(0, 94, 160, 255), IM_COL32(150, 120, 0, 255), IM_COL32(200, 80, 0, 255) };
+		}
+		return { true, IM_COL32(86, 180, 233, 255), IM_COL32(240, 228, 66, 255), IM_COL32(230, 120, 40, 255) };
+	}
+
+	void RiskMark(int a_level)
+	{
+		const float sz = ImGui::GetTextLineHeight();
+		const auto  p = ImGui::GetCursorScreenPos();
+		auto*       dl = ImGui::GetWindowDrawList();
+		const float cx = p.x + sz * 0.5f, cy = p.y + sz * 0.55f, r = sz * 0.36f;
+		switch (a_level) {
+		case 0: dl->AddCircleFilled(ImVec2(cx, cy), r, Good()); break;
+		case 1: dl->AddTriangleFilled(ImVec2(cx, cy - r * 1.1f), ImVec2(cx + r * 1.1f, cy + r * 0.85f), ImVec2(cx - r * 1.1f, cy + r * 0.85f), Caution()); break;
+		case 2: dl->AddRectFilled(ImVec2(cx - r * 0.9f, cy - r * 0.9f), ImVec2(cx + r * 0.9f, cy + r * 0.9f), Bad()); break;
+		default: dl->AddCircleFilled(ImVec2(cx, cy), r * 0.6f, Dim()); break;
+		}
+		ImGui::Dummy(ImVec2(sz, sz));
+		ImGui::SameLine();
+	}
 	bool IsLight() { return g_kind == Kind::kLight; }
 
 	void Apply(Kind k)
@@ -106,6 +147,9 @@ namespace theme
 	}
 	std::uint32_t Caution()
 	{
+		if (CustomRisk().on) {
+			return CustomRisk().caution;
+		}
 		switch (g_kind) {
 		case Kind::kLight: return IM_COL32(186, 150, 0, 255);  // dark yellow: plain yellow cannot be read on the light background
 		case Kind::kGrey: return IM_COL32(245, 222, 70, 255);
@@ -114,6 +158,9 @@ namespace theme
 	}
 	std::uint32_t Bad()
 	{
+		if (CustomRisk().on) {
+			return CustomRisk().bad;
+		}
 		switch (g_kind) {
 		case Kind::kLight: return IM_COL32(190, 28, 28, 255);
 		case Kind::kGrey: return IM_COL32(255, 140, 140, 255);
@@ -122,6 +169,9 @@ namespace theme
 	}
 	std::uint32_t Good()
 	{
+		if (CustomRisk().on) {
+			return CustomRisk().good;
+		}
 		switch (g_kind) {
 		case Kind::kLight: return IM_COL32(16, 128, 40, 255);
 		case Kind::kGrey: return IM_COL32(150, 232, 150, 255);

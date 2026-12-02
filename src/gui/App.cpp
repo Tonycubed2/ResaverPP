@@ -1097,6 +1097,9 @@ void App::draw()
 		watchdog::Section("drawSettings");
 		drawSettings();
 	}
+	if (_showRiskColors) {
+		drawRiskColors();
+	}
 	if (_showSupport) {
 		watchdog::Section("drawSupport");
 		drawSupport();
@@ -1449,6 +1452,8 @@ void App::drawMenu()
 			}
 			ImGui::EndMenu();
 		}
+		ImGui::MenuItem(tr("Safe and risky colours..."), nullptr, &_showRiskColors);
+		tips::Tip(tr("Pick your own colours for safe, caution and risky (for colour-blind players), or use the colour-blind preset."));
 		drawLanguageMenu();
 		if (ImGui::MenuItem(tr("Show hover tips"), nullptr, &tips::g_enabled)) {
 			saveSettings();
@@ -3093,6 +3098,12 @@ void App::loadSettings()
 			const int k = std::clamp(std::atoi(line.c_str() + 6), 0, 2);
 			theme::Apply(static_cast<theme::Kind>(k));
 			_editorLight = theme::IsLight();
+		} else if (line.rfind("risk_colors=", 0) == 0) {
+			int          on = 0;
+			unsigned int g = 0, c = 0, b = 0;
+			if (std::sscanf(line.c_str() + 12, "%d,%x,%x,%x", &on, &g, &c, &b) == 4) {
+				theme::CustomRisk() = { on != 0, g, c, b };
+			}
 		} else if (line.rfind("codepage=", 0) == 0) {
 			text::SetCodePage(static_cast<unsigned>(std::strtoul(line.c_str() + 9, nullptr, 10)));
 		} else if (line.rfind("game=", 0) == 0) {
@@ -3216,6 +3227,10 @@ void App::saveSettings()
 	f << "last_dir_vr=" << _lastDir[1] << "\n";
 	f << "codepage=" << text::CodePage() << "\n";
 	f << "theme=" << static_cast<int>(theme::Current()) << "\n";
+	{
+		const auto& rc = theme::CustomRisk();
+		f << Fmt("risk_colors=%d,%08X,%08X,%08X\n", rc.on ? 1 : 0, rc.good, rc.caution, rc.bad);
+	}
 	f << "language=" << i18n::Current() << "\n";
 	f << "live=" << (_liveEnabled ? 1 : 0) << "\n";
 	f << "live_notify=" << _liveNotify << "\n";

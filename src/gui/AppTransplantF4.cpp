@@ -56,14 +56,8 @@ namespace
 		ImGui::PopStyleColor();
 	}
 
-	void Dot(std::uint32_t col)
-	{
-		const float sz = ImGui::GetTextLineHeight();
-		const auto  p = ImGui::GetCursorScreenPos();
-		ImGui::GetWindowDrawList()->AddCircleFilled(ImVec2(p.x + sz * 0.5f, p.y + sz * 0.55f), sz * 0.33f, col);
-		ImGui::Dummy(ImVec2(sz, sz));
-		ImGui::SameLine();
-	}
+	// the risk mark (circle / triangle / square, theme::RiskMark): 0 safe, 1 caution, 2 risky
+	void Dot(int a_level) { theme::RiskMark(a_level); }
 
 	std::uint32_t RiskCol(int r) { return r == 0 ? theme::Good() : r == 1 ? theme::Caution() : theme::Bad(); }
 
@@ -438,13 +432,13 @@ void App::drawTransplantF4()
 
 	// 3. the list
 	ImGui::SeparatorText(Fmt(tr("3. What the old save has on top (%zu)"), _tf4Changes.size()).c_str());
-	Dot(theme::Good());
+	Dot(0);
 	ImGui::TextUnformatted(tr("Safe"));
 	ImGui::SameLine(0, 18);
-	Dot(theme::Caution());
+	Dot(1);
 	ImGui::TextUnformatted(tr("Caution (hover to read why)"));
 	ImGui::SameLine(0, 18);
-	Dot(theme::Bad());
+	Dot(2);
 	ImGui::TextUnformatted(tr("Risky or cannot"));
 	ImGui::SameLine(0, 30);
 	TextColored(theme::Good(), tr("[save file]"));
@@ -480,7 +474,7 @@ void App::drawTransplantF4()
 		ImGui::Checkbox("##t", &c.tick);
 		ImGui::EndDisabled();
 		ImGui::SameLine();
-		Dot(RiskCol(c.risk));
+		Dot(c.risk);
 		TextColored(c.via == tf4::Via::kFile ? theme::Good() : theme::Caution(), c.via == tf4::Via::kFile ? tr("[save file]") : tr("[game]"));
 		ImGui::SameLine();
 		ImGui::TextUnformatted(c.label.c_str());

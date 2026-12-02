@@ -385,6 +385,67 @@ std::set<std::string> App::selectedPlugins() const
 	return out;
 }
 
+// Options > Safe and risky colours: the player's own colours for safe / caution / risky (colour-blind players). The marks
+// also differ in shape everywhere (circle, triangle, square), so the colours are a help, not the only cue.
+void App::drawRiskColors()
+{
+	ImGui::SetNextWindowSize(ImVec2(520, 0), ImGuiCond_FirstUseEver);
+	if (!ImGui::Begin(trId("Safe and risky colours"), &_showRiskColors, ImGuiWindowFlags_NoCollapse)) {
+		ImGui::End();
+		return;
+	}
+	auto&      rc = theme::CustomRisk();
+	bool       changed = false;
+	ImGui::TextWrapped("%s", tr("The marks have a different shape as well: a circle is safe, a triangle is caution, a square is risky. Here you can also pick their colours."));
+	ImGui::Spacing();
+	if (ImGui::Checkbox(tr("Use my own colours"), &rc.on)) {
+		if (rc.on && rc.good == 0 && rc.caution == 0 && rc.bad == 0) {
+			rc = theme::ColorBlindPreset();
+		}
+		changed = true;
+	}
+	auto edit = [&](const char* a_label, std::uint32_t& a_col) {
+		ImVec4 v = ImGui::ColorConvertU32ToFloat4(a_col ? a_col : IM_COL32(128, 128, 128, 255));
+		float  f[3]{ v.x, v.y, v.z };
+		ImGui::BeginDisabled(!rc.on);
+		if (ImGui::ColorEdit3(a_label, f, ImGuiColorEditFlags_NoInputs)) {
+			a_col = ImGui::ColorConvertFloat4ToU32(ImVec4(f[0], f[1], f[2], 1.0f));
+			changed = true;
+		}
+		ImGui::EndDisabled();
+	};
+	edit(tr("Safe"), rc.good);
+	edit(tr("Caution"), rc.caution);
+	edit(tr("Risky"), rc.bad);
+	ImGui::Spacing();
+	if (ImGui::Button(tr("Colour-blind preset"))) {
+		rc = theme::ColorBlindPreset();
+		changed = true;
+	}
+	tips::Tip(tr("Blue for safe, yellow for caution, orange-red for risky: colours most colour-blind players can tell apart."));
+	ImGui::SameLine();
+	if (ImGui::Button(tr("Theme colours"))) {
+		rc.on = false;
+		changed = true;
+	}
+	tips::Tip(tr("Go back to the colours of the theme (green, yellow, red)."));
+	ImGui::Separator();
+	ImGui::TextUnformatted(tr("Preview:"));
+	theme::RiskMark(0);
+	TextColored(theme::Good(), tr("Safe"));
+	ImGui::SameLine(0, 24);
+	theme::RiskMark(1);
+	TextColored(theme::Caution(), tr("Caution"));
+	ImGui::SameLine(0, 24);
+	theme::RiskMark(2);
+	TextColored(theme::Bad(), tr("Risky"));
+	if (changed) {
+		_rowsDirty = true;  // list rows keep their colours
+		saveSettings();
+	}
+	ImGui::End();
+}
+
 void App::exportPluginList()
 {
 	auto suggested = _path;
