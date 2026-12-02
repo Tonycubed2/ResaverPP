@@ -1459,6 +1459,63 @@ namespace ess
 			}
 			out.push_back(std::move(o));
 		}
+		if (out.empty()) {
+			return out;
+		}
+		// storage: references with an inventory in a beacon's cell, or named by a beacon
+		std::map<std::uint32_t, std::vector<std::size_t>> byCell;
+		std::map<std::uint32_t, std::vector<std::size_t>> named;
+		for (std::size_t i = 0; i < out.size(); ++i) {
+			byCell[out[i].cell].push_back(i);
+			if (const auto* bc = const_cast<SaveFile&>(a_save).findChangeForm(out[i].ref)) {
+				for (const auto& r : bc->sfRefs) {
+					named[a_save.formIDOf(r)].push_back(i);
+				}
+			}
+		}
+		for (const auto& c : a_save.changeForms) {
+			if (c.typeCode() != 0) {
+				continue;
+			}
+			const auto fid = a_save.formIDOf(c.refID);
+			const auto d = DecodeReferenceSF(fid, c);
+			if (!d.ok || d.items.empty()) {
+				continue;
+			}
+			std::vector<std::size_t> owners;
+			if (d.cellRef != SIZE_MAX && d.cellRef < c.sfRefs.size()) {
+				if (const auto it = byCell.find(a_save.formIDOf(c.sfRefs[d.cellRef])); it != byCell.end()) {
+					owners = it->second;
+				}
+			}
+			if (const auto it = named.find(fid); it != named.end()) {
+				for (const auto o : it->second) {
+					if (std::find(owners.begin(), owners.end(), o) == owners.end()) {
+						owners.push_back(o);
+					}
+				}
+			}
+			if (owners.empty()) {
+				continue;
+			}
+			SfOutpostStorage s;
+			s.ref = c.refID;
+			s.fid = fid;
+			for (const auto& b : BaseObjectsSF(fid, c)) {
+				s.base = a_save.formIDOf(b);
+				break;
+			}
+			s.items = d.items.size();
+			for (const auto& it : d.items) {
+				s.total += it.total();
+			}
+			for (const auto o : owners) {
+				out[o].storage.push_back(s);
+			}
+		}
+		for (auto& o : out) {
+			std::stable_sort(o.storage.begin(), o.storage.end(), [](const SfOutpostStorage& a, const SfOutpostStorage& b) { return a.total > b.total; });
+		}
 		std::stable_sort(out.begin(), out.end(), [](const SfOutpost& a, const SfOutpost& b) { return a.name < b.name; });
 		return out;
 	}

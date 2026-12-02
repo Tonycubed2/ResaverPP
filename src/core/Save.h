@@ -373,12 +373,22 @@ namespace ess
 	// outpost's name is the beacon's first string (checked on a save with 10 outposts: "Tau Ceti VIII-b Outpost 2",
 	// "Nemeria IV-a Outpost 1", ...; the beacon's other strings are its animation and sound names, OBJ_..., AnimationManager,
 	// CapacityPercent). Its cell is the first form the change form names (initial data type 5: the cell, then the base).
+	// Its storage: every reference with an inventory that stands in the beacon's cell or that the beacon names (checked on
+	// the same save: the big storage boxes are in the beacon's cell, not named by it; ships landed there show up too).
+	struct SfOutpostStorage
+	{
+		RefID         ref;
+		std::uint32_t fid = 0, base = 0;
+		std::size_t   items = 0;
+		std::uint64_t total = 0;
+	};
 	struct SfOutpost
 	{
 		RefID         ref;
 		std::uint32_t fid = 0, cell = 0;
 		std::string   name;
 		std::size_t   forms = 0;  // forms the beacon's change form names (the bigger the outpost, the more it links)
+		std::vector<SfOutpostStorage> storage;
 	};
 	inline constexpr std::uint32_t kOutpostBeaconSF = 0x002C60E9;
 	std::vector<SfOutpost> OutpostsSF(const SaveFile& a_save);

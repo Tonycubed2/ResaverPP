@@ -1375,10 +1375,10 @@ void App::drawShipsSF()
 // the player's outposts (OutpostsSF): one row per beacon, with its name, the cell it is in and its change form
 void App::drawOutpostsSF()
 {
-	static const ess::SaveFile*  rowsFor = nullptr;
-	static std::uint64_t         rowsGen = UINT64_MAX;
+	static const ess::SaveFile*   rowsFor = nullptr;
+	static std::uint64_t          rowsGen = UINT64_MAX;
 	static std::vector<SfOutpost> rows;
-	ImGui::SetNextWindowSize(ImVec2(760, 440), ImGuiCond_FirstUseEver);
+	ImGui::SetNextWindowSize(ImVec2(820, 480), ImGuiCond_FirstUseEver);
 	if (!ImGui::Begin(trId("Outposts"), &_showOutpostsSF, ImGuiWindowFlags_NoCollapse)) {
 		ImGui::End();
 		return;
@@ -1388,31 +1388,59 @@ void App::drawOutpostsSF()
 		rowsGen = static_cast<std::uint64_t>(_editGen);
 		rows = OutpostsSF(*_save);
 	}
+	const bool names = _db && _db->loaded();
 	ImGui::TextWrapped(tr("%zu outposts. Each row is the outpost's beacon (its marker): its name, the cell it is in and its reference. Open shows the beacon's change form."), rows.size());
-	if (ImGui::BeginTable("##outposts", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable,
+	ImGui::TextWrapped("%s", tr("Open an outpost to see its storage (everything with an inventory in the beacon's cell, ships landed there included). Open a storage box to change its item counts or add items."));
+	if (ImGui::BeginTable("##outposts", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable,
 			ImVec2(0, -1))) {
 		ImGui::TableSetupScrollFreeze(0, 1);
 		ImGui::TableSetupColumn(tr("Outpost"), ImGuiTableColumnFlags_WidthStretch);
 		ImGui::TableSetupColumn(tr("Reference"), ImGuiTableColumnFlags_WidthFixed, 80);
 		ImGui::TableSetupColumn(tr("Cell"), ImGuiTableColumnFlags_WidthFixed, 80);
-		ImGui::TableSetupColumn(tr("Linked forms"), ImGuiTableColumnFlags_WidthFixed, 90);
+		ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, 90);
+		ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, 90);
 		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 70);
 		ImGui::TableHeadersRow();
 		for (std::size_t i = 0; i < rows.size(); ++i) {
 			const auto& r = rows[i];
+			ImGui::PushID(static_cast<int>(i));
 			ImGui::TableNextRow();
 			ImGui::TableNextColumn();
-			ImGui::TextUnformatted(r.name.empty() ? tr("(no name)") : r.name.c_str());
+			const bool open = ImGui::TreeNodeEx("##o", r.storage.empty() ? ImGuiTreeNodeFlags_Leaf : 0, "%s", r.name.empty() ? tr("(no name)") : r.name.c_str());
 			ImGui::TableNextColumn();
 			ImGui::Text("%08X", r.fid);
 			ImGui::TableNextColumn();
 			ImGui::Text("%08X", r.cell);
 			ImGui::TableNextColumn();
-			ImGui::Text("%zu", r.forms);
+			ImGui::TextDisabled(tr("%zu storage"), r.storage.size());
 			ImGui::TableNextColumn();
-			ImGui::PushID(static_cast<int>(i));
+			ImGui::TableNextColumn();
 			if (ImGui::SmallButton(tr("Open"))) {
 				select(Cat::kChangeForms, r.ref.data);
+			}
+			if (open) {
+				for (std::size_t j = 0; j < r.storage.size(); ++j) {
+					const auto& st = r.storage[j];
+					ImGui::PushID(static_cast<int>(j));
+					ImGui::TableNextRow();
+					ImGui::TableNextColumn();
+					ImGui::Indent();
+					ImGui::TextUnformatted(names && st.base ? _db->describe(st.base).c_str() : Fmt("%08X", st.base).c_str());
+					ImGui::Unindent();
+					ImGui::TableNextColumn();
+					ImGui::Text("%08X", st.fid);
+					ImGui::TableNextColumn();
+					ImGui::TableNextColumn();
+					ImGui::Text("%zu", st.items);
+					ImGui::TableNextColumn();
+					ImGui::Text("%llu", static_cast<unsigned long long>(st.total));
+					ImGui::TableNextColumn();
+					if (ImGui::SmallButton(tr("Open"))) {
+						select(Cat::kChangeForms, st.ref.data);
+					}
+					ImGui::PopID();
+				}
+				ImGui::TreePop();
 			}
 			ImGui::PopID();
 		}

@@ -2704,7 +2704,7 @@ en "Outfit..."
 tr "Одежда..."
 
 # AppActors.cpp:198  ImGui::SetWindowFocus(trId("Change outfit"));
-# AppStarfield.cpp:1746  if (!ImGui::Begin(trId("Change outfit"), &_showOutfitSF)) {
+# AppStarfield.cpp:1774  if (!ImGui::Begin(trId("Change outfit"), &_showOutfitSF)) {
 en "Change outfit"
 tr "Сменить одежду"
 
@@ -3517,7 +3517,7 @@ en "Diseases and addictions"
 tr "Болезни и зависимости"
 
 # AppCharEffects.cpp:57  case chfx::Group::kOthers: return tr("Put on you by others");
-# AppStarfield.cpp:1969  N_("Aid items and food"), N_("Put on you by others"), N_("Not in the plugins read (a mod's, or a mod no longer installed)") };
+# AppStarfield.cpp:1997  N_("Aid items and food"), N_("Put on you by others"), N_("Not in the plugins read (a mod's, or a mod no longer installed)") };
 en "Put on you by others"
 tr "Наложено на вас другими"
 
@@ -3786,7 +3786,7 @@ tr "Показывает их вместе с тем, что на вас над�
 
 # AppCharEffects.cpp:370  if (!ImGui::Begin(trId("Character effects"), &_showCharFx, ImGuiWindowFlags_NoCollapse)) {
 # AppHome.cpp:345  { Sc::kCharEffects, tr("Character effects"), tr("what you wear; effects stuck on you"),
-# AppStarfield.cpp:1890  if (!ImGui::Begin(trId("Character effects"), &_showCharFx, ImGuiWindowFlags_NoCollapse)) {
+# AppStarfield.cpp:1918  if (!ImGui::Begin(trId("Character effects"), &_showCharFx, ImGuiWindowFlags_NoCollapse)) {
 en "Character effects"
 tr "Эффекты персонажа"
 
@@ -5474,7 +5474,7 @@ en "Show the items and who holds them."
 tr "Показать предметы и у кого они."
 
 # AppExtras.cpp:235  who += (who.empty() ? "" : ", ") + (fid == 0x14 ? std::string(tr("you")) : formText(fid));
-# AppStarfield.cpp:2030  ImGui::TextUnformatted(tr("you"));
+# AppStarfield.cpp:2058  ImGui::TextUnformatted(tr("you"));
 en "you"
 tr "вы"
 
@@ -6251,6 +6251,7 @@ tr "фильтр по моду"
 
 # AppF4Bloat.cpp:463  for (const char* h : { tr("Total"), tr("Script instances"), tr("Threads"), tr("Arrays / structs"), tr("Changed forms"), tr("Created objects"),
 # AppStarfield.cpp:1345  ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, 90);
+# AppStarfield.cpp:1401  ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, 90);
 en "Total"
 tr "Всего"
 
@@ -6726,7 +6727,7 @@ tr "Компаньон"
 
 # AppF4Companions.cpp:357  ImGui::TableSetupColumn(tr("Reference"));
 # AppStarfield.cpp:1343  ImGui::TableSetupColumn(tr("Reference"), ImGuiTableColumnFlags_WidthFixed, 80);
-# AppStarfield.cpp:1396  ImGui::TableSetupColumn(tr("Reference"), ImGuiTableColumnFlags_WidthFixed, 80);
+# AppStarfield.cpp:1398  ImGui::TableSetupColumn(tr("Reference"), ImGuiTableColumnFlags_WidthFixed, 80);
 en "Reference"
 tr "Ссылка"
 
@@ -7267,7 +7268,7 @@ en "filter: name or ID"
 tr "фильтр: название или ID"
 
 # AppF4World.cpp:354  ImGui::TableSetupColumn(tr("Cell"), ImGuiTableColumnFlags_WidthStretch, 2.6f);
-# AppStarfield.cpp:1397  ImGui::TableSetupColumn(tr("Cell"), ImGuiTableColumnFlags_WidthFixed, 80);
+# AppStarfield.cpp:1399  ImGui::TableSetupColumn(tr("Cell"), ImGuiTableColumnFlags_WidthFixed, 80);
 en "Cell"
 tr "Ячейка"
 
@@ -10189,8 +10190,8 @@ en "marked \"%s\" completed"
 tr "«%s» отмечен завершённым"
 
 # AppQuests.cpp:231  f == "?" ? tr("The game is busy; it does it as soon as it can: ") + what + "." :
-# AppStarfield.cpp:1814  _outfitResult = tr("The game is busy; it does it as soon as it can: ") + what + ".";
-# AppStarfield.cpp:1841  _status = tr("The game is busy; it does it as soon as it can: ") + what + ".";
+# AppStarfield.cpp:1842  _outfitResult = tr("The game is busy; it does it as soon as it can: ") + what + ".";
+# AppStarfield.cpp:1869  _status = tr("The game is busy; it does it as soon as it can: ") + what + ".";
 en "The game is busy; it does it as soon as it can: "
 tr "Игра занята; сделает это, как только сможет: "
 
@@ -11471,7 +11472,7 @@ tr "Игра не знает %08X (%s): %s"
 
 # AppSkyFollowers.cpp:170  note = tr("The game refused: ") + LiveLink::Field(r, 1);
 # AppStarfield.cpp:1106  note = tr("The game refused: ") + LiveLink::Field(r, 1);
-# AppStarfield.cpp:1812  _outfitResult = tr("The game refused: ") + LiveLink::Field(r, 1);
+# AppStarfield.cpp:1840  _outfitResult = tr("The game refused: ") + LiveLink::Field(r, 1);
 en "The game refused: "
 tr "Игра отказала: "
 
@@ -11902,7 +11903,7 @@ tr "база"
 
 # AppStarfield.cpp:186  _liveQuestSFResult = tr("Asking the game...");
 # AppStarfield.cpp:1100  result = tr("Asking the game...");
-# AppStarfield.cpp:1807  _outfitResult = tr("Asking the game...");
+# AppStarfield.cpp:1835  _outfitResult = tr("Asking the game...");
 en "Asking the game..."
 tr "Запрос к игре..."
 
@@ -12229,7 +12230,7 @@ en "Not connected: start Starfield with SFSE and the Starfield ReSaverHelper.dll
 tr "Нет связи: запустите Starfield с SFSE и установленным ReSaverHelper.dll для Starfield."
 
 # AppStarfield.cpp:760  : !liveSF()   ? tr("The game connected is not Starfield.")
-# AppStarfield.cpp:1637  a_why = tr("The game connected is not Starfield.");
+# AppStarfield.cpp:1665  a_why = tr("The game connected is not Starfield.");
 en "The game connected is not Starfield."
 tr "Подключённая игра — не Starfield."
 
@@ -12454,6 +12455,7 @@ en "Ship"
 tr "Корабль"
 
 # AppStarfield.cpp:1344  ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, 90);
+# AppStarfield.cpp:1400  ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, 90);
 en "Cargo items"
 tr "Предметов в грузе"
 
@@ -12461,291 +12463,295 @@ tr "Предметов в грузе"
 en "Outposts"
 tr "Аванпосты"
 
-# AppStarfield.cpp:1391  ImGui::TextWrapped(tr("%zu outposts. Each row is the outpost's beacon (its marker): its name, the cell it is in and its reference. Open shows the beac
+# AppStarfield.cpp:1392  ImGui::TextWrapped(tr("%zu outposts. Each row is the outpost's beacon (its marker): its name, the cell it is in and its reference. Open shows the beac
 en "%zu outposts. Each row is the outpost's beacon (its marker): its name, the cell it is in and its reference. Open shows the beacon's change form."
 tr "Аванпостов: %zu. Каждая строка — маяк аванпоста (его маркер): название, ячейка, в которой он стоит, и его ссылка. «Открыть» показывает форму изменений маяка."
 
-# AppStarfield.cpp:1395  ImGui::TableSetupColumn(tr("Outpost"), ImGuiTableColumnFlags_WidthStretch);
+# AppStarfield.cpp:1393  ImGui::TextWrapped("%s", tr("Open an outpost to see its storage (everything with an inventory in the beacon's cell, ships landed there included). Open
+en "Open an outpost to see its storage (everything with an inventory in the beacon's cell, ships landed there included). Open a storage box to change its item counts or add items."
+tr "Раскройте аванпост, чтобы увидеть его хранилища (всё с инвентарём в ячейке маяка, включая приземлившиеся там корабли). Откройте хранилище, чтобы изменить количество предметов или добавить предметы."
+
+# AppStarfield.cpp:1397  ImGui::TableSetupColumn(tr("Outpost"), ImGuiTableColumnFlags_WidthStretch);
 en "Outpost"
 tr "Аванпост"
 
-# AppStarfield.cpp:1398  ImGui::TableSetupColumn(tr("Linked forms"), ImGuiTableColumnFlags_WidthFixed, 90);
-en "Linked forms"
-tr "Связанные формы"
-
-# AppStarfield.cpp:1405  ImGui::TextUnformatted(r.name.empty() ? tr("(no name)") : r.name.c_str());
+# AppStarfield.cpp:1409  const bool open = ImGui::TreeNodeEx("##o", r.storage.empty() ? ImGuiTreeNodeFlags_Leaf : 0, "%s", r.name.empty() ? tr("(no name)") : r.name.c_str());
 # AppTools.cpp:1666  ImGui::TextDisabled("%s", tr("(no name)"));
 en "(no name)"
 tr "(без имени)"
 
-# AppStarfield.cpp:1434  ImGui::SeparatorText(tr("Level and XP"));
+# AppStarfield.cpp:1415  ImGui::TextDisabled(tr("%zu storage"), r.storage.size());
+en "%zu storage"
+tr "хранилищ: %zu"
+
+# AppStarfield.cpp:1462  ImGui::SeparatorText(tr("Level and XP"));
 en "Level and XP"
 tr "Уровень и опыт"
 
-# AppStarfield.cpp:1436  ImGui::Text(tr("Level %u, XP %.0f of %.0f to the next level"), h.playerLevel, h.currentXP, h.neededXP);
+# AppStarfield.cpp:1464  ImGui::Text(tr("Level %u, XP %.0f of %.0f to the next level"), h.playerLevel, h.currentXP, h.neededXP);
 en "Level %u, XP %.0f of %.0f to the next level"
 tr "Уровень %u, опыт %.0f из %.0f до следующего уровня"
 
-# AppStarfield.cpp:1439  ImGui::TextDisabled("%s", tr("To change them, ReSaver Plus needs the names from your plugins: Tools > Read plugin names."));
+# AppStarfield.cpp:1467  ImGui::TextDisabled("%s", tr("To change them, ReSaver Plus needs the names from your plugins: Tools > Read plugin names."));
 en "To change them, ReSaver Plus needs the names from your plugins: Tools > Read plugin names."
 tr "Чтобы изменить их, ReSaver Plus нужны имена из ваших плагинов: Инструменты > Прочитать имена из плагинов."
 
-# AppStarfield.cpp:1462  ImGui::TextDisabled("%s", (tr("Cannot be changed here: ") + xp.error).c_str());
+# AppStarfield.cpp:1490  ImGui::TextDisabled("%s", (tr("Cannot be changed here: ") + xp.error).c_str());
 en "Cannot be changed here: "
 tr "Здесь нельзя изменить: "
 
-# AppStarfield.cpp:1465  ImGui::TextDisabled(tr("Total experience saved: %.0f"), xp.experience);
+# AppStarfield.cpp:1493  ImGui::TextDisabled(tr("Total experience saved: %.0f"), xp.experience);
 en "Total experience saved: %.0f"
 tr "Всего сохранено опыта: %.0f"
 
-# AppStarfield.cpp:1468  ImGui::InputInt(tr("level"), &wantLevel);
+# AppStarfield.cpp:1496  ImGui::InputInt(tr("level"), &wantLevel);
 en "level"
 tr "уровень"
 
-# AppStarfield.cpp:1473  ImGui::InputFloat(tr("XP into it"), &wantXP, 0, 0, "%.0f");
+# AppStarfield.cpp:1501  ImGui::InputFloat(tr("XP into it"), &wantXP, 0, 0, "%.0f");
 en "XP into it"
 tr "опыт на нём"
 
-# AppStarfield.cpp:1476  ImGui::TextDisabled(tr("(of %.0f)"), need);
+# AppStarfield.cpp:1504  ImGui::TextDisabled(tr("(of %.0f)"), need);
 en "(of %.0f)"
 tr "(из %.0f)"
 
-# AppStarfield.cpp:1477  if (ImGui::Button(tr("Set level and XP"))) {
+# AppStarfield.cpp:1505  if (ImGui::Button(tr("Set level and XP"))) {
 en "Set level and XP"
 tr "Задать уровень и опыт"
 
-# AppStarfield.cpp:1480  result = Fmt(tr("Level %d, XP %.0f."), wantLevel, wantXP);
+# AppStarfield.cpp:1508  result = Fmt(tr("Level %d, XP %.0f."), wantLevel, wantXP);
 en "Level %d, XP %.0f."
 tr "Уровень %d, опыт %.0f."
 
-# AppStarfield.cpp:1483  result = tr("Not changed: ") + why;
-# AppStarfield.cpp:2055  _status = tr("Not changed: ") + why;
+# AppStarfield.cpp:1511  result = tr("Not changed: ") + why;
+# AppStarfield.cpp:2083  _status = tr("Not changed: ") + why;
 en "Not changed: "
 tr "Не изменено: "
 
-# AppStarfield.cpp:1491  ImGui::TextDisabled("%s", tr("Sets the level and the experience the game keeps for you (and the load menu's). Only these change: nothing else "
+# AppStarfield.cpp:1519  ImGui::TextDisabled("%s", tr("Sets the level and the experience the game keeps for you (and the load menu's). Only these change: nothing else "
 en "Sets the level and the experience the game keeps for you (and the load menu's). Only these change: nothing else the game does at a level-up happens (no skill point is added). Keep the original save."
 tr "Задаёт уровень и опыт, которые игра хранит для вас (и в меню загрузки). Меняются только они: ничего другого, что игра делает при повышении уровня, не происходит (очко навыка не добавляется). Сохраните оригинал сохранения."
 
-# AppStarfield.cpp:1503  if (!ImGui::CollapsingHeader(trId("Actor values"))) {
+# AppStarfield.cpp:1531  if (!ImGui::CollapsingHeader(trId("Actor values"))) {
 en "Actor values"
 tr "Значения актёра"
 
-# AppStarfield.cpp:1508  ImGui::TextDisabled("%s", tr("Needs the names from your plugins: Tools > Read plugin names."));
+# AppStarfield.cpp:1536  ImGui::TextDisabled("%s", tr("Needs the names from your plugins: Tools > Read plugin names."));
 en "Needs the names from your plugins: Tools > Read plugin names."
 tr "Нужны имена из ваших плагинов: Инструменты > Прочитать имена из плагинов."
 
-# AppStarfield.cpp:1527  ImGui::TextDisabled("%s", (tr("Not found: ") + av.error).c_str());
+# AppStarfield.cpp:1555  ImGui::TextDisabled("%s", (tr("Not found: ") + av.error).c_str());
 en "Not found: "
 tr "Не найдено: "
 
-# AppStarfield.cpp:1531  ImGui::TextDisabled("%s", tr("The values the save keeps for you. A base value is saved only when it is not the game's default; the modifiers "
+# AppStarfield.cpp:1559  ImGui::TextDisabled("%s", tr("The values the save keeps for you. A base value is saved only when it is not the game's default; the modifiers "
 en "The values the save keeps for you. A base value is saved only when it is not the game's default; the modifiers only when not 0: Permanent (scripts and perks, ModValue), Temporary (equipment and active effects) and Damage (DamageValue; 0 = fully restored). Saved numbers can be changed (press Enter). Use with care: keep the original save."
 tr "Значения, которые сохранение хранит для вас. Базовое значение сохраняется, только если оно отличается от значения игры по умолчанию; модификаторы — только если не равны 0: Постоянный (скрипты и перки, ModValue), Временный (снаряжение и активные эффекты) и Урон (DamageValue; 0 = полностью восстановлено). Сохранённые числа можно изменить (нажмите Enter). Осторожно: сохраните оригинал сохранения."
 
-# AppStarfield.cpp:1536  ImGui::InputTextWithHint("##avf", tr("filter"), filter, sizeof(filter));
+# AppStarfield.cpp:1564  ImGui::InputTextWithHint("##avf", tr("filter"), filter, sizeof(filter));
 en "filter"
 tr "фильтр"
 
-# AppStarfield.cpp:1541  n = Fmt(tr("(engine value %X)"), f);
+# AppStarfield.cpp:1569  n = Fmt(tr("(engine value %X)"), f);
 en "(engine value %X)"
 tr "(значение движка %X)"
 
-# AppStarfield.cpp:1561  ImGui::TableSetupColumn(tr("Actor value"), ImGuiTableColumnFlags_WidthStretch);
+# AppStarfield.cpp:1589  ImGui::TableSetupColumn(tr("Actor value"), ImGuiTableColumnFlags_WidthStretch);
 # AppTools.cpp:1450  for (const char* h : { tr("Actor value"), tr("Base"), "", tr("Permanent"), tr("Temporary"), tr("Damage"), tr("Now") }) {
 en "Actor value"
 tr "Значение актёра"
 
-# AppStarfield.cpp:1562  ImGui::TableSetupColumn(tr("Base"), ImGuiTableColumnFlags_WidthFixed, 110);
+# AppStarfield.cpp:1590  ImGui::TableSetupColumn(tr("Base"), ImGuiTableColumnFlags_WidthFixed, 110);
 # AppTools.cpp:1450  for (const char* h : { tr("Actor value"), tr("Base"), "", tr("Permanent"), tr("Temporary"), tr("Damage"), tr("Now") }) {
 en "Base"
 tr "Базовое"
 
-# AppStarfield.cpp:1563  ImGui::TableSetupColumn(tr("Permanent"), ImGuiTableColumnFlags_WidthFixed, 90);
+# AppStarfield.cpp:1591  ImGui::TableSetupColumn(tr("Permanent"), ImGuiTableColumnFlags_WidthFixed, 90);
 # AppTools.cpp:1450  for (const char* h : { tr("Actor value"), tr("Base"), "", tr("Permanent"), tr("Temporary"), tr("Damage"), tr("Now") }) {
 en "Permanent"
 tr "Постоянное"
 
-# AppStarfield.cpp:1564  ImGui::TableSetupColumn(tr("Temporary"), ImGuiTableColumnFlags_WidthFixed, 90);
+# AppStarfield.cpp:1592  ImGui::TableSetupColumn(tr("Temporary"), ImGuiTableColumnFlags_WidthFixed, 90);
 # AppTools.cpp:1450  for (const char* h : { tr("Actor value"), tr("Base"), "", tr("Permanent"), tr("Temporary"), tr("Damage"), tr("Now") }) {
 en "Temporary"
 tr "Временное"
 
-# AppStarfield.cpp:1565  ImGui::TableSetupColumn(tr("Damage"), ImGuiTableColumnFlags_WidthFixed, 90);
+# AppStarfield.cpp:1593  ImGui::TableSetupColumn(tr("Damage"), ImGuiTableColumnFlags_WidthFixed, 90);
 # AppTools.cpp:1450  for (const char* h : { tr("Actor value"), tr("Base"), "", tr("Permanent"), tr("Temporary"), tr("Damage"), tr("Now") }) {
 en "Damage"
 tr "Урон"
 
-# AppStarfield.cpp:1600  markChanged(Fmt(tr("%s set to %.2f"), n.c_str(), v));
+# AppStarfield.cpp:1628  markChanged(Fmt(tr("%s set to %.2f"), n.c_str(), v));
 en "%s set to %.2f"
 tr "%s = %.2f"
 
-# AppStarfield.cpp:1605  ImGui::TextDisabled("%s", tr("default"));
+# AppStarfield.cpp:1633  ImGui::TextDisabled("%s", tr("default"));
 en "default"
 tr "по умолчанию"
 
-# AppStarfield.cpp:1616  markChanged(Fmt(tr("%s: %s modifier set to %.2f"), n.c_str(), tr(kModNames[k]), v));
+# AppStarfield.cpp:1644  markChanged(Fmt(tr("%s: %s modifier set to %.2f"), n.c_str(), tr(kModNames[k]), v));
 en "%s: %s modifier set to %.2f"
 tr "%s: модификатор «%s» = %.2f"
 
-# AppStarfield.cpp:1633  a_why = Fmt(tr("Needs the game running with ReSaverHelper for Starfield (version %d or later)."), a_version);
+# AppStarfield.cpp:1661  a_why = Fmt(tr("Needs the game running with ReSaverHelper for Starfield (version %d or later)."), a_version);
 en "Needs the game running with ReSaverHelper for Starfield (version %d or later)."
 tr "Нужна запущенная игра с ReSaverHelper для Starfield (версии %d или новее)."
 
-# AppStarfield.cpp:1641  a_why = Fmt(tr("Needs ReSaverHelper for Starfield version %d or later (the game has version %s)."), a_version, info.helperVersion.c_str());
+# AppStarfield.cpp:1669  a_why = Fmt(tr("Needs ReSaverHelper for Starfield version %d or later (the game has version %s)."), a_version, info.helperVersion.c_str());
 en "Needs ReSaverHelper for Starfield version %d or later (the game has version %s)."
 tr "Нужен ReSaverHelper для Starfield версии %d или новее (в игре версия %s)."
 
-# AppStarfield.cpp:1661  return tr("Open your latest Starfield save first: your followers are read from it (who is following you, and where their actors are).");
+# AppStarfield.cpp:1689  return tr("Open your latest Starfield save first: your followers are read from it (who is following you, and where their actors are).");
 en "Open your latest Starfield save first: your followers are read from it (who is following you, and where their actors are)."
 tr "Сначала откройте последнее сохранение Starfield: спутники читаются из него (кто следует за вами и где находятся их персонажи)."
 
-# AppStarfield.cpp:1664  return tr("The plugin names are still being read for the open save: try again in a moment.");
+# AppStarfield.cpp:1692  return tr("The plugin names are still being read for the open save: try again in a moment.");
 en "The plugin names are still being read for the open save: try again in a moment."
 tr "Имена из плагинов для открытого сохранения ещё читаются: попробуйте через мгновение."
 
-# AppStarfield.cpp:1674  return tr("CurrentFollowerFaction was not found in Starfield.esm: the plugin names could not be read.");
+# AppStarfield.cpp:1702  return tr("CurrentFollowerFaction was not found in Starfield.esm: the plugin names could not be read.");
 en "CurrentFollowerFaction was not found in Starfield.esm: the plugin names could not be read."
 tr "CurrentFollowerFaction не найдена в Starfield.esm: не удалось прочитать имена из плагинов."
 
-# AppStarfield.cpp:1722  LiveFollower f{ "", edid, name, tr("following"), tr("its actor is not in this save (its mod is not installed?)") };
-# AppStarfield.cpp:1728  LiveFollower f{ Fmt("%08X", r), edid, name, tr("following"), (r >> 24) == 0xFF ? tr("made in game") : "" };
+# AppStarfield.cpp:1750  LiveFollower f{ "", edid, name, tr("following"), tr("its actor is not in this save (its mod is not installed?)") };
+# AppStarfield.cpp:1756  LiveFollower f{ Fmt("%08X", r), edid, name, tr("following"), (r >> 24) == 0xFF ? tr("made in game") : "" };
 en "following"
 tr "следует"
 
-# AppStarfield.cpp:1722  LiveFollower f{ "", edid, name, tr("following"), tr("its actor is not in this save (its mod is not installed?)") };
+# AppStarfield.cpp:1750  LiveFollower f{ "", edid, name, tr("following"), tr("its actor is not in this save (its mod is not installed?)") };
 en "its actor is not in this save (its mod is not installed?)"
 tr "его персонажа нет в этом сохранении (мод не установлен?)"
 
-# AppStarfield.cpp:1728  LiveFollower f{ Fmt("%08X", r), edid, name, tr("following"), (r >> 24) == 0xFF ? tr("made in game") : "" };
+# AppStarfield.cpp:1756  LiveFollower f{ Fmt("%08X", r), edid, name, tr("following"), (r >> 24) == 0xFF ? tr("made in game") : "" };
 en "made in game"
 tr "создан в игре"
 
-# AppStarfield.cpp:1730  f.where = tr("from ") + _db->pluginName(*rf);
+# AppStarfield.cpp:1758  f.where = tr("from ") + _db->pluginName(*rf);
 en "from "
 tr "из "
 
-# AppStarfield.cpp:1752  ImGui::TextDisabled("%s", tr("Pick an outfit and press the button: in the running game this NPC gets it as its default outfit and puts "
+# AppStarfield.cpp:1780  ImGui::TextDisabled("%s", tr("Pick an outfit and press the button: in the running game this NPC gets it as its default outfit and puts "
 en "Pick an outfit and press the button: in the running game this NPC gets it as its default outfit and puts it on (the game's own setoutfit). It changes the NPC's base record, so every copy of the same NPC (a generic guard, say) gets it too. Save in the game to keep it."
 tr "Выберите одежду и нажмите кнопку: в запущенной игре этот NPC получает её как одежду по умолчанию и надевает её (собственная команда игры setoutfit). Это меняет базовую запись NPC, поэтому её получает и каждая копия того же NPC (например, обычный стражник). Сохранитесь в игре, чтобы это осталось."
 
-# AppStarfield.cpp:1758  ImGui::TextWrapped("%s", tr("Needs the plugin names: Tools > Read plugin names (the Starfield folder must be set in Options > Settings)."));
+# AppStarfield.cpp:1786  ImGui::TextWrapped("%s", tr("Needs the plugin names: Tools > Read plugin names (the Starfield folder must be set in Options > Settings)."));
 en "Needs the plugin names: Tools > Read plugin names (the Starfield folder must be set in Options > Settings)."
 tr "Нужны имена из плагинов: Инструменты > Прочитать имена плагинов (папка Starfield должна быть указана в Параметры > Настройки)."
 
-# AppStarfield.cpp:1771  ImGui::InputTextWithHint("##outfitfind", tr("filter (editor ID or form ID)"), _outfitFind, sizeof(_outfitFind));
+# AppStarfield.cpp:1799  ImGui::InputTextWithHint("##outfitfind", tr("filter (editor ID or form ID)"), _outfitFind, sizeof(_outfitFind));
 en "filter (editor ID or form ID)"
 tr "фильтр (editor ID или form ID)"
 
-# AppStarfield.cpp:1784  ImGui::TextDisabled(tr("%zu of %zu outfits"), shown.size(), all.size());
+# AppStarfield.cpp:1812  ImGui::TextDisabled(tr("%zu of %zu outfits"), shown.size(), all.size());
 en "%zu of %zu outfits"
 tr "%zu из %zu комплектов одежды"
 
-# AppStarfield.cpp:1805  if (ImGui::Button(tr("Put it on in the running game"))) {
+# AppStarfield.cpp:1833  if (ImGui::Button(tr("Put it on in the running game"))) {
 en "Put it on in the running game"
 tr "Надеть в запущенной игре"
 
-# AppStarfield.cpp:1806  const std::string what = Fmt(tr("%s now wears %s"), _outfitName.c_str(), _db->describe(_outfitPick).c_str());
+# AppStarfield.cpp:1834  const std::string what = Fmt(tr("%s now wears %s"), _outfitName.c_str(), _db->describe(_outfitPick).c_str());
 en "%s now wears %s"
 tr "%s теперь носит %s"
 
-# AppStarfield.cpp:1822  tips::Tip(ready ? tr("The game's own setoutfit on this NPC, in the running game. The save file here is not changed.")
+# AppStarfield.cpp:1850  tips::Tip(ready ? tr("The game's own setoutfit on this NPC, in the running game. The save file here is not changed.")
 en "The game's own setoutfit on this NPC, in the running game. The save file here is not changed."
 tr "Собственная команда игры setoutfit для этого NPC в запущенной игре. Файл сохранения здесь не меняется."
 
-# AppStarfield.cpp:1823  : (why + tr("\nOr in game: open the console, type prid followed by its form id, then setoutfit followed by the outfit's form id.")).c_str());
+# AppStarfield.cpp:1851  : (why + tr("\nOr in game: open the console, type prid followed by its form id, then setoutfit followed by the outfit's form id.")).c_str());
 en "\nOr in game: open the console, type prid followed by its form id, then setoutfit followed by the outfit's form id."
 tr "\nИли в игре: откройте консоль, введите prid и его form id, затем setoutfit и form id одежды."
 
-# AppStarfield.cpp:1833  const std::string what = Fmt(tr("brought %s to you"), a_name.c_str());
+# AppStarfield.cpp:1861  const std::string what = Fmt(tr("brought %s to you"), a_name.c_str());
 en "brought %s to you"
 tr "%s перемещён(а) к вам"
 
-# AppStarfield.cpp:1897  ImGui::TextWrapped("%s", tr("Reading the names of your plugins first (they tell which forms are spells, enchantments and aid items)..."));
+# AppStarfield.cpp:1925  ImGui::TextWrapped("%s", tr("Reading the names of your plugins first (they tell which forms are spells, enchantments and aid items)..."));
 en "Reading the names of your plugins first (they tell which forms are spells, enchantments and aid items)..."
 tr "Сначала читаются имена ваших плагинов (по ним видно, какие формы — заклинания, зачарования и медикаменты)..."
 
-# AppStarfield.cpp:1909  TextColored(theme::Warn(), tr("The save has no record of the player."));
+# AppStarfield.cpp:1937  TextColored(theme::Warn(), tr("The save has no record of the player."));
 en "The save has no record of the player."
 tr "В сохранении нет записи игрока."
 
-# AppStarfield.cpp:1948  TextColored(theme::Warn(), tr("Your active effects were not found in this save: ") + c.fx.error);
+# AppStarfield.cpp:1976  TextColored(theme::Warn(), tr("Your active effects were not found in this save: ") + c.fx.error);
 en "Your active effects were not found in this save: "
 tr "Активные эффекты не найдены в этом сохранении: "
 
-# AppStarfield.cpp:1949  ImGui::TextDisabled("%s", tr("The part of the save before them is not read yet, so they are found by their shape; this save's did not fit."));
+# AppStarfield.cpp:1977  ImGui::TextDisabled("%s", tr("The part of the save before them is not read yet, so they are found by their shape; this save's did not fit."));
 en "The part of the save before them is not read yet, so they are found by their shape; this save's did not fit."
 tr "Часть сохранения перед ними ещё не читается, поэтому их ищут по форме; в этом сохранении она не подошла."
 
-# AppStarfield.cpp:1953  ImGui::TextWrapped("%s", Fmt(tr("%zu effects run on your character: abilities, your gear's enchantments, aid items and what others put on you."),
+# AppStarfield.cpp:1981  ImGui::TextWrapped("%s", Fmt(tr("%zu effects run on your character: abilities, your gear's enchantments, aid items and what others put on you."),
 en "%zu effects run on your character: abilities, your gear's enchantments, aid items and what others put on you."
 tr "На вашем персонаже действует эффектов: %zu — способности, зачарования снаряжения, медикаменты и то, что наложили другие."
 
-# AppStarfield.cpp:1961  TextColored(theme::Caution(), Fmt(tr("%zu stuck: the enchantment of an item you no longer have is still running. They are ticked; take them "
+# AppStarfield.cpp:1989  TextColored(theme::Caution(), Fmt(tr("%zu stuck: the enchantment of an item you no longer have is still running. They are ticked; take them "
 en "%zu stuck: the enchantment of an item you no longer have is still running. They are ticked; take them out below."
 tr "Застряло: %zu — зачарование предмета, которого у вас больше нет, всё ещё действует. Они отмечены; уберите их ниже."
 
-# AppStarfield.cpp:1965  TextColored(theme::Good(), tr("Nothing stuck: every enchantment running belongs to an item you have."));
+# AppStarfield.cpp:1993  TextColored(theme::Good(), tr("Nothing stuck: every enchantment running belongs to an item you have."));
 en "Nothing stuck: every enchantment running belongs to an item you have."
 tr "Ничего не застряло: каждое действующее зачарование принадлежит предмету, который у вас есть."
 
-# AppStarfield.cpp:1968  static const char* kGroups[kSfFxCount] = { N_("Stuck: the item is gone"), N_("Your gear's enchantments"), N_("Spells and abilities"),
+# AppStarfield.cpp:1996  static const char* kGroups[kSfFxCount] = { N_("Stuck: the item is gone"), N_("Your gear's enchantments"), N_("Spells and abilities"),
 en "Stuck: the item is gone"
 tr "Застряли: предмета больше нет"
 
-# AppStarfield.cpp:1968  static const char* kGroups[kSfFxCount] = { N_("Stuck: the item is gone"), N_("Your gear's enchantments"), N_("Spells and abilities"),
+# AppStarfield.cpp:1996  static const char* kGroups[kSfFxCount] = { N_("Stuck: the item is gone"), N_("Your gear's enchantments"), N_("Spells and abilities"),
 en "Your gear's enchantments"
 tr "Зачарования вашего снаряжения"
 
-# AppStarfield.cpp:1968  static const char* kGroups[kSfFxCount] = { N_("Stuck: the item is gone"), N_("Your gear's enchantments"), N_("Spells and abilities"),
+# AppStarfield.cpp:1996  static const char* kGroups[kSfFxCount] = { N_("Stuck: the item is gone"), N_("Your gear's enchantments"), N_("Spells and abilities"),
 en "Spells and abilities"
 tr "Заклинания и способности"
 
-# AppStarfield.cpp:1969  N_("Aid items and food"), N_("Put on you by others"), N_("Not in the plugins read (a mod's, or a mod no longer installed)") };
+# AppStarfield.cpp:1997  N_("Aid items and food"), N_("Put on you by others"), N_("Not in the plugins read (a mod's, or a mod no longer installed)") };
 en "Aid items and food"
 tr "Медикаменты и еда"
 
-# AppStarfield.cpp:1969  N_("Aid items and food"), N_("Put on you by others"), N_("Not in the plugins read (a mod's, or a mod no longer installed)") };
+# AppStarfield.cpp:1997  N_("Aid items and food"), N_("Put on you by others"), N_("Not in the plugins read (a mod's, or a mod no longer installed)") };
 en "Not in the plugins read (a mod's, or a mod no longer installed)"
 tr "Нет в прочитанных плагинах (мод или удалённый мод)"
 
-# AppStarfield.cpp:1989  ImGui::TableSetupColumn(tr("Effect of"), ImGuiTableColumnFlags_WidthStretch, 3.0f);
+# AppStarfield.cpp:2017  ImGui::TableSetupColumn(tr("Effect of"), ImGuiTableColumnFlags_WidthStretch, 3.0f);
 en "Effect of"
 tr "Эффект от"
 
-# AppStarfield.cpp:1990  ImGui::TableSetupColumn(tr("From item"), ImGuiTableColumnFlags_WidthStretch, 2.0f);
+# AppStarfield.cpp:2018  ImGui::TableSetupColumn(tr("From item"), ImGuiTableColumnFlags_WidthStretch, 2.0f);
 en "From item"
 tr "От предмета"
 
-# AppStarfield.cpp:1991  ImGui::TableSetupColumn(tr("Magnitude"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 5);
+# AppStarfield.cpp:2019  ImGui::TableSetupColumn(tr("Magnitude"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 5);
 en "Magnitude"
 tr "Величина"
 
-# AppStarfield.cpp:1992  ImGui::TableSetupColumn(tr("Duration"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 5);
+# AppStarfield.cpp:2020  ImGui::TableSetupColumn(tr("Duration"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 5);
 en "Duration"
 tr "Длительность"
 
-# AppStarfield.cpp:1993  ImGui::TableSetupColumn(tr("By"), ImGuiTableColumnFlags_WidthStretch, 1.0f);
+# AppStarfield.cpp:2021  ImGui::TableSetupColumn(tr("By"), ImGuiTableColumnFlags_WidthStretch, 1.0f);
 en "By"
 tr "Кем"
 
-# AppStarfield.cpp:2015  tips::Tip(tr("You no longer have this item, but its enchantment still runs on you."));
+# AppStarfield.cpp:2043  tips::Tip(tr("You no longer have this item, but its enchantment still runs on you."));
 en "You no longer have this item, but its enchantment still runs on you."
 tr "Этого предмета у вас больше нет, но его зачарование всё ещё действует на вас."
 
-# AppStarfield.cpp:2026  ImGui::TextDisabled("%s", tr("lasting"));
+# AppStarfield.cpp:2054  ImGui::TextDisabled("%s", tr("lasting"));
 en "lasting"
 tr "постоянно"
 
-# AppStarfield.cpp:2049  if (ImGui::Button(Fmt(tr("Take out the %zu ticked effects"), picked.size()).c_str())) {
+# AppStarfield.cpp:2077  if (ImGui::Button(Fmt(tr("Take out the %zu ticked effects"), picked.size()).c_str())) {
 en "Take out the %zu ticked effects"
 tr "Убрать отмеченные эффекты: %zu"
 
-# AppStarfield.cpp:2053  markChanged(Fmt(tr("Took %zu effects off your character"), n));
+# AppStarfield.cpp:2081  markChanged(Fmt(tr("Took %zu effects off your character"), n));
 en "Took %zu effects off your character"
 tr "Снято эффектов с персонажа: %zu"
 
-# AppStarfield.cpp:2059  tips::Tip(tr("Takes the ticked effects off your character in this save. An ability or a mod's effect taken out comes back if its spell is "
+# AppStarfield.cpp:2087  tips::Tip(tr("Takes the ticked effects off your character in this save. An ability or a mod's effect taken out comes back if its spell is "
 en "Takes the ticked effects off your character in this save. An ability or a mod's effect taken out comes back if its spell is still given to you. Save as a new file and keep the original."
 tr "Убирает отмеченные эффекты с персонажа в этом сохранении. Убранная способность или эффект мода вернётся, если его заклинание всё ещё вам выдаётся. Сохраните в новый файл и оставьте оригинал."
 
@@ -15492,6 +15498,9 @@ en "Please report this on the mod page with the file ReSaverPP-startup.log (next
 tr "Пожалуйста, сообщите об этом на странице мода, приложив файл ReSaverPP-startup.log (рядом с ReSaverPP.exe или в %TEMP%)."
 
 # ---- no longer used by the code (kept for reference; safe to delete) ----
+
+en "Linked forms"
+tr "Связанные формы"
 
 en "Inside: the SKSE / F4SE folder with all its logs and crash logs, the Papyrus logs, your INI files and load order, Mod Organizer's logs and profile lists, ReSaver Plus's logs, and system-info.txt (Windows, memory, processor, video card). No saves, and not your AI key."
 tr "Внутри: папка SKSE / F4SE со всеми логами и логами краша, логи Papyrus, ваши INI-файлы и порядок загрузки, логи и списки профилей Mod Organizer, логи ReSaver Plus и system-info.txt (Windows, память, процессор, видеокарта). Никаких сохранений и никакого ключа ИИ."
