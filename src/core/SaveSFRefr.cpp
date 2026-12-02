@@ -10,6 +10,7 @@
 // matched to its part of the list.
 #include "Save.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstring>
 #include <stdexcept>
@@ -1424,6 +1425,42 @@ namespace ess
 		}
 		std::memcpy(a_cf.data.data() + a_stack.countOffset, &a_count, 4);
 		return true;
+	}
+
+	std::vector<SfOutpost> OutpostsSF(const SaveFile& a_save)
+	{
+		std::vector<SfOutpost> out;
+		for (const auto& c : a_save.changeForms) {
+			if (c.typeCode() != 0 || (c.refID.data >> 22) != 2) {
+				continue;  // a REFR made in game
+			}
+			const auto fid = a_save.formIDOf(c.refID);
+			const auto bases = BaseObjectsSF(fid, c);
+			if (bases.empty() || a_save.formIDOf(bases.front()) != kOutpostBeaconSF) {
+				continue;
+			}
+			SfOutpost o;
+			o.ref = c.refID;
+			o.fid = fid;
+			o.forms = c.sfRefs.size();
+			if (!c.sfRefs.empty()) {
+				o.cell = a_save.formIDOf(c.sfRefs.front());
+			}
+			for (const auto s : c.sfStrings) {
+				if (s >= a_save.sfStrings.size()) {
+					continue;
+				}
+				const auto& t = a_save.sfStrings[s];
+				if (t.empty() || t.rfind("OBJ_", 0) == 0 || t == "AnimationManager" || t == "CapacityPercent") {
+					continue;
+				}
+				o.name = t;
+				break;
+			}
+			out.push_back(std::move(o));
+		}
+		std::stable_sort(out.begin(), out.end(), [](const SfOutpost& a, const SfOutpost& b) { return a.name < b.name; });
+		return out;
 	}
 
 	std::map<std::uint32_t, std::string> ShipNamesSF(const SaveFile& a_save)

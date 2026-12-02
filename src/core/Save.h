@@ -368,6 +368,20 @@ namespace ess
 	// surrounding layout of that block is not decoded, so a record counts only when its ship is a reference in the save
 	// whose base object is one of the two IDs after it (true for every record in the 24 saves checked, 0 false hits).
 	std::map<std::uint32_t, std::string> ShipNamesSF(const SaveFile& a_save);
+	// Starfield: the player's outposts. An outpost is its beacon: a reference made in game (FF) whose base object is
+	// OutpostBeaconActivator (Starfield.esm ACTI 002C60E9; placed with its pack-in OutpostBeacon_Packin 0029A8C6). The
+	// outpost's name is the beacon's first string (checked on a save with 10 outposts: "Tau Ceti VIII-b Outpost 2",
+	// "Nemeria IV-a Outpost 1", ...; the beacon's other strings are its animation and sound names, OBJ_..., AnimationManager,
+	// CapacityPercent). Its cell is the first form the change form names (initial data type 5: the cell, then the base).
+	struct SfOutpost
+	{
+		RefID         ref;
+		std::uint32_t fid = 0, cell = 0;
+		std::string   name;
+		std::size_t   forms = 0;  // forms the beacon's change form names (the bigger the outpost, the more it links)
+	};
+	inline constexpr std::uint32_t kOutpostBeaconSF = 0x002C60E9;
+	std::vector<SfOutpost> OutpostsSF(const SaveFile& a_save);
 	// adds an item (a_formID in the save's load order, as formIDOf gives) to a reference's inventory: one stack of a_count
 	bool AddInventoryItemSF(SaveFile& a_save, ChangeForm& a_cf, std::uint32_t a_formID, std::uint32_t a_count, std::string* a_why = nullptr);
 	// every inventory entry of the save's references and actors (Starfield), and removing items from one record (the

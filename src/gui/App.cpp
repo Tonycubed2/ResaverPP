@@ -1041,6 +1041,10 @@ void App::draw()
 		watchdog::Section("drawShipsSF");
 		drawShipsSF();
 	}
+	if (_showOutpostsSF && _save && _save->isSF()) {
+		watchdog::Section("drawOutpostsSF");
+		drawOutpostsSF();
+	}
 	if (_showCharFx && _save) {
 		watchdog::Section("drawCharEffects");
 		drawCharEffects();
@@ -1294,6 +1298,9 @@ void App::drawMenu()
 			}
 			if (ImGui::MenuItem(tr("Ships and their cargo..."))) {
 				shortcut(Sc::kShipsSF);
+			}
+			if (ImGui::MenuItem(tr("Outposts..."))) {
+				shortcut(Sc::kOutpostsSF);
 			}
 		}
 		tips::Tip(tr("Search the installed plugins for a form by its in-game name or editor ID, and see whether this save changed it."));

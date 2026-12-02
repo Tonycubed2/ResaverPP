@@ -328,6 +328,7 @@ private:
 	std::shared_ptr<CosaveView> _cosaveView;
 	bool                        _showCosave = false;
 	bool                        _showShipsSF = false;  // Starfield: the ships window (AppStarfield.cpp)
+	bool                        _showOutpostsSF = false;  // Starfield: the outposts window (AppStarfield.cpp)
 	bool                        _showQuestsSF = false;  // Starfield: the quests window (AppStarfield.cpp)
 	CosaveView&                 cosaveView();  // read again when the save or its edits change; the DLL search runs on its own thread
 	void                        drawCosave();
@@ -799,7 +800,8 @@ private:
 		kBloat, kLoadOrderCheck,  // AppF4Bloat.cpp
 		kCosave,                  // AppCosave.cpp
 		kCharEffects,             // AppCharEffects.cpp
-		kInventorySF, kShipsSF    // Starfield: the player's inventory, the ships window (AppStarfield.cpp)
+		kInventorySF, kShipsSF,   // Starfield: the player's inventory, the ships window (AppStarfield.cpp)
+		kOutpostsSF               // Starfield: the outposts window (AppStarfield.cpp)
 	};
 	void        shortcut(Sc a_which);  // what the menu entry or the button does
 	// a Fallout 4 save is open: the tools built on Skyrim's data (its change forms, plugins, mods, logs) are off
@@ -812,6 +814,7 @@ private:
 	std::string sfBaseName(std::uint32_t a_formID, const ess::ChangeForm& a_cf) const;  // (AppStarfield.cpp)
 	void        drawAddItemSF(const ess::RefID& a_ref);  // (AppStarfield.cpp)
 	void        drawShipsSF();                           // (AppStarfield.cpp)
+	void        drawOutpostsSF();                        // (AppStarfield.cpp)
 	void        drawQuestsSF();                          // (AppStarfield.cpp)
 	void        drawPlayerLevelSF();                     // (AppStarfield.cpp)
 	void        drawActorValuesSF(const ess::RefID& a_ref);  // (AppStarfield.cpp)

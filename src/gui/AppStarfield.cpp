@@ -133,6 +133,7 @@ bool App::SfAllowed(Sc a_which, bool a_papyrus)
 	case Sc::kQuests:  // the quests window
 	case Sc::kInventorySF:
 	case Sc::kShipsSF:
+	case Sc::kOutpostsSF:  // the outposts window (OutpostsSF: the beacons)
 		return true;
 	default:
 		return false;
@@ -1359,6 +1360,55 @@ void App::drawShipsSF()
 			}
 			ImGui::TableNextColumn();
 			ImGui::Text("%llu", static_cast<unsigned long long>(r.total));
+			ImGui::TableNextColumn();
+			ImGui::PushID(static_cast<int>(i));
+			if (ImGui::SmallButton(tr("Open"))) {
+				select(Cat::kChangeForms, r.ref.data);
+			}
+			ImGui::PopID();
+		}
+		ImGui::EndTable();
+	}
+	ImGui::End();
+}
+
+// the player's outposts (OutpostsSF): one row per beacon, with its name, the cell it is in and its change form
+void App::drawOutpostsSF()
+{
+	static const ess::SaveFile*  rowsFor = nullptr;
+	static std::uint64_t         rowsGen = UINT64_MAX;
+	static std::vector<SfOutpost> rows;
+	ImGui::SetNextWindowSize(ImVec2(760, 440), ImGuiCond_FirstUseEver);
+	if (!ImGui::Begin(trId("Outposts"), &_showOutpostsSF, ImGuiWindowFlags_NoCollapse)) {
+		ImGui::End();
+		return;
+	}
+	if (rowsFor != _save.get() || rowsGen != static_cast<std::uint64_t>(_editGen)) {
+		rowsFor = _save.get();
+		rowsGen = static_cast<std::uint64_t>(_editGen);
+		rows = OutpostsSF(*_save);
+	}
+	ImGui::TextWrapped(tr("%zu outposts. Each row is the outpost's beacon (its marker): its name, the cell it is in and its reference. Open shows the beacon's change form."), rows.size());
+	if (ImGui::BeginTable("##outposts", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable,
+			ImVec2(0, -1))) {
+		ImGui::TableSetupScrollFreeze(0, 1);
+		ImGui::TableSetupColumn(tr("Outpost"), ImGuiTableColumnFlags_WidthStretch);
+		ImGui::TableSetupColumn(tr("Reference"), ImGuiTableColumnFlags_WidthFixed, 80);
+		ImGui::TableSetupColumn(tr("Cell"), ImGuiTableColumnFlags_WidthFixed, 80);
+		ImGui::TableSetupColumn(tr("Linked forms"), ImGuiTableColumnFlags_WidthFixed, 90);
+		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 70);
+		ImGui::TableHeadersRow();
+		for (std::size_t i = 0; i < rows.size(); ++i) {
+			const auto& r = rows[i];
+			ImGui::TableNextRow();
+			ImGui::TableNextColumn();
+			ImGui::TextUnformatted(r.name.empty() ? tr("(no name)") : r.name.c_str());
+			ImGui::TableNextColumn();
+			ImGui::Text("%08X", r.fid);
+			ImGui::TableNextColumn();
+			ImGui::Text("%08X", r.cell);
+			ImGui::TableNextColumn();
+			ImGui::Text("%zu", r.forms);
 			ImGui::TableNextColumn();
 			ImGui::PushID(static_cast<int>(i));
 			if (ImGui::SmallButton(tr("Open"))) {

@@ -65,7 +65,7 @@ int StarfieldMain(int argc, char** argv)
 	}
 	const std::string in = argv[1];
 	std::string       out, formsType;
-	bool              quests = false, components = false;
+	bool              quests = false, components = false, outposts = false;
 	std::uint32_t     inventoryOf = 0, faceOf = 0;
 	std::string       ofType;
 	bool              actorValues = false;
@@ -99,6 +99,8 @@ int StarfieldMain(int argc, char** argv)
 			ofType = next();
 		} else if (a == "--components") {
 			components = true;
+		} else if (a == "--outposts") {
+			outposts = true;
 		} else if (a == "--sf-add-item") {
 			sfAddItem.push_back(next());
 		} else if (a == "--sf-set-count") {
@@ -170,6 +172,7 @@ int StarfieldMain(int argc, char** argv)
 						"  --game <folder> | --data <Data> [--language en] --names   name the forms from the game's plugins\n"
 						"  --remove-retyped                delete change forms whose type in the plugins changed (the game skips them)\n"
 						"  --mods-not-installed [--plugins-txt f], --remove-not-installed [--also-disabled]\n"
+						"  --outposts                      list the outposts (name, beacon reference, cell)\n"
 						"  --inventory <ref>, --face <NPC_>, --components, --actor-values, --quests   read a reference's cargo, a face, ships, the\n"
 						"                                  player's actor values, the quests\n"
 						"  --sf-add-item <ref>:<item>:<count>     add an item to a reference's inventory (player 14, a ship's reference)\n"
@@ -188,7 +191,7 @@ int StarfieldMain(int argc, char** argv)
 				"%s: not available for Starfield saves (they support: -o <out.sfs>, --describe, --report, --check, --forms [TYPE], --delete-form <form id>, "
 				"--remove-unattached, --remove-undefined, --terminate-undefined, --remove-stranded-threads, --clear-floods, --remove-retyped, "
 				"--game <Starfield folder> | --data <Data folder>, --names, "
-				"--name <form id>, --inventory <form id>, --face <NPC_ form id>, --components, --of-type <TYPE>, --actor-values, --language <en>, --plugins-txt <file>, --mods-not-installed, --remove-not-installed [--also-disabled], "
+				"--name <form id>, --inventory <form id>, --face <NPC_ form id>, --components, --outposts, --of-type <TYPE>, --actor-values, --language <en>, --plugins-txt <file>, --mods-not-installed, --remove-not-installed [--also-disabled], "
 				"--sf-add-item, --sf-set-count, --sf-rename, --sf-set-level, --sf-set-av, --sf-set-av-mod, --sf-set-face; --help-sf explains them)\n",
 				a.c_str());
 			return 1;
@@ -306,6 +309,13 @@ int StarfieldMain(int argc, char** argv)
 		if (!ofType.empty() && db) {
 			for (const auto id : db->ofType(ofType)) {
 				std::printf("%08X  %s\n", id, db->describe(id).c_str());
+			}
+		}
+		if (outposts) {
+			const auto list = OutpostsSF(*save);
+			std::printf("%zu outposts (each is its beacon, OutpostBeaconActivator 002C60E9)\n", list.size());
+			for (const auto& o : list) {
+				std::printf("%08X  cell %08X  linked forms %3zu  %s\n", o.fid, o.cell, o.forms, o.name.empty() ? "(no name)" : o.name.c_str());
 			}
 		}
 		if (components) {
