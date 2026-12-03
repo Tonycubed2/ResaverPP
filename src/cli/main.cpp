@@ -465,6 +465,7 @@ static int BsaMain(int argc, char** argv)
 
 // resaverpp-cli --analyze-logs [<My Games folder>] [--days <n>]
 int CosaveMain(int argc, char** argv);  // CosaveCli.cpp
+int CompileMain(int argc, char** argv);  // CompileCli.cpp
 int StageCheckMain(int argc, char** argv);  // StageCheckCli.cpp
 
 static int AnalyzeLogsMain(int argc, char** argv)
@@ -590,6 +591,9 @@ int main(int argc, char** argv)
 	}
 	if (std::string(argv[1]) == "--analyze-logs") {
 		return AnalyzeLogsMain(argc, argv);
+	}
+	if (std::string(argv[1]) == "--compile") {
+		return CompileMain(argc, argv);
 	}
 	// v89: "--cosave" is a mode of its own, but "<save> --cosave ..." works as well (the AI writes it that way)
 	for (int i = 1; i < argc; ++i) {
