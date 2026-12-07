@@ -843,6 +843,14 @@ void App::drawLoadOrderCheck()
 	if (!r.hasErrors() && r.count(locheck::Severity::kWarning) == 0) {
 		Colored(theme::Good(), tr("No problems found."));
 	}
+	if (r.missing > 0 && !sf() && !_mo2 && !_vortex) {
+		// v96: without the mod manager's setup only the game's Data folder and the chosen folder are searched, so plugins
+		// in mods kept elsewhere (Mod Organizer with a separate mods folder) show as not found though the game has them
+		Colored(theme::Warn(), Fmt(tr("%zu plugins were not found, and ReSaver Plus has not found your Mod Organizer setup: "
+		                              "they may well be in your mods. Set your Mod Organizer mods folder (its mod_directory, "
+		                              "e.g. a separate mods folder) in Options > Settings, then Check again."),
+		                           r.missing));
+	}
 	for (const auto& f : r.findings) {
 		if (f.severity == locheck::Severity::kInfo && f.plugin.empty()) {
 			continue;  // the counts above

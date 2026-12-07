@@ -41,6 +41,21 @@ namespace ess::locheck
 			std::snprintf(b, sizeof(b), "%.2f", v);
 			return b;
 		}
+		// v96: Bethesda's own files (the game's masters, Creation Club, _ResourcePack) ship at 1.71 with the game itself:
+		// the "needs 1.6.1130" note is only for mods
+		bool OfficialSkyrimFile(const std::string& a_name)
+		{
+			const auto l = Lower(a_name);
+			static const char* const base[] = { "skyrim.esm", "update.esm", "dawnguard.esm", "hearthfires.esm", "dragonborn.esm",
+				"_resourcepack.esl" };
+			for (const auto b : base) {
+				if (l == b) {
+					return true;
+				}
+			}
+			return l.rfind("cc", 0) == 0 && l.size() > 7 && (l.ends_with(".esl") || l.ends_with(".esm")) &&
+			       (l.find("sse") != std::string::npos);
+		}
 		std::string Hex(std::uint32_t v)
 		{
 			char b[16];
@@ -337,7 +352,7 @@ namespace ess::locheck
 					add(Severity::kError, p.name, p.name + " has header version " + Ver(p.hedr) + "; Skyrim Special Edition loads 1.71 at most. "
 					                                  "The game does not load it, nor the plugins that need it. It was not made for this game.");
 				}
-			} else if (a_opt.game == Game::kSkyrimSE && p.hedr > 1.7f + 1e-4f) {
+			} else if (a_opt.game == Game::kSkyrimSE && p.hedr > 1.7f + 1e-4f && !OfficialSkyrimFile(p.name)) {
 				add(Severity::kInfo, p.name, p.name + " has header version 1.71: it needs Skyrim 1.6.1130 or newer (older versions do not load it).");
 			}
 			if (a_opt.game == Game::kSkyrimLE && p.formVersion >= 44) {

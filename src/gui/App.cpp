@@ -3262,6 +3262,23 @@ std::vector<std::filesystem::path> App::mo2Inis() const
 	if (!_mo2Ini.empty()) {
 		v.push_back(platform::FromUtf8(_mo2Ini));
 	}
+	// v96: a portable Mod Organizer with its own copy of the game ("Stock Game", Wabbajack lists) and a mods folder kept
+	// somewhere else: its ModOrganizer.ini sits next to the game copy (the game folder's parent, or one or two above),
+	// not next to the mods folder nor in %LOCALAPPDATA%\ModOrganizer. The instance whose mod_directory is the chosen
+	// mods folder is the one used (FindMo2Instance compares them).
+	auto up = [&](std::filesystem::path d) {
+		for (int i = 0; i < 4 && !d.empty(); ++i) {
+			v.push_back(d / "ModOrganizer.ini");
+			if (d.parent_path() == d) {
+				break;
+			}
+			d = d.parent_path();
+		}
+	};
+	if (!_gamePath.empty()) {
+		up(platform::FromUtf8(_gamePath));
+	}
+	up(platform::ExeFolder());
 	return v;
 }
 
