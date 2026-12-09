@@ -230,6 +230,7 @@ namespace ess::cosave
 			{ 0, "Script extender (its own data)", "", "skse64/InternalSerialization.cpp, f4se/InternalSerialization.cpp: SetUniqueID(0, 0)", 2 },
 			// Skyrim
 			{ MC("SKEE"), "RaceMenu (skee64)", "skee64.dll", "expired6978/SKSE64Plugins skee64/main.cpp", 0 },
+			{ MC("MYPR"), "My Precious...es - Multiple Rings", "MyPreciouses.dll", "gabriel-andreescu/MyPreciouses src/native/Serialization.cpp", 0 },
 			{ MC("NIOV"), "NiOverride (LE)", "nioverride.dll", "expired6978/SKSEPlugins skse/nioverride/main.cpp", 0 },
 			{ MC("FCGN"), "CharGen (LE RaceMenu)", "chargen.dll", "expired6978/SKSEPlugins skse/chargen/main.cpp", 0 },
 			{ papu::kUid, "PapyrusUtil (StorageUtil)", "PapyrusUtil.dll", "eeveelo/PapyrusUtil main.cpp: 884715692 + 227106806", 0 },

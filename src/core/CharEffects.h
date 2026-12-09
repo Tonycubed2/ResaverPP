@@ -178,6 +178,11 @@ namespace ess::chfx
 		const SaveFile*      save = nullptr;
 		std::map<std::uint32_t, std::string> created;  // FF forms the save has a change form for: their type ("ARMO")
 		std::set<std::uint32_t>              carried;  // every item in the player's inventory
+		// v97: My Precious...es (MyPreciouses.dll, co-save id 'MYPR') wears extra rings "virtually": each one's enchantment
+		// runs from a made-in-game, slotless copy of the ring that is never in the inventory (EffectSources.cpp,
+		// CreateDuplicateForm + AddTarget with that copy as the source). Its 'EFSR' records list those copies; an
+		// effect whose source is one of them is a worn ring, not a stuck effect.
+		std::set<std::uint32_t>              virtualRings;
 		std::map<std::uint32_t, CreatedItem> createdItems;  // Skyrim: CreatedObjects
 		std::vector<std::string>             savePlugins;  // the save's plugin lists (full, then light)
 		std::function<std::string(std::uint32_t)> pluginOf;  // set while classifying (SaveFile::pluginOf)

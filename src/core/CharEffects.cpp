@@ -3,6 +3,7 @@
 
 #include "ChangeFormData.h"
 #include "ChangeFormFO4.h"
+#include "Cosave.h"
 #include "PluginDB.h"
 
 #include <algorithm>
@@ -280,6 +281,57 @@ namespace ess::chfx
 		return Fmt("%08X", a_id);
 	}
 
+	// My Precious...es' effect sources (see View::virtualRings). Record 'EFSR' version 1 (EffectSources.cpp WriteVariant):
+	// u32 ring, u32 kind, u32 mode, u32 enchantment, u16 charge, u8 removeOnUnequip, u32 length + name, u32 count,
+	// count x u32 effect-source form ids. Anything that does not read exactly is skipped.
+	std::set<std::uint32_t> MyPreciousesRings(const SaveFile& a_save)
+	{
+		std::set<std::uint32_t> out;
+		if (a_save.cosave.empty() || a_save.isFO4() || a_save.isSF()) {
+			return out;
+		}
+		try {
+			const auto  file = cosave::Parse(a_save.cosave);
+			const auto* p = file.find(0x4D595052u);  // 'MYPR'
+			if (!p) {
+				return out;
+			}
+			for (const auto& c : p->chunks) {
+				if (c.type != 0x45465352u || c.version != 1) {  // 'EFSR'
+					continue;
+				}
+				const auto& b = c.data;
+				std::size_t q = 0;
+				const auto  u32 = [&](std::uint32_t& a_v) {
+					if (q + 4 > b.size()) {
+						return false;
+					}
+					std::memcpy(&a_v, b.data() + q, 4);
+					q += 4;
+					return true;
+				};
+				std::uint32_t x = 0, len = 0, n = 0;
+				if (!u32(x) || !u32(x) || !u32(x) || !u32(x) || q + 3 > b.size()) {
+					continue;
+				}
+				q += 3;  // charge, removeOnUnequip
+				if (!u32(len) || len > b.size() - q) {
+					continue;
+				}
+				q += len;
+				if (!u32(n) || n != (b.size() - q) / 4 || (b.size() - q) % 4) {
+					continue;
+				}
+				for (std::uint32_t i = 0; i < n; ++i) {
+					u32(x);
+					out.insert(x);
+				}
+			}
+		} catch (...) {
+		}
+		return out;
+	}
+
 	View Build(const SaveFile& a_save, const Options& a_options)
 	{
 		View v;
@@ -311,6 +363,7 @@ namespace ess::chfx
 			}
 			const auto d = cf::Decode(a_save, *pc);
 			v.createdItems = CreatedObjects(a_save);
+			v.virtualRings = MyPreciousesRings(a_save);
 			std::map<std::pair<std::uint32_t, bool>, std::size_t> wornAt;
 			for (const auto& st : d.stacks) {
 				inventoryItems.insert(st.item);
@@ -518,7 +571,7 @@ namespace ess::chfx
 				c.known = f != nullptr || ci != v.createdItems.end();
 				c.spellType = f ? f->spellType : 0xFF;
 				c.plugin = pluginOf(e.item);
-				c.sourceWorn = c.source && wornItems.contains(c.source);
+				c.sourceWorn = c.source && (wornItems.contains(c.source) || v.virtualRings.contains(c.source));
 				if (other) {
 					c.group = Group::kOthers;
 				} else if (ench) {
