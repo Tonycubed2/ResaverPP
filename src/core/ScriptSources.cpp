@@ -112,6 +112,10 @@ namespace ess
 			++pexFound;
 		};
 
+		// v98: the game's Data folder is one step of the scan; name what in it is being read, so a slow archive shows
+		if (_gameDataProgress) {
+			_gameDataProgress->setCurrent("the game's Data folder: loose scripts");
+		}
 		// loose scripts: <mod>\Scripts\*.pex (folder name case varies); loose Strings\*.strings
 		for (const auto& e : std::filesystem::directory_iterator(a_dir, ec)) {
 			if (e.is_directory(ec) && (Lower(U8(e.path().filename())) == "source" || Lower(U8(e.path().filename())) == "scripts")) {
@@ -178,6 +182,9 @@ namespace ess
 				_folderProgress->setCurrent(U8(b.filename()));
 				++_folderProgress->done;
 			}
+			if (_gameDataProgress) {
+				_gameDataProgress->setCurrent("the game's Data folder: " + U8(b.filename()));
+			}
 			const bool official = gameFolder && vanillaArchive(Lower(U8(b.filename())));
 			try {
 				for (const auto& f : ListBSA(b)) {
@@ -213,6 +220,7 @@ namespace ess
 		auto cancelled = [&] { return a_progress && a_progress->cancel.load(); };
 		reset();
 		_cancel = a_progress ? &a_progress->cancel : nullptr;
+		_scanProgressNow = a_progress;
 		if (a_progress) {
 			a_progress->setCurrent("");
 		}
@@ -221,6 +229,11 @@ namespace ess
 			const std::atomic<bool>*& c;
 			~Clear() { c = nullptr; }
 		} clear{ _cancel };
+		struct ClearP
+		{
+			ScanProgress*& p;
+			~ClearP() { p = nullptr; }
+		} clearP{ _scanProgressNow };
 		root = a_root;
 		overwriteDir = a_overwrite;
 		gameData = a_gameData;
@@ -358,6 +371,12 @@ namespace ess
 	void ScriptSources::scanVortex(const VortexDeployment& v, ScanProgress* a_progress)
 	{
 		reset();
+		_scanProgressNow = a_progress;
+		struct ClearP
+		{
+			ScanProgress*& p;
+			~ClearP() { p = nullptr; }
+		} clearP{ _scanProgressNow };
 		root = v.stagingPath;
 		gameData = v.dataPath;
 		ranked = true;
@@ -583,6 +602,12 @@ namespace ess
 	{
 		std::error_code ec;
 		if (!gameData.empty() && std::filesystem::is_directory(gameData, ec)) {
+			struct Clear
+			{
+				ScanProgress*& p;
+				~Clear() { p = nullptr; }
+			} clear{ _gameDataProgress };
+			_gameDataProgress = _scanProgressNow;
 			scanFolder(gameData, "Game Data");
 			gameDataScanned = true;
 		}

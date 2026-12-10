@@ -161,7 +161,9 @@ namespace ess
 
 	private:
 		const std::atomic<bool>* _cancel = nullptr;  // the running scan's cancel flag (a Data folder is one big folder)
-		ScanProgress*            _folderProgress = nullptr;  // a Data folder scanned on its own: progress by its archives
+		ScanProgress*            _folderProgress = nullptr;
+		ScanProgress*            _gameDataProgress = nullptr;
+		ScanProgress*            _scanProgressNow = nullptr;   // the running scan's progress (cleared when it ends)  // v98: the scan's progress, so the game's Data folder names what it reads  // a Data folder scanned on its own: progress by its archives
 		bool cancelled() const { return _cancel && _cancel->load(); }
 		void scanFolder(const std::filesystem::path& a_dir, const std::string& a_modName, bool a_enabled = true);
 		void scanGameData();

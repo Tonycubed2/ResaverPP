@@ -55,6 +55,15 @@ namespace ess
 		const bool        dirNames = _flags & 1, fileNames = _flags & 2, compressedByDefault = _flags & 4;
 		const std::size_t folderRec = _version == 105 ? 24 : 16;
 		const std::size_t need = offset + folderCount * folderRec + (dirNames ? folderNamesLen + folderCount : 0) + std::size_t(fileCount) * 16 + fileNamesLen;
+		// v98: a damaged or cut-short archive can claim billions of files; allocating that much (and zero-filling it) made
+		// the mods scan look stuck. The header and name tables cannot be larger than the file.
+		{
+			std::error_code ec;
+			const auto      fileSize = std::filesystem::file_size(a_path, ec);
+			if (ec || need > fileSize || offset > fileSize) {
+				throw std::runtime_error("damaged BSA: its header claims more than the file holds");
+			}
+		}
 		std::vector<std::uint8_t> buf(need);
 		f.seekg(0);
 		f.read(reinterpret_cast<char*>(buf.data()), static_cast<std::streamsize>(need));

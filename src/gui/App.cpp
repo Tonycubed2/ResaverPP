@@ -3358,6 +3358,21 @@ void App::scanSources(const std::filesystem::path& a_root)
 
 void App::pollScan()
 {
+	// v98: a scan step that stays on the same item for 20 seconds is written to ReSaverPP-startup.log (once per item),
+	// so a report of "the scan is stuck" names the folder or archive it was reading
+	if (_scanThread.joinable() && !_scanDone && _scanProgress) {
+		static std::string seen, logged;
+		static auto        since = std::chrono::steady_clock::now();
+		const auto         now = std::chrono::steady_clock::now();
+		const auto         cur = std::to_string(_scanProgress->done.load()) + "/" + std::to_string(_scanProgress->total.load()) + " " + _scanProgress->current();
+		if (cur != seen) {
+			seen = cur;
+			since = now;
+		} else if (cur != logged && now - since > std::chrono::seconds(20)) {
+			logged = cur;
+			watchdog::Log("mods scan: still on " + cur + " after 20 s");
+		}
+	}
 	if (!_scanThread.joinable() || !_scanDone) {
 		return;
 	}
