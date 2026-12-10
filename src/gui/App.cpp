@@ -3306,6 +3306,9 @@ void App::scanSources(const std::filesystem::path& a_root)
 	{
 		watchdog::Step st("FindMo2Instance");
 		_mo2 = FindMo2Instance(a_root, mo2Inis());
+		if (!_mo2 && _mo2FromSave && _mo2FromSave->modsDir == a_root) {
+			_mo2 = _mo2FromSave;  // v100: found from the save's folder, with no ModOrganizer.ini beside it
+		}
 	}
 	_vortex.reset();
 	if (!_mo2) {

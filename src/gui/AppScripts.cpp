@@ -1733,16 +1733,39 @@ bool App::adoptMo2FromSave(const std::filesystem::path& a_save)
 		if (Lower(platform::ToUtf8(profiles.filename())) != "profiles") {
 			continue;
 		}
-		const auto ini = profiles.parent_path() / "ModOrganizer.ini";
-		if (!std::filesystem::exists(ini, ec)) {
-			continue;
+		// v100: the instance's ModOrganizer.ini sits next to ModOrganizer.exe, which need not be the folder holding
+		// profiles, mods and overwrite (base_directory set elsewhere). Without it, that folder itself is the setup.
+		const auto base = profiles.parent_path();
+		auto       ini = base / "ModOrganizer.ini";
+		std::optional<Mo2Instance> m;
+		if (std::filesystem::exists(ini, ec)) {
+			m = ReadMo2Ini(ini);
 		}
-		const auto m = ReadMo2Ini(ini);
 		if (!m || !std::filesystem::is_directory(m->modsDir, ec)) {
-			continue;
+			if (!std::filesystem::is_directory(base / "mods", ec)) {
+				continue;
+			}
+			Mo2Instance b;
+			b.ini = ini;
+			b.base = base;
+			b.modsDir = base / "mods";
+			b.profilesDir = profiles;
+			b.overwriteDir = base / "overwrite";
+			b.gamePath = platform::FromUtf8(_gamePath);
+			for (const auto& e : std::filesystem::directory_iterator(profiles, ec)) {
+				if (e.is_directory(ec)) {
+					b.profiles.push_back(platform::ToUtf8(e.path().filename()));
+				}
+			}
+			b.selectedProfile = platform::ToUtf8(d.filename());
+			m = std::move(b);
+			ini.clear();
 		}
 		const auto profile = platform::ToUtf8(d.filename());
-		_mo2Ini = platform::ToUtf8(ini);
+		_mo2FromSave = *m;
+		if (!ini.empty()) {
+			_mo2Ini = platform::ToUtf8(ini);
+		}
 		_mo2 = *m;
 		_vortex.reset();
 		_profile = std::find(m->profiles.begin(), m->profiles.end(), profile) != m->profiles.end() ? profile : m->selectedProfile;
@@ -1768,6 +1791,9 @@ void App::autoDetectPaths(bool a_force)
 		// already set: just read its Mod Organizer settings (cheap; the scan happens when needed)
 		if (!_mo2) {
 			_mo2 = FindMo2Instance(platform::FromUtf8(_sourcesPath), mo2Inis());
+		}
+		if (!_mo2 && _mo2FromSave && _mo2FromSave->modsDir == platform::FromUtf8(_sourcesPath)) {
+			_mo2 = _mo2FromSave;
 		}
 		if (_mo2 && (_profile.empty() || std::find(_mo2->profiles.begin(), _mo2->profiles.end(), _profile) == _mo2->profiles.end())) {
 			_profile = _mo2->selectedProfile;  // no profile saved yet (or it was deleted): the one Mod Organizer has selected
