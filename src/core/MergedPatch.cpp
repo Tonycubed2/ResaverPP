@@ -570,6 +570,12 @@ namespace ess::merge
 			for (const char* p : { "Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm" }) {
 				add(p);
 			}
+			// v101: Skyrim VR loads SkyrimVR.esm by itself after the DLCs (never listed in plugins.txt); without it every
+			// VR mod that needs it was reported as needing a master "not in the load order"
+			if (!a_gameFolder.empty() && (std::filesystem::exists(a_gameFolder / "SkyrimVR.exe", fec) ||
+											 std::filesystem::exists(a_gameFolder / "Data" / "SkyrimVR.esm", fec))) {
+				add("SkyrimVR.esm");
+			}
 		}
 		// the game loads the Creation Club files listed in Skyrim.ccc (and _ResourcePack.esl) by itself: Mod
 		// Organizer does not mark them enabled in plugins.txt

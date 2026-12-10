@@ -5593,7 +5593,9 @@ namespace ess::cf
 		out.boolBits = d.boolBits;
 		out.aiOff = d.boolBitsAt != 0 && (d.boolBits & kProcessMe) == 0;
 		out.pathBusy = d.pathManager.second > d.pathManager.first && (d.pathManagerState != 0 || d.pathManagerRequest);
-		out.found = out.aiOff || out.pathBusy;
+		// v101: only the AI switched off stops furniture. A "walk to" job saved busy with the AI on is a walk the game was
+		// still making when it saved (seen in a Skyrim VR save whose player sits fine): reported as stuck only with the AI off
+		out.found = out.aiOff;
 		if (!out.pathBusy) {
 			return out;
 		}
