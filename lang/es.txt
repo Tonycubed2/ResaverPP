@@ -15741,3 +15741,7 @@ tr "Todavía no es para Starfield: lee los plugins y archivos BSA/BA2 de Skyrim 
 
 en "Not for Starfield saves yet: moving an actor also needs its saved AI reset, and Starfield's AI data is not decoded yet. In game: open the console, type prid followed by its form id, then moveto player."
 tr "Todavía no es para partidas de Starfield: mover un actor también necesita restablecer su IA guardada, y los datos de IA de Starfield todavía no se decodifican. En el juego: abre la consola, escribe prid seguido de su form id, y luego moveto player."
+
+# AppScripts.cpp:1753  _detectNote = tr("Found Mod Organizer from the save's folder (") + ...
+en "Found Mod Organizer from the save's folder ("
+tr "Mod Organizer encontrado desde la carpeta de la partida ("

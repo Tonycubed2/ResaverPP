@@ -15741,3 +15741,7 @@ tr "Пока не для Starfield: инструмент читает плаги
 
 en "Not for Starfield saves yet: moving an actor also needs its saved AI reset, and Starfield's AI data is not decoded yet. In game: open the console, type prid followed by its form id, then moveto player."
 tr "Пока не для сохранений Starfield: при перемещении персонажа нужно также сбросить его сохранённый ИИ, а данные ИИ Starfield ещё не расшифрованы. В игре: откройте консоль, введите prid и ID формы, затем moveto player."
+
+# AppScripts.cpp:1753  _detectNote = tr("Found Mod Organizer from the save's folder (") + ...
+en "Found Mod Organizer from the save's folder ("
+tr "Найден Mod Organizer по папке сохранения ("

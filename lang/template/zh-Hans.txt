@@ -15683,3 +15683,7 @@ tr ""
 
 en "Not for Starfield saves yet: moving an actor also needs its saved AI reset, and Starfield's AI data is not decoded yet. In game: open the console, type prid followed by its form id, then moveto player."
 tr ""
+
+# AppScripts.cpp:1753  _detectNote = tr("Found Mod Organizer from the save's folder (") + ...
+en "Found Mod Organizer from the save's folder ("
+tr ""

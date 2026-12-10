@@ -15683,3 +15683,7 @@ tr "暂不适用于 Starfield：它读取的是 Skyrim 和 Fallout 4 的插件�
 
 en "Not for Starfield saves yet: moving an actor also needs its saved AI reset, and Starfield's AI data is not decoded yet. In game: open the console, type prid followed by its form id, then moveto player."
 tr "暂不适用于 Starfield 存档：移动角色还需要重置其保存的 AI，而 Starfield 的 AI 数据尚未解码。在游戏中：打开控制台，输入 prid 加表单 ID，然后输入 moveto player。"
+
+# AppScripts.cpp:1753  _detectNote = tr("Found Mod Organizer from the save's folder (") + ...
+en "Found Mod Organizer from the save's folder ("
+tr "从存档所在文件夹找到 Mod Organizer（"
