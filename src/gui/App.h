@@ -1036,7 +1036,8 @@ private:
 	// a_width 0: the rest of the line.
 	bool drawBackgroundProgress(float a_width);
 	bool scanning() const { return _scanThread.joinable(); }
-	void autoDetectPaths(bool a_force);  // Mod Organizer, game folder (AppScripts.cpp)
+	void autoDetectPaths(bool a_force);
+	bool adoptMo2FromSave(const std::filesystem::path& a_save);  // v99: a save in <MO2>\profiles\<name>\saves (AppScripts.cpp)  // Mod Organizer, game folder (AppScripts.cpp)
 	std::filesystem::path savesFolder() const;  // where File > Open starts: the chosen saves folder, the last one used, or the one with the newest save
 	void fixMcmJam();
 	void killThreads(const std::set<ess::ThreadID>& a_threads, const std::set<ess::EID>& a_instances, const std::string& a_what, bool a_terminateOnly);

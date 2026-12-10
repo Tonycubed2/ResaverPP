@@ -388,7 +388,9 @@ void App::finishOpen(OpenJob& a_job)
 		bool profileSwitched = false;
 		{
 			watchdog::Step st("matchProfileToSave");
-			profileSwitched = matchProfileToSave(sameSetup && _mo2 && a_job.mo2 && _profile == a_job.profile ? &a_job.profileMatch : nullptr);
+			// v99: no Mod Organizer found, but the save sits in a portable instance's profile (profile-local saves): use it
+			const bool adopted = !_mo2 && !_save->isSF() && adoptMo2FromSave(a_path);
+			profileSwitched = matchProfileToSave(!adopted && sameSetup && _mo2 && a_job.mo2 && _profile == a_job.profile ? &a_job.profileMatch : nullptr) || adopted;
 		}
 		const bool sameScanRunning = scanning() && !_scanDone && _scanProgress && !_scanProgress->cancel && !profileSwitched &&
 									 _scanRoot == (_vortex ? _vortex->stagingPath : platform::FromUtf8(_sourcesPath));

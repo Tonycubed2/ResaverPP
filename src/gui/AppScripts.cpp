@@ -1722,6 +1722,43 @@ void App::viewRowScript(std::uint64_t a_key)
 // finding Mod Organizer and the game by themselves
 // ==========================================================================================
 
+bool App::adoptMo2FromSave(const std::filesystem::path& a_save)
+{
+	// A portable Mod Organizer with profile-local saves keeps them in <instance>\profiles\<profile>\saves, and its
+	// ModOrganizer.ini in <instance>: not under %LOCALAPPDATA%\ModOrganizer, not next to ReSaver++, and its mods folder
+	// is not the game's Data folder that was used instead. The save's own folder leads to it.
+	std::error_code ec;
+	for (auto d = a_save.parent_path(); !d.empty() && d.has_parent_path() && d.parent_path() != d; d = d.parent_path()) {
+		const auto profiles = d.parent_path();
+		if (Lower(platform::ToUtf8(profiles.filename())) != "profiles") {
+			continue;
+		}
+		const auto ini = profiles.parent_path() / "ModOrganizer.ini";
+		if (!std::filesystem::exists(ini, ec)) {
+			continue;
+		}
+		const auto m = ReadMo2Ini(ini);
+		if (!m || !std::filesystem::is_directory(m->modsDir, ec)) {
+			continue;
+		}
+		const auto profile = platform::ToUtf8(d.filename());
+		_mo2Ini = platform::ToUtf8(ini);
+		_mo2 = *m;
+		_vortex.reset();
+		_profile = std::find(m->profiles.begin(), m->profiles.end(), profile) != m->profiles.end() ? profile : m->selectedProfile;
+		_sourcesPath = platform::ToUtf8(m->modsDir);
+		if (!m->gamePath.empty()) {
+			_gamePath = platform::ToUtf8(m->gamePath);
+		}
+		_detectNote = tr("Found Mod Organizer from the save's folder (") + platform::ToUtf8(profiles.parent_path()) + tr("), profile \"") + _profile + "\"";
+		_sources = std::make_shared<ess::ScriptSources>();
+		_modsDirty = true;
+		saveSettings();
+		return true;
+	}
+	return false;
+}
+
 void App::autoDetectPaths(bool a_force)
 {
 	std::error_code ec;
