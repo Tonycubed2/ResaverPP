@@ -239,9 +239,11 @@ namespace ess
 						buf[--n] = 0;
 					}
 					why = " (Windows: " + std::string(buf) + ", error " + std::to_string(err) + ")";
-					if (err == ERROR_ACCESS_DENIED) {
-						why += ". Windows refused ReSaver++ writing in this folder: Windows Security's Controlled folder access or another "
-						       "antivirus blocks new programs from writing in Documents. Allow ReSaverPP.exe there (Windows Security > Virus & "
+					// Controlled folder access answers "file not found" (2), not "access denied": seen 11 Dec 2026, its Protection
+					// history listing "Protected folder access blocked" at each failed save
+					if (err == ERROR_ACCESS_DENIED || err == ERROR_FILE_NOT_FOUND) {
+						why += ". Most likely Windows Security's Controlled folder access (or another antivirus) blocked ReSaver++ from writing "
+						       "in Documents: Windows Security > Protection history then lists \"Protected folder access blocked\". Allow ReSaverPP.exe there (Windows Security > Virus & "
 						       "threat protection > Ransomware protection > Allow an app through Controlled folder access), then save again";
 					}
 				}
