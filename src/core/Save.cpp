@@ -13,6 +13,15 @@
 #include <fstream>
 #include <map>
 #include <stdexcept>
+#ifdef _WIN32
+#	ifndef WIN32_LEAN_AND_MEAN
+#		define WIN32_LEAN_AND_MEAN
+#	endif
+#	ifndef NOMINMAX
+#		define NOMINMAX
+#	endif
+#	include <windows.h>
+#endif
 
 namespace ess
 {
@@ -214,7 +223,30 @@ namespace ess
 		{
 			std::ofstream f(a_path, std::ios::binary | std::ios::trunc);
 			if (!f) {
-				throw std::runtime_error("cannot write " + a_path.string());
+				std::string why;
+#ifdef _WIN32
+				// v102: say why Windows refused (a player saw only "cannot write"): open it again the same way and ask
+				const HANDLE h = CreateFileW(a_path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+				const DWORD  err = h == INVALID_HANDLE_VALUE ? GetLastError() : 0;
+				if (h != INVALID_HANDLE_VALUE) {
+					CloseHandle(h);
+					DeleteFileW(a_path.c_str());
+				}
+				if (err) {
+					char  buf[512] = {};
+					DWORD n = FormatMessageA(FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, nullptr, err, MAKELANGID(LANG_ENGLISH, SUBLANG_DEFAULT), buf, sizeof(buf), nullptr);
+					while (n && (buf[n - 1] == '\r' || buf[n - 1] == '\n' || buf[n - 1] == ' ' || buf[n - 1] == '.')) {
+						buf[--n] = 0;
+					}
+					why = " (Windows: " + std::string(buf) + ", error " + std::to_string(err) + ")";
+					if (err == ERROR_ACCESS_DENIED) {
+						why += ". Windows refused ReSaver++ writing in this folder: Windows Security's Controlled folder access or another "
+						       "antivirus blocks new programs from writing in Documents. Allow ReSaverPP.exe there (Windows Security > Virus & "
+						       "threat protection > Ransomware protection > Allow an app through Controlled folder access), then save again";
+					}
+				}
+#endif
+				throw std::runtime_error("cannot write " + a_path.string() + why);
 			}
 			f.write(reinterpret_cast<const char*>(a_data.data()), static_cast<std::streamsize>(a_data.size()));
 			if (!f) {
