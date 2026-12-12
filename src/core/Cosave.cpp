@@ -1520,6 +1520,143 @@ namespace ess::cosave
 		return out;
 	}
 
+	// ---------------------------------------------------------------------------------------------- copy (v103)
+
+	namespace
+	{
+		// the script extender's plugin list ('PLGN' in block 0): (index, light index) -> lowercase name
+		bool LoadOrderOf(const File& a_file, std::map<std::pair<std::uint8_t, std::uint16_t>, std::string>& a_out)
+		{
+			const auto* p = a_file.find(0);
+			if (!p || !p->regular) {
+				return false;
+			}
+			for (const auto& ch : p->chunks) {
+				if (ch.type != 'PLGN') {
+					continue;
+				}
+				std::vector<PlgnEntry> list;
+				if (!ReadPlgn(ch, list)) {
+					return false;
+				}
+				for (const auto& e : list) {
+					a_out[{ e.index, e.index == 0xFE ? e.light : std::uint16_t(0) }] = Lower(e.name);
+				}
+				return true;
+			}
+			return false;
+		}
+	}
+
+	std::vector<std::uint8_t> CopyPluginsBytes(const std::vector<std::uint8_t>& a_target, const std::vector<std::uint8_t>& a_source,
+		const std::set<std::uint32_t>& a_uids, CopyResult* a_result)
+	{
+		auto       to = Parse(a_target);
+		const auto from = Parse(a_source);
+		if (to.fo4 != from.fo4) {
+			throw std::runtime_error("the two co-saves are from different games");
+		}
+		CopyResult r;
+		r.before = a_target.size();
+
+		std::map<std::pair<std::uint8_t, std::uint16_t>, std::string> oldLo, newLo;
+		r.loadOrderKnown = LoadOrderOf(from, oldLo) && LoadOrderOf(to, newLo);
+		std::map<std::string, std::pair<std::uint8_t, std::uint16_t>> newByName;
+		for (const auto& [k, n] : newLo) {
+			newByName[n] = k;
+		}
+		auto moved = [&](std::uint32_t v, std::string& a_name) {
+			std::pair<std::uint8_t, std::uint16_t> k;
+			if ((v >> 24) == 0xFE) {
+				if ((v & 0xFFF) == 0) {
+					return false;
+				}
+				k = { std::uint8_t(0xFE), std::uint16_t((v >> 12) & 0xFFF) };
+			} else if ((v >> 24) == 0xFF || (v & 0xFFFFFF) == 0) {
+				return false;
+			} else {
+				k = { std::uint8_t(v >> 24), std::uint16_t(0) };
+			}
+			const auto it = oldLo.find(k);
+			if (it == oldLo.end()) {
+				return false;
+			}
+			const auto nt = newByName.find(it->second);
+			if (nt != newByName.end() && nt->second == k) {
+				return false;
+			}
+			a_name = it->second;
+			return true;
+		};
+
+		for (const auto uid : a_uids) {
+			if (uid == 0) {
+				continue;
+			}
+			const auto* src = from.find(uid);
+			if (!src) {
+				continue;
+			}
+			bool replaced = false;
+			for (auto& p : to.plugins) {
+				if (p.uid == uid) {
+					r.lines.push_back(IdText(uid) + ": replaced (" + SizeText(p.fileSize()) + " -> " + SizeText(src->fileSize()) + ")");
+					p = *src;
+					replaced = true;
+					break;
+				}
+			}
+			if (!replaced) {
+				to.plugins.push_back(*src);
+				r.lines.push_back(IdText(uid) + ": added back (" + SizeText(src->fileSize()) + ")");
+			}
+			++r.plugins;
+			if (r.loadOrderKnown) {
+				std::vector<const std::vector<std::uint8_t>*> blobs;
+				if (src->regular) {
+					for (const auto& ch : src->chunks) {
+						blobs.push_back(&ch.data);
+					}
+				} else {
+					blobs.push_back(&src->raw);
+				}
+				for (const auto* b : blobs) {
+					for (std::size_t i = 0; i + 4 <= b->size(); ++i) {
+						const std::uint32_t v = std::uint32_t((*b)[i]) | (std::uint32_t((*b)[i + 1]) << 8) | (std::uint32_t((*b)[i + 2]) << 16) |
+						                        (std::uint32_t((*b)[i + 3]) << 24);
+						std::string name;
+						if (moved(v, name)) {
+							++r.movedRefs;
+							r.movedPlugins.insert(name);
+						}
+					}
+				}
+			}
+		}
+		to.numPlugins = static_cast<std::uint32_t>(to.plugins.size());
+		auto out = Write(to);
+		// read back: every copied block exactly as in the source
+		const auto back = Parse(out);
+		if (back.plugins.size() != to.plugins.size()) {
+			throw std::runtime_error("the new co-save does not read back the same (plugin count)");
+		}
+		for (const auto uid : a_uids) {
+			const auto* s = from.find(uid);
+			const auto* b = back.find(uid);
+			if (uid == 0 || !s) {
+				continue;
+			}
+			if (!b || b->raw != s->raw) {
+				throw std::runtime_error("the new co-save does not read back the same (plugin " + IdText(uid) + ")");
+			}
+		}
+		r.after = out.size();
+		if (a_result) {
+			*a_result = std::move(r);
+		}
+		return out;
+	}
+
 	// ---------------------------------------------------------------------------------------------- report
 
 	std::string SizeText(std::size_t a_bytes)

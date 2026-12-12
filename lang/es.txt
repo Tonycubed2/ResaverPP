@@ -15745,3 +15745,75 @@ tr "Todavía no es para partidas de Starfield: mover un actor también necesita 
 # AppScripts.cpp:1753  _detectNote = tr("Found Mod Organizer from the save's folder (") + ...
 en "Found Mod Organizer from the save's folder ("
 tr "Mod Organizer encontrado desde la carpeta de la partida ("
+
+# AppCosave.cpp v103
+en "There is no %s file next to that save."
+tr "No hay ningún archivo %s junto a esa partida."
+
+# AppCosave.cpp v103
+en "That co-save is from another game."
+tr "Ese co-save es de otro juego."
+
+# AppCosave.cpp v103
+en "Nothing to copy: this save already has the same data."
+tr "Nada que copiar: esta partida ya tiene los mismos datos."
+
+# AppCosave.cpp v103
+en " Caution: the two saves' load orders could not be compared."
+tr " Atención: no se pudo comparar el orden de carga de las dos partidas."
+
+# AppCosave.cpp v103
+en " Caution: %zu value(s) in it look like forms of plugins that moved or are gone since that save (%s); those may point at the wrong things."
+tr " Atención: %zu valor(es) parecen formularios de plugins que se movieron o ya no están desde esa partida (%s); pueden apuntar a cosas equivocadas."
+
+# AppCosave.cpp v103
+en "Co-save: brought back the data of %zu plugin(s) from %s, %s -> %s."
+tr "Co-save: se recuperaron los datos de %zu plugin(s) desde %s, %s -> %s."
+
+# AppCosave.cpp v103
+en "The data could not be copied (nothing was changed):\n\n"
+tr "No se pudieron copiar los datos (no se cambió nada):\n\n"
+
+# AppCosave.cpp v103
+en "Your mods folder has not been read (Options > Rescan mods folder): installed or not cannot be told yet."
+tr "Tu carpeta de mods no se ha leído (Opciones > Volver a escanear la carpeta de mods): aún no se puede saber qué está instalado."
+
+# AppCosave.cpp v103
+en "Bring data back from an earlier save"
+tr "Recuperar datos de una partida anterior"
+
+# AppCosave.cpp v103
+en "A mod lost its settings (its bars, its lists) after a cleaning, a crash or an update? Pick an earlier save that still has them: the ticked plugins' data is copied from its co-save into this one. File > Save As writes the result."
+tr "¿Un mod perdió sus ajustes (sus barras, sus listas) tras una limpieza, un cierre o una actualización? Elige una partida anterior que aún los tenga: los datos de los plugins marcados se copian de su co-save a esta. Archivo > Guardar como escribe el resultado."
+
+# AppCosave.cpp v103
+en "Choose the earlier save..."
+tr "Elegir la partida anterior..."
+
+# AppCosave.cpp v103
+en "Choose the earlier save"
+tr "Elige la partida anterior"
+
+# AppCosave.cpp v103
+en "From: %s (%zu plugin(s))"
+tr "Desde: %s (%zu plugin(s))"
+
+# AppCosave.cpp v103
+en "In that save"
+tr "En esa partida"
+
+# AppCosave.cpp v103
+en "missing"
+tr "falta"
+
+# AppCosave.cpp v103
+en "Copy the ticked data into this save (%zu plugin(s))"
+tr "Copiar los datos marcados a esta partida (%zu plugin(s))"
+
+# AppCosave.cpp v103
+en "Bring co-save data back"
+tr "Recuperar datos del co-save"
+
+# AppCosave.cpp v103
+en "Copy the data of %zu plugin(s) from the earlier save into this one? What this save has for them now is replaced. Nothing is written until File > Save As; the original files stay as they are."
+tr "¿Copiar los datos de %zu plugin(s) de la partida anterior a esta? Lo que esta partida tiene ahora para ellos se reemplaza. No se escribe nada hasta Archivo > Guardar como; los archivos originales no cambian."

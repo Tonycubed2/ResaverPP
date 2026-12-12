@@ -17,6 +17,8 @@
 #include <atomic>
 #include <cctype>
 #include <cstdio>
+#include <fstream>
+#include <iterator>
 #include <thread>
 
 using namespace ess;
@@ -76,6 +78,7 @@ struct App::CosaveView
 	bool                             jobApplied = false;
 	// the window
 	std::set<std::uint32_t>          ticked;
+	std::set<std::uint32_t>          autoTicked;  // ticked by the DLL search, not by hand: unticked when a later search finds them
 	bool                             tickedInit = false;
 	bool                             papuGone = true;
 	std::uint32_t                    selected = 0;
@@ -83,6 +86,12 @@ struct App::CosaveView
 	// PapyrusUtil objects on forms of plugins no longer in the load order
 	std::set<std::string>            gonePlugins;  // lowercase
 	std::size_t                      goneObjects = 0, goneBytes = 0;
+	// v103: an earlier save's co-save, to bring plugins' data back from
+	std::shared_ptr<std::vector<std::uint8_t>> fromBytes;
+	std::filesystem::path            fromPath;
+	cosave::File                     fromFile;
+	std::string                      fromError;
+	std::set<std::uint32_t>          fromTicked;
 };
 
 App::CosaveView& App::cosaveView()
@@ -97,8 +106,17 @@ App::CosaveView& App::cosaveView()
 		auto       job = sameSave ? c.job : nullptr;
 		auto       dllKey = sameSave ? c.dllKey : std::string();
 		auto       ticked = sameSave ? c.ticked : std::set<std::uint32_t>{};
+		auto       autoTicked = sameSave ? c.autoTicked : std::set<std::uint32_t>{};
 		const bool tickedInit = sameSave && c.tickedInit;
+		auto       fromBytes = sameSave ? c.fromBytes : nullptr;
+		auto       fromPath = sameSave ? c.fromPath : std::filesystem::path();
+		auto       fromFile = sameSave ? c.fromFile : cosave::File{};
+		auto       fromTicked = sameSave ? c.fromTicked : std::set<std::uint32_t>{};
 		c = CosaveView{};
+		c.fromBytes = fromBytes;
+		c.fromPath = fromPath;
+		c.fromFile = std::move(fromFile);
+		c.fromTicked = fromTicked;
 		c.save = key;
 		c.gen = _editGen;
 		c.job = job;
@@ -120,12 +138,20 @@ App::CosaveView& App::cosaveView()
 				c.ticked.insert(u);
 			}
 		}
+		for (auto u : autoTicked) {
+			if (c.ticked.contains(u)) {
+				c.autoTicked.insert(u);
+			}
+		}
 	}
 	if (!c.ok) {
 		return c;
 	}
-	// start (or restart) the DLL search once the mods have been read
-	if (!scanning()) {
+	// start (or restart) the DLL search once the mods have been read. v103: a mods folder that is set but not read
+	// yet (or whose reading found nothing) is not searched around: with only the game's Data folder searched, every
+	// plugin installed through Mod Organizer looked "not installed", and removing them wiped their data (Spell
+	// Hotbar's bars, SPID, PapyrusUtil...).
+	if (!scanning() && !cosaveWaitsForMods()) {
 		const auto gameData = gameFolder().empty() ? std::filesystem::path() : gameFolder() / "Data";
 		auto       roots = cosave::RootsOf(*_sources);
 		const auto k = platform::ToUtf8(roots.root) + "|" + std::to_string(_sources->modsScanned) + "|" + platform::ToUtf8(roots.gameData) + "|" +
@@ -155,11 +181,19 @@ App::CosaveView& App::cosaveView()
 	if (c.job && c.job->done && !c.jobApplied) {
 		c.jobApplied = true;
 		c.view = cosave::MakeView(c.file, c.job->dlls, c.job->found, c.job->searched);
+		// v103: what an earlier search ticked and this one finds installed is unticked again
+		for (const auto& r : c.view.rows) {
+			if (c.autoTicked.contains(r.uid) && r.status != cosave::Status::kNotInstalled) {
+				c.autoTicked.erase(r.uid);
+				c.ticked.erase(r.uid);
+			}
+		}
 		if (!c.tickedInit && c.view.plausible()) {
 			c.tickedInit = true;
 			for (const auto& r : c.view.rows) {
 				if (r.status == cosave::Status::kNotInstalled) {
 					c.ticked.insert(r.uid);
+					c.autoTicked.insert(r.uid);
 				}
 			}
 		}
@@ -209,6 +243,86 @@ void App::cosaveClean(const std::set<std::uint32_t>& a_uids, bool a_papu)
 			cosave::SizeText(r.before).c_str(), cosave::SizeText(r.after).c_str()));
 	} catch (const std::exception& e) {
 		_error = std::string(tr("The co-save could not be cleaned (nothing was changed):\n\n")) + e.what();
+	}
+}
+
+bool App::cosaveWaitsForMods() const
+{
+	return !_sourcesPath.empty() && !_sources->scanned();
+}
+
+void App::cosaveLoadFrom(const std::filesystem::path& a_path)
+{
+	auto& c = cosaveView();
+	c.fromBytes.reset();
+	c.fromFile = cosave::File{};
+	c.fromError.clear();
+	c.fromTicked.clear();
+	auto co = a_path;
+	const auto ext = Lower(platform::ToUtf8(a_path.extension()));
+	if (ext != ".skse" && ext != ".f4se") {
+		co.replace_extension(_save->cosaveExt());
+	}
+	c.fromPath = co;
+	try {
+		std::ifstream in(co, std::ios::binary);
+		if (!in) {
+			c.fromError = Fmt(tr("There is no %s file next to that save."), _save->cosaveExt());
+			return;
+		}
+		auto bytes = std::make_shared<std::vector<std::uint8_t>>((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+		c.fromFile = cosave::Parse(*bytes);
+		if (c.fromFile.fo4 != c.file.fo4) {
+			c.fromError = tr("That co-save is from another game.");
+			c.fromFile = cosave::File{};
+			return;
+		}
+		c.fromBytes = bytes;
+		for (const auto& p : c.fromFile.plugins) {
+			if (p.uid != 0 && !c.file.find(p.uid)) {
+				c.fromTicked.insert(p.uid);  // what this save lacks is ticked to start with
+			}
+		}
+	} catch (const std::exception& e) {
+		c.fromError = e.what();
+	}
+}
+
+void App::cosaveCopyFrom(const std::set<std::uint32_t>& a_uids)
+{
+	auto& c = cosaveView();
+	if (!c.ok || !_save || !c.fromBytes) {
+		return;
+	}
+	try {
+		cosave::CopyResult r;
+		auto               out = cosave::CopyPluginsBytes(_save->cosave, *c.fromBytes, a_uids, &r);
+		if (out == _save->cosave) {
+			_status = tr("Nothing to copy: this save already has the same data.");
+			return;
+		}
+		_save->cosave = std::move(out);
+		if (startupLog) {
+			for (const auto& l : r.lines) {
+				startupLog("co-save copy: " + l);
+			}
+		}
+		std::string note;
+		if (!r.loadOrderKnown) {
+			note = tr(" Caution: the two saves' load orders could not be compared.");
+		} else if (r.movedRefs) {
+			std::string names;
+			for (const auto& n : r.movedPlugins) {
+				names += (names.empty() ? "" : ", ") + n;
+			}
+			note = Fmt(tr(" Caution: %zu value(s) in it look like forms of plugins that moved or are gone since that save (%s); those may point at the wrong things."),
+				r.movedRefs, names.c_str());
+		}
+		markEdited(Fmt(tr("Co-save: brought back the data of %zu plugin(s) from %s, %s -> %s."), r.plugins,
+					   platform::ToUtf8(c.fromPath.filename()).c_str(), cosave::SizeText(r.before).c_str(), cosave::SizeText(r.after).c_str()) +
+				   note);
+	} catch (const std::exception& e) {
+		_error = std::string(tr("The data could not be copied (nothing was changed):\n\n")) + e.what();
 	}
 }
 
@@ -324,8 +438,9 @@ void App::drawCosave()
 		ImGui::TextDisabled("%s", n.c_str());
 	}
 	if (!c.jobApplied) {
-		ImGui::TextDisabled("%s", scanning() ? tr("Reading your mods first; then their DLLs are searched to tell which plugins are installed.")
-		                                     : tr("Searching your mods' DLLs for the plugins' ids..."));
+		ImGui::TextDisabled("%s", scanning()             ? tr("Reading your mods first; then their DLLs are searched to tell which plugins are installed.")
+		                          : cosaveWaitsForMods() ? tr("Your mods folder has not been read (Options > Rescan mods folder): installed or not cannot be told yet.")
+		                                                 : tr("Searching your mods' DLLs for the plugins' ids..."));
 	} else if (!c.view.searched) {
 		ImGui::TextDisabled("%s", tr("No DLLs found to search (set your mods folder or game folder in Options): installed or not cannot be told."));
 	} else if (!c.view.plausible()) {
@@ -443,6 +558,82 @@ void App::drawCosave()
 		startSaveAsDialog();
 	}
 	tips::Tip(tr("Write the save and its co-save to a new file (the save you opened is not changed)."));
+
+	// v103: bring plugins' data back from an earlier save
+	if (ImGui::CollapsingHeader(tr("Bring data back from an earlier save"))) {
+		ImGui::TextWrapped("%s", tr("A mod lost its settings (its bars, its lists) after a cleaning, a crash or an update? Pick an earlier save that "
+								"still has them: the ticked plugins' data is copied from its co-save into this one. File > Save As writes the result."));
+		if (ImGui::Button(tr("Choose the earlier save..."))) {
+			const auto ext = std::string(_save->isFO4() ? "fos" : "ess");
+			if (auto pth = platform::OpenFileDialog(std::filesystem::path(_path).parent_path(), ext, tr("Choose the earlier save"))) {
+				cosaveLoadFrom(*pth);
+			}
+		}
+		if (!c.fromError.empty()) {
+			ImGui::PushStyleColor(ImGuiCol_Text, theme::Bad());
+			ImGui::TextWrapped("%s", c.fromError.c_str());
+			ImGui::PopStyleColor();
+		}
+		if (c.fromBytes) {
+			ImGui::TextWrapped(tr("From: %s (%zu plugin(s))"), platform::ToUtf8(c.fromPath.filename()).c_str(), c.fromFile.plugins.size());
+			if (ImGui::BeginTable("cosavefrom", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY,
+					ImVec2(0, ImGui::GetTextLineHeightWithSpacing() * 10))) {
+				ImGui::TableSetupScrollFreeze(0, 1);
+				ImGui::TableSetupColumn(tr("Copy"), ImGuiTableColumnFlags_WidthFixed, 50);
+				ImGui::TableSetupColumn(tr("Plugin"), ImGuiTableColumnFlags_WidthStretch, 3);
+				ImGui::TableSetupColumn(tr("In that save"), ImGuiTableColumnFlags_WidthFixed, 100);
+				ImGui::TableSetupColumn(tr("In this save"), ImGuiTableColumnFlags_WidthFixed, 100);
+				ImGui::TableHeadersRow();
+				int fid = 0;
+				for (const auto& p : c.fromFile.plugins) {
+					if (p.uid == 0) {
+						continue;
+					}
+					ImGui::PushID(fid++);
+					ImGui::TableNextRow();
+					ImGui::TableNextColumn();
+					bool tick = c.fromTicked.contains(p.uid);
+					if (ImGui::Checkbox("##f", &tick)) {
+						tick ? (void)c.fromTicked.insert(p.uid) : (void)c.fromTicked.erase(p.uid);
+					}
+					ImGui::TableNextColumn();
+					std::string name = cosave::IdText(p.uid);
+					for (const auto& r : c.view.rows) {
+						if (r.uid == p.uid) {
+							name = r.name;
+						}
+					}
+					if (const auto* k = cosave::Known(p.uid, c.file.fo4)) {
+						name = k->name;
+					}
+					ImGui::TextUnformatted(name.c_str());
+					ImGui::TableNextColumn();
+					ImGui::TextUnformatted(cosave::SizeText(p.fileSize()).c_str());
+					ImGui::TableNextColumn();
+					const auto* here = f.find(p.uid);
+					if (!here) {
+						ImGui::PushStyleColor(ImGuiCol_Text, theme::Caution());
+						ImGui::TextUnformatted(tr("missing"));
+						ImGui::PopStyleColor();
+					} else {
+						ImGui::TextUnformatted(cosave::SizeText(here->fileSize()).c_str());
+					}
+					ImGui::PopID();
+				}
+				ImGui::EndTable();
+			}
+			ImGui::BeginDisabled(c.fromTicked.empty());
+			if (ImGui::Button(Fmt(tr("Copy the ticked data into this save (%zu plugin(s))"), c.fromTicked.size()).c_str())) {
+				const auto uids = c.fromTicked;
+				confirm(tr("Bring co-save data back"),
+					Fmt(tr("Copy the data of %zu plugin(s) from the earlier save into this one? What this save has for them now is replaced. "
+						   "Nothing is written until File > Save As; the original files stay as they are."),
+						uids.size()),
+					[this, uids] { cosaveCopyFrom(uids); });
+			}
+			ImGui::EndDisabled();
+		}
+	}
 	ImGui::Separator();
 
 	ImGui::BeginChild("##cosavedetail");

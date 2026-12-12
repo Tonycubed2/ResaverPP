@@ -335,6 +335,9 @@ private:
 	void                        drawCosaveSF();  // Starfield: the .sfse is only kept (AppCosave.cpp)
 	void                        cosaveCheck(std::vector<CheckItem>& a_items);  // the Save check line
 	void                        cosaveClean(const std::set<std::uint32_t>& a_uids, bool a_papu);
+	bool                        cosaveWaitsForMods() const;  // v103: a mods folder is set but not read: installed DLLs cannot be told
+	void                        cosaveLoadFrom(const std::filesystem::path& a_path);  // v103: an earlier save's co-save to copy from
+	void                        cosaveCopyFrom(const std::set<std::uint32_t>& a_uids);
 
 	// Character effects: paper doll, effects by source, stuck effects (AppCharEffects.cpp, core/CharEffects.h)
 	struct CharFxView;

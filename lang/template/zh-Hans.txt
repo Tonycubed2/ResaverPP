@@ -15687,3 +15687,75 @@ tr ""
 # AppScripts.cpp:1753  _detectNote = tr("Found Mod Organizer from the save's folder (") + ...
 en "Found Mod Organizer from the save's folder ("
 tr ""
+
+# AppCosave.cpp v103
+en "There is no %s file next to that save."
+tr "该存档旁没有 %s 文件。"
+
+# AppCosave.cpp v103
+en "That co-save is from another game."
+tr "该协同存档属于另一个游戏。"
+
+# AppCosave.cpp v103
+en "Nothing to copy: this save already has the same data."
+tr "无需复制：此存档已有相同的数据。"
+
+# AppCosave.cpp v103
+en " Caution: the two saves' load orders could not be compared."
+tr " 注意：无法比较两个存档的加载顺序。"
+
+# AppCosave.cpp v103
+en " Caution: %zu value(s) in it look like forms of plugins that moved or are gone since that save (%s); those may point at the wrong things."
+tr " 注意：其中 %zu 个值看起来像自那个存档以来已移动或已移除的插件的表单（%s）；它们可能指向错误的对象。"
+
+# AppCosave.cpp v103
+en "Co-save: brought back the data of %zu plugin(s) from %s, %s -> %s."
+tr "协同存档：已恢复 %zu 个插件的数据（来自 %s），%s -> %s。"
+
+# AppCosave.cpp v103
+en "The data could not be copied (nothing was changed):\n\n"
+tr "无法复制数据（未做任何修改）：\n\n"
+
+# AppCosave.cpp v103
+en "Your mods folder has not been read (Options > Rescan mods folder): installed or not cannot be told yet."
+tr "尚未读取你的模组文件夹（选项 > 重新扫描模组文件夹）：暂时无法判断是否已安装。"
+
+# AppCosave.cpp v103
+en "Bring data back from an earlier save"
+tr "从较早的存档恢复数据"
+
+# AppCosave.cpp v103
+en "A mod lost its settings (its bars, its lists) after a cleaning, a crash or an update? Pick an earlier save that still has them: the ticked plugins' data is copied from its co-save into this one. File > Save As writes the result."
+tr "某个模组在清理、崩溃或更新后丢失了设置（快捷栏、列表）？选择一个仍保留这些设置的较早存档：勾选插件的数据会从它的协同存档复制到当前存档。文件 > 另存为 会写入结果。"
+
+# AppCosave.cpp v103
+en "Choose the earlier save..."
+tr "选择较早的存档..."
+
+# AppCosave.cpp v103
+en "Choose the earlier save"
+tr "选择较早的存档"
+
+# AppCosave.cpp v103
+en "From: %s (%zu plugin(s))"
+tr "来源：%s（%zu 个插件）"
+
+# AppCosave.cpp v103
+en "In that save"
+tr "在那个存档中"
+
+# AppCosave.cpp v103
+en "missing"
+tr "缺失"
+
+# AppCosave.cpp v103
+en "Copy the ticked data into this save (%zu plugin(s))"
+tr "将勾选的数据复制到此存档（%zu 个插件）"
+
+# AppCosave.cpp v103
+en "Bring co-save data back"
+tr "恢复协同存档数据"
+
+# AppCosave.cpp v103
+en "Copy the data of %zu plugin(s) from the earlier save into this one? What this save has for them now is replaced. Nothing is written until File > Save As; the original files stay as they are."
+tr "将 %zu 个插件的数据从较早的存档复制到此存档？此存档中它们现有的数据将被替换。在 文件 > 另存为 之前不会写入任何内容；原始文件保持不变。"

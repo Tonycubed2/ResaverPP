@@ -102,13 +102,15 @@ int CosaveMain(int argc, char** argv)
 {
 	if (argc < 3) {
 		std::fputs("usage: resaverpp-cli --cosave <save.ess|.fos|.sfs|.skse|.f4se|.sfse> [--sources <folder>] [--profile <folder>] [--chunks] [--top n]\n"
-				   "       [--cosave-remove <ids>|not-installed] [--cosave-gone <plugin,plugin>] [-o <new save or co-save>]\n",
+				   "       [--cosave-remove <ids>|not-installed] [--cosave-gone <plugin,plugin>] [-o <new save or co-save>]\n"
+				   "       [--cosave-from <earlier save or co-save> --cosave-copy <ids>|missing -o <new save or co-save>]\n",
 			stderr);
 		return 1;
 	}
 	const std::filesystem::path in = argv[2];
 	std::filesystem::path       sources, profile, out;
-	std::string                 removeArg, goneArg;
+	std::string                 removeArg, goneArg, copyArg;
+	std::filesystem::path       fromSave;
 	std::size_t                 top = 20;
 	bool                        chunks = false;
 	for (int i = 3; i < argc; ++i) {
@@ -132,6 +134,10 @@ int CosaveMain(int argc, char** argv)
 			removeArg = next();
 		} else if (a == "--cosave-gone") {
 			goneArg = next();
+		} else if (a == "--cosave-from") {
+			fromSave = next();
+		} else if (a == "--cosave-copy") {
+			copyArg = next();
 		} else if (a == "-o") {
 			out = next();
 		} else {
@@ -197,6 +203,93 @@ int CosaveMain(int argc, char** argv)
 		std::fputs(cosave::Report(file, view, top, chunks).c_str(), stdout);
 		std::printf("read back: %s\n", again == bytes ? "byte-identical" : "DIFFERENT (please report)");
 
+		if (!copyArg.empty() || !fromSave.empty()) {
+			// v103: bring plugins' data back from an earlier save's co-save
+			if (copyArg.empty() || fromSave.empty()) {
+				std::fputs("--cosave-copy and --cosave-from go together\n", stderr);
+				return 1;
+			}
+			if (!removeArg.empty() || !goneArg.empty()) {
+				std::fputs("copy and remove are separate runs\n", stderr);
+				return 1;
+			}
+			auto fromCo = fromSave;
+			const auto fe = Lower(fromSave.extension().string());
+			if (fe != ".skse" && fe != ".f4se") {
+				fromCo.replace_extension(file.fo4 ? ".f4se" : ".skse");
+			}
+			const auto fromBytes = ReadAll(fromCo);
+			const auto fromFile = cosave::Parse(fromBytes);
+			std::set<std::uint32_t> uids;
+			if (Lower(copyArg) == "missing") {
+				for (const auto& p : fromFile.plugins) {
+					if (p.uid != 0 && !file.find(p.uid)) {
+						uids.insert(p.uid);
+					}
+				}
+			} else {
+				for (const auto& t : Split(copyArg)) {
+					std::uint32_t u;
+					if (!ParseId(t, u) || u == 0) {
+						std::fprintf(stderr, "not a plugin id that can be copied: %s\n", t.c_str());
+						return 1;
+					}
+					if (!fromFile.find(u)) {
+						std::fprintf(stderr, "%s has no plugin %s\n", fromCo.filename().string().c_str(), cosave::IdText(u).c_str());
+						return 1;
+					}
+					uids.insert(u);
+				}
+			}
+			if (uids.empty()) {
+				std::puts("nothing to copy: this co-save already has every plugin the earlier one has");
+				return 0;
+			}
+			if (out.empty()) {
+				std::fputs("copying needs -o (a new save, or a new co-save file for a .skse/.f4se input)\n", stderr);
+				return 1;
+			}
+			std::error_code ec;
+			if (std::filesystem::equivalent(out, in, ec)) {
+				std::fputs("-o must be a new file: the original is never changed\n", stderr);
+				return 1;
+			}
+			cosave::CopyResult res;
+			const auto         merged = cosave::CopyPluginsBytes(bytes, fromBytes, uids, &res);
+			for (const auto& l : res.lines) {
+				std::printf("  %s\n", l.c_str());
+			}
+			std::printf("co-save %s -> %s (%zu plugin block(s) copied from %s)\n", cosave::SizeText(res.before).c_str(), cosave::SizeText(res.after).c_str(),
+				res.plugins, fromCo.filename().string().c_str());
+			if (!res.loadOrderKnown) {
+				std::puts("caution: the load orders of the two saves could not be compared");
+			} else if (res.movedRefs) {
+				std::string names;
+				for (const auto& n : res.movedPlugins) {
+					names += (names.empty() ? "" : ", ") + n;
+				}
+				std::printf("caution: %zu value(s) in the copied data look like form ids of plugins that moved or are gone since the earlier save: %s\n",
+					res.movedRefs, names.c_str());
+			} else {
+				std::puts("load order: nothing in the copied data points at a plugin that moved since the earlier save");
+			}
+			if (isCosave) {
+				std::ofstream f(out, std::ios::binary);
+				f.write(reinterpret_cast<const char*>(merged.data()), static_cast<std::streamsize>(merged.size()));
+				if (!f) {
+					throw std::runtime_error("could not write " + out.string());
+				}
+				f.close();
+				std::printf("written %s and verified (%zu plugins)\n", out.string().c_str(), cosave::Parse(ReadAll(out)).plugins.size());
+			} else {
+				save->cosave = merged;
+				const auto wr = save->write(out, std::filesystem::exists(out, ec));
+				auto       check = SaveFile::load(out);
+				std::printf("written %s + %s and verified (co-save %zu plugins)\n", out.string().c_str(),
+					out.filename().replace_extension(check->cosaveExt()).string().c_str(), cosave::Parse(check->cosave).plugins.size());
+			}
+			return 0;
+		}
 		if (removeArg.empty() && goneArg.empty()) {
 			return 0;
 		}

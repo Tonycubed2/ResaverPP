@@ -292,6 +292,23 @@ namespace ess::cosave
 	// Parse, Clean, Write and parse the result again (throws if it does not read back the same).
 	std::vector<std::uint8_t> CleanBytes(const std::vector<std::uint8_t>& a_bytes, const CleanOptions& a_opt, CleanResult* a_result = nullptr);
 
+	// ---- bringing plugins' data back from another co-save (v103) ---------------------------------------------
+	// The blocks of a_uids are taken from a_source (an earlier save's co-save) and put in a_target: a block the target
+	// already has is replaced where it is, a missing one is added at the end. Id 0 (the script extender's own block)
+	// is never copied. Form ids inside a plugin's data are resolved by the script extender against the plugin list
+	// of the save being loaded, so the two saves' load orders are compared: movedRefs counts values in the copied data
+	// that look like form ids of plugins whose place differs (or which are gone) between the two saves.
+	struct CopyResult
+	{
+		std::size_t              plugins = 0, before = 0, after = 0;
+		std::vector<std::string> lines;
+		bool                     loadOrderKnown = false;  // both co-saves hold the script extender's plugin list
+		std::size_t              movedRefs = 0;
+		std::set<std::string>    movedPlugins;
+	};
+	std::vector<std::uint8_t> CopyPluginsBytes(const std::vector<std::uint8_t>& a_target, const std::vector<std::uint8_t>& a_source,
+		const std::set<std::uint32_t>& a_uids, CopyResult* a_result = nullptr);
+
 	// What removing a plugin's co-save data does (shown in the GUI and the CLI).
 	extern const char* kRemoveExplanation;
 

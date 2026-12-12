@@ -15745,3 +15745,75 @@ tr "Пока не для сохранений Starfield: при перемеще
 # AppScripts.cpp:1753  _detectNote = tr("Found Mod Organizer from the save's folder (") + ...
 en "Found Mod Organizer from the save's folder ("
 tr "Найден Mod Organizer по папке сохранения ("
+
+# AppCosave.cpp v103
+en "There is no %s file next to that save."
+tr "Рядом с этим сохранением нет файла %s."
+
+# AppCosave.cpp v103
+en "That co-save is from another game."
+tr "Этот co-save от другой игры."
+
+# AppCosave.cpp v103
+en "Nothing to copy: this save already has the same data."
+tr "Нечего копировать: в этом сохранении уже те же данные."
+
+# AppCosave.cpp v103
+en " Caution: the two saves' load orders could not be compared."
+tr " Внимание: не удалось сравнить порядок загрузки двух сохранений."
+
+# AppCosave.cpp v103
+en " Caution: %zu value(s) in it look like forms of plugins that moved or are gone since that save (%s); those may point at the wrong things."
+tr " Внимание: %zu значение(й) в них похожи на формы плагинов, которые с того сохранения сдвинулись или исчезли (%s); они могут указывать не туда."
+
+# AppCosave.cpp v103
+en "Co-save: brought back the data of %zu plugin(s) from %s, %s -> %s."
+tr "Co-save: возвращены данные %zu плагин(ов) из %s, %s -> %s."
+
+# AppCosave.cpp v103
+en "The data could not be copied (nothing was changed):\n\n"
+tr "Не удалось скопировать данные (ничего не изменено):\n\n"
+
+# AppCosave.cpp v103
+en "Your mods folder has not been read (Options > Rescan mods folder): installed or not cannot be told yet."
+tr "Папка модов ещё не прочитана (Настройки > Пересканировать папку модов): пока нельзя сказать, что установлено."
+
+# AppCosave.cpp v103
+en "Bring data back from an earlier save"
+tr "Вернуть данные из более раннего сохранения"
+
+# AppCosave.cpp v103
+en "A mod lost its settings (its bars, its lists) after a cleaning, a crash or an update? Pick an earlier save that still has them: the ticked plugins' data is copied from its co-save into this one. File > Save As writes the result."
+tr "Мод потерял настройки (панели, списки) после очистки, вылета или обновления? Выберите более раннее сохранение, где они ещё есть: данные отмеченных плагинов копируются из его co-save в это. Файл > Сохранить как записывает результат."
+
+# AppCosave.cpp v103
+en "Choose the earlier save..."
+tr "Выбрать более раннее сохранение..."
+
+# AppCosave.cpp v103
+en "Choose the earlier save"
+tr "Выберите более раннее сохранение"
+
+# AppCosave.cpp v103
+en "From: %s (%zu plugin(s))"
+tr "Из: %s (%zu плагин(ов))"
+
+# AppCosave.cpp v103
+en "In that save"
+tr "В том сохранении"
+
+# AppCosave.cpp v103
+en "missing"
+tr "нет"
+
+# AppCosave.cpp v103
+en "Copy the ticked data into this save (%zu plugin(s))"
+tr "Скопировать отмеченные данные в это сохранение (%zu плагин(ов))"
+
+# AppCosave.cpp v103
+en "Bring co-save data back"
+tr "Вернуть данные co-save"
+
+# AppCosave.cpp v103
+en "Copy the data of %zu plugin(s) from the earlier save into this one? What this save has for them now is replaced. Nothing is written until File > Save As; the original files stay as they are."
+tr "Скопировать данные %zu плагин(ов) из более раннего сохранения в это? То, что сейчас есть для них в этом сохранении, будет заменено. Ничего не записывается до Файл > Сохранить как; исходные файлы остаются как есть."
