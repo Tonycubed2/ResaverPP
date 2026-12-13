@@ -179,6 +179,7 @@ namespace ess
 		_cells.clear();
 		_cellAt.clear();
 		_quests.clear();
+		_globals.clear();
 		_pool.clear();
 		_plugins.clear();
 		_readOk.clear();
@@ -423,6 +424,9 @@ namespace ess
 					std::uint8_t   spellType = isAlch ? 7 : 0xFF;
 					std::uint8_t   castType = isAlch ? 1 : 0xFF;
 					bool           poison = false;
+					const bool     isGlob = Is(h, "GLOB");  // FLTV: the value a new game starts with (UESP GLOB; f32 for every kind)
+					float          globValue = 0.0f;
+					bool           gotGlob = false;
 					const bool     isArmo = Is(h, "ARMO");
 					const bool     isWeap = Is(h, "WEAP");
 					std::uint32_t  biped = 0, eitm = 0;
@@ -460,6 +464,9 @@ namespace ess
 							if (len >= 0x14) {
 								castType = static_cast<std::uint8_t>(U32(d + p + 0x10));
 							}
+						} else if (isGlob && Is(st, "FLTV") && len == 4) {
+							std::memcpy(&globValue, d + p, 4);
+							gotGlob = true;
 						} else if (isArmo && (Is(st, "BOD2") || Is(st, "BODT")) && len >= 4) {
 							biped = U32(d + p);
 							gotBiped = true;
@@ -607,6 +614,9 @@ namespace ess
 					}
 					if (gotMgef) {
 						_mgef[id] = mg;
+					}
+					if (gotGlob) {
+						_globals[id] = globValue;
 					}
 					if (isArmo || isWeap) {
 						f.bipedSlots = biped;

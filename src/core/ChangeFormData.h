@@ -22,6 +22,7 @@ namespace ess::cf
 		bool              isRef = false;
 		std::uint32_t     refRaw = 0;  // the 3-byte RefID as stored
 		std::uint32_t     formID = 0;  // resolved runtime form ID (0 if none / unknown)
+		std::uint32_t     at = UINT32_MAX;  // a RefID: where its 3 bytes start in the uncompressed body
 		std::vector<Node> kids;
 	};
 

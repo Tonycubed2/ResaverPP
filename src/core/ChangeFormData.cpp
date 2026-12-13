@@ -214,9 +214,11 @@ namespace ess::cf
 			}
 			std::uint32_t ref(const std::string& l)
 			{
+				const auto at = r.pos();
 				const auto id = RefID::read(r);
 				auto&      n = add(l);
 				n.isRef = true;
+				n.at = static_cast<std::uint32_t>(at);
 				n.refRaw = id.data;
 				n.formID = id.isZero() ? 0 : _save.formIDOf(id);
 				lastFormID = n.formID;

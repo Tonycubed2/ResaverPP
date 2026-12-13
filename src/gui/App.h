@@ -14,6 +14,7 @@
 #include "core/ChangeFormFO4.h"
 #include "core/CrashLog.h"
 #include "core/Compare.h"
+#include "core/SaveCopy.h"
 #include "core/Extras.h"
 #include "core/AssetConflicts.h"
 #include "core/MergedPatch.h"
@@ -964,6 +965,10 @@ private:
 	void        drawBatchModal();
 	void        compareWith(const std::filesystem::path& a_other);
 	void        drawCompare();
+	void        drawCompareCopy();      // AppSaveCopy.cpp: the "Copy between saves" tab
+	void        buildCompareCopy();     // (re)reads both saves' misc stats, globals and change forms for it
+	void        applyCompareCopy();
+	void        drawMiscStats();        // AppSaveCopy.cpp: the Misc Stats part of Edit player
 	void        drawReportModal();
 	void        writeReport(const std::filesystem::path& a_path);
 	std::vector<std::filesystem::path> watchFolders() const;
@@ -1367,6 +1372,33 @@ private:
 	bool                     _showCompare = false;
 	std::vector<std::string> _compareLines;
 	std::string              _compareTitle;
+	// compare: copy between saves (AppSaveCopy.cpp). The open save gets the changes; the other save is only read.
+	std::unique_ptr<ess::SaveFile>          _cmpOther;
+	std::filesystem::path                   _cmpOtherPath;
+	bool                                    _cmpBuilt = false;
+	std::uint64_t                           _cmpGen = 0;  // _editGen the lists were built for
+	std::string                             _cmpError;
+	std::vector<ess::savecopy::MiscStat>    _cmpMiscThis, _cmpMiscOther;
+	std::vector<int>                        _cmpMiscUse;   // per stat of this save: 0 keep, 1 other save's, 2 new game's
+	struct CmpGlobal
+	{
+		std::uint32_t formID = 0;  // this save's load order
+		bool          inThis = false, inOther = false, hasNew = false;
+		float         valThis = 0, valOther = 0, valNew = 0;
+		int           use = 0;
+	};
+	std::vector<CmpGlobal>                  _cmpGlobals;
+	std::vector<ess::savecopy::FormDiff>    _cmpForms;
+	std::vector<int>                        _cmpFormUse;
+	bool                                    _cmpOnlyDiff = true;
+	char                                    _cmpFilter[128] = "";
+	std::vector<std::string>                _cmpLastResult;  // what the last Apply did
+	// Edit player: Misc Stats
+	std::vector<ess::savecopy::MiscStat>    _msStats;
+	std::vector<int>                        _msEdit;
+	std::uint64_t                           _msGen = UINT64_MAX;
+	std::string                             _msError;
+	char                                    _msFilter[64] = "";
 	// batch clean
 	bool                           _batchOpen = false, _batchResolved = false;
 	char                           _batchBuf[16384] = "";

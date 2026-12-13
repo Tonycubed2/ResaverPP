@@ -887,6 +887,10 @@ void App::compareWith(const std::filesystem::path& a_other)
 		_compareLines = compare::Compare(*_save, *other).text();
 		_compareTitle = platform::ToUtf8(_path.filename()) + "  ->  " + platform::ToUtf8(a_other.filename());
 		_showCompare = true;
+		_cmpOther = std::move(other);  // kept for "Copy between saves"
+		_cmpOtherPath = a_other;
+		_cmpBuilt = false;
+		_cmpLastResult.clear();
 	} catch (const std::exception& e) {
 		_error = tr("Could not read ") + platform::ToUtf8(a_other.filename()) + ":\n\n" + e.what();
 	}
@@ -910,16 +914,26 @@ void App::drawCompare()
 	}
 	tips::Tip(tr("Copy the whole comparison as text, e.g. to paste into a bug report or forum post."));
 	ImGui::Separator();
-	ImGui::BeginChild("cmp");
-	for (const auto& l : _compareLines) {
-		if (!l.empty() && l.back() == ':') {
-			ImGui::Spacing();
-			TextColored(theme::Warn(), l);
-		} else {
-			ImGui::TextUnformatted(l.c_str());
+	if (ImGui::BeginTabBar("cmptabs")) {
+		if (ImGui::BeginTabItem(trId("Differences"))) {
+			ImGui::BeginChild("cmp");
+			for (const auto& l : _compareLines) {
+				if (!l.empty() && l.back() == ':') {
+					ImGui::Spacing();
+					TextColored(theme::Warn(), l);
+				} else {
+					ImGui::TextUnformatted(l.c_str());
+				}
+			}
+			ImGui::EndChild();
+			ImGui::EndTabItem();
 		}
+		if (ImGui::BeginTabItem(trId("Copy between saves"))) {
+			drawCompareCopy();
+			ImGui::EndTabItem();
+		}
+		ImGui::EndTabBar();
 	}
-	ImGui::EndChild();
 	ImGui::End();
 }
 
@@ -1844,6 +1858,8 @@ void App::drawPlayer()
 			}
 		}
 	}
+
+	drawMiscStats();
 
 	// ---- bounty ----
 	const bool hCrime = ImGui::CollapsingHeader(trId("Bounty and crime"));

@@ -131,6 +131,17 @@ namespace ess
 			return it == _effects.end() ? nullptr : &it->second;
 		}
 
+		// GLOB records: the value a new game starts with (FLTV of the last plugin that defines it)
+		bool globalValue(std::uint32_t a_formID, float& a_value) const
+		{
+			const auto it = _globals.find(a_formID);
+			if (it == _globals.end()) {
+				return false;
+			}
+			a_value = it->second;
+			return true;
+		}
+
 		// CELL records, as the last plugin in load order that overrides each has them (a deleted override removes the cell).
 		// The game's TESObjectCELL keeps DATA in +0x40 (bit 0: interior, Fallout4.exe 1.11.240 0x4c28d1; ResetInterior's
 		// 0x4c9330 tests it) and XCLC's x / y in its exterior data (0x4c2ac9); the worldspace is the one whose World Children
@@ -188,6 +199,7 @@ namespace ess
 		std::unordered_map<std::uint64_t, std::uint32_t> _cellAt;  // (worldspace, x, y) key -> cell
 		std::unordered_map<std::uint32_t, quests::QuestDef> _quests;
 		std::unordered_map<std::uint32_t, MagicEffectDef>   _mgef;
+		std::unordered_map<std::uint32_t, float>            _globals;  // GLOB FLTV
 		std::unordered_map<std::uint32_t, std::vector<EffectItem>> _effects;
 		std::vector<char>                       _pool;
 		std::vector<std::string>                _plugins;
