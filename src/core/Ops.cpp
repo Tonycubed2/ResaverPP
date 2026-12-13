@@ -1294,8 +1294,14 @@ namespace ess::ops
 			if (IsInstanceUndefined(p, i.script)) {
 				++r.undefinedInstances;
 			}
-			if (!s.isSF() && IsCreatedWithoutForm(s, i)) {  // (Starfield: created objects without change forms not checked)
-				++r.createdWithoutForm;
+			// (Starfield: created objects without change forms not checked). v104: bare game links (an ActorBase, Keyword,
+			// Art... object with no script on it) are not counted: they carry no script data and a variable holding one just
+			// reads None, the same as the game does with the form gone. They made the check warn on healthy saves.
+			if (!s.isSF() && IsCreatedWithoutForm(s, i)) {
+				const auto& nm = p.str(i.script);
+				if (!IsEngineType(nm) && !IsNativeScriptName(nm)) {
+					++r.createdWithoutForm;
+				}
 			}
 		}
 
