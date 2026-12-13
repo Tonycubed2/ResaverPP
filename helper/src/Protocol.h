@@ -57,7 +57,7 @@
 namespace proto
 {
 	inline constexpr const wchar_t* kPipeName = L"\\\\.\\pipe\\ReSaverHelper";
-	inline constexpr int            kHelperVersion = 23;
+	inline constexpr int            kHelperVersion = 24;
 
 	inline std::string Escape(const std::string& a_in)
 	{

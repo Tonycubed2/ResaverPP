@@ -58,6 +58,7 @@ refresh the quest journal (brings back quests and objectives the journal stopped
 - Journal refresh (version 15, SE/AE): only objectives missing from the player's journal list are hidden and shown
   again; objectives the journal already lists are left alone. Each re-show puts an objective message on the HUD, so
   versions 4-14, which redid every shown objective (286 for one tester), kept the HUD busy for many minutes.
+- Map locations from Transplant stay after restarting the game (version 24): the helper now marks each map marker it sets as changed, as the game's own AddToMap does, so the save keeps it.
 - SE 1.5.97, AE 1.6.x / 1.7.x and VR 1.4.15 from one DLL (CommonLibSSE-NG).
 - Log: Documents\My Games\Skyrim Special Edition\SKSE\ReSaverHelper.log
 - In-game page (version 15): a "ReSaver Plus" page in SKSE Menu Framework's Mod Control Panel (F1), when that mod

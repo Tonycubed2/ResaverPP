@@ -1013,6 +1013,10 @@ namespace Transplant
 			if (flags & 2) {
 				xm->mapData->flags.set(RE::MapMarkerData::Flag::kCanTravelTo);
 			}
+			// version 24: mark the reference changed, as the game's own ObjectReference.AddToMap does (SE 1.6.1170
+			// 0x140A2C2A0: sets the flags, then AddChange(0x80000000)). Without it the save never wrote the marker, so
+			// transplanted map locations showed until the game was restarted and were gone after (sdsn901's report).
+			ref->AddChange(RE::TESObjectREFR::ChangeFlags::kGameOnlyExtra);
 			return {};
 		}
 		if (kind == "equip") {
