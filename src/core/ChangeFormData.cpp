@@ -486,9 +486,60 @@ namespace ess::cf
 				break;
 			case 26:
 				one("TrespassPackage", [&] {
-					if (p.ref("PACK") == 0) {
-						throw Stop("TrespassPackage incomplete");
+					// as the game loads it (SkyrimSE.exe 1.6.1170 0x140171c66): a RefID; none (0) ends it. Otherwise a new
+					// trespass package (package factory type 0x17, vtable 0x1418b8c40) is given that form id and its
+					// LoadGame (0x1407ae5b0) runs: first TESPackage's (0x1404960e0), which reads only for a created id
+					// (>= FF000000): 12 bytes of package data, a flags byte (1: a location, 2: a target, 4: the type's own
+					// data), a u32; then, whatever the id, five u32 and a RefID
+					const auto fid = p.refResolved("PACK");
+					if (fid == 0) {
+						return;
 					}
+					if (fid >= 0xFF000000u) {
+						p.group("PACKAGE", [&] {
+							p.bytes("DATA", 12);
+							const auto flags = p.u8("FLAGS");
+							if (flags & 1) {
+								// location (0x14049df30): u8 type, u32 radius, then by type a RefID (0-4), a u32 (5, 8-10),
+								// a u8 (11), nothing (6, 7)
+								p.group("LOCATION", [&] {
+									const auto type = p.u8("TYPE");
+									p.i32("RADIUS");
+									if (type <= 4) {
+										p.ref("REF");
+									} else if (type == 5 || (type >= 8 && type <= 10)) {
+										p.i32("VALUE");
+									} else if (type == 11) {
+										p.u8("VALUE");
+									} else if (type > 11) {
+										throw Stop("TrespassPackage: unknown location type");
+									}
+								});
+							}
+							if (flags & 2) {
+								// target (0x14049ef90): u8 type, u32 count, then by type a RefID (0, 1, 3) or a u32 (2, 4, 5)
+								p.group("TARGET", [&] {
+									const auto type = p.u8("TYPE");
+									p.i32("COUNT");
+									if (type == 0 || type == 1 || type == 3) {
+										p.ref("REF");
+									} else if (type <= 5) {
+										p.i32("VALUE");
+									} else {
+										throw Stop("TrespassPackage: unknown target type");
+									}
+								});
+							}
+							if (flags & 4) {
+								throw Stop("TrespassPackage: the package's own data is not read yet");
+							}
+							p.i32("UNK");
+						});
+					}
+					for (int i = 0; i < 5; ++i) {
+						p.i32(Fmt("UNK%d", i));
+					}
+					p.ref("REF");
 				});
 				break;
 			case 27: one("RunOncePacks", [&] { p.intsVS("PACKS"); }); break;
