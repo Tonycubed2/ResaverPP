@@ -1,6 +1,8 @@
 // ReSaver++ - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
 // resaverpp-cli for Starfield saves (.sfs): what the save is made of, its change forms, deleting change forms, and
 // writing it back. The Skyrim / Fallout 4 options do not apply to these saves and are refused.
+#include "core/Placeholder.h"
+#include <fstream>
 #include "core/LoadOrder.h"
 #include "core/ModRemove.h"
 #include "core/Mods.h"
@@ -74,6 +76,7 @@ int StarfieldMain(int argc, char** argv)
 	std::string              sfRename, sfSetLevel;
 	bool              describe = false, forms = false, report = false, unattached = false, undefined = false, termUndef = false;
 	std::set<std::uint32_t> deleteForms;
+	std::vector<std::pair<std::string, std::string>> placeholders;  // --placeholder <plugin> <folder for its file>
 	// names (--game / --data) and mods no longer installed
 	std::string                 gameDir, pluginsTxt, language = "en";
 	std::vector<std::string>    dataDirs;
@@ -182,13 +185,18 @@ int StarfieldMain(int argc, char** argv)
 						"  --sf-set-av <AVIF id>:<value>          a saved base actor value of the player (needs --game / --data)\n"
 						"  --sf-set-av-mod <AVIF id>:<permanent|temporary|damage>:<value>   a saved modifier (needs --game / --data)\n"
 						"  --sf-set-face <NPC_ id>:<#n>:<value>   a face number, #n as --face lists it (player: 7)\n"
+						"  --placeholder <plugin> <folder>  replace a removed plugin with an empty placeholder: renames its entry in the\n"
+						"                                  save and writes the placeholder plugin into <folder> (install it in Data)\n"
 						"  -o <out.sfs>                    write (an .sfse next to the input is written next to the output)\n");
 			return 0;
 		} else if (a == "--delete-form") {
 			deleteForms.insert(static_cast<std::uint32_t>(std::stoul(next(), nullptr, 16)));
+		} else if (a == "--placeholder") {
+			const auto plugin = next();
+			placeholders.emplace_back(plugin, next());
 		} else {
 			std::fprintf(stderr,
-				"%s: not available for Starfield saves (they support: -o <out.sfs>, --describe, --report, --check, --forms [TYPE], --delete-form <form id>, "
+				"%s: not available for Starfield saves (they support: -o <out.sfs>, --describe, --report, --check, --forms [TYPE], --delete-form <form id>, --placeholder <plugin> <folder>, "
 				"--remove-unattached, --remove-undefined, --terminate-undefined, --remove-stranded-threads, --clear-floods, --remove-retyped, "
 				"--game <Starfield folder> | --data <Data folder>, --names, "
 				"--name <form id>, --inventory <form id>, --face <NPC_ form id>, --components, --outposts, --of-type <TYPE>, --actor-values, --language <en>, --plugins-txt <file>, --mods-not-installed, --remove-not-installed [--also-disabled], "
@@ -728,6 +736,24 @@ int StarfieldMain(int argc, char** argv)
 				std::printf("%s face %s set to %s\n", v[0].c_str(), v[1].c_str(), v[2].c_str());
 				edited = true;
 			}
+		}
+		for (const auto& [plugin, folder] : placeholders) {
+			const auto m = placeholder::Make(*save, plugin);
+			if (!m.error.empty()) {
+				std::fprintf(stderr, "--placeholder %s: %s\n", plugin.c_str(), m.error.c_str());
+				return 1;
+			}
+			std::error_code ec;
+			std::filesystem::create_directories(folder, ec);
+			const auto path = std::filesystem::path(folder) / m.name;
+			std::ofstream f(path, std::ios::binary);
+			f.write(reinterpret_cast<const char*>(m.file.data()), static_cast<std::streamsize>(m.file.size()));
+			if (!f) {
+				std::fprintf(stderr, "could not write %s\n", path.string().c_str());
+				return 1;
+			}
+			std::printf("the save now lists %s (%s plugin) where it had %s; wrote %s\n", m.name.c_str(), m.kind, plugin.c_str(), path.string().c_str());
+			edited = true;
 		}
 		std::size_t removed = 0;
 		if (!deleteForms.empty()) {

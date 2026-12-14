@@ -26,6 +26,7 @@
 #include "core/Orphans.h"
 #include "core/PropertyEdit.h"
 #include "core/PluginEdit.h"
+#include "core/Placeholder.h"
 #include "core/Quests.h"
 #include "core/Transplant.h"
 #include "core/TransplantFO4.h"
@@ -649,6 +650,7 @@ int main(int argc, char** argv)
 	std::vector<std::uint32_t> deleteForms;
 	std::string   npcFilter;
 	std::vector<std::pair<std::string, std::string>> renamePlugins;
+	std::vector<std::pair<std::string, std::string>> placeholders;  // --placeholder <plugin> <folder for its file>
 	bool          playerView = false;
 	bool          fo4CfStats = false;
 	std::vector<std::uint32_t> fo4Cfs;  // --fo4-cf: refids or form ids to show
@@ -809,6 +811,9 @@ int main(int argc, char** argv)
 			if (i + 1 < argc && argv[i + 1][0] != '-') {
 				npcFilter = argv[++i];
 			}
+		} else if (a == "--placeholder") {
+			const auto plugin = next();
+			placeholders.emplace_back(plugin, next());
 		} else if (a == "--rename-plugin") {
 			const auto from = next();
 			renamePlugins.emplace_back(from, next());
@@ -947,7 +952,7 @@ int main(int argc, char** argv)
 				std::fprintf(stderr, "  - %s\n", pr.c_str());
 			}
 		}
-		const bool edits = !purge.empty() || unattached || undefined || termUndef || stranded || clearFloods || nonexist || !removeMod.empty() || fixMcm || havok || purify || !batchFile.empty() || spawnedGone || fixCharges > 0 || fixPathIdles || removeFlagBit >= 0 || !removeExtraName.empty() || resetAiForm != 0 || !moveToPlayer.empty() || !renamePlugins.empty() || playerGold >= 0 || !fo4PerkEdits.empty() || fo4Level >= 0 || fo4Xp >= 0 || fo4TransplantWrite || !fo4Budgets.empty() || !playerSkills.empty() || !playerBounties.empty() || !playerEdits.empty() || !setProps.empty() || removeCrashActors || !deleteForms.empty() || !removeEffects.empty() || fixFollowerCount || fixAnimalCount || clearStuckMovement || !clearTeammates.empty();
+		const bool edits = !purge.empty() || unattached || undefined || termUndef || stranded || clearFloods || nonexist || !removeMod.empty() || fixMcm || havok || purify || !batchFile.empty() || spawnedGone || fixCharges > 0 || fixPathIdles || removeFlagBit >= 0 || !removeExtraName.empty() || resetAiForm != 0 || !moveToPlayer.empty() || !renamePlugins.empty() || !placeholders.empty() || playerGold >= 0 || !fo4PerkEdits.empty() || fo4Level >= 0 || fo4Xp >= 0 || fo4TransplantWrite || !fo4Budgets.empty() || !playerSkills.empty() || !playerBounties.empty() || !playerEdits.empty() || !setProps.empty() || removeCrashActors || !deleteForms.empty() || !removeEffects.empty() || fixFollowerCount || fixAnimalCount || clearStuckMovement || !clearTeammates.empty();
 		std::vector<crashlog::Finding> crashFindings;
 		if (!crashLogFile.empty()) {
 			const auto log = crashlog::Read(crashLogFile);
@@ -2203,6 +2208,23 @@ int main(int argc, char** argv)
 				return 1;
 			}
 			std::printf("set the player's bounty with %08X to %d violent + %d non-violent\n", fac, v, nv);
+		}
+		for (const auto& [plugin, folder] : placeholders) {
+			const auto m = placeholder::Make(*save, plugin);
+			if (!m.error.empty()) {
+				std::fprintf(stderr, "could not replace %s with a placeholder: %s\n", plugin.c_str(), m.error.c_str());
+				return 1;
+			}
+			std::error_code ec;
+			std::filesystem::create_directories(folder, ec);
+			const auto    path = std::filesystem::path(folder) / m.name;
+			std::ofstream f(path, std::ios::binary);
+			f.write(reinterpret_cast<const char*>(m.file.data()), static_cast<std::streamsize>(m.file.size()));
+			if (!f) {
+				std::fprintf(stderr, "could not write %s\n", path.string().c_str());
+				return 1;
+			}
+			std::printf("the save now lists %s (%s plugin) where it had %s; wrote %s\n", m.name.c_str(), m.kind, plugin.c_str(), path.string().c_str());
 		}
 		for (const auto& [from, to] : renamePlugins) {
 			if (const auto why = ops::RenamePlugin(*save, from, to); !why.empty()) {

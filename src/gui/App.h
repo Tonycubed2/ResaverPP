@@ -596,6 +596,7 @@ private:
 	bool matchProfileToSave(const ProfileMatch* a_pre = nullptr);
 	void drawMissingBanner();
 	void drawMissingModal();
+	void replaceWithPlaceholder(const std::string& a_plugin);  // AppMissing.cpp
 	struct MissingMod
 	{
 		std::string plugin, folder;

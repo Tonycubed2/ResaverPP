@@ -13,6 +13,7 @@
 #include "core/ModRemove.h"
 #include "core/Ops.h"
 #include "core/PluginDB.h"
+#include "core/Placeholder.h"
 
 #include <fstream>
 
@@ -687,6 +688,14 @@ void App::drawMissingModal()
 			} else {
 				ImGui::TextUnformatted(tr("not installed"));
 			}
+			if (m.renamedTo.empty() && !m.installed) {
+				ImGui::SameLine();
+				if (ImGui::SmallButton(tr("Replace with a placeholder"))) {
+					replaceWithPlaceholder(m.plugin);
+				}
+				tips::Tip(tr("Rename this plugin's entry in the save to an empty placeholder plugin and make that plugin, so the game stops asking "
+						  "for the removed mod. Nothing in the save is renumbered. Remove the mod's leftovers first (tick it, then Remove)."));
+			}
 			ImGui::TableSetColumnIndex(2);
 			if (nothing) {
 				ImGui::TextDisabled("%s", tr("nothing (already clean)"));
@@ -840,4 +849,65 @@ void App::drawMissingModal()
 	}
 	tips::Tip(tr("Close without changing anything."));
 	ImGui::EndPopup();
+}
+
+// "Replace with a placeholder": the save's entry for a removed plugin becomes an empty placeholder plugin of the same kind,
+// whose file is made where the game (or Mod Organizer) will load it from
+void App::replaceWithPlaceholder(const std::string& a_plugin)
+{
+	if (!_save) {
+		return;
+	}
+	const auto pre = placeholder::Make(*_save, a_plugin, false);
+	if (!pre.error.empty()) {
+		_error = tr("Could not make a placeholder: ") + pre.error;
+		return;
+	}
+	std::filesystem::path dir;
+	std::string           how;
+	std::error_code       ec;
+	const auto            game = gameFolder();
+	if (_mo2 && !_mo2->modsDir.empty()) {
+		dir = _mo2->modsDir / "ReSaver Plus placeholders";
+		how = Fmt(tr("In Mod Organizer, enable the mod \"ReSaver Plus placeholders\" (press F5 if it is not listed yet), then tick %s in "
+				  "the Plugins tab. Keep it enabled for this save."),
+			pre.name.c_str());
+	} else if (!game.empty() && std::filesystem::is_directory(game / "Data", ec)) {
+		dir = game / "Data";
+		how = Fmt(tr("Enable %s in your mod manager's plugin list (Vortex: the Plugins tab), or add it to plugins.txt. Keep it enabled for "
+				  "this save."),
+			pre.name.c_str());
+	} else {
+		dir = _path.parent_path();
+		how = Fmt(tr("Copy %s into the game's Data folder and enable it in your plugin list. Keep it enabled for this save."), pre.name.c_str());
+	}
+	const auto file = dir / platform::FromUtf8(pre.name);
+	confirm(tr("Replace with a placeholder"),
+		Fmt(tr("The save's entry %s becomes %s, an empty %s plugin (no records) that ReSaver Plus makes in:\n    %s\n\n"
+			   "With it installed the game finds every plugin the save lists, so it stops asking for %s. Nothing in the save is "
+			   "renumbered, so everything else keeps working. Whatever the save still holds from %s is dropped by the game, as "
+			   "before: remove the mod's leftovers first (tick it, then \"Remove and write new save\").\n\n"
+			   "After this: save (File > Save As), then:\n%s\n\nIf the placeholder is removed later, the game asks for it "
+			   "instead (only a warning)."),
+			a_plugin.c_str(), pre.name.c_str(), std::string(pre.kind) == "light" ? tr("light") : std::string(pre.kind) == "medium" ? tr("medium") : tr("full"), platform::ToUtf8(dir).c_str(), a_plugin.c_str(), a_plugin.c_str(), how.c_str()),
+		[this, a_plugin, dir, file, how, bytes = pre.file] {
+			std::error_code e;
+			std::filesystem::create_directories(dir, e);
+			{
+				std::ofstream f(file, std::ios::binary);
+				f.write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
+				if (!f) {
+					_error = tr("Could not write ") + platform::ToUtf8(file) + tr(": nothing was changed");
+					return;
+				}
+			}
+			const auto m = placeholder::Make(*_save, a_plugin, true);
+			if (!m.error.empty()) {
+				_error = tr("Could not make a placeholder: ") + m.error;
+				return;
+			}
+			markChanged(Fmt(tr("The save now lists %s where it had %s (placeholder written to %s). %s"), m.name.c_str(), a_plugin.c_str(),
+				platform::ToUtf8(dir).c_str(), how.c_str()));
+			checkMissingPlugins();
+		});
 }

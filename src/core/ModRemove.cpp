@@ -607,10 +607,12 @@ namespace ess::modremove
 			}()) + list);
 		}
 		if (plan.instances.empty() && plan.threads.empty() && plan.changeForms.empty()) {
-			plan.blockers.push_back("Nothing of " + a_mod + " was found in this save.");
+			plan.blockers.push_back("Nothing of " + a_mod + " was found in this save. Only its name is left in the save's plugin list; to stop "
+			                        "the game asking for it, use \"Replace with a placeholder\" in Mods no longer in your load order.");
 		}
-		plan.notes.push_back(sf ? "The plugin list in the save is left as it is (the game shows its own warning about missing Creations / plugins and drops their forms)."
-								: "The plugin list in the save is left as it is; the game drops a missing plugin's forms by itself when loading.");
+		plan.notes.push_back(std::string(sf ? "The plugin list in the save is left as it is (the game shows its own warning about missing Creations / plugins and drops their forms)."
+								: "The plugin list in the save is left as it is; the game drops a missing plugin's forms by itself when loading.") +
+							 " To stop the game asking for it afterwards: Mods no longer in your load order > Replace with a placeholder.");
 		plan.notes.push_back("Items, spells, perks or effects it gave the player are dropped by the game when the plugin is gone; nothing can restore what they changed.");
 		return plan;
 	}

@@ -184,6 +184,8 @@ namespace ess
 			"  --delete-form <formid>    delete one change form (e.g. a broken spawned actor FF0040DF). Needs -o.\n"
 			"  --move-to-player <formid> move an actor (e.g. a lost follower) next to the player and reset its AI.\n"
 			"                            Only actors the game has moved before. Needs -o.\n"
+			"  --placeholder <plugin> <folder>  replace a removed plugin with an empty placeholder plugin: renames its\n"
+			"                       entry in the save and writes the placeholder into <folder> (install it in Data)\n"
 			"  --rename-plugin <old> <new>  point the save at a renamed plugin (e.g. Mod.esp -> Mod.esl), so the game\n"
 			"                            finds it again and keeps its data. Not for compacted plugins. Needs -o.\n"
 			"  --reset-ai <formid>       reset an actor's saved AI (process, movement and combat state) so the game\n"
