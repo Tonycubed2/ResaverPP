@@ -15899,3 +15899,13 @@ en "Take this off your character (asks first). It stays in the inventory; a held
 tr ""
 en "Worn"
 tr ""
+
+# AppTools.cpp: Edit player > Magic effects link (v109)
+en "Magic effects (%zu)"
+tr ""
+en "Quick links to the player's magic effects: the Active magic effects list further down, or the Character effects window."
+tr ""
+en "Show Active magic effects"
+tr ""
+en "Opens the Active magic effects section of this window and scrolls to it."
+tr ""

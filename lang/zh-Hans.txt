@@ -15899,3 +15899,13 @@ en "Take this off your character (asks first). It stays in the inventory; a held
 tr "从角色身上卸下（会先询问）。它仍留在物品栏中；手持武器离开你的手，其附魔加在你身上的效果结束，被改变的属性恢复。"
 en "Worn"
 tr "已穿戴"
+
+# AppTools.cpp: Edit player > Magic effects link (v109)
+en "Magic effects (%zu)"
+tr "魔法效果 (%zu)"
+en "Quick links to the player's magic effects: the Active magic effects list further down, or the Character effects window."
+tr "玩家魔法效果的快捷链接：下方的当前魔法效果列表，或角色效果窗口。"
+en "Show Active magic effects"
+tr "显示当前魔法效果"
+en "Opens the Active magic effects section of this window and scrolls to it."
+tr "打开本窗口的当前魔法效果部分并滚动到该处。"

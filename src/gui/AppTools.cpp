@@ -1594,6 +1594,21 @@ void App::drawPlayer()
 	// ---- equipped items: the inventory stacks the player wears or holds ----
 	drawPlayerEquipped();
 
+	// ---- magic effects: a link to the two places that show the player's magic effects (v109) ----
+	const bool hFxLink = ImGui::CollapsingHeader((Fmt(tr("Magic effects (%zu)"), _pvFx.size()) + "###pvFxLink").c_str());
+	tips::Tip(tr("Quick links to the player's magic effects: the Active magic effects list further down, or the Character effects window."));
+	if (hFxLink) {
+		if (ImGui::Button(tr("Show Active magic effects"))) {
+			_pvJumpFx = true;  // opened and scrolled to below
+		}
+		tips::Tip(tr("Opens the Active magic effects section of this window and scrolls to it."));
+		ImGui::SameLine();
+		if (ImGui::Button(tr("Open Character effects (worn items, by source, stuck ones)"))) {
+			shortcut(Sc::kCharEffects);
+		}
+		tips::Tip(tr("The same effects grouped by where they come from, with a paper doll of what you wear and the stuck ones at the top."));
+	}
+
 	// ---- spells, powers, abilities: the ones added in game, by their type in the plugins ----
 	{
 		struct Group
@@ -1704,7 +1719,14 @@ void App::drawPlayer()
 	if (std::getenv("RESAVERPP_TEST_FX")) {  // test: open this section
 		ImGui::SetNextItemOpen(true, ImGuiCond_Once);
 	}
+	if (_pvJumpFx) {
+		ImGui::SetNextItemOpen(true, ImGuiCond_Always);
+	}
 	const bool hFx = ImGui::CollapsingHeader(Fmt(tr("Active magic effects (%zu)"), _pvFx.size()).c_str());
+	if (_pvJumpFx) {
+		ImGui::SetScrollHereY(0.0f);  // this header at the top of the window
+		_pvJumpFx = false;
+	}
 	tips::Tip(tr("The magic effects on your character right now (enchantments, abilities, potions, diseases, mod effects). Remove ones stuck on you, e.g. from a ring you took off; the stat they changed is put back."));
 	if (hFx) {
 		if (ImGui::Button(tr("Open Character effects (worn items, by source, stuck ones)"))) {

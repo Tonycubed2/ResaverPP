@@ -1355,6 +1355,7 @@ private:
 	std::map<std::uint32_t, int>   _pvItemEdit;
 	char                       _pvAVFilter[64]{}, _pvItemFilter[64]{}, _pvSpellFilter[64]{}, _pvEquipFilter[64]{};
 	std::vector<ess::cf::ActiveEffectView> _pvFx;  // the player's active magic effects
+	bool                       _pvJumpFx = false;  // Edit player > Magic effects link: open and scroll to Active magic effects
 	std::string                _pvFxError;
 	ess::cf::StuckMovement     _pvStuck;  // the player's "walk to" movement saved busy (no furniture works)
 	std::set<std::size_t>      _pvFxPick;      // ticked for removal

@@ -15957,3 +15957,13 @@ en "Take this off your character (asks first). It stays in the inventory; a held
 tr "Quitarle esto a tu personaje (pregunta primero). Se queda en el inventario; un arma en la mano sale de tu mano, y los efectos que su encantamiento te pone terminan, con las estadísticas que cambiaron devueltas."
 en "Worn"
 tr "Puesto"
+
+# AppTools.cpp: Edit player > Magic effects link (v109)
+en "Magic effects (%zu)"
+tr "Efectos mágicos (%zu)"
+en "Quick links to the player's magic effects: the Active magic effects list further down, or the Character effects window."
+tr "Accesos rápidos a los efectos mágicos del jugador: la lista de Efectos mágicos activos más abajo, o la ventana de Efectos del personaje."
+en "Show Active magic effects"
+tr "Mostrar efectos mágicos activos"
+en "Opens the Active magic effects section of this window and scrolls to it."
+tr "Abre la sección Efectos mágicos activos de esta ventana y se desplaza hasta ella."

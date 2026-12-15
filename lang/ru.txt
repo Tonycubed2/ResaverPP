@@ -15957,3 +15957,13 @@ en "Take this off your character (asks first). It stays in the inventory; a held
 tr "Снять это с персонажа (сначала спросит). Предмет остаётся в инвентаре; оружие покидает руку, а эффекты его зачарования на вас заканчиваются, и изменённые ими характеристики возвращаются."
 en "Worn"
 tr "Надето"
+
+# AppTools.cpp: Edit player > Magic effects link (v109)
+en "Magic effects (%zu)"
+tr "Магические эффекты (%zu)"
+en "Quick links to the player's magic effects: the Active magic effects list further down, or the Character effects window."
+tr "Быстрые ссылки на магические эффекты игрока: список активных магических эффектов ниже или окно «Эффекты персонажа»."
+en "Show Active magic effects"
+tr "Показать активные магические эффекты"
+en "Opens the Active magic effects section of this window and scrolls to it."
+tr "Открывает раздел активных магических эффектов в этом окне и прокручивает к нему."
