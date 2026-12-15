@@ -165,6 +165,8 @@ namespace
 	}
 }
 
+const char* App::charFxSlotText(chfx::Slot a_slot) { return SlotText(a_slot); }
+
 struct App::CharFxView
 {
 	const void*      save = nullptr;
@@ -177,6 +179,153 @@ struct App::CharFxView
 	bool             onlySel = true;
 	char             filter[128] = {};
 };
+
+// Edit player > Equipped Items: the stacks of the inventory with Worn / WornLeft (cf::ReadPlayer, PlayerValues::equipped),
+// with the Inventory section's count and Remove plus Unequip (chfx::UnequipPlayerItem: the worn flag, the hands in the AI
+// process and the item's enchantment effects). Skyrim; drawn by drawPlayer (AppTools.cpp) right under Inventory.
+void App::drawPlayerEquipped()
+{
+	if (std::getenv("RESAVERPP_TEST_EQUIP")) {  // test: open this section
+		ImGui::SetNextItemOpen(true, ImGuiCond_Once);
+	}
+	const bool hEq = ImGui::CollapsingHeader((Fmt(tr("Equipped Items (%zu)"), _pv.equipped.size()) + "###pvEquipped").c_str());
+	tips::Tip(tr("Everything your character wears or holds: armor, clothes, jewelry, weapons, a shield or torch, ammo. Unequip one, change its count or remove it."));
+	if (!hEq) {
+		return;
+	}
+	ImGui::TextWrapped("%s", tr("Unequip takes the item off (it stays in the inventory) and ends the effects its enchantment puts on you, as "
+					   "the game does. Count and Remove work as in Inventory: Set changes the plain stack, Remove takes every stack of "
+					   "the item. Removing a quest item can break its quest."));
+	if (_pv.equipped.empty()) {
+		ImGui::TextDisabled("%s", tr("Nothing is equipped."));
+		return;
+	}
+	if (!_db) {
+		TextColored(theme::Warn(), tr("Plugin names are not loaded, so items show by form ID and an item whose enchantment changes a stat cannot "
+									  "be unequipped. Load them (Tools > Read plugin names)."));
+	}
+	ImGui::SetNextItemWidth(250);
+	ImGui::InputTextWithHint("##eqf", tr("filter by name, plugin or form ID"), _pvEquipFilter, sizeof(_pvEquipFilter));
+	tips::Tip(tr("Show only equipped items whose name, plugin or form ID contains this text."));
+
+	auto done = [this](const std::string& a_why, const std::string& a_what) {
+		if (a_why.empty()) {
+			markChanged(a_what);
+		} else {
+			_error = tr("Could not change the player: ") + a_why;
+		}
+		_pvLoaded = false;  // read the values again
+	};
+	auto lower = [](std::string a_s) {
+		std::transform(a_s.begin(), a_s.end(), a_s.begin(), [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+		return a_s;
+	};
+	// the doll place of each worn item, from Character effects when it has read the save
+	const chfx::View* fx = nullptr;
+	if (auto& c = charFx(); c.save == _save.get() && c.view.error.empty()) {
+		fx = &c.view;
+	}
+	auto placeOf = [&](const cf::PlayerEquipped& a_e) -> std::string {
+		if (fx) {
+			for (const auto& w : fx->worn) {
+				if (w.item == a_e.item && w.left == a_e.wornLeft && w.slot != chfx::Slot::kUnknown) {
+					return charFxSlotText(w.slot);
+				}
+			}
+		}
+		if (a_e.wornLeft && a_e.worn) {
+			return std::string(tr("Right hand")) + " + " + tr("Left hand");
+		}
+		return a_e.wornLeft ? tr("Left hand") : tr("Worn");
+	};
+
+	if (ImGui::BeginTable("equipped", 7, ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY,
+			ImVec2(0, std::min(380.0f, 34.0f + 28.0f * static_cast<float>(_pv.equipped.size()))))) {
+		ImGui::TableSetupScrollFreeze(0, 1);
+		for (const char* h : { tr("Item"), tr("Form"), tr("Equipped as"), tr("This stack"), tr("Count"), "", "" }) {
+			ImGui::TableSetupColumn(h);
+		}
+		ImGui::TableHeadersRow();
+		for (std::size_t i = 0; i < _pv.equipped.size(); ++i) {
+			const auto& e = _pv.equipped[i];
+			const auto* f = _db ? _db->find(e.item) : nullptr;
+			const auto  inGame = f ? _db->name(*f) : std::string();
+			const auto  edid = f ? _db->edid(*f) : std::string();
+			const auto  plugin = _save->pluginOf(e.item);
+			const auto  form = Fmt("%08X", e.item) + (plugin.empty() ? std::string() : " (" + plugin + ")");
+			const auto  place = placeOf(e);
+			const auto  label = inGame.empty() ? (edid.empty() ? Fmt("%08X", e.item) : edid) : inGame;
+			if (_pvEquipFilter[0] && lower(label + " " + edid + " " + form + " " + place).find(lower(_pvEquipFilter)) == std::string::npos) {
+				continue;
+			}
+			ImGui::PushID(static_cast<int>(i) + 120000);
+			ImGui::TableNextRow();
+			ImGui::TableNextColumn();
+			ImGui::TextUnformatted(label.c_str());
+			if (e.enchanted) {
+				ImGui::SameLine();
+				ImGui::TextDisabled("%s", tr("(own enchantment)"));
+			}
+			ImGui::TableNextColumn();
+			ImGui::TextDisabled("%s", form.c_str());
+			ImGui::TableNextColumn();
+			ImGui::TextUnformatted(place.c_str());
+			ImGui::TableNextColumn();
+			ImGui::Text("%d", e.count);
+			tips::Tip(tr("How many are in this equipped stack (arrows and other ammo can be many)."));
+			// the same count as Inventory: the item's carried total, Set changes the plain stack
+			ImGui::TableNextColumn();
+			const auto carried = std::find_if(_pv.items.begin(), _pv.items.end(), [&](const auto& a_it) { return a_it.item == e.item; });
+			if (carried != _pv.items.end()) {
+				auto& c = _pvItemEdit[e.item];
+				ImGui::SetNextItemWidth(110);
+				ImGui::InputInt("##c", &c, 1, 10);
+				tips::Tip(tr("How many the save adds to your starting inventory. Type a new count, then press Set."));
+				c = std::max(c, 0);
+				ImGui::SameLine();
+				ImGui::BeginDisabled(c == carried->count);
+				if (ImGui::SmallButton(tr("Set"))) {
+					done(cf::SetPlayerItemCount(*_save, e.item, c), Fmt(tr("Set the player's %s to %d"), label.c_str(), c));
+				}
+				ImGui::EndDisabled();
+				tips::Tip(tr("Write the new count of the plain stack into the loaded save. Enchanted, tempered or worn stacks keep their own counts."));
+			}
+			ImGui::TableNextColumn();
+			if (ImGui::SmallButton(tr("Unequip"))) {
+				const auto stack = e.stack;
+				const auto item = e.item;
+				confirm(tr("Unequip an item"),
+					Fmt(tr("Take off %s? It stays in the inventory. Effects its enchantment puts on you end with it."), label.c_str()),
+					[this, stack, item, label, done] {
+						chfx::Options opt;
+						opt.db = _db.get();
+						const auto  lo = currentLoadOrder();
+						opt.loadOrder = lo.known ? &lo.plugins : nullptr;
+						std::size_t              n = 0;
+						std::vector<std::string> changes;
+						const auto               why = chfx::UnequipPlayerItem(*_save, stack, item, opt, &n, &changes);
+						std::string              what = n ? Fmt(tr("Unequipped %s and ended %zu effect(s) of its enchantment"), label.c_str(), n)
+						                                  : Fmt(tr("Unequipped %s"), label.c_str());
+						for (std::size_t k = 0; k < changes.size() && k < 6; ++k) {
+							what += (k ? "; " : ": ") + changes[k];
+						}
+						done(why, what);
+					});
+			}
+			tips::Tip(tr("Take this off your character (asks first). It stays in the inventory; a held weapon leaves your hand, and the "
+						 "effects its enchantment puts on you end, with the stats they changed put back."));
+			ImGui::SameLine();
+			if (ImGui::SmallButton(tr("Remove"))) {
+				const auto item = e.item;
+				confirm(tr("Remove an item"), tr("Remove every ") + label + tr(" the player carries?"),
+					[this, item, label, done] { done(cf::RemovePlayerItem(*_save, item), tr("Removed ") + label + tr(" from the player")); });
+			}
+			tips::Tip(tr("Remove every stack of this item from your character (asks first). Removing a quest item can break its quest."));
+			ImGui::PopID();
+		}
+		ImGui::EndTable();
+	}
+}
 
 App::CharFxView& App::charFx()
 {

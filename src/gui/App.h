@@ -349,6 +349,8 @@ private:
 	void                        charFxCheck(std::vector<CheckItem>& a_items);  // the Save check line
 	void                        charFxRemove(const std::vector<std::size_t>& a_effects, const std::string& a_what);
 	static std::string          charFxFindingText(const ess::chfx::View& a_v, const ess::chfx::Finding& a_f);
+	static const char*          charFxSlotText(ess::chfx::Slot a_slot);  // the doll place, translated
+	void                        drawPlayerEquipped();  // AppCharEffects.cpp: the Equipped Items part of Edit player
 
 	// Transplant (AppTransplant.cpp)
 	void                   drawTransplant();
@@ -1351,7 +1353,7 @@ private:
 	int                        _pvLegend[18]{};
 	std::map<std::uint32_t, float> _pvAVEdit;
 	std::map<std::uint32_t, int>   _pvItemEdit;
-	char                       _pvAVFilter[64]{}, _pvItemFilter[64]{}, _pvSpellFilter[64]{};
+	char                       _pvAVFilter[64]{}, _pvItemFilter[64]{}, _pvSpellFilter[64]{}, _pvEquipFilter[64]{};
 	std::vector<ess::cf::ActiveEffectView> _pvFx;  // the player's active magic effects
 	std::string                _pvFxError;
 	ess::cf::StuckMovement     _pvStuck;  // the player's "walk to" movement saved busy (no furniture works)

@@ -1230,6 +1230,11 @@ int main(int argc, char** argv)
 				}
 			}
 			std::printf("items: %zu kinds, spells added in game: %zu\n", pv.items.size(), pv.spells.size());
+			std::printf("equipped: %zu stack(s)\n", pv.equipped.size());
+			for (const auto& e : pv.equipped) {
+				std::printf("  equipped %08X x%d %s%s\n", e.item, e.count, e.worn && e.wornLeft ? "worn + left hand" : e.wornLeft ? "left hand" : "worn / right hand",
+					e.enchanted ? ", own enchantment" : "");
+			}
 			for (int i = 0; i < 18; ++i) {
 				std::printf("skill %-12s %g\n", cf::kSkillNames[i], pv.skills[i]);
 			}

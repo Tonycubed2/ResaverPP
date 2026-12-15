@@ -780,4 +780,53 @@ namespace ess::chfx
 		}
 		return {};
 	}
+
+	std::string UnequipPlayerItem(SaveFile& a_save, std::size_t a_stack, std::uint32_t a_item, const Options& a_options,
+		std::size_t* a_effects, std::vector<std::string>* a_changes)
+	{
+		if (a_effects) {
+			*a_effects = 0;
+		}
+		if (a_save.isFO4() || a_save.isSF()) {
+			return "unequipping is for Skyrim saves";
+		}
+		const auto* pc = SkyrimPlayer(a_save);
+		if (!pc) {
+			return "this save has no player change form";
+		}
+		const auto backup = *pc;
+		auto       putBack = [&] {
+			if (auto* c = a_save.findChangeForm(backup.refID)) {
+				*c = backup;
+			}
+		};
+		if (auto why = cf::UnequipPlayerStack(a_save, a_stack, a_item); !why.empty()) {
+			return why;
+		}
+		const auto v = Build(a_save, a_options);
+		if (!v.error.empty()) {
+			putBack();
+			return v.error + ": nothing changed";
+		}
+		std::vector<std::size_t> fx;
+		for (const auto& c : v.cards) {
+			if (c.source == a_item && !c.sourceWorn) {
+				for (const auto i : c.effects) {
+					if (v.effects[i].fromItem()) {
+						fx.push_back(i);
+					}
+				}
+			}
+		}
+		if (!fx.empty()) {
+			if (auto why = Remove(a_save, v, fx, a_changes); !why.empty()) {
+				putBack();
+				return "its enchantment's effects could not be taken off (" + why + "): nothing changed";
+			}
+		}
+		if (a_effects) {
+			*a_effects = fx.size();
+		}
+		return {};
+	}
 }

@@ -4,12 +4,14 @@
 //   resaverpp-cli <save> --remove-stuck [--sources <folder>] [--plugins-txt <file>] -o <out>
 // --plugins-txt: the load order to check gone plugins against (without it that check is not done); --game <game folder>: its
 // Skyrim.ccc / Fallout4.ccc and masters count as loaded (the game loads them without listing them in plugins.txt).
+#include "core/ChangeFormData.h"
 #include "core/CharEffects.h"
 #include "core/LoadOrder.h"
 #include "core/PluginDB.h"
 #include "core/Save.h"
 #include "core/ScriptSources.h"
 
+#include <algorithm>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
@@ -23,7 +25,7 @@ bool IsCharEffectsCommand(int argc, char** argv)
 {
 	for (int i = 2; i < argc; ++i) {
 		const std::string a = argv[i];
-		if (a == "--char-effects" || a == "--remove-stuck") {
+		if (a == "--char-effects" || a == "--remove-stuck" || a == "--unequip") {
 			return true;
 		}
 	}
@@ -34,6 +36,7 @@ int CharEffectsMain(int argc, char** argv)
 {
 	std::string sources, pluginsTxt, out, game;
 	bool        removeStuck = false, all = false;
+	std::vector<std::uint32_t> unequip;  // items to unequip (every equipped stack of each)
 	for (int i = 2; i < argc; ++i) {
 		const std::string a = argv[i];
 		auto              next = [&]() -> std::string {
@@ -46,6 +49,8 @@ int CharEffectsMain(int argc, char** argv)
 		if (a == "--char-effects") {
 		} else if (a == "--remove-stuck") {
 			removeStuck = true;
+		} else if (a == "--unequip") {
+			unequip.push_back(static_cast<std::uint32_t>(std::stoul(next(), nullptr, 16)));
 		} else if (a == "--all") {
 			all = true;
 		} else if (a == "--sources") {
@@ -57,12 +62,12 @@ int CharEffectsMain(int argc, char** argv)
 		} else if (a == "-o") {
 			out = next();
 		} else {
-			std::fprintf(stderr, "unknown option %s (with --char-effects / --remove-stuck: --sources, --plugins-txt, --game, --all, -o)\n", a.c_str());
+			std::fprintf(stderr, "unknown option %s (with --char-effects / --remove-stuck / --unequip <formid>: --sources, --plugins-txt, --game, --all, -o)\n", a.c_str());
 			return 1;
 		}
 	}
-	if (removeStuck && out.empty()) {
-		std::fprintf(stderr, "--remove-stuck needs -o <out>\n");
+	if ((removeStuck || !unequip.empty()) && out.empty()) {
+		std::fprintf(stderr, "--remove-stuck / --unequip need -o <out>\n");
 		return 1;
 	}
 	try {
@@ -132,6 +137,35 @@ int CharEffectsMain(int argc, char** argv)
 					c.source ? (" on " + v.name(c.source) + (c.sourceWorn ? " (worn)" : " (not worn)")).c_str() : "", c.effects.size(), c.running,
 					c.removable ? "" : ", some cannot be removed");
 			}
+		}
+		if (!unequip.empty()) {
+			for (const auto item : unequip) {
+				for (;;) {
+					const auto pv = cf::ReadPlayer(*save);
+					const auto it = std::find_if(pv.equipped.begin(), pv.equipped.end(), [&](const auto& e) { return e.item == item; });
+					if (it == pv.equipped.end()) {
+						break;
+					}
+					std::size_t fx = 0;
+					std::vector<std::string> changes;
+					if (auto why = chfx::UnequipPlayerItem(*save, it->stack, item, opt, &fx, &changes); !why.empty()) {
+						std::fprintf(stderr, "could not unequip %08X: %s\n", item, why.c_str());
+						return 3;
+					}
+					std::printf("unequipped %08X (%s), %zu enchantment effect(s) taken off\n", item, it->wornLeft ? "left hand" : "worn / right hand", fx);
+					for (const auto& c : changes) {
+						std::printf("  %s\n", c.c_str());
+					}
+				}
+			}
+			std::error_code ec;
+			save->write(out, std::filesystem::exists(out, ec));
+			auto back = SaveFile::load(out);
+			const auto pv = cf::ReadPlayer(*back);
+			const auto again = chfx::Build(*back, opt);
+			std::printf("written %s, read back: %s, %zu equipped stack(s), %zu effect(s), %zu stuck\n", out.c_str(), pv.error.empty() ? "ok" : pv.error.c_str(),
+				pv.equipped.size(), again.effects.size(), again.stuck.size());
+			return pv.error.empty() && again.error.empty() ? 0 : 2;
 		}
 		if (!removeStuck) {
 			return 0;

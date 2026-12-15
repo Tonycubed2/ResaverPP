@@ -43,6 +43,12 @@ namespace ess::cf
 		// the stack is equipped: extra data 0x16 ExtraWorn (right hand / the only slot) or 0x17 ExtraWornLeft (left
 		// hand), both without data of their own (CommonLibSSE ExtraDataType kWorn 0x16 / kWornLeft 0x17)
 		bool          worn = false, wornLeft = false;
+		// where the stack sits in the uncompressed body (filled for Decoded::stacks): the entry's vsval count of extra
+		// data lists, this list's vsval count of extra data and its end, its number of extra data, and the type byte of
+		// its Worn / WornLeft entry (0: none); hasCountExtra: it holds a 0x24 ExtraCount
+		std::size_t   listsAt = 0, listAt = 0, listEnd = 0, wornAt = 0, wornLeftAt = 0;
+		std::uint32_t extras = 0;
+		bool          hasCountExtra = false;
 	};
 
 	struct ExtraEntry
@@ -258,6 +264,16 @@ namespace ess::cf
 		std::int32_t  count = 0;
 		bool          hasExtra = false;  // enchanted, tempered, worn...
 	};
+	// A stack the player has equipped: an inventory stack whose extra data list holds 0x16 ExtraWorn (right hand / the
+	// only slot) and/or 0x17 ExtraWornLeft (left hand) (Decoded::stacks, read by Inventory and ExtraDataData).
+	struct PlayerEquipped
+	{
+		std::uint32_t item = 0;   // form ID
+		std::int32_t  count = 0;  // this stack's count (ExtraCount, else 1)
+		bool          worn = false, wornLeft = false;
+		bool          enchanted = false;  // the stack carries its own enchantment (made at a table or by a script)
+		std::size_t   stack = 0;          // its index in the player's Decoded::stacks (for UnequipPlayerStack)
+	};
 	struct PlayerValues
 	{
 		std::string               error;  // empty when read
@@ -274,11 +290,19 @@ namespace ess::cf
 		int                       perkPoints = 0;
 		std::vector<PlayerAV>     avs;  // every actor value with a saved base value or modifier
 		std::vector<PlayerItem>   items;
+		std::vector<PlayerEquipped> equipped;  // in inventory order
 		std::vector<std::uint32_t> spells;  // spells and powers added in game
 	};
 	extern const char* const kSkillNames[18];
 	const char*  ActorValueName(std::uint32_t a_av);  // "Health", "DragonSouls"...
 	PlayerValues ReadPlayer(const SaveFile& a_save);
+	// Takes the Worn / WornLeft flags off one equipped stack of the player (PlayerEquipped::stack, a_item its item), as an
+	// unequipped item is saved: the extra data entry goes (the whole extra data list when nothing else is in it, so the
+	// item joins the plain stack) and, when no other stack of the item is still worn in that hand, the item
+	// leaves the player's AI process: its equipped forms (object, equip slot) and the left / right hand objects
+	// (CommonLibSSE AIProcess::equippedForms 0xA0 and equippedObjects[2] 0xF0, ReSaver's PAIRS / UNKF0 / UNKF8). The
+	// item's enchantment effects are not touched here (CharEffects::UnequipPlayerItem removes them). Skyrim only.
+	std::string UnequipPlayerStack(SaveFile& a_save, std::size_t a_stack, std::uint32_t a_item);
 
 	// The player's active magic effects as the save has them (the high process's list).
 	struct ActiveEffectView

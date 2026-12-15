@@ -198,4 +198,12 @@ namespace ess::chfx
 	// again afterwards and must hold exactly that many fewer effects, else the change form is put back. a_changes: what
 	// was changed. Returns "" or why not (then nothing changed).
 	std::string Remove(SaveFile& a_save, const View& a_view, const std::vector<std::size_t>& a_effects, std::vector<std::string>* a_changes = nullptr);
+
+	// Skyrim: unequips one equipped stack of the player (cf::PlayerEquipped::stack / item) as the game saves an unequipped
+	// item (cf::UnequipPlayerStack), then removes the effects the item's enchantment still runs on the player (the
+	// cards whose source is that item and no longer worn) through Remove, as the game dispels them on unequip. All or
+	// nothing: if an effect cannot be removed (e.g. its plugin was not read) the player's record is put back. a_effects:
+	// how many effects went. Returns "" or why not.
+	std::string UnequipPlayerItem(SaveFile& a_save, std::size_t a_stack, std::uint32_t a_item, const Options& a_options,
+		std::size_t* a_effects = nullptr, std::vector<std::string>* a_changes = nullptr);
 }

@@ -461,12 +461,14 @@ namespace ess::cf
 				one("Worn", [] {});
 				if (p.inv) {
 					p.inv->worn = true;
+					p.inv->wornAt = p.r.pos() - 1;
 				}
 				break;
 			case 23:
 				one("WornLeft", [] {});
 				if (p.inv) {
 					p.inv->wornLeft = true;
+					p.inv->wornLeftAt = p.r.pos() - 1;
 				}
 				break;
 			case 24:
@@ -556,6 +558,7 @@ namespace ess::cf
 					const auto v = p.i16("COUNT");
 					if (p.inv) {
 						p.inv->count = v;  // this stack's count
+						p.inv->hasCountExtra = true;
 					}
 				});
 				break;
@@ -941,12 +944,14 @@ namespace ess::cf
 				const auto entryIndex = p.out().inventory.size() - 1;
 				// the entry's extra data is a list of extra data lists, one per distinct stack (each its
 				// own enchantment, charge, health...)
+				const auto listsAt = p.r.pos();
 				const auto lists = p.vs("");
 				if (lists > 1024) {
 					throw Stop(Fmt("excessive extra data list count %u", lists));
 				}
 				p.group(Fmt("EXTRADATA (%u)", lists), [&] {
 					for (std::uint32_t i = 0; i < lists; ++i) {
+						const auto listAt = p.r.pos();
 						const auto k = p.vs("");
 						if (k > 1024) {
 							throw Stop(Fmt("excessive extra data count %u", k));
@@ -954,6 +959,9 @@ namespace ess::cf
 						InvCharge e;
 						e.item = item;
 						e.count = 1;  // a stack without a Count extra holds one
+						e.listsAt = listsAt;
+						e.listAt = listAt;
+						e.extras = k;
 						p.inv = &e;
 						try {
 							p.group(Fmt("ExtraExtraData%u", k), [&] {
@@ -966,6 +974,7 @@ namespace ess::cf
 							throw;
 						}
 						p.inv = nullptr;
+						e.listEnd = p.r.pos();
 						if (e.hasEnchant || e.hasCharge) {
 							p.out().charged.push_back(e);
 						}
@@ -4779,6 +4788,12 @@ namespace ess::cf
 				out.items.push_back({ e.item, GetI32(body, e.countAt), extra });
 			}
 		}
+		for (std::size_t i = 0; i < d.stacks.size(); ++i) {
+			const auto& st = d.stacks[i];
+			if (st.worn || st.wornLeft) {
+				out.equipped.push_back({ st.item, st.count, st.worn, st.wornLeft, st.hasEnchant, i });
+			}
+		}
 		for (const auto& sp : d.addedSpells) {
 			out.spells.push_back(sp.id);
 		}
@@ -5141,6 +5156,122 @@ namespace ess::cf
 				return "the player does not carry that item";
 			}
 			RewriteVs(body, d.inventoryCountAt, n - removed);
+			return {};
+		});
+	}
+
+	std::string UnequipPlayerStack(SaveFile& a_save, std::size_t a_stack, std::uint32_t a_item)
+	{
+		if (a_save.isFO4() || a_save.isSF()) {
+			return "unequipping is for Skyrim saves";
+		}
+		return EditPlayer(a_save, [&](const Decoded& d, std::vector<std::uint8_t>& body) -> std::string {
+			if (a_stack >= d.stacks.size() || d.stacks[a_stack].item != a_item) {
+				return "the save changed since the list was read: read it again. Nothing changed";
+			}
+			const auto& st = d.stacks[a_stack];
+			if (!st.worn && !st.wornLeft) {
+				return "that item is not equipped";
+			}
+			// is the item still worn in a hand through another stack?
+			bool stillRight = false, stillLeft = false;
+			for (std::size_t i = 0; i < d.stacks.size(); ++i) {
+				if (i != a_stack && d.stacks[i].item == a_item) {
+					stillRight = stillRight || d.stacks[i].worn;
+					stillLeft = stillLeft || d.stacks[i].wornLeft;
+				}
+			}
+			// the AI process: equipped forms (object, equip slot) and the hand objects (left 0xF0, right 0xF8)
+			constexpr std::uint32_t kLeftHandSlot = 0x00013F43;  // Skyrim.esm EQUP LeftHand
+			const Node* proc = nullptr;
+			for (const auto& k : d.root.kids) {
+				if (k.label == "AI PROCESS") {
+					proc = &k;
+				}
+			}
+			struct Op
+			{
+				std::size_t at = 0;
+				int         kind = 0;  // 0 null a RefID (3 bytes), 1 erase [at, end), 2 rewrite the vsval at at to n, 3 i32 at at to n
+				std::size_t end = 0;
+				std::uint32_t n = 0;
+			};
+			std::vector<Op> ops;
+			if (proc) {
+				auto dropFromHand = [&](bool a_left) {
+					return a_left ? !stillLeft : !stillRight;
+				};
+				std::size_t pairsCountAt = 0;
+				std::uint32_t pairs = 0, dropped = 0;
+				for (const auto& k : proc->kids) {
+					if (k.label.rfind("PAIRS", 0) == 0) {
+						for (const auto& e : k.kids) {
+							if (e.kids.size() != 2 || e.kids[0].at == UINT32_MAX) {
+								return "the player's equipped forms could not be read: nothing changed";
+							}
+							if (!pairsCountAt) {
+								pairsCountAt = e.kids[0].at - 4;
+							}
+							++pairs;
+							if (e.kids[0].formID != a_item) {
+								continue;
+							}
+							const bool left = e.kids[1].formID == kLeftHandSlot;
+							if ((!stillLeft && !stillRight) || dropFromHand(left)) {
+								ops.push_back({ e.kids[0].at, 1, e.kids[0].at + 6, 0 });
+								++dropped;
+							}
+						}
+					} else if ((k.label == "UNKF0" || k.label == "UNKF8") && k.isRef && k.formID == a_item && k.at != UINT32_MAX) {
+						if ((!stillLeft && !stillRight) || dropFromHand(k.label == "UNKF0")) {
+							ops.push_back({ k.at, 0, 0, 0 });
+						}
+					}
+				}
+				if (dropped) {
+					if (GetI32(body, pairsCountAt) != static_cast<std::int32_t>(pairs)) {
+						return "the player's equipped forms could not be read: nothing changed";
+					}
+					ops.push_back({ pairsCountAt, 3, 0, pairs - dropped });
+				}
+			}
+			// the stack: drop its Worn / WornLeft entries; a list left with nothing goes as a whole (its one item joins the
+			// plain stack; the entry's count is the total either way). A list left with only a count stays, as the game
+			// saves such lists itself (Save326: 20 count-only lists on other references).
+			const std::uint32_t flags = (st.worn ? 1u : 0u) + (st.wornLeft ? 1u : 0u);
+			if (st.extras < flags || (st.worn && !st.wornAt) || (st.wornLeft && !st.wornLeftAt)) {
+				return "the item's extra data could not be read: nothing changed";
+			}
+			if (st.extras == flags) {
+				ops.push_back({ st.listAt, 1, st.listEnd, 0 });
+				ops.push_back({ st.listsAt, 2, 0, GetVs(body, st.listsAt) - 1 });
+			} else {
+				if (st.worn) {
+					ops.push_back({ st.wornAt, 1, st.wornAt + 1, 0 });
+				}
+				if (st.wornLeft) {
+					ops.push_back({ st.wornLeftAt, 1, st.wornLeftAt + 1, 0 });
+				}
+				ops.push_back({ st.listAt, 2, 0, st.extras - flags });
+			}
+			// from the end of the body back, so no edit moves the place of another
+			std::sort(ops.begin(), ops.end(), [](const Op& a, const Op& b) { return a.at > b.at; });
+			for (const auto& o : ops) {
+				switch (o.kind) {
+				case 0:
+					body[o.at] = body[o.at + 1] = body[o.at + 2] = 0;
+					break;
+				case 1:
+					Erase(body, o.at, o.end);
+					break;
+				case 2:
+					RewriteVs(body, o.at, o.n);
+					break;
+				default:
+					PutI32(body, o.at, static_cast<std::int32_t>(o.n));
+					break;
+				}
+			}
 			return {};
 		});
 	}

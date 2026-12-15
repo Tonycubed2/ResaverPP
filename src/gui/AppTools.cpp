@@ -1591,6 +1591,9 @@ void App::drawPlayer()
 		}
 	}
 
+	// ---- equipped items: the inventory stacks the player wears or holds ----
+	drawPlayerEquipped();
+
 	// ---- spells, powers, abilities: the ones added in game, by their type in the plugins ----
 	{
 		struct Group
