@@ -4,6 +4,9 @@
 #include "ByteIO.h"
 #include "ChangeFormData.h"
 #include "ChangeFormFO4.h"
+#include "ConditionFunctionNames.h"
+#include "ConditionFunctions.h"
+#include "ConditionFunctionsFO4.h"
 
 #include <algorithm>
 #include <unordered_map>
@@ -55,6 +58,143 @@ namespace ess::quests
 		}
 		std::sort(out.begin(), out.end());
 		return out;
+	}
+
+	const AliasDef* QuestDef::alias(std::int32_t a_id) const
+	{
+		for (const auto& a : aliasDefs) {
+			if (static_cast<std::int32_t>(a.id) == a_id) {
+				return &a;
+			}
+		}
+		return nullptr;
+	}
+
+	std::string AliasDef::fillType() const
+	{
+		// the Creation Kit's fill types, from which fields the alias has (xEdit wbDefinitionsTES5 QUST aliases)
+		if (forcedRef) {
+			return "forced reference";
+		}
+		if (uniqueActor) {
+			return "unique actor";
+		}
+		if (createObject) {
+			return "created reference";
+		}
+		if (extQuest) {
+			return "external alias";
+		}
+		if (specificLocation) {
+			return "specific location";
+		}
+		if (locationAlias >= 0) {
+			return kind == 'L' ? "location of a reference alias" : "location alias reference";
+		}
+		if (!fromEvent.empty()) {
+			return "find matching (from event " + fromEvent + ")";
+		}
+		if (nearAlias >= 0) {
+			return "find matching (near alias)";
+		}
+		if (flags & 0x800) {
+			return "no fill type (filled by script)";
+		}
+		if (!conditions.empty()) {
+			return "find matching (conditions)";
+		}
+		return "filled by script or not filled";
+	}
+
+	const char* ConditionFunctionName(std::uint16_t a_index, bool a_fo4)
+	{
+		if (a_fo4) {
+			for (const auto& f : merge::kConditionFunctionNamesFO4) {
+				if (f.index == a_index) {
+					return f.name;
+				}
+			}
+			return "";
+		}
+		for (const auto& f : merge::kConditionFunctionNames) {
+			if (f.index == a_index) {
+				return f.name;
+			}
+		}
+		return "";
+	}
+
+	Condition ReadCondition(const std::uint8_t* a_data, std::size_t a_size, const ToRuntime& a_rt, bool a_fo4)
+	{
+		// CTDA (xEdit wbCTDA, TES5 and FO4): type u8, 3 unused, comparison value (f32, or a GLOB form id when type & 4),
+		// function u16, 2 unused, parameter 1 u32, parameter 2 u32, run on u32, reference u32, parameter 3 s32
+		Condition c;
+		if (a_size < 24) {
+			return c;
+		}
+		auto u32 = [&](std::size_t o) {
+			std::uint32_t v;
+			std::memcpy(&v, a_data + o, 4);
+			return v;
+		};
+		c.type = a_data[0];
+		if (c.type & 4) {
+			if (a_rt) {
+				a_rt(u32(4), c.valueGlobal);
+			}
+		} else {
+			std::memcpy(&c.value, a_data + 4, 4);
+		}
+		std::memcpy(&c.function, a_data + 8, 2);
+		c.param1 = u32(12);
+		c.param2 = u32(16);
+		c.runOn = u32(20);
+		if (a_size >= 28 && c.runOn == 2 && a_rt) {
+			a_rt(u32(24), c.reference);
+		}
+		if (a_size >= 32) {
+			std::memcpy(&c.param3, a_data + 28, 4);
+		}
+		// which parameters are forms: ConditionFunctions(FO4).h (1 a form; FO4 2: a reference unless the flags say
+		// alias 0x02 / package data 0x08)
+		auto kinds = [&](std::uint8_t& p1, std::uint8_t& p2) {
+			p1 = p2 = 0;
+			if (a_fo4) {
+				for (const auto& f : merge::kConditionFunctionsFO4) {
+					if (f.index == c.function) {
+						p1 = f.p1;
+						p2 = f.p2;
+					}
+				}
+				const bool special = (c.type & 0x0A) != 0;
+				p1 = p1 == 2 ? (special ? 0 : 1) : p1;
+				p2 = p2 == 2 ? (special ? 0 : 1) : p2;
+				return;
+			}
+			for (const auto& f : merge::kConditionFunctions) {
+				if (f.index == c.function) {
+					p1 = f.p1;
+					p2 = f.p2;
+				}
+			}
+		};
+		std::uint8_t k1, k2;
+		kinds(k1, k2);
+		if (k1 == 1 && c.param1 && a_rt) {
+			std::uint32_t r = 0;
+			if (a_rt(c.param1, r)) {
+				c.param1 = r;
+				c.paramForm1 = true;
+			}
+		}
+		if (k2 == 1 && c.param2 && a_rt) {
+			std::uint32_t r = 0;
+			if (a_rt(c.param2, r)) {
+				c.param2 = r;
+				c.paramForm2 = true;
+			}
+		}
+		return c;
 	}
 
 	namespace
@@ -243,6 +383,39 @@ namespace ess::quests
 		}
 	}
 
+	namespace
+	{
+		// the VMAD's alias section after the fragments (xEdit wbVMADFragmentedQUST "Aliases"): a u16 count; each: the alias
+		// as a script object (8 bytes, its alias id in the object's alias field), version s16, object format s16, scripts.
+		// Kept in pending form until the QUST's alias records are read (PluginDB attaches them by alias id).
+		void ReadAliasScripts(Reader& r, std::int16_t a_objFormat, const ToRuntime& a_rt, QuestDef& a_out, bool a_fo4)
+		{
+			if (r.remaining() < 2) {
+				return;
+			}
+			try {
+				const auto n = r.u16();
+				for (std::uint16_t i = 0; i < n; ++i) {
+					std::uint32_t form = 0;
+					std::int16_t  alias = -1;
+					ReadObject(r, a_objFormat, a_rt, form, alias);
+					const auto version = r.i16();
+					const auto objFormat = r.i16();
+					const auto scripts = ReadScripts(r, version, objFormat, a_rt, a_fo4);
+					AliasDef a;
+					a.id = static_cast<std::uint32_t>(static_cast<std::uint16_t>(alias));
+					for (const auto& s : scripts) {
+						a.scripts.push_back(s.name);
+						a.scriptProps.insert(a.scriptProps.end(), s.props.begin(), s.props.end());
+					}
+					a_out.vmadAliases.push_back(std::move(a));
+				}
+			} catch (const std::exception&) {
+				// whatever was read is kept
+			}
+		}
+	}
+
 	bool ParseQuestVMAD(const std::uint8_t* a_data, std::size_t a_size, const ToRuntime& a_rt, QuestDef& a_out)
 	{
 		try {
@@ -275,6 +448,7 @@ namespace ess::quests
 					a_out.properties = s.props;
 				}
 			}
+			ReadAliasScripts(r, objFormat, a_rt, a_out, false);
 			return true;
 		} catch (const std::exception&) {
 			return false;
@@ -323,6 +497,7 @@ namespace ess::quests
 					}
 				}
 			}
+			ReadAliasScripts(r, objFormat, a_rt, a_out, true);
 			return true;
 		} catch (const std::exception&) {
 			return false;

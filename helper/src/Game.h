@@ -9,6 +9,12 @@ namespace Game
 	void SetInGame(bool a_inGame);
 	bool InGame();
 
+	// version 25: runs console lines as typed in the game's console (main thread), one after another. "prid <ref id>" picks the
+	// reference the next lines without their own "<ref>." run on (as the console's selected reference). Returns one entry
+	// per line: what the console printed for it (from the console log's text), "(no output)" when it printed nothing, or why
+	// it did not run. Each line is written to the helper's log first.
+	std::vector<std::string> ConsoleLines(const std::vector<std::string>& a_lines);
+
 	// Runs a_fn on the main thread and waits for it, up to a_timeout. False on timeout.
 	bool RunOnMain(std::function<void()> a_fn, std::chrono::milliseconds a_timeout = 30s);
 

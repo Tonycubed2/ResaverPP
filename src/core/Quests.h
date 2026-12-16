@@ -33,12 +33,6 @@ namespace ess::quests
 		bool                  fails() const;
 	};
 
-	struct Objective
-	{
-		std::uint16_t index = 0;
-		std::string   text;  // NNAM
-	};
-
 	struct Fragment
 	{
 		std::uint16_t stage = 0;
@@ -56,6 +50,64 @@ namespace ess::quests
 		std::vector<std::uint32_t> forms;     // object arrays
 	};
 
+	struct Objective
+	{
+		std::uint16_t             index = 0;
+		std::string               text;     // NNAM
+		std::vector<std::int32_t> targets;  // QSTA: the aliases its compass markers point at
+	};
+
+	// one condition (CTDA, 32 bytes; xEdit wbDefinitionsTES5 wbCTDA): enough to say what it tests
+	struct Condition
+	{
+		std::uint8_t  type = 0;       // bits 5-7 the comparison (0 ==, 1 !=, 2 >, 3 >=, 4 <, 5 <=), 1 OR, 4 the value is a global
+		float         value = 0.0f;   // the comparison value (or the global's form id in valueGlobal)
+		std::uint32_t valueGlobal = 0;
+		std::uint16_t function = 0;   // condition function index
+		std::uint32_t param1 = 0, param2 = 0;  // raw; a form parameter already made a runtime id (paramForm1/2 true)
+		bool          paramForm1 = false, paramForm2 = false;
+		std::uint32_t runOn = 0;      // 0 subject, 1 target, 2 reference, 3 combat target, 4 linked ref, 5 quest alias, 6 package data, 7 event data
+		std::uint32_t reference = 0;  // run on 2: the reference
+		std::int32_t  param3 = -1;    // run on 5: the alias
+	};
+
+	// a quest alias as the plugin defines it (xEdit wbDefinitionsTES5 QUST "Aliases": ALST reference alias / ALLS location
+	// alias; Fallout 4 also ALCS reference collection), what fills it and what it gives
+	struct AliasDef
+	{
+		std::uint32_t id = 0;
+		char          kind = 'R';  // R reference (ALST), L location (ALLS), C reference collection (ALCS)
+		std::string   name;        // ALID
+		std::uint32_t flags = 0;   // FNAM: 1 reserves, 2 optional, 4 quest object, 8 allow reuse, 0x10 allow dead, 0x20 in loaded
+		                           // area, 0x40 essential, 0x80 allow disabled, 0x100 stores text, 0x200 allow reserved, 0x400
+		                           // protected, 0x800 no fill type, 0x1000 allow destroyed, 0x2000 closest, 0x4000 uses stored
+		                           // text, 0x8000 initially disabled, 0x10000 allow cleared, 0x20000 clear names when removed
+		std::int32_t  forceInto = -1;          // ALFI
+		std::uint32_t specificLocation = 0;    // ALFL
+		std::uint32_t forcedRef = 0;           // ALFR
+		std::uint32_t uniqueActor = 0;         // ALUA
+		std::int32_t  locationAlias = -1;      // ALFA (location alias reference / reference alias location)
+		std::uint32_t locKeyword = 0;          // KNAM
+		std::uint32_t locRefType = 0;          // ALRT
+		std::uint32_t extQuest = 0;            // ALEQ
+		std::int32_t  extAlias = -1;           // ALEA
+		std::uint32_t createObject = 0;        // ALCO
+		std::int16_t  createAlias = -1;        // ALCA alias
+		bool          createIn = false;        // ALCA create: 0x8000 in (the alias's inventory), else at
+		std::int32_t  createLevel = -1;        // ALCL: 0 easy, 1 medium, 2 hard, 3 very hard, 4 none
+		std::int32_t  nearAlias = -1;          // ALNA (find matching reference near alias)
+		std::uint32_t nearType = 0;            // ALNT: 0 linked from, 1 linked ref
+		std::string   fromEvent;               // ALFE (find matching reference from a Story Manager event)
+		std::uint32_t displayName = 0;         // ALDN (MESG)
+		std::uint32_t maxInitialFill = 0;      // Fallout 4 ALCS collection: ALMI
+		std::vector<Condition>                             conditions;  // CTDA
+		std::vector<std::pair<std::uint32_t, std::int32_t>> items;      // CNTO: the alias's inventory (item, count)
+		std::vector<std::uint32_t> keywords, spells, factions, packages;  // KWDA, ALSP, ALFC, ALPC
+		std::vector<std::string>   scripts;     // its scripts (VMAD alias section)
+		std::vector<Property>      scriptProps; // their properties
+		std::string fillType() const;  // "forced reference", "unique actor", "created reference", ...
+	};
+
 	struct QuestDef
 	{
 		std::string            edid, name;
@@ -70,6 +122,11 @@ namespace ess::quests
 		std::vector<std::string> scripts;        // every script attached to the quest
 		std::uint16_t          plugin = 0;       // index into PluginDB::plugins() (last override)
 		std::unordered_map<std::uint32_t, std::string> aliases;  // alias id (ALST / ALLS / ALCS) -> name (ALID)
+		std::vector<AliasDef>  aliasDefs;        // the aliases in the plugin's order, with their fill and items
+		std::vector<std::uint16_t> definedIn;    // every plugin (index into PluginDB::plugins()) with this record, load order
+		std::string            description;      // NNAM after the aliases (Skyrim: the quest's description; rarely set)
+		const AliasDef* alias(std::int32_t a_id) const;
+		std::vector<AliasDef>  vmadAliases;      // (while reading: the alias scripts from the VMAD, merged into aliasDefs)
 
 		// started by the Story Manager (a radiant quest) or allowed to repeat its stages: such quests are stopped and
 		// started again by the game or their mod, so a stopped one is normal and closing it out can break the next run
@@ -85,6 +142,11 @@ namespace ess::quests
 	};
 
 	using ToRuntime = std::function<bool(std::uint32_t a_raw, std::uint32_t& a_out)>;
+	// Reads one CTDA (Skyrim's layout, 32 bytes; Fallout 4's is the same for these fields). a_isFormParam(function, n): the
+	// parameter n (1 or 2) of that function is a form (ConditionFunctions.h).
+	Condition ReadCondition(const std::uint8_t* a_data, std::size_t a_size, const ToRuntime& a_toRuntime, bool a_fo4);
+	// the condition function's name ("GetIsID"), "" when unknown
+	const char* ConditionFunctionName(std::uint16_t a_index, bool a_fo4 = false);
 	// Reads the VMAD of a QUST record (scripts, their properties, the stage fragments). False if it
 	// cannot be read; whatever was read before the problem is kept.
 	bool ParseQuestVMAD(const std::uint8_t* a_data, std::size_t a_size, const ToRuntime& a_toRuntime, QuestDef& a_out);

@@ -5,12 +5,15 @@
 // a folder, without a save or the game. The stage defaults to the quest's completion stage; --starts: the quest is not
 // running (its start-up stages run first).
 #include "core/PluginDB.h"
+#include "core/QuestInfo.h"
+#include "core/Save.h"
 #include "core/ScriptSources.h"
 #include "core/StageSafety.h"
 
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
+#include <fstream>
 #include <map>
 #include <memory>
 #include <string>
@@ -139,4 +142,98 @@ int StageCheckMain(int argc, char** argv)
 		}
 	}
 	return rc;
+}
+
+// resaverpp-cli --quest-info <Data or mods folder> <plugin,plugin,... | plugins.txt> <quest name, editor id or form id>
+//               [--save <save>] [--scripts]
+// What "Ask the AI"'s quest_info tool answers (core/QuestInfo.h), from the plugins of a folder: stages, journal texts,
+// stage scripts, objectives, aliases, items; with --save where the quest stands in that save (the save's own plugin
+// list is used when the plugin list is "save").
+int QuestInfoMain(int argc, char** argv)
+{
+	if (argc < 5) {
+		std::fputs("usage: resaverpp-cli --quest-info <Data or mods folder> <plugin,plugin,...|plugins.txt|save> <quest> [--save <save>] [--game <Data folder>] [--profile <MO2 profile>] [--scripts] [--detail] [--stage <n>]\n", stderr);
+		return 2;
+	}
+	const std::filesystem::path folder = argv[2];
+	const std::string           list = argv[3];
+	std::string                 text, savePath;
+	std::filesystem::path       gameData, profile;  // the game's Data folder (when <folder> is an MO2 mods folder), the MO2 profile
+	bool                        full = false, detail = false;
+	int                         stage = -1;
+	for (int i = 4; i < argc; ++i) {
+		const std::string a = argv[i];
+		if (a == "--save" && i + 1 < argc) {
+			savePath = argv[++i];
+		} else if (a == "--scripts") {
+			full = true;
+		} else if (a == "--game" && i + 1 < argc) {
+			gameData = argv[++i];
+		} else if (a == "--profile" && i + 1 < argc) {
+			profile = argv[++i];
+		} else if (a == "--detail") {
+			detail = true;
+		} else if (a == "--stage" && i + 1 < argc) {
+			stage = std::atoi(argv[++i]);
+		} else {
+			text += (text.empty() ? "" : " ") + a;
+		}
+	}
+	PluginDB::Input in;
+	std::unique_ptr<SaveFile> save;
+	if (!savePath.empty()) {
+		try {
+			save = SaveFile::load(std::filesystem::u8path(savePath));
+		} catch (const std::exception& e) {
+			std::fprintf(stderr, "cannot read the save: %s\n", e.what());
+			return 1;
+		}
+	}
+	if (list == "save") {
+		if (!save) {
+			std::fputs("the plugin list \"save\" needs --save <save>\n", stderr);
+			return 2;
+		}
+		PrepareInput(*save, in);
+	} else if (LowerS(list).ends_with(".txt")) {
+		std::ifstream f(list);
+		for (std::string l; std::getline(f, l);) {
+			while (!l.empty() && (l.back() == '\r' || l.back() == ' ')) {
+				l.pop_back();
+			}
+			if (l.empty() || l[0] == '#') {
+				continue;
+			}
+			if (l[0] == '*') {
+				l = l.substr(1);
+			}
+			in.full.push_back(l);
+		}
+	} else {
+		for (std::string rest = list; !rest.empty();) {
+			const auto comma = rest.find(',');
+			in.full.push_back(rest.substr(0, comma));
+			rest = comma == std::string::npos ? std::string() : rest.substr(comma + 1);
+		}
+	}
+	if (save) {
+		in.fo4 = save->isFO4();
+	}
+	const auto order = profile.empty() ? std::vector<std::string>{} : LoadModList(profile);
+	in.sources.scan(folder, order.empty() ? nullptr : &order, {}, gameData);
+	PluginDB::Progress prog;
+	PluginDB           db;
+	db.load(in, prog);
+	if (!db.missing.empty()) {
+		std::fprintf(stderr, "%zu plugin(s) not found, e.g. %s (give the game's Data folder with --game)\n", db.missing.size(), db.missing.front().c_str());
+	}
+	questinfo::Options opt;
+	opt.sources = &in.sources;
+	opt.save = save.get();
+	opt.fo4 = in.fo4;
+	opt.fullScripts = full;
+	opt.detail = detail;
+	opt.stage = stage;
+	std::fputs(questinfo::Answer(db, text, opt).c_str(), stdout);
+	return 0;
 }

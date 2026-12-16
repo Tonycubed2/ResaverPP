@@ -41,8 +41,9 @@ namespace ess::aigame
 	// The connected ReSaverHelper's game, from HELLO's game field: F4 / F4NG / F4AE are the Fallout 4 helper
 	bool        HelperIsFo4(const std::string& a_runtime);
 	bool        HelperIsSf(const std::string& a_runtime);  // SF: the Starfield helper (SFSE)
-	// game_command: "" when the connected helper has a_command, else the answer for the AI
-	std::string HelperRefusal(const std::string& a_runtime, const std::string& a_command);
+	// game_command: "" when the connected helper has a_command, else the answer for the AI. a_version: the helper's
+	// version from HELLO (-1 unknown): CONSOLE needs the SE/AE/VR helper 25
+	std::string HelperRefusal(const std::string& a_runtime, const std::string& a_command, int a_version = -1);
 	// the commands that only read (no approval needed)
 	bool        HelperReadOnly(const std::string& a_command);
 

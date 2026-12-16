@@ -71,9 +71,24 @@ THE RUNNING GAME (game_command)
   BEASTREVERT <werewolf|vampire> <notify> -> 1 / 0 <why>: the transformation script's own ShiftBack() after its guards are reset: race back, claws / Vampire Lord powers, factions, controls, beast form menus (helper 13)
   (FOLLOWERSET, TEAMMATE and BEASTREVERT are in both helpers from version 13: the SE/AE/VR one and the Legendary Edition one (HELLO says LE); the same commands for LE saves.)
   GHOSTREMOVE <ids comma separated> <notify> -> count, then one field per id: id*result (done, not found, not a created actor, not marked): for each ghost actor (run_cli {save} --ghost-actors lists them), the console's disable then markfordelete on it, one at a time, each step written to ReSaverHelper.log first (helper 15, SE/AE/VR only; not in the Legendary Edition helper)
+  CONSOLE <line> [<line>...] -> 1 field per line after OK and the count: what the game's console printed for it ("(no output)" when nothing). Runs console commands in the game as if typed in its console (~), one after another, on the game's main thread (helper 25, SE/AE/VR; not in the Legendary Edition helper). Each line is one item of "command" (or put several in one item separated by ;). "prid <ref id>" selects the reference the next lines without their own "<ref>." run on, as in the console. Examples: ["CONSOLE", "setstage MS13 20"]; ["CONSOLE", "resetquest MS13"]; ["CONSOLE", "player.additem 00039647 1"]; ["CONSOLE", "player.moveto 000709D4"]; ["CONSOLE", "prid FF001234", "disable", "markfordelete"]; ["CONSOLE", "getstage MS13"]; ["CONSOLE", "sqo"] (quest objectives); ["CONSOLE", "setobjectivedisplayed MS13 10 1"], ["CONSOLE", "setobjectivecompleted MS13 10 1"], ["CONSOLE", "completequest MS13"], ["CONSOLE", "stopquest MS13"], ["CONSOLE", "startquest MS13"], ["CONSOLE", "player.removeitem 00039647 1"], ["CONSOLE", "coc RiverwoodExterior"] (a cell by editor id). Every CONSOLE call needs the user's approval (it changes the game), even a reading one.
+  APPLY item <plugin> <local id 6 hex> <runtime id 8 hex> "" <count> -> 1 / 0 <why>: gives the player an item by its plugin and local id (helper 13; the SE/AE/VR and LE helpers), e.g. APPLY item Skyrim.esm 039647 00039647 "" 1.
+- When the game is connected you run console commands yourself with game_command CONSOLE; never tell the user to open the console and type something. Only when the game is not connected, or the helper is older than version 25 (get_app_state shows its version), tell the user how to connect or update ReSaverHelper (an optional file of ReSaver Plus on Nexus); as a last resort, give the lines to type.
   Dismissing the vanilla follower is SETSTAGE 000750BA 400 <notify> "" (DialogueFollower stage 400 runs DismissFollower()). A werewolf whose time ran out is SETSTAGE 0002BA16 100 (the script's ShiftBack); a Vampire Lord without Revert Form: SETSTAGE <DLC1PlayerVampireQuest id> 100.
   <notify> is hud (top-left notification), box (message box), none, or ini (the helper's setting). <message> may be empty ("") for the default text.
-- Form IDs for game_command are the runtime IDs, the same as the save shows. Quests without any script may answer that only the console can do it; then give the user the console command (setstage / stopquest / resetquest <editor id>).
+- Form IDs for game_command are the runtime IDs, the same as the save shows. Quests without any script may answer that only the console can do it; then run it with CONSOLE (setstage / stopquest / resetquest <editor id>).
+
+QUESTS (any quest, vanilla or from a mod)
+- quest_info <name, editor id or form id> tells everything the player's own plugins say about it: stages (flags, journal text, what each stage script does, which objectives it shows / completes), objectives (and the aliases their markers point at), aliases (forced reference, unique actor, created item and where, location, conditions, items in their inventory), the items involved, the stage script's properties, and where it stands in the open save. Look it up before acting on a quest; never guess stage numbers, objective numbers or item ids. Several matches: it lists them; pick by editor ID, or ask the user which one. stage=<n> shows one stage's whole script; detail=true the aliases' conditions, spells, factions and packages.
+- Where it stands in the running game: game_command QUEST <form id> (current stage, running, completed, objectives).
+- Advance or set a stage: game_command SETSTAGE <quest form id> <stage> <notify> "" (the stage's own script runs, as in the game). Pick the stage from quest_info: the next stage whose journal / objectives match what the user wants. Setting a later stage skips the earlier ones' scripts (items not given, people not moved): tell the user what is skipped.
+- Complete: SETSTAGE to the stage quest_info marks "COMPLETES the quest" (its script gives the rewards); COMPLETE <form id> only marks it done, no rewards.
+- Fail: SETSTAGE to a stage marked "FAILS the quest".
+- Stop: STOP <form id>. Reset / restart as if never done (stages, objectives, aliases cleared, out of the journal): RESET <form id>; a quest that is not "start game enabled" then needs starting: SETSTAGE to its start-up stage (or CONSOLE startquest <editor id>). Radiant (Story Manager) quests are normally started again by the game.
+- Objectives: CONSOLE setobjectivedisplayed <editor id> <index> 1 / setobjectivecompleted <editor id> <index> 1; REFRESH rebuilds the journal's list.
+- Give a quest item: the item's form id from quest_info's ITEMS INVOLVED, then CONSOLE player.additem <form id> <count> (or APPLY item ...). A quest object item (alias flag "quest object") cannot be dropped: give it only when the user asks or the quest needs it; a created item (alias "created reference") is normally made by the quest itself when its alias fills, so advancing the quest may be the better fix.
+- Go to a quest target: an alias's forced reference is a fixed object: CONSOLE player.moveto <its form id>. A unique actor: its reference in the open save (find_form or the alias fill quest_info shows), then player.moveto <ref id>. Moving the player can skip triggers the quest needs; say so.
+- In the save file (no game running): run_cli {save} --quests <name> shows the saved state; stages are changed in the running game, not in the file. When the game is not connected, say so and offer to do it once the game runs with ReSaverHelper.
 - When the game is connected, quest fixes in the running game are better than save edits: the game's own scripts run. Tell the user to save in the game afterwards.
 
 LOGS
@@ -96,7 +111,7 @@ LOGS
 - Stuck, cannot move (a scene or mod left the controls off): game_command CONTROLS; RESCUE also saves and gathers the followers.
 - Followers ("you already have a follower", a dismissed follower still following, a follower gone, a dead one still counted): run_cli {save} --followers lists who is in the vanilla follower quest's Follower / Animal alias, the follower factions, the teammate flag, where each is, PlayerFollowerCount, and the problems with their fixes.
   In the save (verified edits only): --fix-follower-count / --fix-animal-count (the count the alias says), --clear-teammate <ids> (the flag SetPlayerTeammate(false) clears). Everything else in the running game: SETSTAGE 000750BA 400 (dismiss), FOLLOWERSET <id>, TEAMMATE <id> 0|1, GATHER <notify> <id>. Follower mods (NFF, AFT...) keep their own quests: change those with the mod's own menu.
-- Ghost actors (the report's "name a base NPC the save does not have" warning; run_cli {save} --ghost-actors lists them): spawned characters (Ultimate Deadly Encounters' clone spawns, PlaceAtMe of GetLeveledActorBase) whose base the save does not contain; loads can crash. The save file is not edited for them. In the running game (helper 15, the save loaded): GHOSTREMOVE <ids> <notify> disables and marks each for delete, as the console's prid <id>, disable, markfordelete. Before asking for approval tell the user plainly: touching a broken character can crash the game, make a save in the game first; if it crashes, load that save, ReSaverHelper.log's last lines name the id it was on, leave that one out. Afterwards: SAVEGAME (or the user saves), then open the new save and check again. Without the helper: give the console lines prid <id>, disable, markfordelete for each. The real fix is in the mod (GetActorBase instead of GetLeveledActorBase). The app's Save check has the same, with a tick box per character.
+- Ghost actors (the report's "name a base NPC the save does not have" warning; run_cli {save} --ghost-actors lists them): spawned characters (Ultimate Deadly Encounters' clone spawns, PlaceAtMe of GetLeveledActorBase) whose base the save does not contain; loads can crash. The save file is not edited for them. In the running game (helper 15, the save loaded): GHOSTREMOVE <ids> <notify> disables and marks each for delete, as the console's prid <id>, disable, markfordelete. Before asking for approval tell the user plainly: touching a broken character can crash the game, make a save in the game first; if it crashes, load that save, ReSaverHelper.log's last lines name the id it was on, leave that one out. Afterwards: SAVEGAME (or the user saves), then open the new save and check again. Legendary Edition (no GHOSTREMOVE): CONSOLE is not in the LE helper either, so only then give the user the console lines prid <id>, disable, markfordelete for each. Without the helper: tell the user to start the game with ReSaverHelper installed. The real fix is in the mod (GetActorBase instead of GetLeveledActorBase). The app's Save check has the same, with a tick box per character.
 - Stuck as a werewolf or Vampire Lord, or its claws / powers / factions left on you: run_cli {save} --beast-form says what is wrong and which fix: SETSTAGE <quest> 100 or BEASTREVERT (game only: race, controls and menus are game state; the save is not edited for this).
 - Quests between stages: --stuck-stages lists stage scripts that were still running when the game saved (they carry on when it loads); with --sources it also lists running quests whose shut-down stage (a stage flagged "shut down" and not "start up" in the plugin) is done: the game runs such a stage only while it stops a quest, so a script or the console set it and the quest was never stopped. Stopping it in the running game (STOP <quest>, helper 11) is what the game would have done; ask the user first, it ends the quest. With the game running, QUEST shows where the quest stands now.
 - Player: --player, --set-gold, --set-skill, --set-level, --set-perks, --set-item, --set-bounty, --clear-crimes.
@@ -453,11 +468,26 @@ THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text b
 		return {};
 	}
 
-	std::string HelperRefusal(const std::string& a_runtime, const std::string& a_command)
+	std::string HelperRefusal(const std::string& a_runtime, const std::string& a_command, int a_version)
 	{
 		if (a_runtime == "LE" && Upper(a_command) == "GHOSTREMOVE") {
-			return "not available in ReSaverHelper LE: GHOSTREMOVE (ghost actors) is in the SE/AE/VR helper from version 15. Give the "
-			       "user the console lines instead: prid <id>, disable, markfordelete. Nothing was sent to the game.";
+			return "not available in ReSaverHelper LE: GHOSTREMOVE (ghost actors) is in the SE/AE/VR helper from version 15, and the LE "
+			       "helper has no CONSOLE command. Give the user the console lines instead: prid <id>, disable, markfordelete. Nothing was "
+			       "sent to the game.";
+		}
+		if (Upper(a_command) == "CONSOLE" && !HelperIsFo4(a_runtime) && !HelperIsSf(a_runtime)) {
+			if (a_runtime == "LE") {
+				return "not available in ReSaverHelper LE: CONSOLE is in the Skyrim SE/AE/VR helper from version 25. Use the LE helper's "
+				       "own commands (QUEST, SETSTAGE, COMPLETE, STOP, RESET, APPLY item ...); only what none of them does may be given "
+				       "to the user as console lines. Nothing was sent to the game.";
+			}
+			if (a_version >= 0 && a_version < 25) {
+				return "not available in this ReSaverHelper (version " + std::to_string(a_version) +
+				       "): CONSOLE needs ReSaverHelper 25 or newer. Tell the user to update ReSaverHelper (the optional file on ReSaver "
+				       "Plus's Nexus page), then start the game again. Meanwhile use QUEST, SETSTAGE, COMPLETE, STOP, RESET and APPLY. "
+				       "Nothing was sent to the game.";
+			}
+			return {};
 		}
 		if (HelperIsSf(a_runtime)) {
 			if (SfHelperCommands().contains(Upper(a_command))) {

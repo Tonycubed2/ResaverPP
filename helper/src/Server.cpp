@@ -357,6 +357,42 @@ namespace Server
 				}
 				return { "OK", st->path.string(), std::to_string(st->lines) };
 			}
+			// version 25: console lines, as typed in the game's console (each argument one line; a line may also hold
+			// several, separated by ';'); answers OK, the number of lines run, then one field per line: what it printed
+			if (cmd == "CONSOLE") {
+				std::vector<std::string> lines;
+				for (std::size_t i = 2; i < f.size(); ++i) {
+					std::size_t a = 0;
+					while (a <= f[i].size()) {
+						auto b = f[i].find(';', a);
+						if (b == std::string::npos) {
+							b = f[i].size();
+						}
+						auto one = f[i].substr(a, b - a);
+						one.erase(0, one.find_first_not_of(' '));
+						while (!one.empty() && one.back() == ' ') {
+							one.pop_back();
+						}
+						if (!one.empty()) {
+							lines.push_back(one);
+						}
+						a = b + 1;
+					}
+				}
+				if (lines.empty()) {
+					return err("no console line given");
+				}
+				if (lines.size() > 30) {
+					return err("at most 30 console lines in one call");
+				}
+				auto out = std::make_shared<std::vector<std::string>>();
+				if (!Game::RunOnMain([out, lines] { *out = Game::ConsoleLines(lines); }, kWait)) {
+					return { "OK", "?" };
+				}
+				std::vector<std::string> r{ "OK", std::to_string(lines.size()) };
+				r.insert(r.end(), out->begin(), out->end());
+				return r;
+			}
 			if (cmd == "APPLY") {
 				auto       why = std::make_shared<std::string>("the game did not run it");
 				const auto record = std::vector<std::string>(f.begin() + 2, f.end());

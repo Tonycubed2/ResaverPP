@@ -48,6 +48,10 @@
 //   AICONFIG <preset> <anthropic|openai> <url> <key, DPAPI-protected> <model> <ask 0|1> <max tokens> <timeout s>
 //                                         -> OK   (version 23: ReSaver Plus hands its AI settings over for the F1 page's
 //                                         "Ask the AI"; kept in ReSaverHelper_AI.ini, see AiPage.h)
+//   CONSOLE <line> [<line>...]           -> OK  <lines run>  <one field per line: what the console printed, "(no output)", or
+//                                         why it did not run>   (version 25: lines as typed in the game's console, run one after
+//                                         another on the main thread; ';' also separates lines; "prid <ref id>" picks the
+//                                         reference the next lines run on. OK ? when the game did not answer in 30 seconds)
 // <notify>: hud (top-left notification), box (message box), none, or ini (the helper's own setting).
 #include <algorithm>
 #include <cstdint>
@@ -57,7 +61,7 @@
 namespace proto
 {
 	inline constexpr const wchar_t* kPipeName = L"\\\\.\\pipe\\ReSaverHelper";
-	inline constexpr int            kHelperVersion = 24;
+	inline constexpr int            kHelperVersion = 25;
 
 	inline std::string Escape(const std::string& a_in)
 	{

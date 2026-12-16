@@ -198,6 +198,7 @@ namespace ess
 		std::unordered_map<std::uint32_t, CellDef> _cells;
 		std::unordered_map<std::uint64_t, std::uint32_t> _cellAt;  // (worldspace, x, y) key -> cell
 		std::unordered_map<std::uint32_t, quests::QuestDef> _quests;
+		std::unordered_set<std::uint32_t>                   _questRefs;  // ALFR targets (kept although the save does not name them)
 		std::unordered_map<std::uint32_t, MagicEffectDef>   _mgef;
 		std::unordered_map<std::uint32_t, float>            _globals;  // GLOB FLTV
 		std::unordered_map<std::uint32_t, std::vector<EffectItem>> _effects;

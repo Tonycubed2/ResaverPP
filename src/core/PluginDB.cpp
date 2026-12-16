@@ -179,6 +179,7 @@ namespace ess
 		_cells.clear();
 		_cellAt.clear();
 		_quests.clear();
+		_questRefs.clear();
 		_globals.clear();
 		_pool.clear();
 		_plugins.clear();
@@ -330,6 +331,7 @@ namespace ess
 					std::uint32_t id;
 				};
 				std::vector<PendingObj> pendingObjs;
+				std::vector<PendingObj> pendingDesc;  // quest descriptions (obj unused)
 
 				auto toRuntime = [&](std::uint32_t raw, std::uint32_t& out) {
 					const auto m = raw >> 24;
@@ -340,6 +342,75 @@ namespace ess
 					out = runtime(*s, raw);
 					return true;
 				};
+
+				// ---- the references quest aliases are forced to (ALFR): collected first, as the QUST group comes after the
+				// cells in a plugin (Skyrim.esm: CELL at 16 MB, WRLD at 52 MB, QUST at 237 MB), so those references are read
+				// although the save does not name them (quest_info names them)
+				{
+					std::size_t gp = 24 + tes4Size;
+					while (gp + 24 <= file.size()) {
+						const auto* g = file.data() + gp;
+						const auto  gsize = U32(g + 4);
+						if (!Is(g, "GRUP") || gsize < 24) {
+							break;
+						}
+						if (Is(g + 8, "QUST")) {
+							const std::size_t gend = std::min<std::size_t>(gp + gsize, file.size());
+							for (std::size_t rp = gp + 24; rp + 24 <= gend;) {
+								const auto* h = file.data() + rp;
+								if (Is(h, "GRUP")) {
+									rp += 24;
+									continue;
+								}
+								const auto rsize = U32(h + 4), rflags = U32(h + 8);
+								const std::size_t rnext = rp + 24 + rsize;
+								if (rnext > gend) {
+									break;
+								}
+								if (Is(h, "QUST") && !(rflags & 0x20)) {
+									const std::uint8_t* d = h + 24;
+									std::size_t         n = rsize;
+									std::vector<std::uint8_t> tmp;
+									bool ok = true;
+									if (rflags & 0x40000) {
+										ok = false;
+										if (n >= 4) {
+											try {
+												tmp = DecompressZlib(d + 4, n - 4, U32(d));
+												d = tmp.data();
+												n = tmp.size();
+												ok = true;
+											} catch (const std::exception&) {
+											}
+										}
+									}
+									std::uint32_t big = 0;
+									for (std::size_t p = 0; ok && p + 6 <= n;) {
+										std::uint16_t l16;
+										std::memcpy(&l16, d + p + 4, 2);
+										const std::uint32_t len = big ? big : l16;
+										big = 0;
+										if (p + 6 + len > n) {
+											break;
+										}
+										if (Is(d + p, "XXXX") && len == 4) {
+											big = U32(d + p + 6);
+										} else if (Is(d + p, "ALFR") && len == 4) {
+											std::uint32_t ref = 0;
+											if (toRuntime(U32(d + p + 6), ref) && ref) {
+												_questRefs.insert(ref);
+											}
+										}
+										p += 6 + len;
+									}
+								}
+								rp = rnext;
+							}
+							break;
+						}
+						gp += gsize;
+					}
+				}
 
 				// ---- records
 				std::size_t pos = 24 + tes4Size;
@@ -386,7 +457,9 @@ namespace ess
 						continue;
 					}
 					const bool placed = IsPlacedRef(h);
-					if (placed && !a_in.wanted().contains(id)) {
+					// also the references quest aliases are forced to (ALFR), so quest_info can name them (read when the
+					// QUST record comes first: the same plugin, whose QUST group is before its cells, or an earlier one)
+					if (placed && !a_in.wanted().contains(id) && !_questRefs.contains(id)) {
 						continue;
 					}
 					const std::uint8_t* d = h + 24;
@@ -410,6 +483,7 @@ namespace ess
 					const bool     isQuest = Is(h, "QUST");  // (Fallout 4's layout too: xEdit wbDefinitionsFO4, checked on Fallout4.esm)
 					bool           pastObjectives = false;  // Fallout 4: after ANAM (the aliases, then NNAM is the description)
 					std::int64_t   aliasID = -1;  // the alias being read (ALST / ALLS / ALCS id), for its ALID name
+					bool           inAlias = false;  // between an alias's ALST / ALLS / ALCS and its ALED
 					// MGEF DATA, EFID/EFIT and SPIT have the same places in Fallout 4 (checked on Fallout4.esm: FortifyStrength
 					// archetype 34 / AVIF 0x2C2, AbFortify* spells type 4 constant effect); its ENCH and ALCH keep their
 					// enchant / cast type and flags in ENIT (Fallout4.exe 1.11.240: EnchantmentItem +0xd0, AlchemyItem +0x1a8)
@@ -520,12 +594,15 @@ namespace ess
 									qd.priority = d[p + 2];
 									qd.type = d[p + 8];
 								}
-							} else if (Is(st, "ANAM") && a_in.fo4) {
+							} else if (Is(st, "ANAM")) {
+								// Skyrim too: "Next Alias ID" after the objectives (checked on Skyrim.esm MS13)
 								pastObjectives = true;
 							} else if (Is(st, "DNAM") && len >= 8) {
+								// Skyrim DNAM (xEdit wbDefinitionsTES5): flags u16, priority u8, form version u8, 4 unknown, type
+								// u32 at +8 (checked on Skyrim.esm: MS13 "The Golden Claw" 8 side quest; 282 quests 6 misc)
 								std::memcpy(&qd.flags, d + p, 2);
 								qd.priority = d[p + 2];
-								qd.type = d[p + 7];
+								qd.type = len >= 12 ? d[p + 8] : d[p + 7];
 							} else if (Is(st, "ENAM") && len >= 4 && !a_in.fo4) {
 								qd.event = U32(d + p);  // Story Manager event (radiant quest)
 							} else if (Is(st, "INDX") && len >= 3) {
@@ -564,10 +641,109 @@ namespace ess
 								}
 							} else if ((Is(st, "ALST") || Is(st, "ALLS") || Is(st, "ALCS")) && len >= 4) {
 								aliasID = U32(d + p);
+								pastObjectives = true;
+								inAlias = true;
+								quests::AliasDef ad;
+								ad.id = U32(d + p);
+								ad.kind = Is(st, "ALLS") ? 'L' : Is(st, "ALCS") ? 'C' : 'R';
+								qd.aliasDefs.push_back(std::move(ad));
 							} else if (Is(st, "ALID") && aliasID >= 0) {
 								qd.aliases[static_cast<std::uint32_t>(aliasID)] =
 									GameTextToUtf8(std::string(reinterpret_cast<const char*>(d + p), strnlen(reinterpret_cast<const char*>(d + p), len)));
+								if (inAlias && !qd.aliasDefs.empty()) {
+									qd.aliasDefs.back().name = qd.aliases[static_cast<std::uint32_t>(aliasID)];
+								}
 								aliasID = -1;
+							} else if (inAlias && !qd.aliasDefs.empty()) {
+								// the alias's fields (xEdit wbDefinitionsTES5 / FO4 QUST aliases), up to ALED
+								auto& ad = qd.aliasDefs.back();
+								auto  form = [&]() {
+                                    std::uint32_t f = 0;
+                                    if (len >= 4) {
+                                        toRuntime(U32(d + p), f);
+                                    }
+                                    return f;
+								};
+								auto s32 = [&]() { return len >= 4 ? static_cast<std::int32_t>(U32(d + p)) : -1; };
+								if (Is(st, "ALED")) {
+									inAlias = false;
+								} else if (Is(st, "FNAM") && len >= 4) {
+									ad.flags = U32(d + p);
+								} else if (Is(st, "ALFI")) {
+									ad.forceInto = s32();
+								} else if (Is(st, "ALFL")) {
+									ad.specificLocation = form();
+								} else if (Is(st, "ALFR")) {
+									ad.forcedRef = form();
+									if (ad.forcedRef) {
+										_questRefs.insert(ad.forcedRef);
+									}
+								} else if (Is(st, "ALUA")) {
+									ad.uniqueActor = form();
+								} else if (Is(st, "ALFA")) {
+									ad.locationAlias = s32();
+								} else if (Is(st, "KNAM")) {
+									ad.locKeyword = form();
+								} else if (Is(st, "ALRT")) {
+									ad.locRefType = form();
+								} else if (Is(st, "ALEQ")) {
+									ad.extQuest = form();
+								} else if (Is(st, "ALEA")) {
+									ad.extAlias = s32();
+								} else if (Is(st, "ALCO")) {
+									ad.createObject = form();
+								} else if (Is(st, "ALCA") && len >= 4) {
+									std::int16_t  ca;
+									std::uint16_t cr;
+									std::memcpy(&ca, d + p, 2);
+									std::memcpy(&cr, d + p + 2, 2);
+									ad.createAlias = ca;
+									ad.createIn = (cr & 0x8000) != 0;
+								} else if (Is(st, "ALCL")) {
+									ad.createLevel = s32();
+								} else if (Is(st, "ALNA")) {
+									ad.nearAlias = s32();
+								} else if (Is(st, "ALNT") && len >= 4) {
+									ad.nearType = U32(d + p);
+								} else if (Is(st, "ALFE") && len >= 4) {
+									ad.fromEvent.assign(reinterpret_cast<const char*>(d + p), 4);
+								} else if (Is(st, "ALDN")) {
+									ad.displayName = form();
+								} else if (Is(st, "ALMI") && len >= 4) {
+									ad.maxInitialFill = U32(d + p);
+								} else if (Is(st, "CTDA")) {
+									ad.conditions.push_back(quests::ReadCondition(d + p, len, toRuntime, a_in.fo4));
+								} else if (Is(st, "CNTO") && len >= 8) {
+									std::uint32_t it = 0;
+									if (toRuntime(U32(d + p), it)) {
+										ad.items.push_back({ it, static_cast<std::int32_t>(U32(d + p + 4)) });
+									}
+								} else if (Is(st, "KWDA")) {
+									for (std::size_t k = 0; k + 4 <= len; k += 4) {
+										std::uint32_t kw = 0;
+										if (toRuntime(U32(d + p + k), kw)) {
+											ad.keywords.push_back(kw);
+										}
+									}
+								} else if (Is(st, "ALSP")) {
+									ad.spells.push_back(form());
+								} else if (Is(st, "ALFC")) {
+									ad.factions.push_back(form());
+								} else if (Is(st, "ALPC")) {
+									ad.packages.push_back(form());
+								}
+							} else if (Is(st, "NNAM") && pastObjectives && !a_in.fo4) {
+								std::uint32_t tid = 0;
+								qd.description = text(tid);
+								if (tid) {
+									if (auto it = strings.find(tid); it != strings.end()) {
+										qd.description = GameTextToUtf8(it->second);
+									} else {
+										pendingDesc.push_back({ 0, 0, tid });
+									}
+								}
+							} else if (Is(st, "QSTA") && len >= 4 && !qd.objectives.empty() && !pastObjectives) {
+								qd.objectives.back().targets.push_back(static_cast<std::int32_t>(U32(d + p)));
 							} else if (Is(st, "VMAD")) {
 								if (a_in.fo4) {
 									quests::ParseQuestVMADFO4(d + p, len, toRuntime, qd);
@@ -636,12 +812,30 @@ namespace ess
 						for (auto it = pendingObjs.rbegin(); it != pendingObjs.rend() && it->quest == 0; ++it) {
 							it->quest = id;
 						}
+						for (auto it = pendingDesc.rbegin(); it != pendingDesc.rend() && it->quest == 0; ++it) {
+							it->quest = id;
+						}
+						// the alias scripts of the VMAD go with their aliases
+						for (auto& va : qd.vmadAliases) {
+							for (auto& ad : qd.aliasDefs) {
+								if (ad.id == va.id) {
+									ad.scripts.insert(ad.scripts.end(), va.scripts.begin(), va.scripts.end());
+									ad.scriptProps.insert(ad.scriptProps.end(), va.scriptProps.begin(), va.scriptProps.end());
+									break;
+								}
+							}
+						}
+						qd.vmadAliases.clear();
+						if (const auto prev = _quests.find(id); prev != _quests.end()) {
+							qd.definedIn = std::move(prev->second.definedIn);
+						}
+						qd.definedIn.push_back(plugIdx);
 						_quests[id] = std::move(qd);
 					}
 					++recordsRead;
 				}
 				// journal entries (and objective texts not in .strings) of localized plugins
-				if (!pendingLogs.empty() || !pendingObjs.empty()) {
+				if (!pendingLogs.empty() || !pendingObjs.empty() || !pendingDesc.empty()) {
 					const auto dl = loadStrings(".dlstrings");
 					auto       lookup = [&](std::uint32_t a_id) -> std::string {
                         if (auto it = dl.find(a_id); it != dl.end()) {
@@ -662,6 +856,11 @@ namespace ess
 						auto q = _quests.find(po.quest);
 						if (q != _quests.end() && po.obj < q->second.objectives.size()) {
 							q->second.objectives[po.obj].text = lookup(po.id);
+						}
+					}
+					for (const auto& pd : pendingDesc) {
+						if (auto q = _quests.find(pd.quest); q != _quests.end()) {
+							q->second.description = lookup(pd.id);
 						}
 					}
 				}

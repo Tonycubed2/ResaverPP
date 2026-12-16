@@ -468,6 +468,7 @@ static int BsaMain(int argc, char** argv)
 int CosaveMain(int argc, char** argv);  // CosaveCli.cpp
 int CompileMain(int argc, char** argv);  // CompileCli.cpp
 int StageCheckMain(int argc, char** argv);  // StageCheckCli.cpp
+int QuestInfoMain(int argc, char** argv);   // StageCheckCli.cpp
 
 static int AnalyzeLogsMain(int argc, char** argv)
 {
@@ -611,6 +612,9 @@ int main(int argc, char** argv)
 	}
 	if (std::string(argv[1]) == "--stage-check") {
 		return StageCheckMain(argc, argv);
+	}
+	if (std::string(argv[1]) == "--quest-info") {
+		return QuestInfoMain(argc, argv);
 	}
 	if (IsFo4CompanionsCommand(argc, argv)) {
 		return Fo4CompanionsMain(argc, argv);

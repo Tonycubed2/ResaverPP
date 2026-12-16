@@ -14,6 +14,7 @@
 #include "core/AiGame.h"
 #include "core/CliHelp.h"
 #include "core/Json.h"
+#include "core/QuestInfo.h"
 #include "core/Save.h"
 #include "imgui_internal.h"
 
@@ -167,7 +168,7 @@ namespace
 				R"J({"type":"object","properties":{"path":{"type":"string"}},"required":["path"]})J" },
 			{ "game_command",
 				"Send a command to ReSaverHelper in the running game (see THE RUNNING GAME in the instructions) and get its reply.",
-				R"J({"type":"object","properties":{"command":{"type":"array","items":{"type":"string"},"description":"the command and its arguments, e.g. [\"QUEST\", \"0001F7A3\"] or [\"SETSTAGE\", \"0001F7A3\", \"20\", \"hud\", \"\"]"},"why":{"type":"string","description":"one plain sentence for the user: what this does"}},"required":["command"]})J" },
+				R"J({"type":"object","properties":{"command":{"type":"array","items":{"type":"string"},"description":"the command and its arguments, e.g. [\"QUEST\", \"0001F7A3\"], [\"SETSTAGE\", \"0001F7A3\", \"20\", \"hud\", \"\"] or [\"CONSOLE\", \"player.additem 00039647 1\"]"},"why":{"type":"string","description":"one plain sentence for the user: what this does"}},"required":["command"]})J" },
 			{ "analyze_logs",
 				"Read the game's logs and list the problems found. Skyrim: SKSE's log, crash logs, the Papyrus log, the SKSE plugins' own "
 				"logs. Fallout 4: F4SE's logs, Buffout 4 crash logs, the Papyrus log, the F4SE plugins' own logs. The game is the open "
@@ -186,6 +187,15 @@ namespace
 				"Find forms (items, NPCs, quests, perks...) by name, editor ID or hex form ID in the plugin names ReSaver Plus has read for "
 				"the open save (Skyrim and Fallout 4).",
 				R"J({"type":"object","properties":{"text":{"type":"string"},"limit":{"type":"integer","description":"how many (default 30)"}},"required":["text"]})J" },
+			{ "quest_info",
+				"Everything about one quest, read from the player's own plugins (Skyrim.esm, the DLCs and every mod, as this game has "
+				"them; vanilla and modded quests): form ID, editor ID, name, plugin and the plugins that override it, type, Story Manager "
+				"(radiant) event, every stage (flags start-up / shut-down / completes / fails, journal text, objectives it shows or "
+				"completes, what its stage script does), every objective (text, the aliases its marker points at), every alias (what fills "
+				"it: forced reference, unique actor, created item and where, location, conditions; items in its inventory), the items "
+				"the quest involves, and where it stands in the open save (stages done, objectives, alias fills). Give a name, editor ID or "
+				"form ID; when several quests match it lists them (ask again with the editor ID). Use it before acting on a quest.",
+				R"J({"type":"object","properties":{"quest":{"type":"string","description":"the quest's name, editor ID or form ID, e.g. "The Golden Claw", "MS13", "00039645""},"stage":{"type":"integer","description":"only this stage, with every line of its script"},"detail":{"type":"boolean","description":"also each alias's conditions, spells, factions, packages, keywords and scripts"},"scripts":{"type":"boolean","description":"every line of every stage script (long)"}},"required":["quest"]})J" },
 			{ "leftover_items",
 				"Items in the save's inventories whose mod is gone (its plugin is not in the save's plugin list or not in the load order, "
 				"or the item is no longer in its plugin), grouped by plugin. Skyrim: the player, NPCs and containers; Fallout 4: containers "
@@ -947,7 +957,7 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 			                : "the game is not connected: it is not running, or ReSaverHelper.dll is not installed (it is an optional file "
 			                  "of ReSaver Plus on Nexus, installed like any SKSE plugin)");
 		}
-		if (const auto why = ess::aigame::HelperRefusal(st.live.runtime, cmd.front()); !why.empty()) {
+		if (const auto why = ess::aigame::HelperRefusal(st.live.runtime, cmd.front(), st.live.helperVersion.empty() ? -1 : std::atoi(st.live.helperVersion.c_str())); !why.empty()) {
 			return fail(why);
 		}
 		if (!ess::aigame::HelperReadOnly(cmd.front()) &&
@@ -1184,6 +1194,43 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 				++n;
 			}
 			return n ? o : "nothing found for \"" + t + "\" in " + std::to_string(_db->plugins().size()) + " plugins";
+		});
+	}
+
+	if (name == "quest_info") {
+		const auto t = args.str("quest");
+		if (t.empty()) {
+			return fail("no quest given");
+		}
+		a_shown = "looked up the quest \"" + t + "\" in the plugins";
+		ess::questinfo::Options opt;
+		opt.stage = static_cast<int>(args.num("stage", -1));
+		if (const auto* d = args.v.get("detail"); d && d->type == Value::Type::kBool) {
+			opt.detail = d->b;
+		}
+		if (const auto* d = args.v.get("scripts"); d && d->type == Value::Type::kBool) {
+			opt.fullScripts = d->b;
+		}
+		return _ai.runOnUi([this, t, opt]() mutable -> std::string {
+			if (!_db) {
+				return "the plugins are not read yet: the app reads them (from the mods folder / game folder in Options > Settings) after a "
+				       "save is opened. Open a save (open_save) or wait a moment and try again. Without a save: run_cli --quest-info <mods "
+				       "or Data folder> <plugin,plugin,...|plugins.txt> <quest> [--game <Data folder>] [--profile <MO2 profile>].";
+			}
+			if (_db->starfield()) {
+				return "not available for Starfield saves: quest_info reads Skyrim and Fallout 4 quest records. Use run_cli {save} --quests.";
+			}
+			opt.fo4 = fo4();
+			opt.save = _save.get();
+			opt.sources = _sources && _sources->scanned() ? _sources.get() : nullptr;
+			if (!opt.sources) {
+				ensureSourcesScanned();  // (stage scripts: next time)
+			}
+			auto o = ess::questinfo::Answer(*_db, t, opt);
+			if (!opt.sources) {
+				o += "\n(the mods' scripts are not read yet, so the stage scripts are not summarized; ask again in a moment)\n";
+			}
+			return o;
 		});
 	}
 

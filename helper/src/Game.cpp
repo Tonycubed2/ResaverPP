@@ -45,18 +45,19 @@ namespace Game
 		}
 
 		// runs a console command (main thread)
-		void Console(const std::string& a_command)
+		bool Console(const std::string& a_command, RE::TESObjectREFR* a_target = nullptr)
 		{
 			const auto factory = RE::IFormFactory::GetConcreteFormFactoryByType<RE::Script>();
 			auto*      script = factory ? factory->Create() : nullptr;
 			if (!script) {
 				spdlog::error("console: could not create a script for '{}'", a_command);
-				return;
+				return false;
 			}
 			script->SetCommand(a_command);
-			script->CompileAndRun(nullptr);
+			script->CompileAndRun(a_target);
 			delete script;
 			spdlog::info("console: {}", a_command);
+			return true;
 		}
 
 		// ---- journal refresh ----------------------------------------------------------------------
@@ -505,5 +506,80 @@ namespace Game
 				task->AddTask([]() { StartRefresh("ini"); });
 			}
 		}).detach();
+	}
+}
+
+namespace Game
+{
+	std::vector<std::string> ConsoleLines(const std::vector<std::string>& a_lines)
+	{
+		// what the console prints goes to ConsoleLog (CommonLibSSE-NG RE::ConsoleLog: lastMessage, and buffer, the text
+		// the console menu shows, a BSString of at most 65535 characters). The text added to the buffer while a line runs
+		// is that line's output; when the buffer was cut back meanwhile, the last message is used.
+		std::vector<std::string> out;
+		RE::TESObjectREFR*       target = nullptr;
+		for (const auto& raw : a_lines) {
+			std::string line = raw;
+			while (!line.empty() && (line.back() == ' ' || line.back() == '\r' || line.back() == '\n')) {
+				line.pop_back();
+			}
+			line.erase(0, line.find_first_not_of(' '));
+			if (line.empty()) {
+				continue;
+			}
+			spdlog::info("CONSOLE (ReSaver Plus): {}", line);
+			std::string low = line;
+			for (auto& c : low) {
+				c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+			}
+			if (low.rfind("prid ", 0) == 0) {
+				std::uint32_t id = 0;
+				try {
+					id = static_cast<std::uint32_t>(std::stoul(line.substr(5), nullptr, 16));
+				} catch (...) {
+				}
+				auto* ref = id ? RE::TESForm::LookupByID<RE::TESObjectREFR>(id) : nullptr;
+				if (!ref) {
+					target = nullptr;
+					out.push_back("prid: no reference " + line.substr(5) + " in the game; the next lines have no selected reference");
+					spdlog::warn("CONSOLE: no reference {}", line.substr(5));
+					continue;
+				}
+				target = ref;
+				const char* n = ref->GetName();
+				out.push_back(std::format("selected {:08X}{}", id, n && *n ? std::string(" ") + n : std::string()));
+				continue;
+			}
+			auto*             log = RE::ConsoleLog::GetSingleton();
+			const std::size_t before = log ? log->buffer.size() : 0;
+			const std::string lastBefore = log ? std::string(log->lastMessage) : std::string();
+			if (!Console(line, target)) {
+				out.push_back("not run: the game could not make a console script");
+				continue;
+			}
+			std::string printed;
+			if (log) {
+				const std::size_t after = log->buffer.size();
+				if (after > before && log->buffer.c_str()) {
+					printed.assign(log->buffer.c_str() + before, after - before);
+				} else if (std::string(log->lastMessage) != lastBefore) {
+					printed = log->lastMessage;
+				}
+			}
+			while (!printed.empty() && (printed.back() == '\n' || printed.back() == '\r')) {
+				printed.pop_back();
+			}
+			for (auto& c : printed) {
+				if (c == '\n' || c == '\r') {
+					c = ' ';
+				}
+			}
+			if (printed.size() > 2000) {
+				printed = printed.substr(0, 2000) + "...";
+			}
+			spdlog::info("CONSOLE output: {}", printed.empty() ? "(none)" : printed);
+			out.push_back(printed.empty() ? "(no output)" : printed);
+		}
+		return out;
 	}
 }

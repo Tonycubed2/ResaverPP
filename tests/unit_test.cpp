@@ -1,3 +1,4 @@
+#include "core/QuestInfo.h"
 #include "core/SkyrimLogs.h"
 #include "core/AiGame.h"
 #include "core/Json.h"
@@ -6793,6 +6794,38 @@ void TestJournalLeftovers()
 	Check(!date && !drink, "journal leftovers (Save103): the completed Bannered Mare date and the radiant drinking quest are not counted");
 }
 
+// quest_info (v110): a CTDA of Skyrim.esm's MS13 "The Golden Claw" (objective 40's target condition, bytes as in the file:
+// GetItemCount MS13GoldenClaw on the player == 1), alias fill types, and CONSOLE (ReSaverHelper 25) in the AI's rules
+void TestQuestInfo()
+{
+	const std::uint8_t ctda[32] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f, 0x2f, 0x00, 0x00, 0x00, 0x47, 0x96, 0x03, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff };
+	const auto c = ess::quests::ReadCondition(ctda, 32, [](std::uint32_t a_raw, std::uint32_t& a_out) { a_out = a_raw; return true; }, false);
+	Check(c.function == 47 && std::string(ess::quests::ConditionFunctionName(c.function)) == "GetItemCount" && c.paramForm1 &&
+			  c.param1 == 0x00039647 && c.runOn == 2 && c.reference == 0x14 && c.value == 1.0f && c.param3 == -1,
+		"quest info: a CTDA reads as GetItemCount(MS13GoldenClaw) on the player == 1");
+	ess::quests::AliasDef a;
+	a.createObject = 0x00039647;
+	Check(a.fillType() == "created reference", "quest info: ALCO is a created reference");
+	a = {};
+	a.forcedRef = 0x000709D4;
+	Check(a.fillType() == "forced reference", "quest info: ALFR is a forced reference");
+	a = {};
+	a.conditions.push_back(c);
+	Check(a.fillType() == "find matching (conditions)", "quest info: conditions only is find matching");
+	Check(ess::questinfo::IsItemType("MISC") && ess::questinfo::IsItemType("LVLI") && !ess::questinfo::IsItemType("NPC_"),
+		"quest info: item record types");
+	namespace ag = ess::aigame;
+	Check(ag::HelperRefusal("AE", "CONSOLE", 25).empty() && ag::HelperRefusal("SE", "console").empty() &&
+			  !ag::HelperRefusal("AE", "CONSOLE", 24).empty() && !ag::HelperRefusal("LE", "CONSOLE", 25).empty() &&
+			  !ag::HelperRefusal("F4", "CONSOLE").empty() && !ag::HelperRefusal("SF", "CONSOLE").empty() && !ag::HelperReadOnly("CONSOLE"),
+		"console: SE/AE/VR helper 25 only, always asks for approval");
+	const auto lesson = ag::Lesson(ag::Game::kSkyrimSE);
+	Check(lesson.find("CONSOLE <line>") != std::string::npos && lesson.find("quest_info") != std::string::npos &&
+			  lesson.find("never tell the user to open the console") != std::string::npos,
+		"console: the AI lesson has CONSOLE, quest_info and runs console commands itself");
+}
+
 int main()
 {
 	TestFloatLiteral();
@@ -6843,6 +6876,7 @@ int main()
 	TestGhostActors();
 	TestGhostRemove();
 	TestJournalLeftovers();
+	TestQuestInfo();
 	TestDamagedChangeForms();
 	TestStarfield();
 	TestStarfieldNames();

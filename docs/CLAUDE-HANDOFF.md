@@ -1359,6 +1359,13 @@ for c in $(curl -sS $A/runs/$id/jobs | python3 -c "import json,sys;[print(j['id'
   v37 LE merged patch (other thread); v38 property editing in save/plugin + compile results window + full
   compile log (requested by tyg3rtyg3r); v39 LE plugins.txt without `*` marks (tiodrakul's report).
 
+- v110 (2026-12-15): AI tool quest_info (core/QuestInfo.*, CLI --quest-info): every quest from the player's own plugins
+  (QUST aliases now parsed with fill type / items / conditions / alias scripts, objective QSTA targets, description,
+  plugins overriding; ALFR references read although the QUST group is after the cells; Skyrim DNAM type read at +8, it
+  was +7). ReSaverHelper 25 (SE/AE/VR): CONSOLE <line>... runs console lines on the main thread and returns what the
+  console printed (ConsoleLog buffer); the AI runs console commands itself. The LE helper has no CONSOLE (no verified
+  TESV.exe address for the script compiler); HelperRefusal refuses CONSOLE for LE and for helpers older than 25.
+
 ## 10. Open items
 
 - Starfield v73 (2026-11-11, local main, not published; Tony's list "1 to 6"):

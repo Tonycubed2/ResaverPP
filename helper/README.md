@@ -59,6 +59,9 @@ refresh the quest journal (brings back quests and objectives the journal stopped
   again; objectives the journal already lists are left alone. Each re-show puts an objective message on the HUD, so
   versions 4-14, which redid every shown objective (286 for one tester), kept the HUD busy for many minutes.
 - Map locations from Transplant stay after restarting the game (version 24): the helper now marks each map marker it sets as changed, as the game's own AddToMap does, so the save keeps it.
+- Console commands for the AI (version 25, SE/AE/VR): ReSaver Plus's "Ask the AI" (and the F1 page's) runs console
+  commands itself (setstage, resetquest, player.additem, player.moveto, prid + disable...), after you approve each one,
+  instead of telling you to type them. Each line and what the console printed for it are written to ReSaverHelper.log.
 - SE 1.5.97, AE 1.6.x / 1.7.x and VR 1.4.15 from one DLL (CommonLibSSE-NG).
 - Log: Documents\My Games\Skyrim Special Edition\SKSE\ReSaverHelper.log
 - In-game page (version 15): a "ReSaver Plus" page in SKSE Menu Framework's Mod Control Panel (F1), when that mod
