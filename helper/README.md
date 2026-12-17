@@ -62,6 +62,10 @@ refresh the quest journal (brings back quests and objectives the journal stopped
 - Console commands for the AI (version 25, SE/AE/VR): ReSaver Plus's "Ask the AI" (and the F1 page's) runs console
   commands itself (setstage, resetquest, player.additem, player.moveto, prid + disable...), after you approve each one,
   instead of telling you to type them. Each line and what the console printed for it are written to ReSaverHelper.log.
+- The game pauses while the F1 "Ask the AI" page is open (version 26), also with Skyrim Souls RE and other mods that keep
+  the game running in menus: the page holds the game's own pause while it is shown and lets go when the menu closes.
+- The F1 "Ask the AI" chat can be selected and copied (version 27): drag over any message and press Ctrl+C, use the Copy
+  button beside it, or "Copy whole chat".
 - SE 1.5.97, AE 1.6.x / 1.7.x and VR 1.4.15 from one DLL (CommonLibSSE-NG).
 - Log: Documents\My Games\Skyrim Special Edition\SKSE\ReSaverHelper.log
 - In-game page (version 15): a "ReSaver Plus" page in SKSE Menu Framework's Mod Control Panel (F1), when that mod
