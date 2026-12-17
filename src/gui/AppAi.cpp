@@ -195,7 +195,7 @@ namespace
 				"it: forced reference, unique actor, created item and where, location, conditions; items in its inventory), the items "
 				"the quest involves, and where it stands in the open save (stages done, objectives, alias fills). Give a name, editor ID or "
 				"form ID; when several quests match it lists them (ask again with the editor ID). Use it before acting on a quest.",
-				R"J({"type":"object","properties":{"quest":{"type":"string","description":"the quest's name, editor ID or form ID, e.g. "The Golden Claw", "MS13", "00039645""},"stage":{"type":"integer","description":"only this stage, with every line of its script"},"detail":{"type":"boolean","description":"also each alias's conditions, spells, factions, packages, keywords and scripts"},"scripts":{"type":"boolean","description":"every line of every stage script (long)"}},"required":["quest"]})J" },
+				R"J({"type":"object","properties":{"quest":{"type":"string","description":"the quest's name, editor ID or form ID, e.g. \"The Golden Claw\", \"MS13\", \"00039645\""},"stage":{"type":"integer","description":"only this stage, with every line of its script"},"detail":{"type":"boolean","description":"also each alias's conditions, spells, factions, packages, keywords and scripts"},"scripts":{"type":"boolean","description":"every line of every stage script (long)"}},"required":["quest"]})J" },
 			{ "leftover_items",
 				"Items in the save's inventories whose mod is gone (its plugin is not in the save's plugin list or not in the load order, "
 				"or the item is no longer in its plugin), grouped by plugin. Skyrim: the player, NPCs and containers; Fallout 4: containers "
