@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 SRC = os.path.join(ROOT, 'src', 'gui')
 MARKERS = ('tr', 'trId', 'N_')
+EXTRA = ('AiGame.cpp',)  # files outside src/gui with keys
 
 USAGE = re.compile(r'#\s+[A-Za-z0-9_]+\.(cpp|h):\d+(\s|$)')  # an entry's "where it is used" comment
 
@@ -96,6 +97,10 @@ def all_keys():
         if name.endswith(('.cpp', '.h')):
             for text, ln, code in keys_in(os.path.join(SRC, name)):
                 keys.setdefault(text, []).append('%s:%d  %s' % (name, ln, code[:150]))
+    # v111: the AI chat's intro and example prompts (N_ in src/core/AiGame.cpp, translated where the gui shows them)
+    for name in EXTRA:
+        for text, ln, code in keys_in(os.path.join(ROOT, 'src', 'core', name)):
+            keys.setdefault(text, []).append('%s:%d  %s' % (name, ln, code[:150]))
     return keys
 
 

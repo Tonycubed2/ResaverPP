@@ -2115,13 +2115,14 @@ void App::drawAiChat()
 		ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
 		ImGui::PushTextWrapPos(0);
 		const auto game = _save ? ess::aigame::FromFlags(_save->isFO4(), _save->isLE(), _vr, _save->isSF()) : ess::aigame::FromFlags(fo4Game(), false, _vr, sfGame());
-		ImGui::TextUnformatted(ess::aigame::ChatIntro(game).c_str());
+		ImGui::TextUnformatted(tr(ess::aigame::ChatIntro(game).c_str()));  // v111: through the language file
 		ImGui::PopTextWrapPos();
 		ImGui::PopStyleColor();
 		ImGui::Spacing();
-		for (const auto& e : ess::aigame::ChatExamples(game)) {
-			if (ImGui::Button(e.c_str())) {
-				std::snprintf(_aiInput, sizeof(_aiInput), "%s", e.c_str());
+		for (const auto& en : ess::aigame::ChatExamples(game)) {
+			const char* e = tr(en.c_str());
+			if (ImGui::Button(e)) {
+				std::snprintf(_aiInput, sizeof(_aiInput), "%s", e);
 				_aiFocusInput = true;
 			}
 		}
@@ -2180,7 +2181,8 @@ void App::drawAiChat()
 		ImGui::SetKeyboardFocusHere();
 		_aiFocusInput = false;
 	}
-	const float sendW = 90;
+	// v111: as wide as the Send label in the chosen language (it was 90 pixels, too narrow for Russian "Отправить")
+	const float sendW = std::max(90.0f, ImGui::CalcTextSize(tr("Send")).x + ImGui::GetStyle().FramePadding.x * 4);
 	bool send = ImGui::InputTextMultiline("##input", _aiInput, sizeof(_aiInput),
 		ImVec2(ImGui::GetContentRegionAvail().x - sendW - ImGui::GetStyle().ItemSpacing.x, inputH),
 		ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_CtrlEnterForNewLine);

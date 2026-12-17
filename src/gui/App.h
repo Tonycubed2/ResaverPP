@@ -429,6 +429,9 @@ private:
 	void prepareWindow(const char* a_id, ImVec2 a_defaultFraction);  // before Begin
 	void maximizeControl(const char* a_id);                          // right after Begin
 	std::map<std::string, std::pair<ImVec2, ImVec2>> _maximized, _restoreRects;
+	std::map<std::string, std::pair<ImVec2, ImVec2>> _windowRects;  // v111: each window's last position and size, kept in the settings
+	std::set<std::string>                            _windowPlaced;  // windows already given their remembered rect this run
+	bool                                             _windowRectsDirty = false;
 	struct TpResult
 	{
 		std::size_t index = 0;

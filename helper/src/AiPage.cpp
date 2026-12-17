@@ -18,7 +18,9 @@
 #include <cctype>
 #include <chrono>
 #include <fstream>
+#include <atomic>
 #include <mutex>
+#include <thread>
 #include <sstream>
 
 namespace AiPage
@@ -430,6 +432,76 @@ namespace AiPage
 				im::EndTooltip();
 			}
 		}
+		// ---- pause while the page is open (version 26) -----------------------------------------------
+		// SKSE Menu Framework only sets Main::freezeTime, and with Skyrim Souls RE that did not stop the game for
+		// Tony. So the page holds the game's own pause counter (UI::numPausesGame, the one every pausing menu adds
+		// to and Skyrim Souls counts with too) while it is shown, and gives it back once it has not been drawn for
+		// 0.4 s (F1 menu closed or another page picked). Changed on the main thread only (SKSE task).
+		std::atomic<std::int64_t> g_lastDrawn{ 0 };
+		std::atomic<bool>         g_pauseHeld{ false };
+		std::atomic<bool>         g_pauseAsked{ false };
+
+		std::int64_t NowMs()
+		{
+			return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+		}
+
+		void ReleaseWatch()
+		{
+			static std::once_flag once;
+			std::call_once(once, [] {
+				std::thread([] {
+					for (;;) {
+						std::this_thread::sleep_for(std::chrono::milliseconds(150));
+						if (!g_pauseHeld.load() || NowMs() - g_lastDrawn.load() < 400 || g_pauseAsked.exchange(true)) {
+							continue;
+						}
+						if (auto* task = SKSE::GetTaskInterface()) {
+							task->AddTask([] {
+								if (g_pauseHeld.exchange(false)) {
+									auto* ui = RE::UI::GetSingleton();
+									if (ui && ui->numPausesGame > 0) {
+										--ui->numPausesGame;
+									}
+									spdlog::info("Ask the AI: page closed, game pause given back (pause count now {})", ui ? ui->numPausesGame : 0);
+								}
+								g_pauseAsked = false;
+							});
+						} else {
+							g_pauseAsked = false;
+						}
+					}
+				}).detach();
+			});
+		}
+
+		void HoldPause()
+		{
+			g_lastDrawn = NowMs();
+			ReleaseWatch();
+			if (g_pauseHeld.load() || g_pauseAsked.exchange(true)) {
+				return;
+			}
+			if (auto* task = SKSE::GetTaskInterface()) {
+				task->AddTask([] {
+					if (!g_pauseHeld.load() && NowMs() - g_lastDrawn.load() < 400) {
+						auto* ui = RE::UI::GetSingleton();
+						auto* main = RE::Main::GetSingleton();
+						if (ui) {
+							const bool frozen = main && main->GetRuntimeData().freezeTime;
+							const bool wasPaused = ui->GameIsPaused();
+							++ui->numPausesGame;
+							g_pauseHeld = true;
+							spdlog::info("Ask the AI: page open, game paused (before: freezeTime {}, paused {}; pause count now {})", frozen,
+								wasPaused, ui->numPausesGame);
+						}
+					}
+					g_pauseAsked = false;
+				});
+			} else {
+				g_pauseAsked = false;
+			}
+		}
 	}
 
 	void Load()
@@ -518,6 +590,7 @@ namespace AiPage
 	void __stdcall Render()
 	{
 		Setup();
+		HoldPause();
 		auto& chat = Chat();
 		chat.pollUi();
 		{

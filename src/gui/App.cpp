@@ -3078,6 +3078,12 @@ void App::loadSettings()
 			}
 		} else if (line.rfind("names=", 0) == 0) {
 			_autoNames = line.substr(6) != "0";
+		} else if (line.rfind("window=", 0) == 0) {
+			float x = 0, y = 0, w = 0, h = 0;
+			int   used = 0;
+			if (std::sscanf(line.c_str() + 7, "%f|%f|%f|%f|%n", &x, &y, &w, &h, &used) == 4 && used > 0 && w > 0 && h > 0) {
+				_windowRects[line.substr(7 + used)] = { ImVec2(x, y), ImVec2(w, h) };
+			}
 		} else if (line.rfind("watch=", 0) == 0 && line.substr(6) == "1") {
 			_watch = true;
 		} else if (line.rfind("open_newest=", 0) == 0) {
@@ -3210,6 +3216,9 @@ void App::saveSettings()
 	f << "sort=" << _sortMode << "\n";
 	f << "compression=" << _saveCompression << "\n";
 	f << "watch=" << (_watch ? 1 : 0) << "\n";
+	for (const auto& [id, r] : _windowRects) {  // v111: window positions and sizes
+		f << "window=" << r.first.x << "|" << r.first.y << "|" << r.second.x << "|" << r.second.y << "|" << id << "\n";
+	}
 	{
 		std::string off;
 		for (int i = 0; i < static_cast<int>(merge::Category::kCount); ++i) {

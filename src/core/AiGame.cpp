@@ -1,6 +1,11 @@
 // ReSaver++ - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
 #include "AiGame.h"
 
+// v111: the chat intro and example prompts are keys of the language files (lang/<code>.txt), translated where they are shown
+#ifndef N_
+#define N_(a_text) a_text
+#endif
+
 #include <algorithm>
 #include <cctype>
 #include <cstring>
@@ -516,35 +521,35 @@ THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text b
 	std::string ChatIntro(Game a_game)
 	{
 		if (IsSf(a_game)) {
-			return "Describe the problem or what you want done, in plain English. For Starfield the AI can check the open save, clean "
+			return N_("Describe the problem or what you want done, in plain English. For Starfield the AI can check the open save, clean "
 			       "scripts, remove the leftovers of removed mods, change your inventory and your ships' cargo, your name, level and XP, "
 			       "actor values and face, and act in the running game through ReSaverHelper (quests, controls, rescue save). Edits always "
-			       "go to a new save. For example:";
+			       "go to a new save. For example:");
 		}
 		if (IsFo4(a_game)) {
-			return "Describe the problem or what you want done, in plain English. For Fallout 4 the AI can check the open save, read "
+			return N_("Describe the problem or what you want done, in plain English. For Fallout 4 the AI can check the open save, read "
 			       "your Fallout 4 logs (F4SE, Buffout 4 crash logs, Papyrus), look at quests and the player (level, experience, caps, "
 			       "S.P.E.C.I.A.L., perks), clean scripts, remove a mod's leftovers, and act in the running game through ReSaverHelper "
-			       "(companion, controls, rescue save). Edits always go to a new save. For example:";
+			       "(companion, controls, rescue save). Edits always go to a new save. For example:");
 		}
-		return "Describe the problem or what you want done, in plain English. The AI can check the open save, read your Skyrim logs, look "
+		return N_("Describe the problem or what you want done, in plain English. The AI can check the open save, read your Skyrim logs, look "
 		       "at quests, NPCs and the player, clean scripts, remove mods from the save, and act in the running game through "
-		       "ReSaverHelper. Edits always go to a new save. For example:";
+		       "ReSaverHelper. Edits always go to a new save. For example:");
 	}
 
 	std::vector<std::string> ChatExamples(Game a_game)
 	{
 		if (IsSf(a_game)) {
-			return { "Check my open save and tell me what is wrong with it.", "Give me 100,000 credits.",
-				"What is in my ship's cargo hold?", "Set my level to 80.", "Which of my quests are still running?" };
+			return { N_("Check my open save and tell me what is wrong with it."), N_("Give me 100,000 credits."),
+				N_("What is in my ship's cargo hold?"), N_("Set my level to 80."), N_("Which of my quests are still running?") };
 		}
 		if (IsFo4(a_game)) {
-			return { "Check my open save and tell me what is wrong with it.", "My game crashed. Look at my Buffout 4 crash log and tell me why.",
-				"Which of my quests are still running, and at what stage?", "Did any of my F4SE plugins fail to load?",
-				"Show my character's S.P.E.C.I.A.L. and perks." };
+			return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Look at my Buffout 4 crash log and tell me why."),
+				N_("Which of my quests are still running, and at what stage?"), N_("Did any of my F4SE plugins fail to load?"),
+				N_("Show my character's S.P.E.C.I.A.L. and perks.") };
 		}
-		return { "Check my open save and tell me what is wrong with it.", "My game crashed. Look at my logs and tell me why.",
-			"Which of my quests are stuck, and can you fix them?", "My follower is lost. Find her and bring her to me.",
-			"Did any of my SKSE plugins fail to load?" };
+		return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Look at my logs and tell me why."),
+			N_("Which of my quests are stuck, and can you fix them?"), N_("My follower is lost. Find her and bring her to me."),
+			N_("Did any of my SKSE plugins fail to load?") };
 	}
 }

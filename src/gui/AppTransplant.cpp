@@ -630,6 +630,18 @@ void App::maximizeControl(const char* a_id)
 	toggle |= ImGui::SmallButton(label);
 	tips::Tipf(tr("%s (or double-click the title bar)"), maxed ? tr("Back to the size it had") : tr("Fill the whole ReSaver++ window"));
 	ImGui::SetCursorPos(back);
+	// v111: remember the window's position and size (not while maximized), saved once the mouse is let go
+	if (!maxed) {
+		auto& r = _windowRects[a_id];
+		if (r.first.x != wp.x || r.first.y != wp.y || r.second.x != ws.x || r.second.y != ws.y) {
+			r = { wp, ws };
+			_windowRectsDirty = true;
+		}
+	}
+	if (_windowRectsDirty && !ImGui::IsMouseDown(ImGuiMouseButton_Left)) {
+		_windowRectsDirty = false;
+		saveSettings();
+	}
 	if (toggle) {
 		if (maxed) {
 			_restoreRects[a_id] = _maximized[a_id];
@@ -650,7 +662,16 @@ void App::prepareWindow(const char* a_id, ImVec2 a_defaultFraction)
 		ImGui::SetNextWindowPos(it->second.first, ImGuiCond_Always);
 		ImGui::SetNextWindowSize(it->second.second, ImGuiCond_Always);
 		_restoreRects.erase(it);
+	} else if (auto saved = _windowRects.find(a_id); saved != _windowRects.end() && !_windowPlaced.contains(a_id)) {
+		// v111: the position and size it had last time, kept inside the ReSaver++ window
+		_windowPlaced.insert(a_id);
+		const ImVec2 size(std::clamp(saved->second.second.x, 200.0f, vp->WorkSize.x), std::clamp(saved->second.second.y, 150.0f, vp->WorkSize.y));
+		const ImVec2 pos(std::clamp(saved->second.first.x, vp->WorkPos.x, vp->WorkPos.x + vp->WorkSize.x - size.x),
+			std::clamp(saved->second.first.y, vp->WorkPos.y, vp->WorkPos.y + vp->WorkSize.y - size.y));
+		ImGui::SetNextWindowSize(size, ImGuiCond_Always);
+		ImGui::SetNextWindowPos(pos, ImGuiCond_Always);
 	} else {
+		_windowPlaced.insert(a_id);
 		ImGui::SetNextWindowSize(ImVec2(vp->WorkSize.x * a_defaultFraction.x, vp->WorkSize.y * a_defaultFraction.y), ImGuiCond_FirstUseEver);
 		ImGui::SetNextWindowPos(ImVec2(vp->WorkPos.x + vp->WorkSize.x * 0.5f, vp->WorkPos.y + vp->WorkSize.y * 0.5f), ImGuiCond_FirstUseEver, ImVec2(0.5f, 0.5f));
 	}
