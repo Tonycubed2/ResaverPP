@@ -51,6 +51,82 @@ namespace AiPage
 		char        g_input[4096] = {};
 		std::size_t g_seenRevision = 0;
 
+		// ---- selectable chat text (version 27) --------------------------------------------------------------
+		// ImGui's plain text cannot be selected, so each chat entry is a read-only, frameless text box: drag
+		// with the mouse to select, Ctrl+C to copy (Ctrl+A selects all of it). Its lines are wrapped here to the
+		// box's width, as the text box itself does not wrap. A Copy button beside each entry copies all of it.
+		std::string Wrap(const std::string& a_text, float a_width)
+		{
+			std::string out;
+			std::size_t start = 0;
+			while (start <= a_text.size()) {
+				std::size_t nl = a_text.find('\n', start);
+				if (nl == std::string::npos) {
+					nl = a_text.size();
+				}
+				const std::string para = a_text.substr(start, nl - start);
+				std::string       line;
+				std::size_t       i = 0;
+				while (i < para.size()) {
+					std::size_t j = para.find(' ', i);
+					if (j == std::string::npos) {
+						j = para.size();
+					}
+					const std::string word = para.substr(i, j - i);
+					const std::string tryLine = line.empty() ? word : line + " " + word;
+					if (!line.empty() && im::CalcTextSize(tryLine.c_str()).x > a_width) {
+						out += line + "\n";
+						line = word;
+					} else {
+						line = tryLine;
+					}
+					i = j + 1;
+				}
+				out += line;
+				if (nl < a_text.size()) {
+					out += "\n";
+				}
+				start = nl + 1;
+			}
+			return out;
+		}
+
+		void SelectableText(const std::string& a_id, const std::string& a_text, const im::ImVec4* a_color)
+		{
+			const float copyW = im::CalcTextSize("Copy").x + im::GetStyle()->FramePadding.x * 2 + im::GetStyle()->ItemSpacing.x;
+			const float width = std::max(100.0f, im::GetContentRegionAvail().x - copyW);
+			std::string wrapped = Wrap(a_text, width - im::GetStyle()->FramePadding.x * 2 - 4.0f);
+			const int   lines = 1 + static_cast<int>(std::count(wrapped.begin(), wrapped.end(), '\n'));
+			const float height = lines * im::GetTextLineHeight() + im::GetStyle()->FramePadding.y * 2 + 2.0f;
+			im::PushStyleColor(im::ImGuiCol_FrameBg, im::ImVec4(0, 0, 0, 0));
+			if (a_color) {
+				im::PushStyleColor(im::ImGuiCol_Text, *a_color);
+			}
+			wrapped.push_back('\0');
+			im::InputTextMultiline(("##" + a_id).c_str(), wrapped.data(), wrapped.size(), im::ImVec2(width, height),
+				im::ImGuiInputTextFlags_ReadOnly | im::ImGuiInputTextFlags_NoHorizontalScroll);
+			im::PopStyleColor(a_color ? 2 : 1);
+			im::SameLine();
+			if (im::SmallButton(("Copy##c" + a_id).c_str())) {
+				im::SetClipboardText(a_text.c_str());
+			}
+		}
+
+		std::string ChatAsText(const std::vector<ai::Message>& a_msgs)
+		{
+			std::string all;
+			for (const auto& m : a_msgs) {
+				if (m.role == ai::Message::Role::kUser) {
+					all += "You:\n" + m.text + "\n\n";
+				} else if (m.role == ai::Message::Role::kAssistant && !m.text.empty()) {
+					all += "AI:\n" + m.text + "\n\n";
+				} else if (m.role == ai::Message::Role::kNote) {
+					all += m.text + "\n\n";
+				}
+			}
+			return all;
+		}
+
 		std::filesystem::path CfgPath() { return Settings::IniPath().parent_path() / "ReSaverHelper_AI.ini"; }
 
 		std::string Now()
@@ -658,17 +734,19 @@ namespace AiPage
 			if (a_msgs.empty()) {
 				im::TextDisabled("%s", "For example: \"Is the quest Blood on the Ice stuck?\"  \"Why did my game crash?\"  \"Bring my followers back.\"");
 			}
+			int n = 0;
 			for (const auto& m : a_msgs) {
+				++n;
 				switch (m.role) {
 				case ai::Message::Role::kUser:
 					im::TextColored(kGreen, "%s", "You:");
-					im::TextWrapped("%s", m.text.c_str());
+					SelectableText("m" + std::to_string(n), m.text, nullptr);
 					im::Spacing();
 					break;
 				case ai::Message::Role::kAssistant:
 					if (!m.text.empty()) {
 						im::TextColored(kBlue, "%s", "AI:");
-						im::TextWrapped("%s", m.text.c_str());
+						SelectableText("m" + std::to_string(n), m.text, nullptr);
 						im::Spacing();
 					}
 					break;
@@ -680,7 +758,7 @@ namespace AiPage
 					}
 					break;
 				case ai::Message::Role::kNote:
-					im::TextColored(m.error ? kRed : kYellow, "%s", m.text.c_str());
+					SelectableText("m" + std::to_string(n), m.text, m.error ? &kRed : &kYellow);
 					break;
 				}
 			}
@@ -729,6 +807,14 @@ namespace AiPage
 			chat.stop();
 		}
 		im::EndDisabled();
+		im::SameLine();
+		if (im::Button("Copy whole chat")) {  // version 27
+			std::string all;
+			chat.read([&all](const std::vector<ai::Message>& a_msgs) { all = ChatAsText(a_msgs); });
+			im::SetClipboardText(all.c_str());
+		}
+		Help("Copies every question, answer and note of this chat, to paste anywhere (a Nexus post, a bug report...). "
+			 "To copy only a part: drag over it with the mouse in the chat and press Ctrl+C, or use the Copy button beside it.");
 		im::SameLine();
 		im::BeginDisabled(chat.busy());
 		if (im::Button("New chat")) {
