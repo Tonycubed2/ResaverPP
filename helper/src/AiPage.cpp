@@ -211,6 +211,7 @@ namespace AiPage
 				"Of the tools the text below names, get_app_state, run_cli, analyze_logs, suggest_save_name, open_save, find_form, quest_info and "
 				"the rest do not exist here. When a question needs them, say so plainly and tell the player to open ReSaver Plus and ask its AI "
 				"(the same AI, with the save tools).\n"
+				"- Always answer in the language the player writes in (tool calls, console lines, form IDs and names stay as they are).\n"
 				"- The player has the F1 menu open while talking to you, and the game is paused then. Reading (QUEST, FOLLOWERS, HELLO) "
 				"works at once. What runs game scripts (SETSTAGE, STOP, RESET, COMPLETE and the like) may answer \"?\" (still running): "
 				"it finishes when the player closes the menu. Say so, and check afterwards with QUEST when asked.\n"

@@ -15969,69 +15969,69 @@ tr "Пожалуйста, сообщите об этом на странице �
 
 # AiGame.cpp:524  return N_("Describe the problem or what you want done, in plain English. For Starfield the AI can check the open save, clean "
 en "Describe the problem or what you want done, in plain English. For Starfield the AI can check the open save, clean scripts, remove the leftovers of removed mods, change your inventory and your ships' cargo, your name, level and XP, actor values and face, and act in the running game through ReSaverHelper (quests, controls, rescue save). Edits always go to a new save. For example:"
-tr ""
+tr "Опишите проблему или что нужно сделать, простыми словами. В Starfield ИИ может проверить открытый сейв, почистить скрипты, удалить остатки удалённых модов, изменить ваш инвентарь и груз ваших кораблей, имя, уровень и опыт, параметры персонажа и внешность, а также действовать в запущенной игре через ReSaverHelper (квесты, управление, спасение сейва). Правки всегда сохраняются в новый файл. Например:"
 
 # AiGame.cpp:530  return N_("Describe the problem or what you want done, in plain English. For Fallout 4 the AI can check the open save, read "
 en "Describe the problem or what you want done, in plain English. For Fallout 4 the AI can check the open save, read your Fallout 4 logs (F4SE, Buffout 4 crash logs, Papyrus), look at quests and the player (level, experience, caps, S.P.E.C.I.A.L., perks), clean scripts, remove a mod's leftovers, and act in the running game through ReSaverHelper (companion, controls, rescue save). Edits always go to a new save. For example:"
-tr ""
+tr "Опишите проблему или что нужно сделать, простыми словами. В Fallout 4 ИИ может проверить открытый сейв, прочитать ваши журналы Fallout 4 (F4SE, аварийные журналы Buffout 4, Papyrus), изучить квесты и персонажа (уровень, опыт, крышки, S.P.E.C.I.A.L., перки), почистить скрипты, удалить остатки мода и действовать в запущенной игре через ReSaverHelper (спутник, управление, спасение сейва). Правки всегда сохраняются в новый файл. Например:"
 
 # AiGame.cpp:535  return N_("Describe the problem or what you want done, in plain English. The AI can check the open save, read your Skyrim logs, look "
 en "Describe the problem or what you want done, in plain English. The AI can check the open save, read your Skyrim logs, look at quests, NPCs and the player, clean scripts, remove mods from the save, and act in the running game through ReSaverHelper. Edits always go to a new save. For example:"
-tr ""
+tr "Опишите проблему или что нужно сделать, простыми словами. ИИ может проверить открытый сейв, прочитать ваши журналы Skyrim, изучить квесты, NPC и игрока, почистить скрипты, удалить моды из сейва и действовать в запущенной игре через ReSaverHelper. Правки всегда сохраняются в новый файл. Например:"
 
 # AiGame.cpp:543  return { N_("Check my open save and tell me what is wrong with it."), N_("Give me 100,000 credits."),
 # AiGame.cpp:547  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Look at my Buffout 4 crash log and tell me why."),
 # AiGame.cpp:551  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Look at my logs and tell me why."),
 en "Check my open save and tell me what is wrong with it."
-tr ""
+tr "Проверь мой открытый сейв и скажи, что с ним не так."
 
 # AiGame.cpp:543  return { N_("Check my open save and tell me what is wrong with it."), N_("Give me 100,000 credits."),
 en "Give me 100,000 credits."
-tr ""
+tr "Дай мне 100 000 кредитов."
 
 # AiGame.cpp:544  N_("What is in my ship's cargo hold?"), N_("Set my level to 80."), N_("Which of my quests are still running?") };
 en "What is in my ship's cargo hold?"
-tr ""
+tr "Что в грузовом отсеке моего корабля?"
 
 # AiGame.cpp:544  N_("What is in my ship's cargo hold?"), N_("Set my level to 80."), N_("Which of my quests are still running?") };
 en "Set my level to 80."
-tr ""
+tr "Установи мой уровень на 80."
 
 # AiGame.cpp:544  N_("What is in my ship's cargo hold?"), N_("Set my level to 80."), N_("Which of my quests are still running?") };
 en "Which of my quests are still running?"
-tr ""
+tr "Какие из моих квестов ещё активны?"
 
 # AiGame.cpp:547  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Look at my Buffout 4 crash log and tell me why."),
 en "My game crashed. Look at my Buffout 4 crash log and tell me why."
-tr ""
+tr "Игра вылетела. Посмотри мой аварийный журнал Buffout 4 и скажи почему."
 
 # AiGame.cpp:548  N_("Which of my quests are still running, and at what stage?"), N_("Did any of my F4SE plugins fail to load?"),
 en "Which of my quests are still running, and at what stage?"
-tr ""
+tr "Какие из моих квестов ещё активны, и на какой они стадии?"
 
 # AiGame.cpp:548  N_("Which of my quests are still running, and at what stage?"), N_("Did any of my F4SE plugins fail to load?"),
 en "Did any of my F4SE plugins fail to load?"
-tr ""
+tr "Есть ли у меня плагины F4SE, которые не загрузились?"
 
 # AiGame.cpp:549  N_("Show my character's S.P.E.C.I.A.L. and perks.") };
 en "Show my character's S.P.E.C.I.A.L. and perks."
-tr ""
+tr "Покажи S.P.E.C.I.A.L. и перки моего персонажа."
 
 # AiGame.cpp:551  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Look at my logs and tell me why."),
 en "My game crashed. Look at my logs and tell me why."
-tr ""
+tr "Игра вылетела. Посмотри мои журналы и скажи почему."
 
 # AiGame.cpp:552  N_("Which of my quests are stuck, and can you fix them?"), N_("My follower is lost. Find her and bring her to me."),
 en "Which of my quests are stuck, and can you fix them?"
-tr ""
+tr "Какие из моих квестов застряли — сможешь их починить?"
 
 # AiGame.cpp:552  N_("Which of my quests are stuck, and can you fix them?"), N_("My follower is lost. Find her and bring her to me."),
 en "My follower is lost. Find her and bring her to me."
-tr ""
+tr "Моя спутница пропала. Найди её и приведи ко мне."
 
 # AiGame.cpp:553  N_("Did any of my SKSE plugins fail to load?") };
 en "Did any of my SKSE plugins fail to load?"
-tr ""
+tr "Есть ли у меня плагины SKSE, которые не загрузились?"
 
 # ---- no longer used by the code (kept for reference; safe to delete) ----
 

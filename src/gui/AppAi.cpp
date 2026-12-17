@@ -14,6 +14,7 @@
 #include "core/AiGame.h"
 #include "core/CliHelp.h"
 #include "core/Json.h"
+#include "core/Lang.h"
 #include "core/QuestInfo.h"
 #include "core/Save.h"
 #include "imgui_internal.h"
@@ -674,6 +675,18 @@ std::string App::aiSystemPrompt()
 	} else {
 		s += "- no save is open in the app (open_save opens one; list_saves lists them)\n";
 		s += ag::GameLine(game, {}, false);
+	}
+	// v112: answer in the player's language (subirs: the AI answered in English to Russian questions)
+	{
+		std::string langName = "English";
+		for (const auto& l : i18n::Languages()) {
+			if (l.code == i18n::Current()) {
+				langName = l.name;
+			}
+		}
+		s += "- language: always answer in the language the user writes in. The program's interface is set to " + langName + " (" +
+		     i18n::Current() + "); when you cannot tell the user's language, answer in that one. Tool calls, command lines, "
+		     "form IDs, editor IDs, file names and quoted log lines stay as they are.\n";
 	}
 	s += "- saves folder: " + platform::ToUtf8(savesFolder()) + "\n";
 	s += "- mods folder (--sources): " + (_sourcesPath.empty() ? std::string("not set") : _sourcesPath) + "\n";

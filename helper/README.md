@@ -66,6 +66,7 @@ refresh the quest journal (brings back quests and objectives the journal stopped
   the game running in menus: the page holds the game's own pause while it is shown and lets go when the menu closes.
 - The F1 "Ask the AI" chat can be selected and copied (version 27): drag over any message and press Ctrl+C, use the Copy
   button beside it, or "Copy whole chat".
+- The F1 "Ask the AI" answers in the language you write in (version 28).
 - SE 1.5.97, AE 1.6.x / 1.7.x and VR 1.4.15 from one DLL (CommonLibSSE-NG).
 - Log: Documents\My Games\Skyrim Special Edition\SKSE\ReSaverHelper.log
 - In-game page (version 15): a "ReSaver Plus" page in SKSE Menu Framework's Mod Control Panel (F1), when that mod
