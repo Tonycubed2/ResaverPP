@@ -1,6 +1,8 @@
 // ReSaver++ - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
 #include "LoadOrderCheck.h"
 
+#include "CellIndex.h"
+
 #include <algorithm>
 #include <cctype>
 #include <cstdio>
@@ -264,6 +266,18 @@ namespace ess::locheck
 					add(Severity::kError, name, name + " cannot be read: " + e.what() + ".");
 				}
 				p.name = name;
+				// (113) Skyrim SE/AE: a worldspace cell index (OFST) that points at the wrong places (CellIndex.h)
+				if (a_opt.game == Game::kSkyrimSE && p.error.empty()) {
+					if (const auto c = cellindex::CheckPlugin(*path); c.ok && c.wrong()) {
+						Finding f{ Severity::kError, name,
+							name + ": its cell index is out of date in " + std::to_string(c.wrong()) +
+								" places (usually a translation tool or another editor changed the plugin without rebuilding it). "
+								"The game reads its outdoor cells from the wrong place: missing objects, NPCs acting oddly, cells "
+								"not loading, crashes. Repair cell index rebuilds it (the original is kept)." };
+						f.cellIndex = true;
+						r.findings.push_back(std::move(f));
+					}
+				}
 			}
 			r.plugins.push_back(std::move(p));
 		}

@@ -98,6 +98,7 @@ namespace ess::locheck
 		std::string plugin;  // empty: the whole load order
 		std::string text;
 		std::string lateMaster;  // set when the finding is "plugin needs lateMaster, which loads after it" (Fix the order)
+		bool        cellIndex = false;  // (113) the plugin's worldspace cell index is out of date (Repair cell index)
 	};
 
 	struct Result

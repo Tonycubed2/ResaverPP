@@ -9,6 +9,7 @@
 #include "Theme.h"
 #include "Tips.h"
 
+#include "core/CellIndex.h"
 #include "core/Extras.h"
 #include "core/LoadOrder.h"
 #include "core/LoadOrderCheck.h"
@@ -25,6 +26,7 @@
 #include <cctype>
 #include <cstdio>
 #include <functional>
+#include <map>
 #include <optional>
 #include <thread>
 #include <utility>
@@ -126,6 +128,7 @@ struct App::BloatState
 	bool                           loFixDone = false, loFixOk = false;
 	std::string                    loFixMessage;
 	std::vector<std::filesystem::path> loFixBackups;
+	std::map<std::string, std::pair<bool, std::string>> loCellDone;  // (113) Repair cell index: plugin -> done, message
 };
 
 void App::appendBloatJobs(std::vector<JobRow>& a_jobs)
@@ -804,6 +807,7 @@ void App::drawLoadOrderCheck()
 			job->done = true;
 		}).detach();
 		st.lo = job;
+		st.loCellDone.clear();
 		std::error_code ec;
 		st.loFile = pluginsTxt;
 		st.loTime = std::filesystem::last_write_time(pluginsTxt, ec);
@@ -859,6 +863,27 @@ void App::drawLoadOrderCheck()
 		ImGui::Bullet();
 		ImGui::SameLine();
 		Colored(col, text::ToUtf8(f.text));
+		if (f.cellIndex) {
+			// (113) the plugin's worldspace cell index: rebuilt here (CellIndex.h)
+			ImGui::Indent();
+			if (const auto done = st.loCellDone.find(f.plugin); done != st.loCellDone.end()) {
+				Colored(done->second.first ? theme::Good() : theme::Bad(), done->second.second);
+			} else {
+				ImGui::PushID(f.plugin.c_str());
+				if (ImGui::Button(tr("Repair cell index"))) {
+					for (const auto& p : r.plugins) {
+						if (p.name == f.plugin && !p.path.empty()) {
+							const auto rr = cellindex::RepairPlugin(p.path);
+							st.loCellDone[f.plugin] = { rr.ok, rr.message };
+						}
+					}
+				}
+				tips::Tip(tr("Rebuilds the plugin's worldspace cell index from where its cells really are, as xEdit does when it "
+				          "saves. The original file is kept next to it (.resaverpp.bak). Close the game first."));
+				ImGui::PopID();
+			}
+			ImGui::Unindent();
+		}
 	}
 	if (HasLateMasters(r)) {
 		ImGui::Spacing();

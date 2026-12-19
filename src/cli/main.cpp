@@ -2,6 +2,7 @@
 #include <cmath>
 #include <tuple>
 // ReSaver++ command line - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
+#include "core/CellIndex.h"
 #include "core/FollowersSky.h"
 #include "core/Batch.h"
 #include "core/Bsa.h"
@@ -565,6 +566,25 @@ int main(int argc, char** argv)
 	}
 	if (const int r = StarfieldMain(argc, argv); r >= 0) {  // Starfield saves (StarfieldCli.cpp)
 		return r;
+	}
+	if (std::string(argv[1]) == "--cell-index" && (argc == 3 || (argc == 4 && std::string(argv[3]) == "--repair"))) {
+		// resaverpp-cli --cell-index <plugin> [--repair]: checks (or rebuilds) the worldspaces' cell index (OFST)
+		const std::filesystem::path plugin = argv[2];
+		if (argc == 4) {
+			const auto r = ess::cellindex::RepairPlugin(plugin);
+			std::printf("%s\n", r.message.c_str());
+			return r.ok ? 0 : 1;
+		}
+		const auto c = ess::cellindex::CheckPlugin(plugin);
+		if (!c.ok) {
+			std::printf("could not read: %s\n", c.error.c_str());
+			return 1;
+		}
+		for (const auto& w : c.worlds) {
+			std::printf("%-32s %6zu cells  %6zu wrong\n", w.name.c_str(), w.cells, w.wrong);
+		}
+		std::printf("%zu wrong entr%s in all\n", c.wrong(), c.wrong() == 1 ? "y" : "ies");
+		return c.wrong() ? 2 : 0;
 	}
 	if (std::string(argv[1]) == "--plugin-property" && (argc == 6 || argc == 7)) {
 		// resaverpp-cli --plugin-property <plugin> <record id> <script> <property> [<value id>]: read (or set) an object

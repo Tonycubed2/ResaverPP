@@ -462,6 +462,7 @@ void App::drawHome()
 	const std::set<Sc> major = { Sc::kTransplant, Sc::kPlayer, Sc::kActors, Sc::kMods, Sc::kLeftovers, Sc::kBatch, Sc::kMerge,
 		Sc::kFileConflicts, Sc::kCrashLog, Sc::kSkyrimLogs, Sc::kAskAi, Sc::kLiveGame };
 
+	drawCellIndexBanner();  // (113)
 	ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
 	ImGui::TextWrapped("%s", tr("Shortcuts: the same as the Clean and Tools menus. Green is safe, yellow: read what it does first, red: risky. "
 	                   "Every change is made in the loaded save and only written with File > Save or Save As."));

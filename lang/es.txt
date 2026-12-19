@@ -146,7 +146,7 @@ tr "Mods"
 
 # App.cpp:38  case App::Cat::kPlugins: return N_("Plugins");
 # App.cpp:2527  KV(tr("Plugins"), _save->plugins.hasLite ? Fmt(tr("%zu full + %zu light"), _save->plugins.full.size(), _save->plugins.lite.size())
-# AppF4Bloat.cpp:877  if (!ImGui::BeginTabItem(tr("Plugins"))) {
+# AppF4Bloat.cpp:902  if (!ImGui::BeginTabItem(tr("Plugins"))) {
 en "Plugins"
 tr "Plugins"
 
@@ -361,7 +361,7 @@ en "Read your SKSE logs, crash logs, the Papyrus log and the mods' own logs, and
 tr "Lee tus logs de SKSE, los logs de crash, el log de Papyrus y los logs de los mods, y lista los problemas que encuentra. No hace falta partida."
 
 # App.cpp:865  if (ImGui::Button(tr("Ask the AI"), ImVec2(180, 0))) {
-# AppAi.cpp:2012  if (!ImGui::Begin(trId("Ask the AI"), &_showAi, ImGuiWindowFlags_NoCollapse)) {
+# AppAi.cpp:2025  if (!ImGui::Begin(trId("Ask the AI"), &_showAi, ImGuiWindowFlags_NoCollapse)) {
 # AppHome.cpp:448  { Sc::kAskAi, tr("Ask the AI"), tr("plain English: it uses ReSaver Plus for you"),
 en "Ask the AI"
 tr "Pregúntale a la IA"
@@ -472,7 +472,7 @@ en "The last 10 saves ReSaver Plus wrote over or edited, kept before every save 
 tr "Las últimas 10 partidas que ReSaver Plus sobrescribió o editó, guardadas antes de cada escritura. Mira la captura de cada una y devuelve una a su lugar. Funciona sin partida abierta."
 
 # App.cpp:1178  if (ImGui::MenuItem(tr("Compare to another save..."), nullptr, false, _save != nullptr && !sf())) {
-# AppF4Bloat.cpp:345  case bloat::Tool::kCompare: links.push_back({ tr("Compare to another save..."), Sc::kCompare }); break;
+# AppF4Bloat.cpp:348  case bloat::Tool::kCompare: links.push_back({ tr("Compare to another save..."), Sc::kCompare }); break;
 en "Compare to another save..."
 tr "Comparar con otra partida..."
 
@@ -612,7 +612,7 @@ en "Clear a stuck SkyUI mod-menu (MCM) registration, the usual cause of mod menu
 tr "Despeja un registro atascado del menú de mods de SkyUI (MCM), la causa usual de menús de mods que nunca aparecen."
 
 # App.cpp:1252  if (ImGui::MenuItem(tr("Reset Havok..."), nullptr, false, sfOk(Sc::kHavok))) {
-# AppF4Bloat.cpp:344  case bloat::Tool::kHavok: links.push_back({ tr("Reset Havok..."), Sc::kHavok }); break;
+# AppF4Bloat.cpp:347  case bloat::Tool::kHavok: links.push_back({ tr("Reset Havok..."), Sc::kHavok }); break;
 en "Reset Havok..."
 tr "Reiniciar Havok..."
 
@@ -1791,7 +1791,7 @@ tr "Conteos"
 
 # App.cpp:2541  KV(tr("Script instances"), Fmt(tr("%zu  (%zu unattached, %zu undefined, %zu on missing spawned objects)"), r.instances, r.unattached,
 # AppExtras.cpp:454  for (const char* h : { trc("column", "Save"), tr("Date"), tr("Size"), tr("Script instances"), tr("Threads"), tr("Spawned objects"), tr("Change forms")
-# AppF4Bloat.cpp:420  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
+# AppF4Bloat.cpp:423  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
 en "Script instances"
 tr "Instancias de scripts"
 
@@ -1806,7 +1806,7 @@ tr "%zu  (%zu no definidos)"
 
 # App.cpp:2544  KV(tr("Threads"), Fmt(tr("%zu  (%zu undefined, %zu terminated)"), r.threads, r.undefinedThreads, r.terminatedThreads));
 # AppExtras.cpp:454  for (const char* h : { trc("column", "Save"), tr("Date"), tr("Size"), tr("Script instances"), tr("Threads"), tr("Spawned objects"), tr("Change forms")
-# AppF4Bloat.cpp:420  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
+# AppF4Bloat.cpp:423  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
 en "Threads"
 tr "Hilos"
 
@@ -1948,7 +1948,7 @@ en "Full path of the save file to open."
 tr "Ruta completa del archivo de partida a abrir."
 
 # App.cpp:2689  if (ImGui::Button(tr("Open"), ImVec2(120, 0))) {
-# AppAi.cpp:498  if (ImGui::SmallButton(tr("Open"))) {
+# AppAi.cpp:499  if (ImGui::SmallButton(tr("Open"))) {
 # AppStarfield.cpp:1248  if (ImGui::SmallButton(tr("Open"))) {
 en "Open"
 tr "Abrir"
@@ -2119,7 +2119,7 @@ en ", %zu unreadable"
 tr ", %zu no se pudieron leer"
 
 # App.cpp:3454  case mods::Kind::kPlugin: return tr("plugin");
-# AppF4Bloat.cpp:928  : tr("plugin");
+# AppF4Bloat.cpp:953  : tr("plugin");
 en "plugin"
 tr "plugin"
 
@@ -2234,7 +2234,7 @@ tr "Carga"
 
 # App.cpp:3588  ImGui::TableSetupColumn(tr("Mod"), ImGuiTableColumnFlags_WidthStretch);
 # AppExtras.cpp:596  ImGui::TableSetupColumn(tr("Mod"), ImGuiTableColumnFlags_WidthStretch, 1.5f);
-# AppF4Bloat.cpp:420  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
+# AppF4Bloat.cpp:423  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
 en "Mod"
 tr "Mod"
 
@@ -2602,11 +2602,11 @@ tr "Leyendo los nombres de los plugins"
 en "  |  error: "
 tr "  |  error: "
 
-# App.h:848  static constexpr const char* kSkyrimOnlyTip = N_("Skyrim saves only for now: this tool reads Skyrim's own data.");
+# App.h:867  static constexpr const char* kSkyrimOnlyTip = N_("Skyrim saves only for now: this tool reads Skyrim's own data.");
 en "Skyrim saves only for now: this tool reads Skyrim's own data."
 tr "Por ahora solo partidas de Skyrim: esta herramienta lee los datos propios de Skyrim."
 
-# App.h:1148  std::string                    _status = N_("Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window).");
+# App.h:1167  std::string                    _status = N_("Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window).");
 en "Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window)."
 tr "Abre una partida de Skyrim o Fallout 4 (Archivo > Abrir, o suelta un .ess o .fos en esta ventana)."
 
@@ -2754,307 +2754,307 @@ tr "Pone a este actor frente a ti y reinicia su IA. Para un seguidor perdido o a
 en "The game never moved this actor, so the save has no position to change. In game: open the console, type prid followed by its form id, then moveto player."
 tr "El juego nunca movió a este actor, así que la partida no tiene posición que cambiar. En el juego: abre la consola, escribe prid seguido de su form id, y luego moveto player."
 
-# AppAi.cpp:418  static const char* kDayNames[] = { N_("the last day"), N_("the last 3 days"), N_("the last 7 days"), N_("the last 30 days"), N_("any time") };
+# AppAi.cpp:419  static const char* kDayNames[] = { N_("the last day"), N_("the last 3 days"), N_("the last 7 days"), N_("the last 30 days"), N_("any time") };
 en "the last day"
 tr "el último día"
 
-# AppAi.cpp:418  static const char* kDayNames[] = { N_("the last day"), N_("the last 3 days"), N_("the last 7 days"), N_("the last 30 days"), N_("any time") };
+# AppAi.cpp:419  static const char* kDayNames[] = { N_("the last day"), N_("the last 3 days"), N_("the last 7 days"), N_("the last 30 days"), N_("any time") };
 en "the last 3 days"
 tr "los últimos 3 días"
 
-# AppAi.cpp:418  static const char* kDayNames[] = { N_("the last day"), N_("the last 3 days"), N_("the last 7 days"), N_("the last 30 days"), N_("any time") };
+# AppAi.cpp:419  static const char* kDayNames[] = { N_("the last day"), N_("the last 3 days"), N_("the last 7 days"), N_("the last 30 days"), N_("any time") };
 en "the last 7 days"
 tr "los últimos 7 días"
 
-# AppAi.cpp:418  static const char* kDayNames[] = { N_("the last day"), N_("the last 3 days"), N_("the last 7 days"), N_("the last 30 days"), N_("any time") };
+# AppAi.cpp:419  static const char* kDayNames[] = { N_("the last day"), N_("the last 3 days"), N_("the last 7 days"), N_("the last 30 days"), N_("any time") };
 en "the last 30 days"
 tr "los últimos 30 días"
 
-# AppAi.cpp:418  static const char* kDayNames[] = { N_("the last day"), N_("the last 3 days"), N_("the last 7 days"), N_("the last 30 days"), N_("any time") };
+# AppAi.cpp:419  static const char* kDayNames[] = { N_("the last day"), N_("the last 3 days"), N_("the last 7 days"), N_("the last 30 days"), N_("any time") };
 en "any time"
 tr "cualquier fecha"
 
-# AppAi.cpp:424  ImGui::TextUnformatted(tr("Logs written in"));
+# AppAi.cpp:425  ImGui::TextUnformatted(tr("Logs written in"));
 en "Logs written in"
 tr "Logs escritos en"
 
-# AppAi.cpp:437  if (ImGui::Checkbox(tr("The mods' own logs"), &_logsPlugins)) {
+# AppAi.cpp:438  if (ImGui::Checkbox(tr("The mods' own logs"), &_logsPlugins)) {
 en "The mods' own logs"
 tr "Los logs de los mods"
 
-# AppAi.cpp:441  tips::Tip((std::string(tr("Also read the logs every ")) + se + tr(" plugin writes for itself (in the ") + se +
+# AppAi.cpp:442  tips::Tip((std::string(tr("Also read the logs every ")) + se + tr(" plugin writes for itself (in the ") + se +
 en "Also read the logs every "
 tr "Leer también los logs que cada "
 
-# AppAi.cpp:441  tips::Tip((std::string(tr("Also read the logs every ")) + se + tr(" plugin writes for itself (in the ") + se +
+# AppAi.cpp:442  tips::Tip((std::string(tr("Also read the logs every ")) + se + tr(" plugin writes for itself (in the ") + se +
 en " plugin writes for itself (in the "
 tr " plugin escribe para sí mismo (en la carpeta "
 
-# AppAi.cpp:442  tr(" folder) for lines that say error or failed.")).c_str());
+# AppAi.cpp:443  tr(" folder) for lines that say error or failed.")).c_str());
 en " folder) for lines that say error or failed."
 tr ") buscando líneas que digan error o failed."
 
-# AppAi.cpp:445  if (ImGui::Button(tr("Analyze again"))) {
+# AppAi.cpp:446  if (ImGui::Button(tr("Analyze again"))) {
 en "Analyze again"
 tr "Analizar otra vez"
 
-# AppAi.cpp:452  if (ImGui::Button(tr("Ask the AI about these"))) {
+# AppAi.cpp:453  if (ImGui::Button(tr("Ask the AI about these"))) {
 en "Ask the AI about these"
 tr "Preguntarle a la IA sobre esto"
 
-# AppAi.cpp:454  aiSend(tr("Analyze my ") + gameName + tr(" logs. ReSaver Plus found this:\n\n") + ess::logs::ToText(_logsJob->result) +
+# AppAi.cpp:455  aiSend(tr("Analyze my ") + gameName + tr(" logs. ReSaver Plus found this:\n\n") + ess::logs::ToText(_logsJob->result) +
 en "Analyze my "
 tr "Analiza mis logs de "
 
-# AppAi.cpp:454  aiSend(tr("Analyze my ") + gameName + tr(" logs. ReSaver Plus found this:\n\n") + ess::logs::ToText(_logsJob->result) +
+# AppAi.cpp:455  aiSend(tr("Analyze my ") + gameName + tr(" logs. ReSaver Plus found this:\n\n") + ess::logs::ToText(_logsJob->result) +
 en " logs. ReSaver Plus found this:\n\n"
 tr ". ReSaver Plus encontró esto:\n\n"
 
-# AppAi.cpp:455  tr("\nLook deeper with the log tools where it helps, then tell me in plain words what is wrong and what to do about "
+# AppAi.cpp:456  tr("\nLook deeper with the log tools where it helps, then tell me in plain words what is wrong and what to do about "
 en "\nLook deeper with the log tools where it helps, then tell me in plain words what is wrong and what to do about it, most important first."
 tr "\nMira más a fondo con las herramientas de logs donde ayude, y luego dime en palabras sencillas qué está mal y qué hacer, lo más importante primero."
 
-# AppAi.cpp:458  tips::Tip(tr("Send these findings to the AI chat: it reads the logs further and explains what to do."));
+# AppAi.cpp:459  tips::Tip(tr("Send these findings to the AI chat: it reads the logs further and explains what to do."));
 en "Send these findings to the AI chat: it reads the logs further and explains what to do."
 tr "Manda estos hallazgos al chat de IA: lee los logs más a fondo y explica qué hacer."
 
-# AppAi.cpp:460  if (ImGui::Button(tr("Collect all logs (zip)"))) {
+# AppAi.cpp:461  if (ImGui::Button(tr("Collect all logs (zip)"))) {
 en "Collect all logs (zip)"
 tr "Recoger todos los logs (zip)"
 
-# AppAi.cpp:463  tips::Tip(tr("Every log, your load order, INI files and PC details in one dated zip on your desktop, to send with a report."));
+# AppAi.cpp:464  tips::Tip(tr("Every log, your load order, INI files and PC details in one dated zip on your desktop, to send with a report."));
 en "Every log, your load order, INI files and PC details in one dated zip on your desktop, to send with a report."
 tr "Cada log, tu orden de carga, archivos INI y detalles de la PC en un solo zip con fecha en tu escritorio, para mandar con un reporte."
 
-# AppAi.cpp:465  if (ImGui::Button(tr("Copy as text"))) {
+# AppAi.cpp:466  if (ImGui::Button(tr("Copy as text"))) {
 en "Copy as text"
 tr "Copiar como texto"
 
-# AppAi.cpp:471  ImGui::TextDisabled("%s", tr("Reading the logs..."));
+# AppAi.cpp:472  ImGui::TextDisabled("%s", tr("Reading the logs..."));
 en "Reading the logs..."
 tr "Leyendo los logs..."
 
-# AppAi.cpp:481  ImGui::Text(tr("%zu log(s) read%s. "), a.files.size(),
+# AppAi.cpp:482  ImGui::Text(tr("%zu log(s) read%s. "), a.files.size(),
 en "%zu log(s) read%s. "
 tr "%zu log(s) leídos%s. "
 
-# AppAi.cpp:482  a.skipped ? (", " + std::to_string(a.skipped) + tr(" older one(s) left out")).c_str() : "");
+# AppAi.cpp:483  a.skipped ? (", " + std::to_string(a.skipped) + tr(" older one(s) left out")).c_str() : "");
 en " older one(s) left out"
 tr " más viejo(s) se dejaron fuera"
 
-# AppAi.cpp:486  ImGui::Text(tr("%zu problem(s)"), bad);
+# AppAi.cpp:487  ImGui::Text(tr("%zu problem(s)"), bad);
 en "%zu problem(s)"
 tr "%zu problema(s)"
 
-# AppAi.cpp:490  ImGui::TextUnformatted(tr("No problems"));
+# AppAi.cpp:491  ImGui::TextUnformatted(tr("No problems"));
 en "No problems"
 tr "Sin problemas"
 
-# AppAi.cpp:494  ImGui::Text(tr(", %zu to look at."), warn);
+# AppAi.cpp:495  ImGui::Text(tr(", %zu to look at."), warn);
 en ", %zu to look at."
 tr ", %zu para revisar."
 
-# AppAi.cpp:495  if (ImGui::TreeNode(trId("Where it looked"))) {
+# AppAi.cpp:496  if (ImGui::TreeNode(trId("Where it looked"))) {
 en "Where it looked"
 tr "Dónde buscó"
 
-# AppAi.cpp:506  ImGui::TextDisabled(tr("No %s folders found under Documents\\My Games."), gameName.c_str());
+# AppAi.cpp:507  ImGui::TextDisabled(tr("No %s folders found under Documents\\My Games."), gameName.c_str());
 en "No %s folders found under Documents\\My Games."
 tr "No se encontraron carpetas de %s en Documents\\My Games."
 
-# AppAi.cpp:539  if (ImGui::SmallButton(tr("Open the log"))) {
+# AppAi.cpp:540  if (ImGui::SmallButton(tr("Open the log"))) {
 # AppScripts.cpp:1414  if (ImGui::SmallButton(tr("Open the log"))) {
 en "Open the log"
 tr "Abrir el log"
 
-# AppAi.cpp:543  if (ImGui::SmallButton(tr("Ask the AI about this one"))) {
+# AppAi.cpp:544  if (ImGui::SmallButton(tr("Ask the AI about this one"))) {
 en "Ask the AI about this one"
 tr "Preguntarle a la IA sobre este"
 
-# AppAi.cpp:545  std::string t = tr("Look at this from my ") + gameName + tr(" logs and tell me what it means and what to do:\n\n") + f.title + "\n" +
+# AppAi.cpp:546  std::string t = tr("Look at this from my ") + gameName + tr(" logs and tell me what it means and what to do:\n\n") + f.title + "\n" +
 en "Look at this from my "
 tr "Mira esto de mis logs de "
 
-# AppAi.cpp:545  std::string t = tr("Look at this from my ") + gameName + tr(" logs and tell me what it means and what to do:\n\n") + f.title + "\n" +
+# AppAi.cpp:546  std::string t = tr("Look at this from my ") + gameName + tr(" logs and tell me what it means and what to do:\n\n") + f.title + "\n" +
 en " logs and tell me what it means and what to do:\n\n"
 tr " y dime qué significa y qué hacer:\n\n"
 
-# AppAi.cpp:550  t += tr("Log file: ") + platform::ToUtf8(f.file) + (f.line ? ":" + std::to_string(f.line) : std::string());
+# AppAi.cpp:551  t += tr("Log file: ") + platform::ToUtf8(f.file) + (f.line ? ":" + std::to_string(f.line) : std::string());
 en "Log file: "
 tr "Archivo de log: "
 
-# AppAi.cpp:853  if (change && !_ai.approve(args.str("why").empty() ? tr("Run a command that writes a file") : args.str("why"), shown)) {
+# AppAi.cpp:866  if (change && !_ai.approve(args.str("why").empty() ? tr("Run a command that writes a file") : args.str("why"), shown)) {
 en "Run a command that writes a file"
 tr "Correr un comando que escribe un archivo"
 
-# AppAi.cpp:964  !_ai.approve(args.str("why").empty() ? tr("Change something in the running game") : args.str("why"), shown)) {
+# AppAi.cpp:977  !_ai.approve(args.str("why").empty() ? tr("Change something in the running game") : args.str("why"), shown)) {
 en "Change something in the running game"
 tr "Cambiar algo en el juego abierto"
 
-# AppAi.cpp:1086  if (!_ai.approve(args.str("why").empty() ? tr("Write a text file") : args.str("why"), "write " + platform::ToUtf8(p))) {
+# AppAi.cpp:1099  if (!_ai.approve(args.str("why").empty() ? tr("Write a text file") : args.str("why"), "write " + platform::ToUtf8(p))) {
 en "Write a text file"
 tr "Escribir un archivo de texto"
 
-# AppAi.cpp:1357  if (!_ai.approve(args.str("why").empty() ? tr("Remove leftover items into a new save") : args.str("why"),
+# AppAi.cpp:1370  if (!_ai.approve(args.str("why").empty() ? tr("Remove leftover items into a new save") : args.str("why"),
 en "Remove leftover items into a new save"
 tr "Quitar objetos sobrantes en una partida nueva"
 
-# AppAi.cpp:1624  if (!_ai.approve(args.str("why").empty() ? tr("Change the Fallout 4 player into a new save") : args.str("why"),
+# AppAi.cpp:1637  if (!_ai.approve(args.str("why").empty() ? tr("Change the Fallout 4 player into a new save") : args.str("why"),
 en "Change the Fallout 4 player into a new save"
 tr "Cambiar el jugador de Fallout 4 en una partida nueva"
 
-# AppAi.cpp:1889  if (ImGui::BeginCombo(tr("Engine"), tr(presets[static_cast<std::size_t>(s.preset)].name))) {
+# AppAi.cpp:1902  if (ImGui::BeginCombo(tr("Engine"), tr(presets[static_cast<std::size_t>(s.preset)].name))) {
 en "Engine"
 tr "Motor"
 
-# AppAi.cpp:1912  ImGui::TextUnformatted(tr("Kind:"));
+# AppAi.cpp:1925  ImGui::TextUnformatted(tr("Kind:"));
 en "Kind:"
 tr "Tipo:"
 
-# AppAi.cpp:1914  changed |= ImGui::RadioButton(tr("OpenAI-compatible"), &api, 0);
+# AppAi.cpp:1927  changed |= ImGui::RadioButton(tr("OpenAI-compatible"), &api, 0);
 en "OpenAI-compatible"
 tr "Compatible con OpenAI"
 
-# AppAi.cpp:1916  changed |= ImGui::RadioButton(tr("Anthropic"), &api, 1);
+# AppAi.cpp:1929  changed |= ImGui::RadioButton(tr("Anthropic"), &api, 1);
 en "Anthropic"
 tr "Anthropic"
 
-# AppAi.cpp:1922  if (ImGui::InputText(tr("Address"), buf, sizeof(buf))) {
+# AppAi.cpp:1935  if (ImGui::InputText(tr("Address"), buf, sizeof(buf))) {
 en "Address"
 tr "Dirección"
 
-# AppAi.cpp:1929  if (ImGui::InputText(tr("API key"), buf, sizeof(buf), showKey ? 0 : ImGuiInputTextFlags_Password)) {
+# AppAi.cpp:1942  if (ImGui::InputText(tr("API key"), buf, sizeof(buf), showKey ? 0 : ImGuiInputTextFlags_Password)) {
 en "API key"
 tr "Clave de API"
 
-# AppAi.cpp:1934  ImGui::Checkbox(tr("Show"), &showKey);
+# AppAi.cpp:1947  ImGui::Checkbox(tr("Show"), &showKey);
 # AppQuests.cpp:553  ImGui::TextUnformatted(tr("Show"));
 en "Show"
 tr "Mostrar"
 
-# AppAi.cpp:1935  tips::Tip(tr("Kept in resaverpp.ini, encrypted for your Windows user account (only you on this PC can read it back). When ReSaver "
+# AppAi.cpp:1948  tips::Tip(tr("Kept in resaverpp.ini, encrypted for your Windows user account (only you on this PC can read it back). When ReSaver "
 en "Kept in resaverpp.ini, encrypted for your Windows user account (only you on this PC can read it back). When ReSaver Plus is connected to Skyrim (ReSaverHelper 23 or newer), these settings are handed to the helper too, for \"Ask the AI\" on its F1 page in the game; it keeps them the same way, so that chat works with ReSaver Plus closed."
 tr "Se guarda en resaverpp.ini, cifrada para tu cuenta de usuario de Windows (solo tú en esta PC puedes leerla). Cuando ReSaver Plus está conectado a Skyrim (ReSaverHelper 23 o más nuevo), estos ajustes también se pasan al helper, para \"Preguntar a la IA\" en su página F1 dentro del juego; los guarda de la misma forma, así que ese chat funciona con ReSaver Plus cerrado."
 
-# AppAi.cpp:1940  ImGui::TextDisabled("%s", tr("(not needed for an engine on this PC)"));
+# AppAi.cpp:1953  ImGui::TextDisabled("%s", tr("(not needed for an engine on this PC)"));
 en "(not needed for an engine on this PC)"
 tr "(no hace falta para un motor en esta PC)"
 
-# AppAi.cpp:1944  if (ImGui::InputText(tr("Model"), buf, sizeof(buf))) {
+# AppAi.cpp:1957  if (ImGui::InputText(tr("Model"), buf, sizeof(buf))) {
 en "Model"
 tr "Modelo"
 
-# AppAi.cpp:1951  if (ImGui::Button(listing ? tr("Listing...") : tr("List models"))) {
+# AppAi.cpp:1964  if (ImGui::Button(listing ? tr("Listing...") : tr("List models"))) {
 en "Listing..."
 tr "Listando..."
 
-# AppAi.cpp:1951  if (ImGui::Button(listing ? tr("Listing...") : tr("List models"))) {
+# AppAi.cpp:1964  if (ImGui::Button(listing ? tr("Listing...") : tr("List models"))) {
 en "List models"
 tr "Listar modelos"
 
-# AppAi.cpp:1962  tips::Tip(tr("Ask the engine which models it has (also a quick test of the address and key)."));
+# AppAi.cpp:1975  tips::Tip(tr("Ask the engine which models it has (also a quick test of the address and key)."));
 en "Ask the engine which models it has (also a quick test of the address and key)."
 tr "Pregúntale al motor qué modelos tiene (también es una prueba rápida de la dirección y la clave)."
 
-# AppAi.cpp:1979  ImGui::TextDisabled(tr("%zu models found: click List models again to pick one."), _aiModels->list.size());
+# AppAi.cpp:1992  ImGui::TextDisabled(tr("%zu models found: click List models again to pick one."), _aiModels->list.size());
 en "%zu models found: click List models again to pick one."
 tr "%zu modelos encontrados: haz clic otra vez en Listar modelos para escoger uno."
 
-# AppAi.cpp:1984  ImGui::TextDisabled("%s", tr("Asking the engine..."));
+# AppAi.cpp:1997  ImGui::TextDisabled("%s", tr("Asking the engine..."));
 en "Asking the engine..."
 tr "Preguntándole al motor..."
 
-# AppAi.cpp:1990  changed |= ImGui::InputInt(tr("Longest answer (tokens)"), &s.maxTokens, 1024);
+# AppAi.cpp:2003  changed |= ImGui::InputInt(tr("Longest answer (tokens)"), &s.maxTokens, 1024);
 en "Longest answer (tokens)"
 tr "Respuesta más larga (tokens)"
 
-# AppAi.cpp:1994  changed |= ImGui::InputInt(tr("Wait for an answer (seconds)"), &s.timeoutSeconds, 30);
+# AppAi.cpp:2007  changed |= ImGui::InputInt(tr("Wait for an answer (seconds)"), &s.timeoutSeconds, 30);
 en "Wait for an answer (seconds)"
 tr "Esperar respuesta (segundos)"
 
-# AppAi.cpp:1996  tips::Tip(tr("Engines on your own PC can be slow: give them more time."));
+# AppAi.cpp:2009  tips::Tip(tr("Engines on your own PC can be slow: give them more time."));
 en "Engines on your own PC can be slow: give them more time."
 tr "Los motores en tu propia PC pueden ser lentos: dales más tiempo."
 
-# AppAi.cpp:1999  ImGui::TextUnformatted(tr("What you type, and what the AI reads with its tools (parts of your save, your logs, file and mod names), is "
+# AppAi.cpp:2012  ImGui::TextUnformatted(tr("What you type, and what the AI reads with its tools (parts of your save, your logs, file and mod names), is "
 en "What you type, and what the AI reads with its tools (parts of your save, your logs, file and mod names), is sent to the engine you pick. An engine on this PC (Ollama, LM Studio) keeps everything here. Paid engines charge your account for each question; a question usually costs a few cents."
 tr "Lo que escribes, y lo que la IA lee con sus herramientas (partes de tu partida, tus logs, nombres de archivos y mods), se manda al motor que escojas. Un motor en esta PC (Ollama, LM Studio) lo deja todo aquí. Los motores de pago le cobran a tu cuenta cada pregunta; una pregunta suele costar unos centavos."
 
-# AppAi.cpp:2026  if (ImGui::Button(_aiShowSettings ? tr("Hide engine settings") : tr("Engine settings"))) {
+# AppAi.cpp:2039  if (ImGui::Button(_aiShowSettings ? tr("Hide engine settings") : tr("Engine settings"))) {
 en "Hide engine settings"
 tr "Esconder ajustes del motor"
 
-# AppAi.cpp:2026  if (ImGui::Button(_aiShowSettings ? tr("Hide engine settings") : tr("Engine settings"))) {
+# AppAi.cpp:2039  if (ImGui::Button(_aiShowSettings ? tr("Hide engine settings") : tr("Engine settings"))) {
 en "Engine settings"
 tr "Ajustes del motor"
 
-# AppAi.cpp:2030  if (ImGui::Checkbox(tr("Ask me before changes"), &s.askBeforeChanges)) {
+# AppAi.cpp:2043  if (ImGui::Checkbox(tr("Ask me before changes"), &s.askBeforeChanges)) {
 en "Ask me before changes"
 tr "Preguntarme antes de hacer cambios"
 
-# AppAi.cpp:2033  tips::Tip(tr("On: the AI asks for your OK before it writes a new save, changes the running game or writes a file. It can look "
+# AppAi.cpp:2046  tips::Tip(tr("On: the AI asks for your OK before it writes a new save, changes the running game or writes a file. It can look "
 en "On: the AI asks for your OK before it writes a new save, changes the running game or writes a file. It can look at anything without asking. Off: it does what it decides."
 tr "Encendido: la IA pide tu OK antes de escribir una partida nueva, cambiar el juego abierto o escribir un archivo. Puede mirar cualquier cosa sin preguntar. Apagado: hace lo que decida."
 
-# AppAi.cpp:2036  if (ImGui::Button(tr("New chat"))) {
+# AppAi.cpp:2049  if (ImGui::Button(tr("New chat"))) {
 en "New chat"
 tr "Chat nuevo"
 
-# AppAi.cpp:2040  if (ImGui::Button(tr("Copy chat"))) {
+# AppAi.cpp:2053  if (ImGui::Button(tr("Copy chat"))) {
 en "Copy chat"
 tr "Copiar chat"
 
-# AppAi.cpp:2049  ImGui::TextUnformatted(tr("Pick an AI engine first: its address, API key and model."));
+# AppAi.cpp:2062  ImGui::TextUnformatted(tr("Pick an AI engine first: its address, API key and model."));
 en "Pick an AI engine first: its address, API key and model."
 tr "Escoge primero un motor de IA: su dirección, clave de API y modelo."
 
-# AppAi.cpp:2072  ImGui::TextUnformatted(tr("You"));
+# AppAi.cpp:2085  ImGui::TextUnformatted(tr("You"));
 en "You"
 tr "Tú"
 
-# AppAi.cpp:2083  ImGui::TextUnformatted(tr("AI"));
+# AppAi.cpp:2096  ImGui::TextUnformatted(tr("AI"));
 # AppTools.cpp:738  ImGui::SeparatorText(tr("AI"));
 en "AI"
 tr "IA"
 
-# AppAi.cpp:2086  if (ImGui::SmallButton(tr("Copy"))) {
+# AppAi.cpp:2099  if (ImGui::SmallButton(tr("Copy"))) {
 # AppCosave.cpp:582  ImGui::TableSetupColumn(tr("Copy"), ImGuiTableColumnFlags_WidthFixed, 50);
 # AppMore.cpp:751  if (ImGui::Button(tr("Copy"))) {
 en "Copy"
 tr "Copiar"
 
-# AppAi.cpp:2096  m.shown.empty() ? m.toolName.c_str() : m.shown.c_str(), m.error ? tr("  (failed)") : "");
+# AppAi.cpp:2109  m.shown.empty() ? m.toolName.c_str() : m.shown.c_str(), m.error ? tr("  (failed)") : "");
 en "  (failed)"
 tr "  (falló)"
 
-# AppAi.cpp:2144  ImGui::TextUnformatted(tr("The AI wants to make a change:"));
+# AppAi.cpp:2157  ImGui::TextUnformatted(tr("The AI wants to make a change:"));
 en "The AI wants to make a change:"
 tr "La IA quiere hacer un cambio:"
 
-# AppAi.cpp:2150  if (ImGui::Button(tr("Allow"))) {
+# AppAi.cpp:2163  if (ImGui::Button(tr("Allow"))) {
 en "Allow"
 tr "Permitir"
 
-# AppAi.cpp:2154  if (ImGui::Button(tr("Allow every change in this chat"))) {
+# AppAi.cpp:2167  if (ImGui::Button(tr("Allow every change in this chat"))) {
 en "Allow every change in this chat"
 tr "Permitir cada cambio en este chat"
 
-# AppAi.cpp:2158  if (ImGui::Button(tr("Don't"))) {
+# AppAi.cpp:2171  if (ImGui::Button(tr("Don't"))) {
 en "Don't"
 tr "No"
 
-# AppAi.cpp:2171  if (ImGui::Button(tr("Stop"))) {
+# AppAi.cpp:2184  if (ImGui::Button(tr("Stop"))) {
 # AppBsa.cpp:204  if (ImGui::Button(tr("Stop"))) {
 # AppStarfield.cpp:781  if (ImGui::SmallButton(tr("Stop"))) {
 en "Stop"
 tr "Parar"
 
-# AppAi.cpp:2176  ImGui::TextDisabled("%s", tr("Enter sends, Ctrl+Enter starts a new line. Select any text in the chat with the mouse; Ctrl+C copies it."));
+# AppAi.cpp:2189  ImGui::TextDisabled("%s", tr("Enter sends, Ctrl+Enter starts a new line. Select any text in the chat with the mouse; Ctrl+C copies it."));
 en "Enter sends, Ctrl+Enter starts a new line. Select any text in the chat with the mouse; Ctrl+C copies it."
 tr "Enter envía, Ctrl+Enter empieza una línea nueva. Selecciona cualquier texto del chat con el ratón; Ctrl+C lo copia."
 
-# AppAi.cpp:2185  const float sendW = std::max(90.0f, ImGui::CalcTextSize(tr("Send")).x + ImGui::GetStyle().FramePadding.x * 4);
-# AppAi.cpp:2191  send |= ImGui::Button(tr("Send"), ImVec2(sendW, inputH));
+# AppAi.cpp:2198  const float sendW = std::max(90.0f, ImGui::CalcTextSize(tr("Send")).x + ImGui::GetStyle().FramePadding.x * 4);
+# AppAi.cpp:2204  send |= ImGui::Button(tr("Send"), ImVec2(sendW, inputH));
 en "Send"
 tr "Enviar"
 
@@ -3493,6 +3493,32 @@ tr "No se pudo leer "
 # AppBsa.cpp:272  _error = tr("Could not read ") + open->path + tr(" from the archive:\n\n") + e.what();
 en " from the archive:\n\n"
 tr " del archivo:\n\n"
+
+# AppCellIndex.cpp:76  Fmt(tr("This save needs %zu plugin(s) whose cell index is out of date. The game reads their outdoor cells from the wrong "
+en "This save needs %zu plugin(s) whose cell index is out of date. The game reads their outdoor cells from the wrong place: missing objects, NPCs acting oddly, cells that do not load, crashes. It usually comes from a translation tool or another editor that changed the plugin without rebuilding the index. Repair each one before you play (close the game first); the save itself needs no change."
+tr ""
+
+# AppCellIndex.cpp:86  ImGui::TextUnformatted(Fmt(tr("%s: %zu wrong entries"), b.plugin.c_str(), b.wrong).c_str());
+en "%s: %zu wrong entries"
+tr ""
+
+# AppCellIndex.cpp:88  if (ImGui::SmallButton(tr("Repair cell index"))) {
+# AppF4Bloat.cpp:873  if (ImGui::Button(tr("Repair cell index"))) {
+en "Repair cell index"
+tr ""
+
+# AppCellIndex.cpp:93  tips::Tip(tr("Rebuilds the plugin's worldspace cell index from where its cells really are, as xEdit does when it saves. "
+en "Rebuilds the plugin's worldspace cell index from where its cells really are, as xEdit does when it saves. The original file is kept next to it (.resaverpp.bak)."
+tr ""
+
+# AppCellIndex.cpp:100  if (ImGui::Button(tr("Hide"))) {
+# AppMissing.cpp:553  if (ImGui::Button(tr("Hide"))) {
+en "Hide"
+tr "Esconder"
+
+# AppCellIndex.cpp:103  tips::Tip(tr("Hides this until the next save is opened. Tools > Load order check lists these plugins too."));
+en "Hides this until the next save is opened. Tools > Load order check lists these plugins too."
+tr ""
 
 # AppCharEffects.cpp:51  case chfx::Group::kWorn: return tr("Worn items");
 en "Worn items"
@@ -4058,7 +4084,7 @@ en "Worn (%zu)"
 tr "Puesto (%zu)"
 
 # AppCharEffects.cpp:735  ImGui::TableSetupColumn(tr("Slot"));
-# AppF4Bloat.cpp:889  ImGui::TableSetupColumn(tr("Slot"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 4.5f);
+# AppF4Bloat.cpp:914  ImGui::TableSetupColumn(tr("Slot"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 4.5f);
 en "Slot"
 tr "Ranura"
 
@@ -5557,7 +5583,7 @@ tr "Objetos más grandes:"
 
 # AppCosave.cpp:718  ImGui::TableSetupColumn(tr("Kind"));
 # AppCosave.cpp:760  ImGui::TableSetupColumn(tr("Kind"), ImGuiTableColumnFlags_WidthFixed, 100);
-# AppF4Bloat.cpp:891  ImGui::TableSetupColumn(tr("Kind"), ImGuiTableColumnFlags_WidthStretch, 1.2f);
+# AppF4Bloat.cpp:916  ImGui::TableSetupColumn(tr("Kind"), ImGuiTableColumnFlags_WidthStretch, 1.2f);
 en "Kind"
 tr "Tipo"
 
@@ -5619,7 +5645,7 @@ en ": none"
 tr ": ninguno"
 
 # AppExtras.cpp:112  if (!ImGui::Begin(trId("Leftover items"), &_showLeftovers, ImGuiWindowFlags_NoCollapse)) {
-# AppF4Bloat.cpp:338  case bloat::Tool::kLeftovers: links.push_back({ tr("Leftover items"), Sc::kLeftovers }); break;
+# AppF4Bloat.cpp:341  case bloat::Tool::kLeftovers: links.push_back({ tr("Leftover items"), Sc::kLeftovers }); break;
 # AppHome.cpp:310  { Sc::kLeftovers, tr("Leftover items"), tr("items whose mod is gone"),
 en "Leftover items"
 tr "Objetos sobrantes"
@@ -6328,491 +6354,495 @@ tr "Algunas partidas no se pudieron borrar (en uso, o sin permiso). La lista mue
 en "Move the ticked saves and their .skse / .f4se files to the Recycle Bin."
 tr "Mueve las partidas marcadas y sus archivos .skse / .f4se a la Papelera de reciclaje."
 
-# AppF4Bloat.cpp:139  r.name = tr("Measuring the save's size by mod");
+# AppF4Bloat.cpp:142  r.name = tr("Measuring the save's size by mod");
 en "Measuring the save's size by mod"
 tr "Midiendo el tamaño de la partida por mod"
 
-# AppF4Bloat.cpp:144  r.name = tr("Measuring the older save's size by mod");
+# AppF4Bloat.cpp:147  r.name = tr("Measuring the older save's size by mod");
 en "Measuring the older save's size by mod"
 tr "Midiendo el tamaño por mod de la partida más vieja"
 
-# AppF4Bloat.cpp:149  r.name = tr("Checking the load order");
+# AppF4Bloat.cpp:152  r.name = tr("Checking the load order");
 en "Checking the load order"
 tr "Revisando el orden de carga"
 
-# AppF4Bloat.cpp:274  if (!ImGui::Begin(trId("Save bloat by mod"), &_showBloat, ImGuiWindowFlags_NoCollapse)) {
+# AppF4Bloat.cpp:277  if (!ImGui::Begin(trId("Save bloat by mod"), &_showBloat, ImGuiWindowFlags_NoCollapse)) {
 # AppHome.cpp:382  { Sc::kBloat, tr("Save bloat by mod"), tr("what each mod takes in this save"),
 en "Save bloat by mod"
 tr "Peso de la partida por mod"
 
-# AppF4Bloat.cpp:280  ImGui::TextDisabled("%s", tr("Open a save first."));
+# AppF4Bloat.cpp:283  ImGui::TextDisabled("%s", tr("Open a save first."));
 en "Open a save first."
 tr "Abre una partida primero."
 
-# AppF4Bloat.cpp:287  ImGui::TextDisabled("%s", tr("Reading what each mod has in this save..."));
+# AppF4Bloat.cpp:290  ImGui::TextDisabled("%s", tr("Reading what each mod has in this save..."));
 en "Reading what each mod has in this save..."
 tr "Leyendo lo que cada mod tiene en esta partida..."
 
-# AppF4Bloat.cpp:311  ImGui::TextWrapped("%s", tr("What each mod accounts for in this save: its scripts (instances, running threads, arrays), the changed forms the "
+# AppF4Bloat.cpp:314  ImGui::TextWrapped("%s", tr("What each mod accounts for in this save: its scripts (instances, running threads, arrays), the changed forms the "
 en "What each mod accounts for in this save: its scripts (instances, running threads, arrays), the changed forms the game remembers for it, the objects created while playing from its items or NPCs, and its items in inventories. Sizes are the bytes the game reads (uncompressed)."
 tr "Lo que le corresponde a cada mod en esta partida: sus scripts (instancias, hilos en ejecución, arreglos), los forms cambiados que el juego recuerda para él, los objetos creados durante el juego desde sus objetos o NPCs, y sus objetos en inventarios. Los tamaños son los bytes que lee el juego (sin comprimir)."
 
-# AppF4Bloat.cpp:314  ImGui::TextDisabled(tr("Save body %s: Papyrus %s, change forms %s. Shared by all mods (strings, script definitions, queued calls): %s. Read in %.1f s.
+# AppF4Bloat.cpp:317  ImGui::TextDisabled(tr("Save body %s: Papyrus %s, change forms %s. Shared by all mods (strings, script definitions, queued calls): %s. Read in %.1f s.
 en "Save body %s: Papyrus %s, change forms %s. Shared by all mods (strings, script definitions, queued calls): %s. Read in %.1f s."
 tr "Cuerpo de la partida %s: Papyrus %s, change forms %s. Compartido por todos los mods (strings, definiciones de scripts, llamadas en cola): %s. Leído en %.1f s."
 
-# AppF4Bloat.cpp:318  ImGui::TextDisabled(tr("%zu object(s) could not be read; their inventories are counted with the object itself."), rep.decodeFailures);
+# AppF4Bloat.cpp:321  ImGui::TextDisabled(tr("%zu object(s) could not be read; their inventories are counted with the object itself."), rep.decodeFailures);
 en "%zu object(s) could not be read; their inventories are counted with the object itself."
 tr "%zu objeto(s) no se pudieron leer; sus inventarios se cuentan con el objeto mismo."
 
-# AppF4Bloat.cpp:332  case bloat::Tool::kModsView: links.push_back({ tr("Mods view"), Sc::kMods }); break;
+# AppF4Bloat.cpp:335  case bloat::Tool::kModsView: links.push_back({ tr("Mods view"), Sc::kMods }); break;
 # AppHome.cpp:373  { Sc::kMods, tr("Mods view"), tr("every mod with its scripts and threads"),
 en "Mods view"
 tr "Vista de Mods"
 
-# AppF4Bloat.cpp:333  case bloat::Tool::kPurgeScript: links.push_back({ tr("Purge this script..."), Sc::kPurge }); break;
-# AppF4Bloat.cpp:349  links.push_back({ tr("Purge this script..."), Sc::kPurge });
+# AppF4Bloat.cpp:336  case bloat::Tool::kPurgeScript: links.push_back({ tr("Purge this script..."), Sc::kPurge }); break;
+# AppF4Bloat.cpp:352  links.push_back({ tr("Purge this script..."), Sc::kPurge });
 en "Purge this script..."
 tr "Purgar este script..."
 
-# AppF4Bloat.cpp:334  case bloat::Tool::kOrphans: links.push_back({ tr("Missing spawned objects"), Sc::kOrphans }); break;
+# AppF4Bloat.cpp:337  case bloat::Tool::kOrphans: links.push_back({ tr("Missing spawned objects"), Sc::kOrphans }); break;
 # AppHome.cpp:307  { Sc::kOrphans, tr("Missing spawned objects"), tr("scripts on objects that are gone"),
 en "Missing spawned objects"
 tr "Objetos generados que faltan"
 
-# AppF4Bloat.cpp:335  case bloat::Tool::kUnattached: links.push_back({ tr("Remove unattached instances..."), Sc::kRemoveUnattached }); break;
+# AppF4Bloat.cpp:338  case bloat::Tool::kUnattached: links.push_back({ tr("Remove unattached instances..."), Sc::kRemoveUnattached }); break;
 en "Remove unattached instances..."
 tr "Quitar instancias sueltas..."
 
-# AppF4Bloat.cpp:336  case bloat::Tool::kArrays: links.push_back({ tr("Analyze arrays"), Sc::kArrays }); break;
+# AppF4Bloat.cpp:339  case bloat::Tool::kArrays: links.push_back({ tr("Analyze arrays"), Sc::kArrays }); break;
 en "Analyze arrays"
 tr "Analizar arreglos"
 
-# AppF4Bloat.cpp:337  case bloat::Tool::kMissingMods: links.push_back({ tr("Mods no longer installed"), Sc::kMissingMods }); break;
-# AppF4Bloat.cpp:353  links.push_back({ tr("Mods no longer installed"), Sc::kMissingMods });
-# AppF4Bloat.cpp:1287  o.label = tr("Mods no longer installed");
+# AppF4Bloat.cpp:340  case bloat::Tool::kMissingMods: links.push_back({ tr("Mods no longer installed"), Sc::kMissingMods }); break;
+# AppF4Bloat.cpp:356  links.push_back({ tr("Mods no longer installed"), Sc::kMissingMods });
+# AppF4Bloat.cpp:1312  o.label = tr("Mods no longer installed");
 en "Mods no longer installed"
 tr "Mods que ya no están instalados"
 
-# AppF4Bloat.cpp:383  Colored(gone ? theme::Warn() : ImGui::GetColorU32(ImGuiCol_Text), c.text + (gone ? tr("  (not in your load order)") : ""));
+# AppF4Bloat.cpp:386  Colored(gone ? theme::Warn() : ImGui::GetColorU32(ImGuiCol_Text), c.text + (gone ? tr("  (not in your load order)") : ""));
 en "  (not in your load order)"
 tr "  (no está en tu orden de carga)"
 
-# AppF4Bloat.cpp:395  if (ImGui::CollapsingHeader(trId("Biggest causes from mods"), ImGuiTreeNodeFlags_DefaultOpen)) {
+# AppF4Bloat.cpp:398  if (ImGui::CollapsingHeader(trId("Biggest causes from mods"), ImGuiTreeNodeFlags_DefaultOpen)) {
 en "Biggest causes from mods"
 tr "Causas más grandes de mods"
 
-# AppF4Bloat.cpp:397  ImGui::TextDisabled("%s", tr("None: the biggest parts of this save are the game's own (below)."));
+# AppF4Bloat.cpp:400  ImGui::TextDisabled("%s", tr("None: the biggest parts of this save are the game's own (below)."));
 en "None: the biggest parts of this save are the game's own (below)."
 tr "Ninguna: las partes más grandes de esta partida son del propio juego (abajo)."
 
-# AppF4Bloat.cpp:400  if (ImGui::CollapsingHeader(trId("The game's own (base game, DLC, Creation Club)"))) {
+# AppF4Bloat.cpp:403  if (ImGui::CollapsingHeader(trId("The game's own (base game, DLC, Creation Club)"))) {
 en "The game's own (base game, DLC, Creation Club)"
 tr "Del propio juego (juego base, DLC, Creation Club)"
 
-# AppF4Bloat.cpp:401  ImGui::TextDisabled("%s", tr("These grow with every place visited and every quest done; they are normal in a long game."));
+# AppF4Bloat.cpp:404  ImGui::TextDisabled("%s", tr("These grow with every place visited and every quest done; they are normal in a long game."));
 en "These grow with every place visited and every quest done; they are normal in a long game."
 tr "Estos crecen con cada lugar visitado y cada misión hecha; son normales en un juego largo."
 
-# AppF4Bloat.cpp:406  if (ImGui::CollapsingHeader(trId("Growth since an older save"), ImGuiTreeNodeFlags_DefaultOpen)) {
+# AppF4Bloat.cpp:409  if (ImGui::CollapsingHeader(trId("Growth since an older save"), ImGuiTreeNodeFlags_DefaultOpen)) {
 en "Growth since an older save"
 tr "Crecimiento desde una partida más vieja"
 
-# AppF4Bloat.cpp:408  ImGui::TextWrapped("%s", tr("The save history has no older save of this character in this folder. Choose one to see which mods grew."));
+# AppF4Bloat.cpp:411  ImGui::TextWrapped("%s", tr("The save history has no older save of this character in this folder. Choose one to see which mods grew."));
 en "The save history has no older save of this character in this folder. Choose one to see which mods grew."
 tr "El historial no tiene una partida más vieja de este personaje en esta carpeta. Escoge una para ver qué mods crecieron."
 
-# AppF4Bloat.cpp:410  ImGui::TextDisabled(tr("Reading %s..."), platform::ToUtf8(st.old->path.filename()).c_str());
+# AppF4Bloat.cpp:413  ImGui::TextDisabled(tr("Reading %s..."), platform::ToUtf8(st.old->path.filename()).c_str());
 en "Reading %s..."
 tr "Leyendo %s..."
 
-# AppF4Bloat.cpp:412  Colored(theme::Bad(), Fmt(tr("Could not read %s: %s"), platform::ToUtf8(st.old->path.filename()).c_str(), st.old->error.c_str()));
+# AppF4Bloat.cpp:415  Colored(theme::Bad(), Fmt(tr("Could not read %s: %s"), platform::ToUtf8(st.old->path.filename()).c_str(), st.old->error.c_str()));
 en "Could not read %s: %s"
 tr "No se pudo leer %s: %s"
 
-# AppF4Bloat.cpp:414  ImGui::TextWrapped(tr("Compared with %s: what each mod gained or lost since then."), st.old->label.c_str());
+# AppF4Bloat.cpp:417  ImGui::TextWrapped(tr("Compared with %s: what each mod gained or lost since then."), st.old->label.c_str());
 en "Compared with %s: what each mod gained or lost since then."
 tr "Comparado con %s: lo que cada mod ganó o perdió desde entonces."
 
-# AppF4Bloat.cpp:416  ImGui::TextDisabled("%s", tr("No mod changed size."));
+# AppF4Bloat.cpp:419  ImGui::TextDisabled("%s", tr("No mod changed size."));
 en "No mod changed size."
 tr "Ningún mod cambió de tamaño."
 
-# AppF4Bloat.cpp:420  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
+# AppF4Bloat.cpp:423  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
 en "Change"
 tr "Cambio"
 
-# AppF4Bloat.cpp:420  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
+# AppF4Bloat.cpp:423  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
 en "Size then -> now"
 tr "Tamaño antes -> ahora"
 
-# AppF4Bloat.cpp:420  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
-# AppF4Bloat.cpp:463  for (const char* h : { tr("Total"), tr("Script instances"), tr("Threads"), tr("Arrays / structs"), tr("Changed forms"), tr("Created objects"),
+# AppF4Bloat.cpp:423  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
+# AppF4Bloat.cpp:466  for (const char* h : { tr("Total"), tr("Script instances"), tr("Threads"), tr("Arrays / structs"), tr("Changed forms"), tr("Created objects"),
 en "Created objects"
 tr "Objetos creados"
 
-# AppF4Bloat.cpp:445  if (ImGui::SmallButton(tr("Compare with another save..."))) {
+# AppF4Bloat.cpp:448  if (ImGui::SmallButton(tr("Compare with another save..."))) {
 en "Compare with another save..."
 tr "Comparar con otra partida..."
 
-# AppF4Bloat.cpp:456  if (ImGui::CollapsingHeader(trId("Every mod"), ImGuiTreeNodeFlags_DefaultOpen)) {
+# AppF4Bloat.cpp:459  if (ImGui::CollapsingHeader(trId("Every mod"), ImGuiTreeNodeFlags_DefaultOpen)) {
 en "Every mod"
 tr "Cada mod"
 
-# AppF4Bloat.cpp:458  ImGui::InputTextWithHint("##bloatfilter", tr("filter by mod"), st.filter, sizeof(st.filter));
+# AppF4Bloat.cpp:461  ImGui::InputTextWithHint("##bloatfilter", tr("filter by mod"), st.filter, sizeof(st.filter));
 en "filter by mod"
 tr "filtrar por mod"
 
-# AppF4Bloat.cpp:463  for (const char* h : { tr("Total"), tr("Script instances"), tr("Threads"), tr("Arrays / structs"), tr("Changed forms"), tr("Created objects"),
+# AppF4Bloat.cpp:466  for (const char* h : { tr("Total"), tr("Script instances"), tr("Threads"), tr("Arrays / structs"), tr("Changed forms"), tr("Created objects"),
 # AppStarfield.cpp:1345  ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, 90);
 # AppStarfield.cpp:1402  ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, 90);
 en "Total"
 tr "Total"
 
-# AppF4Bloat.cpp:463  for (const char* h : { tr("Total"), tr("Script instances"), tr("Threads"), tr("Arrays / structs"), tr("Changed forms"), tr("Created objects"),
+# AppF4Bloat.cpp:466  for (const char* h : { tr("Total"), tr("Script instances"), tr("Threads"), tr("Arrays / structs"), tr("Changed forms"), tr("Created objects"),
 en "Arrays / structs"
 tr "Arreglos / structs"
 
-# AppF4Bloat.cpp:463  for (const char* h : { tr("Total"), tr("Script instances"), tr("Threads"), tr("Arrays / structs"), tr("Changed forms"), tr("Created objects"),
+# AppF4Bloat.cpp:466  for (const char* h : { tr("Total"), tr("Script instances"), tr("Threads"), tr("Arrays / structs"), tr("Changed forms"), tr("Created objects"),
 en "Changed forms"
 tr "Forms cambiados"
 
-# AppF4Bloat.cpp:464  tr("Inventory entries") }) {
+# AppF4Bloat.cpp:467  tr("Inventory entries") }) {
 en "Inventory entries"
 tr "Entradas de inventario"
 
-# AppF4Bloat.cpp:484  tips::Tip(tr("Not in your current load order: what it left in the save stays until it is cleaned (Mods no longer installed)."));
+# AppF4Bloat.cpp:487  tips::Tip(tr("Not in your current load order: what it left in the save stays until it is cleaned (Mods no longer installed)."));
 en "Not in your current load order: what it left in the save stays until it is cleaned (Mods no longer installed)."
 tr "No está en tu orden de carga actual: lo que dejó en la partida se queda hasta que se limpie (Mods que ya no están instalados)."
 
-# AppF4Bloat.cpp:518  line += Fmt(tr(",  and %zu more"), v.size() - 12);
+# AppF4Bloat.cpp:521  line += Fmt(tr(",  and %zu more"), v.size() - 12);
 en ",  and %zu more"
 tr ",  y %zu más"
 
-# AppF4Bloat.cpp:522  list(tr("scripts"), m.scripts);
+# AppF4Bloat.cpp:525  list(tr("scripts"), m.scripts);
 # AppTools.cpp:439  if (ImGui::SmallButton(tr("scripts"))) {
 en "scripts"
 tr "scripts"
 
-# AppF4Bloat.cpp:523  list(tr("running"), m.threadScripts);
+# AppF4Bloat.cpp:526  list(tr("running"), m.threadScripts);
 # AppQuests.cpp:890  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
 # AppSkyFollowers.cpp:237  ImGui::Text(tr("Vanilla follower quest: %s"), f.questRunning ? tr("running") : f.questInSave ? tr("not running") : tr("not in the save"));
 en "running"
 tr "en ejecución"
 
-# AppF4Bloat.cpp:524  list(tr("changed forms"), m.changeForms);
+# AppF4Bloat.cpp:527  list(tr("changed forms"), m.changeForms);
 en "changed forms"
 tr "forms cambiados"
 
-# AppF4Bloat.cpp:525  list(tr("created"), m.created);
+# AppF4Bloat.cpp:528  list(tr("created"), m.created);
 en "created"
 tr "creados"
 
-# AppF4Bloat.cpp:556  return tr("ReSaver Plus was started from Mod Organizer: Mod Organizer reads the new order when ReSaver Plus closes (it refreshes after "
+# AppF4Bloat.cpp:559  return tr("ReSaver Plus was started from Mod Organizer: Mod Organizer reads the new order when ReSaver Plus closes (it refreshes after "
 en "ReSaver Plus was started from Mod Organizer: Mod Organizer reads the new order when ReSaver Plus closes (it refreshes after a program it started ends). Close ReSaver Plus before you change anything in Mod Organizer or start the game. If you pressed Unlock in Mod Organizer while ReSaver Plus was running, press Refresh (F5) in Mod Organizer after closing ReSaver Plus."
 tr "ReSaver Plus se abrió desde Mod Organizer: Mod Organizer lee el orden nuevo cuando ReSaver Plus se cierra (se refresca cuando termina un programa que abrió). Cierra ReSaver Plus antes de cambiar algo en Mod Organizer o abrir el juego. Si pulsaste Unlock en Mod Organizer mientras ReSaver Plus corría, pulsa Refresh (F5) en Mod Organizer después de cerrar ReSaver Plus."
 
-# AppF4Bloat.cpp:562  return tr("Mod Organizer is open: press Refresh (F5) in it right after this, before you change anything there or close it. "
+# AppF4Bloat.cpp:565  return tr("Mod Organizer is open: press Refresh (F5) in it right after this, before you change anything there or close it. "
 en "Mod Organizer is open: press Refresh (F5) in it right after this, before you change anything there or close it. Otherwise it writes its old order back (it saves its own list when something changes and when it closes)."
 tr "Mod Organizer está abierto: pulsa Refresh (F5) en él justo después de esto, antes de cambiar algo allí o cerrarlo. Si no, escribe otra vez su orden viejo (guarda su propia lista cuando algo cambia y cuando se cierra)."
 
-# AppF4Bloat.cpp:565  return tr("Mod Organizer reads the new order when it starts. (If it is open, press Refresh (F5) in it right after this, before "
+# AppF4Bloat.cpp:568  return tr("Mod Organizer reads the new order when it starts. (If it is open, press Refresh (F5) in it right after this, before "
 en "Mod Organizer reads the new order when it starts. (If it is open, press Refresh (F5) in it right after this, before you change anything there or close it, or it writes its old order back.)"
 tr "Mod Organizer lee el orden nuevo cuando arranca. (Si está abierto, pulsa Refresh (F5) en él justo después de esto, antes de cambiar algo allí o cerrarlo, o escribe otra vez su orden viejo.)"
 
-# AppF4Bloat.cpp:568  return tr("Vortex keeps its load order in this plugins.txt and reads it again when another program changes it (if Vortex is open, "
+# AppF4Bloat.cpp:571  return tr("Vortex keeps its load order in this plugins.txt and reads it again when another program changes it (if Vortex is open, "
 en "Vortex keeps its load order in this plugins.txt and reads it again when another program changes it (if Vortex is open, it shows the new order within a second). When Vortex sorts the plugins with LOOT (automatic sorting), a later sort can move plugins again; LOOT also keeps every master before the plugins that need it."
 tr "Vortex guarda su orden de carga en este plugins.txt y lo lee otra vez cuando otro programa lo cambia (si Vortex está abierto, muestra el orden nuevo en un segundo). Cuando Vortex ordena los plugins con LOOT (orden automático), un orden posterior puede mover plugins otra vez; LOOT también pone cada master antes de los plugins que lo necesitan."
 
-# AppF4Bloat.cpp:572  return tr("The game reads plugins.txt when it starts.");
+# AppF4Bloat.cpp:575  return tr("The game reads plugins.txt when it starts.");
 en "The game reads plugins.txt when it starts."
 tr "El juego lee plugins.txt cuando arranca."
 
-# AppF4Bloat.cpp:596  const char* id = trId("Fix the load order");
+# AppF4Bloat.cpp:599  const char* id = trId("Fix the load order");
 en "Fix the load order"
 tr "Arreglar el orden de carga"
 
-# AppF4Bloat.cpp:626  Colored(theme::Good(), tr("No master loads after a plugin that needs it: nothing to fix."));
+# AppF4Bloat.cpp:629  Colored(theme::Good(), tr("No master loads after a plugin that needs it: nothing to fix."));
 en "No master loads after a plugin that needs it: nothing to fix."
 tr "Ningún master carga después de un plugin que lo necesita: nada que arreglar."
 
-# AppF4Bloat.cpp:632  ImGui::TextWrapped(tr("These masters move up, each to just before the first plugin that needs it (and a master's own masters before "
+# AppF4Bloat.cpp:635  ImGui::TextWrapped(tr("These masters move up, each to just before the first plugin that needs it (and a master's own masters before "
 en "These masters move up, each to just before the first plugin that needs it (and a master's own masters before it). Every other plugin keeps its order:"
 tr "Estos masters suben, cada uno a justo antes del primer plugin que lo necesita (y los masters propios de un master antes que él). Todos los demás plugins conservan su orden:"
 
-# AppF4Bloat.cpp:644  ImGui::TextDisabled("%s", tr("#n: the plugin's position among the enabled plugins in plugins.txt, counting from 0."));
+# AppF4Bloat.cpp:647  ImGui::TextDisabled("%s", tr("#n: the plugin's position among the enabled plugins in plugins.txt, counting from 0."));
 en "#n: the plugin's position among the enabled plugins in plugins.txt, counting from 0."
 tr "#n: la posición del plugin entre los plugins activados en plugins.txt, contando desde 0."
 
-# AppF4Bloat.cpp:646  ImGui::TextUnformatted(tr("Files that change:"));
+# AppF4Bloat.cpp:649  ImGui::TextUnformatted(tr("Files that change:"));
 en "Files that change:"
 tr "Archivos que cambian:"
 
-# AppF4Bloat.cpp:652  ImGui::TextDisabled("%s", tr("A copy of each is kept next to it first, as <name>.<date>-<time>.resaverpp.bak."));
+# AppF4Bloat.cpp:655  ImGui::TextDisabled("%s", tr("A copy of each is kept next to it first, as <name>.<date>-<time>.resaverpp.bak."));
 en "A copy of each is kept next to it first, as <name>.<date>-<time>.resaverpp.bak."
 tr "Primero se guarda una copia de cada uno al lado, como <nombre>.<fecha>-<hora>.resaverpp.bak."
 
-# AppF4Bloat.cpp:654  ImGui::TextDisabled(tr("Mod Organizer's locked positions (%s) are checked first."), platform::ToUtf8(st.loTargets.lockedOrder.filename()).c_str());
+# AppF4Bloat.cpp:657  ImGui::TextDisabled(tr("Mod Organizer's locked positions (%s) are checked first."), platform::ToUtf8(st.loTargets.lockedOrder.filename()).c_str());
 en "Mod Organizer's locked positions (%s) are checked first."
 tr "Primero se revisan las posiciones fijadas de Mod Organizer (%s)."
 
-# AppF4Bloat.cpp:659  if (ImGui::Button(tr("Fix the order")) || std::exchange(st.loFixTestWrite, false)) {
-# AppF4Bloat.cpp:865  if (ImGui::Button(tr("Fix the order"))) {
-# AppF4Bloat.cpp:1243  fx.label = tr("Fix the order");
+# AppF4Bloat.cpp:662  if (ImGui::Button(tr("Fix the order")) || std::exchange(st.loFixTestWrite, false)) {
+# AppF4Bloat.cpp:890  if (ImGui::Button(tr("Fix the order"))) {
+# AppF4Bloat.cpp:1268  fx.label = tr("Fix the order");
 en "Fix the order"
 tr "Arreglar el orden"
 
-# AppF4Bloat.cpp:675  if (ImGui::Button(tr("Copy the list"))) {
+# AppF4Bloat.cpp:678  if (ImGui::Button(tr("Copy the list"))) {
 # AppTransplant.cpp:1071  if (ImGui::SmallButton(tr("Copy the list"))) {
 en "Copy the list"
 tr "Copiar la lista"
 
-# AppF4Bloat.cpp:684  Colored(theme::Good(), tr("The load order was fixed."));
+# AppF4Bloat.cpp:687  Colored(theme::Good(), tr("The load order was fixed."));
 en "The load order was fixed."
 tr "Se arregló el orden de carga."
 
-# AppF4Bloat.cpp:687  Colored(theme::Bad(), tr("Nothing was changed."));
+# AppF4Bloat.cpp:690  Colored(theme::Bad(), tr("Nothing was changed."));
 # AppProps.cpp:282  _editMsg = why.empty() ? std::string(tr("Nothing was changed.")) : why;
 en "Nothing was changed."
 tr "No se cambió nada."
 
-# AppF4Bloat.cpp:691  ImGui::TextUnformatted(tr("Backups:"));
+# AppF4Bloat.cpp:694  ImGui::TextUnformatted(tr("Backups:"));
 en "Backups:"
 tr "Copias:"
 
-# AppF4Bloat.cpp:697  if (ImGui::Button(tr("Show the backups in their folder"))) {
+# AppF4Bloat.cpp:700  if (ImGui::Button(tr("Show the backups in their folder"))) {
 en "Show the backups in their folder"
 tr "Mostrar las copias en su carpeta"
 
-# AppF4Bloat.cpp:713  if (!ImGui::Begin(trId("Load order check"), &_showLoCheck, ImGuiWindowFlags_NoCollapse)) {
+# AppF4Bloat.cpp:716  if (!ImGui::Begin(trId("Load order check"), &_showLoCheck, ImGuiWindowFlags_NoCollapse)) {
 # AppHome.cpp:422  { Sc::kLoadOrderCheck, tr("Load order check"), tr("plugin limits, light plugins, masters"),
 en "Load order check"
 tr "Revisión del orden de carga"
 
-# AppF4Bloat.cpp:726  ImGui::TextWrapped(tr("Starfield loads at most %zu full plugins (slots 00 to FC), %zu medium plugins (flag 0x400: slot FD; the game keeps the "
+# AppF4Bloat.cpp:729  ImGui::TextWrapped(tr("Starfield loads at most %zu full plugins (slots 00 to FC), %zu medium plugins (flag 0x400: slot FD; the game keeps the "
 en "Starfield loads at most %zu full plugins (slots 00 to FC), %zu medium plugins (flag 0x400: slot FD; the game keeps the last four hex digits of their form numbers) and %zu light plugins (.esl or flag 0x100: slot FE; the last three). New forms of one plugin whose kept digits are the same land on each other."
 tr "Starfield carga como máximo %zu plugins completos (ranuras 00 a FC), %zu plugins medianos (flag 0x400: ranura FD; el juego conserva los últimos cuatro dígitos hex de sus números de form) y %zu plugins ligeros (.esl o flag 0x100: ranura FE; los últimos tres). Los forms nuevos de un plugin cuyos dígitos conservados son iguales caen uno encima del otro."
 
-# AppF4Bloat.cpp:731  ImGui::TextWrapped(tr("Fallout 4 loads at most %zu full plugins (.esm and .esp without the light flag; load order slots 00 to FD) and %zu light "
+# AppF4Bloat.cpp:734  ImGui::TextWrapped(tr("Fallout 4 loads at most %zu full plugins (.esm and .esp without the light flag; load order slots 00 to FD) and %zu light "
 en "Fallout 4 loads at most %zu full plugins (.esm and .esp without the light flag; load order slots 00 to FD) and %zu light plugins (.esl, or any plugin with the light flag: they share slot FE). A light plugin may only number its own forms up to FFF. A plugin made with a newer header version than %.2f is not loaded at all."
 tr "Fallout 4 carga como máximo %zu plugins completos (.esm y .esp sin el flag ligero; ranuras de orden de carga 00 a FD) y %zu plugins ligeros (.esl, o cualquier plugin con el flag ligero: comparten la ranura FE). Un plugin ligero solo puede numerar sus propios forms hasta FFF. Un plugin hecho con una versión de cabecera más nueva que %.2f no se carga para nada."
 
-# AppF4Bloat.cpp:736  ImGui::TextWrapped(tr("Skyrim Legendary Edition loads at most %zu plugins and has no light plugins."), lim.maxFull);
+# AppF4Bloat.cpp:739  ImGui::TextWrapped(tr("Skyrim Legendary Edition loads at most %zu plugins and has no light plugins."), lim.maxFull);
 en "Skyrim Legendary Edition loads at most %zu plugins and has no light plugins."
 tr "Skyrim Legendary Edition carga como máximo %zu plugins y no tiene plugins ligeros."
 
-# AppF4Bloat.cpp:738  ImGui::TextWrapped(tr("Skyrim Special Edition loads at most %zu full plugins and %zu light plugins (.esl or the light flag). A light plugin may "
+# AppF4Bloat.cpp:741  ImGui::TextWrapped(tr("Skyrim Special Edition loads at most %zu full plugins and %zu light plugins (.esl or the light flag). A light plugin may "
 en "Skyrim Special Edition loads at most %zu full plugins and %zu light plugins (.esl or the light flag). A light plugin may only number its own forms up to FFF."
 tr "Skyrim Special Edition carga como máximo %zu plugins completos y %zu plugins ligeros (.esl o el flag ligero). Un plugin ligero solo puede numerar sus propios forms hasta FFF."
 
-# AppF4Bloat.cpp:742  ImGui::TextDisabled(tr("Load order: %s"), platform::ToUtf8(pluginsTxt).c_str());
+# AppF4Bloat.cpp:745  ImGui::TextDisabled(tr("Load order: %s"), platform::ToUtf8(pluginsTxt).c_str());
 # AppMerge.cpp:103  ImGui::TextDisabled(tr("Load order: %s"), platform::ToUtf8(pluginsTxt).c_str());
 en "Load order: %s"
 tr "Orden de carga: %s"
 
-# AppF4Bloat.cpp:746  Colored(theme::Warn(), tr("ReSaver Plus does not know where your mods are yet: set your mods folder (Mod Organizer) or game folder in "
+# AppF4Bloat.cpp:749  Colored(theme::Warn(), tr("ReSaver Plus does not know where your mods are yet: set your mods folder (Mod Organizer) or game folder in "
 # AppMerge.cpp:110  Colored(theme::Warn(), tr("ReSaver Plus does not know where your mods are yet: set your mods folder (Mod Organizer) or game folder in "
 en "ReSaver Plus does not know where your mods are yet: set your mods folder (Mod Organizer) or game folder in Options > Settings, then come back here."
 tr "ReSaver Plus todavía no sabe dónde están tus mods: pon tu carpeta de mods (Mod Organizer) o la carpeta del juego en Opciones > Ajustes, y vuelve aquí."
 
-# AppF4Bloat.cpp:760  if (ImGui::Button(st.lo ? tr("Check again") : tr("Check the load order")) || (!st.lo && !scanning()) || rescan) {
+# AppF4Bloat.cpp:763  if (ImGui::Button(st.lo ? tr("Check again") : tr("Check the load order")) || (!st.lo && !scanning()) || rescan) {
 en "Check again"
 tr "Revisar otra vez"
 
-# AppF4Bloat.cpp:760  if (ImGui::Button(st.lo ? tr("Check again") : tr("Check the load order")) || (!st.lo && !scanning()) || rescan) {
+# AppF4Bloat.cpp:763  if (ImGui::Button(st.lo ? tr("Check again") : tr("Check the load order")) || (!st.lo && !scanning()) || rescan) {
 en "Check the load order"
 tr "Revisar el orden de carga"
 
-# AppF4Bloat.cpp:814  ImGui::TextDisabled("%s", tr("waiting for the scan of your mods..."));
+# AppF4Bloat.cpp:818  ImGui::TextDisabled("%s", tr("waiting for the scan of your mods..."));
 en "waiting for the scan of your mods..."
 tr "esperando la revisión de tus mods..."
 
-# AppF4Bloat.cpp:818  ImGui::TextDisabled(tr("reading %zu plugins..."), st.lo->plugins.load());
+# AppF4Bloat.cpp:822  ImGui::TextDisabled(tr("reading %zu plugins..."), st.lo->plugins.load());
 en "reading %zu plugins..."
 tr "leyendo %zu plugins..."
 
-# AppF4Bloat.cpp:831  ImGui::Text(tr("Full plugins: %zu of %zu"), r.full, lim.maxFull);
+# AppF4Bloat.cpp:835  ImGui::Text(tr("Full plugins: %zu of %zu"), r.full, lim.maxFull);
 en "Full plugins: %zu of %zu"
 tr "Plugins completos: %zu de %zu"
 
-# AppF4Bloat.cpp:834  ImGui::Text(tr("Medium plugins: %zu of %zu"), r.medium, lim.maxMedium);
+# AppF4Bloat.cpp:838  ImGui::Text(tr("Medium plugins: %zu of %zu"), r.medium, lim.maxMedium);
 en "Medium plugins: %zu of %zu"
 tr "Plugins medianos: %zu de %zu"
 
-# AppF4Bloat.cpp:837  ImGui::Text(tr("Light plugins: %zu of %zu"), r.light, lim.maxLight);
+# AppF4Bloat.cpp:841  ImGui::Text(tr("Light plugins: %zu of %zu"), r.light, lim.maxLight);
 en "Light plugins: %zu of %zu"
 tr "Plugins ligeros: %zu de %zu"
 
-# AppF4Bloat.cpp:839  ImGui::Text(tr("Plugins: %zu of %zu"), r.full + r.light, lim.maxFull);
+# AppF4Bloat.cpp:843  ImGui::Text(tr("Plugins: %zu of %zu"), r.full + r.light, lim.maxFull);
 en "Plugins: %zu of %zu"
 tr "Plugins: %zu de %zu"
 
-# AppF4Bloat.cpp:844  Colored(theme::Good(), tr("No problems found."));
+# AppF4Bloat.cpp:848  Colored(theme::Good(), tr("No problems found."));
 en "No problems found."
 tr "No se encontraron problemas."
 
-# AppF4Bloat.cpp:849  Colored(theme::Warn(), Fmt(tr("%zu plugins were not found, and ReSaver Plus has not found your Mod Organizer setup: "
+# AppF4Bloat.cpp:853  Colored(theme::Warn(), Fmt(tr("%zu plugins were not found, and ReSaver Plus has not found your Mod Organizer setup: "
 en "%zu plugins were not found, and ReSaver Plus has not found your Mod Organizer setup: they may well be in your mods. Set your Mod Organizer mods folder (its mod_directory, e.g. a separate mods folder) in Options > Settings, then Check again."
 tr "No se encontraron %zu plugins y ReSaver Plus no encontró tu instalación de Mod Organizer: es muy posible que estén en tus mods. Indica la carpeta de mods de Mod Organizer (su mod_directory, p. ej. una carpeta de mods aparte) en Options > Settings y luego pulsa Check again."
 
-# AppF4Bloat.cpp:869  ImGui::TextDisabled("%s", tr("moves each late master to just before the first plugin that needs it; shows the moves first"));
+# AppF4Bloat.cpp:881  tips::Tip(tr("Rebuilds the plugin's worldspace cell index from where its cells really are, as xEdit does when it "
+en "Rebuilds the plugin's worldspace cell index from where its cells really are, as xEdit does when it saves. The original file is kept next to it (.resaverpp.bak). Close the game first."
+tr ""
+
+# AppF4Bloat.cpp:894  ImGui::TextDisabled("%s", tr("moves each late master to just before the first plugin that needs it; shows the moves first"));
 en "moves each late master to just before the first plugin that needs it; shows the moves first"
 tr "mueve cada master que carga tarde a justo antes del primer plugin que lo necesita; primero muestra los movimientos"
 
-# AppF4Bloat.cpp:878  if (ImGui::BeginTabItem(tr("Master tree"))) {
-# AppF4Bloat.cpp:951  if (ImGui::BeginTabItem(tr("Master tree"), nullptr, st.loTreeSelect ? ImGuiTabItemFlags_SetSelected : 0)) {  // (drawn above when open)
+# AppF4Bloat.cpp:903  if (ImGui::BeginTabItem(tr("Master tree"))) {
+# AppF4Bloat.cpp:976  if (ImGui::BeginTabItem(tr("Master tree"), nullptr, st.loTreeSelect ? ImGuiTabItemFlags_SetSelected : 0)) {  // (drawn above when open)
 en "Master tree"
 tr "Árbol de masters"
 
-# AppF4Bloat.cpp:886  ImGui::Checkbox(tr("Only plugins with a problem"), &st.loOnlyProblems);
+# AppF4Bloat.cpp:911  ImGui::Checkbox(tr("Only plugins with a problem"), &st.loOnlyProblems);
 en "Only plugins with a problem"
 tr "Solo plugins con un problema"
 
-# AppF4Bloat.cpp:892  ImGui::TableSetupColumn(tr("Header"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 4);
+# AppF4Bloat.cpp:917  ImGui::TableSetupColumn(tr("Header"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 4);
 en "Header"
 tr "Cabecera"
 
-# AppF4Bloat.cpp:893  ImGui::TableSetupColumn(tr("New forms"), ImGuiTableColumnFlags_WidthStretch, 1.2f);
+# AppF4Bloat.cpp:918  ImGui::TableSetupColumn(tr("New forms"), ImGuiTableColumnFlags_WidthStretch, 1.2f);
 en "New forms"
 tr "Forms nuevos"
 
-# AppF4Bloat.cpp:894  ImGui::TableSetupColumn(tr("Masters"), ImGuiTableColumnFlags_WidthStretch, 3.0f);
+# AppF4Bloat.cpp:919  ImGui::TableSetupColumn(tr("Masters"), ImGuiTableColumnFlags_WidthStretch, 3.0f);
 en "Masters"
 tr "Masters"
 
-# AppF4Bloat.cpp:924  std::string kind = p.path.empty() ? tr("not found")
+# AppF4Bloat.cpp:949  std::string kind = p.path.empty() ? tr("not found")
 en "not found"
 tr "no encontrado"
 
-# AppF4Bloat.cpp:925  : p.light      ? (p.esm ? tr("light master") : tr("light"))
+# AppF4Bloat.cpp:950  : p.light      ? (p.esm ? tr("light master") : tr("light"))
 en "light master"
 tr "master ligero"
 
-# AppF4Bloat.cpp:925  : p.light      ? (p.esm ? tr("light master") : tr("light"))
+# AppF4Bloat.cpp:950  : p.light      ? (p.esm ? tr("light master") : tr("light"))
 # AppMissing.cpp:892  a_plugin.c_str(), pre.name.c_str(), std::string(pre.kind) == "light" ? tr("light") : std::string(pre.kind) == "medium" ? tr("medium") : tr("full"), pl
 # AppStarfield.cpp:926  auto kindName = [](int k) { return k == 1 ? tr("light") : k == 2 ? tr("medium") : tr("full"); };
 en "light"
 tr "ligero"
 
-# AppF4Bloat.cpp:926  : p.medium     ? (p.esm ? tr("medium master") : tr("medium"))
+# AppF4Bloat.cpp:951  : p.medium     ? (p.esm ? tr("medium master") : tr("medium"))
 en "medium master"
 tr "master mediano"
 
-# AppF4Bloat.cpp:926  : p.medium     ? (p.esm ? tr("medium master") : tr("medium"))
+# AppF4Bloat.cpp:951  : p.medium     ? (p.esm ? tr("medium master") : tr("medium"))
 # AppMissing.cpp:892  a_plugin.c_str(), pre.name.c_str(), std::string(pre.kind) == "light" ? tr("light") : std::string(pre.kind) == "medium" ? tr("medium") : tr("full"), pl
 # AppStarfield.cpp:926  auto kindName = [](int k) { return k == 1 ? tr("light") : k == 2 ? tr("medium") : tr("full"); };
 en "medium"
 tr "mediano"
 
-# AppF4Bloat.cpp:927  : p.esm        ? tr("master")
+# AppF4Bloat.cpp:952  : p.esm        ? tr("master")
 en "master"
 tr "master"
 
-# AppF4Bloat.cpp:930  kind += tr(" (flag)");
+# AppF4Bloat.cpp:955  kind += tr(" (flag)");
 en " (flag)"
 tr " (flag)"
 
-# AppF4Bloat.cpp:939  ImGui::Text(tr("%zu (up to %03X)"), p.newRecords, p.maxObjectID);
+# AppF4Bloat.cpp:964  ImGui::Text(tr("%zu (up to %03X)"), p.newRecords, p.maxObjectID);
 en "%zu (up to %03X)"
 tr "%zu (hasta %03X)"
 
-# AppF4Bloat.cpp:978  ImGui::RadioButton(tr("Needs (the masters of each plugin)"), &st.loTreeView, 0);
+# AppF4Bloat.cpp:1003  ImGui::RadioButton(tr("Needs (the masters of each plugin)"), &st.loTreeView, 0);
 en "Needs (the masters of each plugin)"
 tr "Necesita (los masters de cada plugin)"
 
-# AppF4Bloat.cpp:980  ImGui::RadioButton(tr("Needed by (what stops working without it)"), &st.loTreeView, 1);
+# AppF4Bloat.cpp:1005  ImGui::RadioButton(tr("Needed by (what stops working without it)"), &st.loTreeView, 1);
 en "Needed by (what stops working without it)"
 tr "Lo necesitan (lo que deja de funcionar sin él)"
 
-# AppF4Bloat.cpp:982  ImGui::InputTextWithHint("##lotree", tr("search for a plugin"), st.loTreeFilter, sizeof(st.loTreeFilter));
+# AppF4Bloat.cpp:1007  ImGui::InputTextWithHint("##lotree", tr("search for a plugin"), st.loTreeFilter, sizeof(st.loTreeFilter));
 en "search for a plugin"
 tr "buscar un plugin"
 
-# AppF4Bloat.cpp:984  ImGui::TextDisabled("%s", tr("Right-click a plugin to copy the list of plugins that need it."));
+# AppF4Bloat.cpp:1009  ImGui::TextDisabled("%s", tr("Right-click a plugin to copy the list of plugins that need it."));
 en "Right-click a plugin to copy the list of plugins that need it."
 tr "Clic derecho en un plugin para copiar la lista de plugins que lo necesitan."
 
-# AppF4Bloat.cpp:1000  ImGui::TextDisabled(tr("No plugin needs %s."), text::ToUtf8(a_name).c_str());
+# AppF4Bloat.cpp:1025  ImGui::TextDisabled(tr("No plugin needs %s."), text::ToUtf8(a_name).c_str());
 en "No plugin needs %s."
 tr "Ningún plugin necesita %s."
 
-# AppF4Bloat.cpp:1001  } else if (ImGui::MenuItem(Fmt(tr("Copy the %zu plugins that need %s"), a_total, text::ToUtf8(a_name).c_str()).c_str())) {
+# AppF4Bloat.cpp:1026  } else if (ImGui::MenuItem(Fmt(tr("Copy the %zu plugins that need %s"), a_total, text::ToUtf8(a_name).c_str()).c_str())) {
 en "Copy the %zu plugins that need %s"
 tr "Copiar los %zu plugins que necesitan %s"
 
-# AppF4Bloat.cpp:1011  ImGui::SetTooltip(tr("Without %s, %zu plugins stop working (patches of patches included)."), text::ToUtf8(a_name).c_str(), a_total);
+# AppF4Bloat.cpp:1036  ImGui::SetTooltip(tr("Without %s, %zu plugins stop working (patches of patches included)."), text::ToUtf8(a_name).c_str(), a_total);
 en "Without %s, %zu plugins stop working (patches of patches included)."
 tr "Sin %s, %zu plugins dejan de funcionar (incluyendo parches de parches)."
 
-# AppF4Bloat.cpp:1021  note(theme::Caution(), tr("(file not found)"));
+# AppF4Bloat.cpp:1046  note(theme::Caution(), tr("(file not found)"));
 en "(file not found)"
 tr "(archivo no encontrado)"
 
-# AppF4Bloat.cpp:1023  note(theme::Caution(), tr("(could not be read)"));
+# AppF4Bloat.cpp:1048  note(theme::Caution(), tr("(could not be read)"));
 en "(could not be read)"
 tr "(no se pudo leer)"
 
-# AppF4Bloat.cpp:1055  note(theme::Bad(), tr("(needs itself through its masters)"));
+# AppF4Bloat.cpp:1080  note(theme::Bad(), tr("(needs itself through its masters)"));
 en "(needs itself through its masters)"
 tr "(se necesita a sí mismo a través de sus masters)"
 
-# AppF4Bloat.cpp:1059  ImGui::TextDisabled(tr("%zu masters"), g.masters[a_i].size());
+# AppF4Bloat.cpp:1084  ImGui::TextDisabled(tr("%zu masters"), g.masters[a_i].size());
 en "%zu masters"
 tr "%zu masters"
 
-# AppF4Bloat.cpp:1062  ImGui::TextDisabled(tr("needed by %zu (%zu in all)"), g.dependents[a_i].size(), st.loTreeAll[a_i]);
+# AppF4Bloat.cpp:1087  ImGui::TextDisabled(tr("needed by %zu (%zu in all)"), g.dependents[a_i].size(), st.loTreeAll[a_i]);
 en "needed by %zu (%zu in all)"
 tr "lo necesitan %zu (%zu en total)"
 
-# AppF4Bloat.cpp:1076  note(theme::Bad(), tr("(not in the load order: not enabled or not installed)"));
+# AppF4Bloat.cpp:1101  note(theme::Bad(), tr("(not in the load order: not enabled or not installed)"));
 en "(not in the load order: not enabled or not installed)"
 tr "(no está en el orden de carga: no activado o no instalado)"
 
-# AppF4Bloat.cpp:1079  l.late ? Fmt(tr("(loads after %s: it must load before it)"), text::ToUtf8(P[a_i].name).c_str()) : std::string());
+# AppF4Bloat.cpp:1104  l.late ? Fmt(tr("(loads after %s: it must load before it)"), text::ToUtf8(P[a_i].name).c_str()) : std::string());
 en "(loads after %s: it must load before it)"
 tr "(carga después de %s: tiene que cargar antes)"
 
-# AppF4Bloat.cpp:1117  note(theme::Bad(), Fmt(tr("(not in the load order, needed by %zu)"), deps.size()));
+# AppF4Bloat.cpp:1142  note(theme::Bad(), Fmt(tr("(not in the load order, needed by %zu)"), deps.size()));
 en "(not in the load order, needed by %zu)"
 tr "(no está en el orden de carga, lo necesitan %zu)"
 
-# AppF4Bloat.cpp:1144  ImGui::TextDisabled("%s", tr("No plugin matches the search."));
+# AppF4Bloat.cpp:1169  ImGui::TextDisabled("%s", tr("No plugin matches the search."));
 en "No plugin matches the search."
 tr "Ningún plugin coincide con la búsqueda."
 
-# AppF4Bloat.cpp:1217  it.title = errors ? Fmt(tr("Your load order has %zu problem(s) that break plugins"), errors)
+# AppF4Bloat.cpp:1242  it.title = errors ? Fmt(tr("Your load order has %zu problem(s) that break plugins"), errors)
 en "Your load order has %zu problem(s) that break plugins"
 tr "Tu orden de carga tiene %zu problema(s) que rompen plugins"
 
-# AppF4Bloat.cpp:1218  : Fmt(tr("Your load order has %zu thing(s) to look at"), warnings);
+# AppF4Bloat.cpp:1243  : Fmt(tr("Your load order has %zu thing(s) to look at"), warnings);
 en "Your load order has %zu thing(s) to look at"
 tr "Tu orden de carga tiene %zu cosa(s) que mirar"
 
-# AppF4Bloat.cpp:1231  it.what = Fmt(tr("Full plugins %zu of %zu, light plugins %zu of %zu."), r.full, r.limits.maxFull, r.light, r.limits.maxLight) + list;
+# AppF4Bloat.cpp:1256  it.what = Fmt(tr("Full plugins %zu of %zu, light plugins %zu of %zu."), r.full, r.limits.maxFull, r.light, r.limits.maxLight) + list;
 en "Full plugins %zu of %zu, light plugins %zu of %zu."
 tr "Plugins completos %zu de %zu, plugins ligeros %zu de %zu."
 
-# AppF4Bloat.cpp:1233  o.label = tr("Show the load order check");
+# AppF4Bloat.cpp:1258  o.label = tr("Show the load order check");
 en "Show the load order check"
 tr "Mostrar la revisión del orden de carga"
 
-# AppF4Bloat.cpp:1245  fx.why = tr("Moves each master that loads after a plugin needing it to just before that plugin, in your mod manager's "
+# AppF4Bloat.cpp:1270  fx.why = tr("Moves each master that loads after a plugin needing it to just before that plugin, in your mod manager's "
 en "Moves each master that loads after a plugin needing it to just before that plugin, in your mod manager's plugins.txt / loadorder.txt. Shows the moves first and asks; the files are backed up next to themselves."
 tr "Mueve cada master que carga después de un plugin que lo necesita a justo antes de ese plugin, en el plugins.txt / loadorder.txt de tu administrador de mods. Primero muestra los movimientos y pregunta; se guarda una copia de los archivos al lado de ellos."
 
-# AppF4Bloat.cpp:1279  it.title = Fmt(tr("%s is no longer in your load order but still takes %s of this save"), text::ToUtf8(m.name).c_str(), bloat::Bytes(m.total()).c_str()
+# AppF4Bloat.cpp:1304  it.title = Fmt(tr("%s is no longer in your load order but still takes %s of this save"), text::ToUtf8(m.name).c_str(), bloat::Bytes(m.total()).c_str()
 en "%s is no longer in your load order but still takes %s of this save"
 tr "%s ya no está en tu orden de carga pero todavía ocupa %s de esta partida"
 
-# AppF4Bloat.cpp:1280  it.what = sf() ? Fmt(tr("%s script instances, %s threads, %s changed forms of its own (%s). Objects it spawned during play are not "
+# AppF4Bloat.cpp:1305  it.what = sf() ? Fmt(tr("%s script instances, %s threads, %s changed forms of its own (%s). Objects it spawned during play are not "
 en "%s script instances, %s threads, %s changed forms of its own (%s). Objects it spawned during play are not counted here (Starfield's change form data is not decoded)."
 tr "%s instancias de scripts, %s hilos, %s forms cambiados propios (%s). Los objetos que generó durante el juego no se cuentan aquí (los datos de change forms de Starfield no se decodifican)."
 
-# AppF4Bloat.cpp:1284  : Fmt(tr("%s script instances, %s changed forms, %s created objects, %s inventory entries."), bloat::Num(m.instances.count).c_str(),
+# AppF4Bloat.cpp:1309  : Fmt(tr("%s script instances, %s changed forms, %s created objects, %s inventory entries."), bloat::Num(m.instances.count).c_str(),
 en "%s script instances, %s changed forms, %s created objects, %s inventory entries."
 tr "%s instancias de scripts, %s forms cambiados, %s objetos creados, %s entradas de inventario."
 
-# AppF4Bloat.cpp:1289  o.why = tr("Shows what the mod left and cleans it after you confirm.");
+# AppF4Bloat.cpp:1314  o.why = tr("Shows what the mod left and cleans it after you confirm.");
 en "Shows what the mod left and cleans it after you confirm."
 tr "Muestra lo que dejó el mod y lo limpia después de que confirmes."
 
@@ -8061,27 +8091,27 @@ tr "leer el código de un script compilado"
 en "Open a compiled Papyrus script (.pex) and read its decompiled code."
 tr "Abre un script de Papyrus compilado (.pex) y lee su código descompilado."
 
-# AppHome.cpp:466  ImGui::TextWrapped("%s", tr("Shortcuts: the same as the Clean and Tools menus. Green is safe, yellow: read what it does first, red: risky. "
+# AppHome.cpp:467  ImGui::TextWrapped("%s", tr("Shortcuts: the same as the Clean and Tools menus. Green is safe, yellow: read what it does first, red: risky. "
 en "Shortcuts: the same as the Clean and Tools menus. Green is safe, yellow: read what it does first, red: risky. Every change is made in the loaded save and only written with File > Save or Save As."
 tr "Atajos: lo mismo que los menús Limpiar y Herramientas. Verde es seguro, amarillo: lee primero lo que hace, rojo: riesgo. Cada cambio se hace en la partida cargada y solo se escribe con Archivo > Guardar o Guardar como."
 
-# AppHome.cpp:483  label += Fmt(tr("  (%lld)"), b.count);
+# AppHome.cpp:484  label += Fmt(tr("  (%lld)"), b.count);
 en "  (%lld)"
 tr "  (%lld)"
 
-# AppHome.cpp:508  tips::Tip(tr("Nothing to do: this save has none."));
+# AppHome.cpp:509  tips::Tip(tr("Nothing to do: this save has none."));
 en "Nothing to do: this save has none."
 tr "Nada que hacer: esta partida no tiene ninguno."
 
-# AppHome.cpp:524  if (ImGui::BeginTabItem(trId("Your save"))) {
+# AppHome.cpp:525  if (ImGui::BeginTabItem(trId("Your save"))) {
 en "Your save"
 tr "Tu partida"
 
-# AppHome.cpp:529  if (ImGui::BeginTabItem(trId("Your mods: Merged patch, File conflicts"), nullptr, modsFirst ? ImGuiTabItemFlags_SetSelected : 0)) {
+# AppHome.cpp:530  if (ImGui::BeginTabItem(trId("Your mods: Merged patch, File conflicts"), nullptr, modsFirst ? ImGuiTabItemFlags_SetSelected : 0)) {
 en "Your mods: Merged patch, File conflicts"
 tr "Tus mods: Parche combinado, Conflictos de archivos"
 
-# AppHome.cpp:537  ImGui::TextDisabled("%s", (tr("Names: ") + namesStatusSF()).c_str());
+# AppHome.cpp:538  ImGui::TextDisabled("%s", (tr("Names: ") + namesStatusSF()).c_str());
 en "Names: "
 tr "Nombres: "
 
@@ -8720,10 +8750,6 @@ tr "  Esto se ve mal (mira la revisión): no hay nada marcado."
 # AppMissing.cpp:551  tips::Tip(tr("List the mods this save used that are no longer installed, with what each left behind, and remove their leftovers into a new save file. 
 en "List the mods this save used that are no longer installed, with what each left behind, and remove their leftovers into a new save file. Nothing changes until you confirm."
 tr "Lista los mods que usaba esta partida y que ya no están instalados, con lo que dejó cada uno, y quita sus sobras en un archivo de partida nuevo. Nada cambia hasta que confirmes."
-
-# AppMissing.cpp:553  if (ImGui::Button(tr("Hide"))) {
-en "Hide"
-tr "Esconder"
 
 # AppMissing.cpp:556  tips::Tip(tr("Hides this until the next save is opened. Clean > Mods and scripts no longer installed... brings it back."));
 en "Hides this until the next save is opened. Clean > Mods and scripts no longer installed... brings it back."

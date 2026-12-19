@@ -600,6 +600,25 @@ private:
 	// MO2: switch to the profile whose enabled plugins match the open save (true if it switched); a_pre: scored already
 	bool matchProfileToSave(const ProfileMatch* a_pre = nullptr);
 	void drawMissingBanner();
+	// (113) the open save's plugins with an out-of-date worldspace cell index (AppCellIndex.cpp)
+	void drawCellIndexBanner();
+	struct CellIdxJob
+	{
+		struct Bad
+		{
+			std::string           plugin;
+			std::filesystem::path path;
+			std::size_t           wrong = 0;
+			bool                  ok = false;
+			std::string           message;  // after Repair cell index
+		};
+		std::vector<Bad>  bad;
+		std::atomic<bool> done{ false };
+	};
+	std::shared_ptr<CellIdxJob> _cellIdxJob;
+	const void*                 _cellIdxFor = nullptr;
+	const void*                 _cellIdxSources = nullptr;
+	bool                        _cellIdxDismissed = false;
 	void drawMissingModal();
 	void replaceWithPlaceholder(const std::string& a_plugin);  // AppMissing.cpp
 	struct MissingMod
