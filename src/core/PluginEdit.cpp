@@ -160,6 +160,85 @@ namespace ess::plugedit
 			return out;
 		}
 
+		// (113) A record inside a worldspace changed size. The worldspace's OFST table holds the position of each of its
+		// exterior CELL records, counted from the start of the WRLD record (checked on Skyrim.esm: every entry lands on
+		// a CELL), so every cell after the change has moved. xEdit 4.1.5+ writes OFST into plugins it saves (USSEP 4.4.0
+		// has it), and the game reads cells through it: a stale table gives missing objects, NPCs acting oddly, cells not
+		// loading or crashes. The table is moved by the change; CLSZ (the newer cell size table, not in vanilla) is
+		// dropped, as the game runs without it. The WRLD record is written uncompressed so its own size is known.
+		void FixWorldOffsets(std::vector<std::uint8_t>& out, const Found& a_found, std::int64_t a_delta)
+		{
+			if (a_delta == 0) {
+				return;
+			}
+			for (std::size_t k = 1; k < a_found.groups.size(); ++k) {
+				const auto g = a_found.groups[k];
+				if (U32(out.data() + g + 12) != 1) {  // world children
+					continue;
+				}
+				const auto worldID = U32(out.data() + g + 8);
+				const auto top = a_found.groups[k - 1];
+				std::size_t wpos = 0;
+				for (std::size_t p = top + 24; p + 24 <= g;) {
+					const bool grup = std::memcmp(out.data() + p, "GRUP", 4) == 0;
+					const auto size = U32(out.data() + p + 4);
+					if (!grup && std::memcmp(out.data() + p, "WRLD", 4) == 0 && U32(out.data() + p + 12) == worldID) {
+						wpos = p;
+					}
+					p += grup ? size : 24 + size;
+				}
+				if (!wpos) {
+					return;
+				}
+				const auto oldSize = U32(out.data() + wpos + 4);
+				auto       subs = Subs(Fields(out, wpos));
+				bool       any = false;
+				for (auto it = subs.begin(); it != subs.end();) {
+					if (std::memcmp(it->sig, "CLSZ", 4) == 0) {
+						it = subs.erase(it);
+						any = true;
+					} else {
+						any |= std::memcmp(it->sig, "OFST", 4) == 0;
+						++it;
+					}
+				}
+				if (!any) {
+					return;
+				}
+				// first the cells after the change (positions in the file before it was changed: the edited record is at
+				// a_found.at, after the WRLD record), then everything after the WRLD record moves by its own size change
+				auto fields = Join(subs);
+				const auto e = static_cast<std::int64_t>(fields.size()) - static_cast<std::int64_t>(oldSize);
+				for (auto& sb : subs) {
+					if (std::memcmp(sb.sig, "OFST", 4) != 0) {
+						continue;
+					}
+					for (std::size_t i = 0; i + 4 <= sb.data.size(); i += 4) {
+						auto v = static_cast<std::int64_t>(U32(sb.data.data() + i));
+						if (!v) {
+							continue;
+						}
+						if (wpos + static_cast<std::size_t>(v) > a_found.at) {
+							v += a_delta;
+						}
+						Put32(sb.data.data() + i, static_cast<std::uint32_t>(v + e));
+					}
+				}
+				fields = Join(subs);
+				std::vector<std::uint8_t> rec(out.begin() + static_cast<std::ptrdiff_t>(wpos), out.begin() + static_cast<std::ptrdiff_t>(wpos + 24));
+				Put32(rec.data() + 4, static_cast<std::uint32_t>(fields.size()));
+				Put32(rec.data() + 8, U32(rec.data() + 8) & ~0x40000u);
+				rec.insert(rec.end(), fields.begin(), fields.end());
+				out.erase(out.begin() + static_cast<std::ptrdiff_t>(wpos), out.begin() + static_cast<std::ptrdiff_t>(wpos + 24 + oldSize));
+				out.insert(out.begin() + static_cast<std::ptrdiff_t>(wpos), rec.begin(), rec.end());
+				for (std::size_t j = 0; j < k; ++j) {  // the groups around the WRLD record
+					const auto gg = a_found.groups[j];
+					Put32(out.data() + gg + 4, static_cast<std::uint32_t>(static_cast<std::int64_t>(U32(out.data() + gg + 4)) + e));
+				}
+				return;
+			}
+		}
+
 		// the script data (VMAD): where each script's property list is and where each property's value is
 		struct VmadProp
 		{
@@ -412,6 +491,7 @@ namespace ess::plugedit
 			for (const auto g : found->groups) {  // every group around it grows or shrinks by the same amount
 				Put32(out.data() + g + 4, static_cast<std::uint32_t>(static_cast<std::int64_t>(U32(out.data() + g + 4)) + delta));
 			}
+			FixWorldOffsets(out, *found, delta);  // (113) a worldspace's cell position table, when the record is in one
 
 			// the original is kept: <plugin>.<date>.resaverpp.bak, then the new file is put in place
 			const auto now = std::time(nullptr);
