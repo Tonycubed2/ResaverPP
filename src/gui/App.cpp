@@ -3337,6 +3337,17 @@ void App::scanSources(const std::filesystem::path& a_root)
 		if (!_mo2->gamePath.empty()) {
 			gameData = _mo2->gamePath / "Data";
 		}
+	} else if (!_vortex) {
+		// v114: a mods folder picked by hand (no ModOrganizer.ini found for it, e.g. a portable Mod Organizer):
+		// the game's own Data folder was never read, so Skyrim.esm, Update.esm, the DLCs and the Creation Club
+		// files were reported "not found" in the load order check. Read the game folder's Data folder too.
+		if (const auto gf = gameFolder(); !gf.empty()) {
+			std::error_code ec;
+			const auto      data = gf / "Data";
+			if (std::filesystem::is_directory(data, ec) && !std::filesystem::equivalent(data, a_root, ec)) {
+				gameData = data;
+			}
+		}
 	}
 	// scan on a worker thread: reading hundreds of mod folders and their BSAs takes a while (much longer
 	// inside Mod Organizer's virtual file system), and the window must keep responding meanwhile
