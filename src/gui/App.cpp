@@ -2630,6 +2630,48 @@ void App::drawModals()
 	}
 	ImGui::SetNextWindowSize(ImVec2(560, 0));
 	if (ImGui::BeginPopupModal(tr("Error##err"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+		// the save could not be opened and was looked at the forgiving way: a glowing stop sign above the report
+		if (_error.find(tr("What is wrong with this save:")) != std::string::npos) {
+			const float  size = 110.0f;  // the sign's width, corner to corner
+			const float  glowPad = 26.0f;
+			const float  availW = ImGui::GetContentRegionAvail().x;
+			const ImVec2 top = ImGui::GetCursorScreenPos();
+			const ImVec2 c(top.x + availW * 0.5f, top.y + glowPad + size * 0.5f);
+			ImDrawList*  dl = ImGui::GetWindowDrawList();
+			const float  pulse = 0.5f + 0.5f * std::sin(static_cast<float>(ImGui::GetTime()) * 3.0f);  // breathing glow
+			auto octagon = [&](float a_r, ImU32 a_col, bool a_fill, float a_thick = 1.0f) {
+				ImVec2 pts[8];
+				for (int i = 0; i < 8; ++i) {
+					const float a = (22.5f + 45.0f * i) * 3.14159265f / 180.0f;  // flat top and sides, like a real stop sign
+					pts[i] = ImVec2(c.x + a_r * std::cos(a), c.y + a_r * std::sin(a));
+				}
+				if (a_fill) {
+					dl->AddConvexPolyFilled(pts, 8, a_col);
+				} else {
+					dl->AddPolyline(pts, 8, a_col, ImDrawFlags_Closed, a_thick);
+				}
+			};
+			const float r = size * 0.5f / std::cos(22.5f * 3.14159265f / 180.0f);
+			// the glow: soft red rings fading outward, brighter and wider with the pulse
+			for (int i = 14; i >= 1; --i) {
+				const float t = i / 14.0f;
+				const float alpha = (1.0f - t) * (0.10f + 0.22f * pulse);
+				octagon(r + t * (glowPad * (0.7f + 0.3f * pulse)), IM_COL32(255, 40, 30, static_cast<int>(alpha * 255)), true);
+			}
+			octagon(r, IM_COL32(255, 255, 255, 255), true);                       // white rim
+			octagon(r * 0.91f, IM_COL32(200 + static_cast<int>(40 * pulse), 16, 20, 255), true);  // red face
+			octagon(r * 0.84f, IM_COL32(255, 255, 255, 200), false, 2.0f);       // thin inner line
+			const char* word = tr("STOP");
+			ImFont*     font = ImGui::GetFont();
+			const float fs = size * 0.30f;
+			const ImVec2 ts = font->CalcTextSizeA(fs, FLT_MAX, 0.0f, word);
+			dl->AddText(font, fs, ImVec2(c.x - ts.x * 0.5f, c.y - ts.y * 0.5f), IM_COL32(255, 255, 255, 255), word);
+			ImGui::Dummy(ImVec2(availW, size + glowPad * 2.0f));
+			const char* head = tr("This save is badly damaged.");
+			ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (availW - ImGui::CalcTextSize(head).x) * 0.5f);
+			ImGui::TextColored(ImVec4(1.0f, 0.35f, 0.3f, 1.0f), "%s", head);
+			ImGui::Separator();
+		}
 		// a long message (what is wrong with a save that cannot be opened) scrolls, and can be copied for a support request
 		const bool longText = std::count(_error.begin(), _error.end(), '\n') > 12;
 		if (longText) {
