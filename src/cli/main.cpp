@@ -968,7 +968,17 @@ int main(int argc, char** argv)
 		return 0;
 	}
 	try {
-		auto save = SaveFile::load(in);
+		std::unique_ptr<SaveFile> save;
+		try {
+			save = SaveFile::load(in);
+		} catch (const std::exception& e) {
+			// cannot be opened: say what is wrong with the file
+			std::fprintf(stderr, "error: %s\n\nWhat is wrong with this save:\n", e.what());
+			for (const auto& line : DiagnoseDamagedSave(in)) {
+				std::fprintf(stderr, "%s\n", line.c_str());
+			}
+			return 2;
+		}
 		auto* p = save->papyrus();
 		if (!save->problems.empty()) {
 			std::fprintf(stderr, "warning: this save has structural problems; it may not be written back faithfully:\n");

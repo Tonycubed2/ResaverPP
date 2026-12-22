@@ -168,7 +168,7 @@ tr "字符串"
 
 # App.cpp:41  case App::Cat::kScripts: return N_("Scripts");
 # App.cpp:2543  KV(tr("Scripts"), Fmt(tr("%zu  (%zu undefined)"), r.scripts, r.undefinedScripts));
-# App.cpp:3589  ImGui::TableSetupColumn(tr("Scripts"), ImGuiTableColumnFlags_PreferSortDescending, 70);
+# App.cpp:3613  ImGui::TableSetupColumn(tr("Scripts"), ImGuiTableColumnFlags_PreferSortDescending, 70);
 en "Scripts"
 tr "脚本"
 
@@ -241,7 +241,7 @@ tr "保存失败：\n\n"
 
 # App.cpp:174  confirm(tr("Unsaved changes"), tr("The edited save has not been written. Quit anyway?"), [this] { _quit = true; });
 # AppArchive.cpp:337  confirm(tr("Unsaved changes"), tr("The open save has edits that are not written. Open the restored save anyway?"), [this, p] { open(p); });
-# AppBackground.cpp:281  confirm(tr("Unsaved changes"),
+# AppBackground.cpp:292  confirm(tr("Unsaved changes"),
 en "Unsaved changes"
 tr "有未保存的更改"
 
@@ -435,7 +435,7 @@ en "See the files inside a mod's or the game's BSA archive, unpack them into a f
 tr "查看模组或游戏 BSA 归档内的文件，将其解包到文件夹，读取打包的脚本。"
 
 # App.cpp:1161  if (ImGui::MenuItem(tr("Save"), "Ctrl+S", false, _save != nullptr)) {
-# App.cpp:2709  if (ImGui::Button(tr("Save"), ImVec2(120, 0))) {
+# App.cpp:2722  if (ImGui::Button(tr("Save"), ImVec2(120, 0))) {
 # AppScripts.cpp:723  if (ImGui::Button(tr("Save")) || (keys && io.KeyCtrl && !io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_S, false))) {
 en "Save"
 tr "保存"
@@ -692,7 +692,7 @@ en "A text report of the save: which mods and scripts take the most space and ru
 tr "存档的文本报告：哪些模组和脚本占用空间最多、运行最多。"
 
 # App.cpp:1285  if (ImGui::MenuItem(tr("Report..."), nullptr, false, sfOk(Sc::kReport))) {
-# App.cpp:3784  if (ImGui::Button(tr("Report..."))) {
+# App.cpp:3808  if (ImGui::Button(tr("Report..."))) {
 en "Report..."
 tr "报告……"
 
@@ -1418,8 +1418,8 @@ en "(nothing)"
 tr "（无）"
 
 # App.cpp:2106  KV(tr("Instances"), std::to_string(n));
-# App.cpp:3590  ImGui::TableSetupColumn(tr("Instances"), ImGuiTableColumnFlags_PreferSortDescending, 80);
-# App.cpp:3810  ImGui::TableSetupColumn(tr("Instances"), ImGuiTableColumnFlags_PreferSortDescending, 75, 1);
+# App.cpp:3614  ImGui::TableSetupColumn(tr("Instances"), ImGuiTableColumnFlags_PreferSortDescending, 80);
+# App.cpp:3834  ImGui::TableSetupColumn(tr("Instances"), ImGuiTableColumnFlags_PreferSortDescending, 75, 1);
 en "Instances"
 tr "实例"
 
@@ -1678,8 +1678,8 @@ en "Thread"
 tr "线程"
 
 # App.cpp:2411  KV(tr("Thread"), m.id ? Fmt("%08X", *m.id) : std::string(tr("(none)")));
-# App.cpp:3804  ImGui::TextDisabled("%s", tr("(none)"));
-# App.cpp:3934  ImGui::TextDisabled("%s", tr("(none)"));
+# App.cpp:3828  ImGui::TextDisabled("%s", tr("(none)"));
+# App.cpp:3958  ImGui::TextDisabled("%s", tr("(none)"));
 en "(none)"
 tr "（无）"
 
@@ -1867,18 +1867,18 @@ tr "读取此文件夹中的每个模组（不会修改任何东西）。"
 
 # App.cpp:2594  if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
 # App.cpp:2620  if (ImGui::Button(tr("Cancel"), ImVec2(120, 0)) || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
-# App.cpp:2674  if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+# App.cpp:2687  if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
 en "Cancel"
 tr "取消"
 
 # App.cpp:2597  tips::Tip(tr("Close this without changing anything."));
 # App.cpp:2624  tips::Tip(tr("Close this without changing anything."));
-# App.cpp:2677  tips::Tip(tr("Close this without changing anything."));
+# App.cpp:2690  tips::Tip(tr("Close this without changing anything."));
 en "Close this without changing anything."
 tr "关闭此窗口，不做任何修改。"
 
 # App.cpp:2610  if (ImGui::Button(tr("OK"), ImVec2(120, 0)) || ImGui::IsKeyPressed(ImGuiKey_Enter)) {
-# App.cpp:2634  if (ImGui::Button(tr("OK"), ImVec2(120, 0))) {
+# App.cpp:2642  if (ImGui::Button(tr("OK"), ImVec2(120, 0))) {
 # AppCharges.cpp:271  ImGui::TextUnformatted(tr("OK"));
 en "OK"
 tr "确定"
@@ -1893,713 +1893,723 @@ tr "继续（回车）。保存之前不会写入磁盘。"
 en "Error"
 tr "错误"
 
-# App.cpp:2638  tips::Tip(tr("Close this message."));
+# App.cpp:2646  tips::Tip(tr("Close this message."));
 en "Close this message."
 tr "关闭此消息。"
 
-# App.cpp:2650  ImGui::OpenPopup(trId("Purge a script"));
-# App.cpp:2654  if (ImGui::BeginPopupModal(trId("Purge a script"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+# App.cpp:2648  if (ImGui::Button(tr("Copy##err"), ImVec2(120, 0))) {
+# AppAi.cpp:2099  if (ImGui::SmallButton(tr("Copy"))) {
+# AppCosave.cpp:582  ImGui::TableSetupColumn(tr("Copy"), ImGuiTableColumnFlags_WidthFixed, 50);
+en "Copy"
+tr "复制"
+
+# App.cpp:2651  tips::Tip(tr("Copy this message, to paste it in a bug report or a post."));
+en "Copy this message, to paste it in a bug report or a post."
+tr ""
+
+# App.cpp:2663  ImGui::OpenPopup(trId("Purge a script"));
+# App.cpp:2667  if (ImGui::BeginPopupModal(trId("Purge a script"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 # AppHome.cpp:327  { Sc::kPurge, tr("Purge a script"), tr("remove one script completely"),
 en "Purge a script"
 tr "清除指定脚本"
 
-# App.cpp:2655  ImGui::TextWrapped("%s", tr("Removes every thread, suspended stack, function message and instance of the script. The script itself stays defined."));
+# App.cpp:2668  ImGui::TextWrapped("%s", tr("Removes every thread, suspended stack, function message and instance of the script. The script itself stays defined."));
 en "Removes every thread, suspended stack, function message and instance of the script. The script itself stays defined."
 tr "移除此脚本的所有线程、挂起的栈、函数消息和实例。脚本本身的定义仍保留。"
 
-# App.cpp:2656  ImGui::InputTextWithHint("##pname", tr("script name, e.g. Firefly"), _purgeName, sizeof(_purgeName));
+# App.cpp:2669  ImGui::InputTextWithHint("##pname", tr("script name, e.g. Firefly"), _purgeName, sizeof(_purgeName));
 en "script name, e.g. Firefly"
 tr "脚本名称，如 Firefly"
 
-# App.cpp:2657  tips::Tip(tr("The script's name as shown in the Scripts list, without .pex."));
+# App.cpp:2670  tips::Tip(tr("The script's name as shown in the Scripts list, without .pex."));
 en "The script's name as shown in the Scripts list, without .pex."
 tr "脚本在「脚本」列表中显示的名称，不含 .pex。"
 
-# App.cpp:2658  ImGui::Checkbox(tr("Only stop its running and queued work; keep its instances and their data"), &_purgeKeep);
+# App.cpp:2671  ImGui::Checkbox(tr("Only stop its running and queued work; keep its instances and their data"), &_purgeKeep);
 en "Only stop its running and queued work; keep its instances and their data"
 tr "只停止它正在运行和排队的工作，保留其实例及其数据"
 
-# App.cpp:2659  tips::Tip(tr("Use this for a mod you keep installed, e.g. a stuck MCM registration (QuickLootIEMCM).\n"
+# App.cpp:2672  tips::Tip(tr("Use this for a mod you keep installed, e.g. a stuck MCM registration (QuickLootIEMCM).\n"
 en "Use this for a mod you keep installed, e.g. a stuck MCM registration (QuickLootIEMCM).\nOther scripts' properties that point at the script stay valid, and its settings are kept."
 tr "用于你仍保留安装的模组，例如卡住的 MCM 注册（QuickLootIEMCM）。\n其它脚本指向该脚本的属性仍然有效，其设置也会保留。"
 
-# App.cpp:2662  ImGui::Checkbox(tr("Also delete the spawned (FF......) objects its instances sit on"), &_purgeForms);
+# App.cpp:2675  ImGui::Checkbox(tr("Also delete the spawned (FF......) objects its instances sit on"), &_purgeForms);
 en "Also delete the spawned (FF......) objects its instances sit on"
 tr "同时删除其实例所在的生成对象（FF......）"
 
-# App.cpp:2664  tips::Tip(tr("Also delete in-game-created objects its instances sit on. Objects from plugins are never deleted."));
+# App.cpp:2677  tips::Tip(tr("Also delete in-game-created objects its instances sit on. Objects from plugins are never deleted."));
 en "Also delete in-game-created objects its instances sit on. Objects from plugins are never deleted."
 tr "同时删除其实例所在的游戏内创建对象。来自插件的对象不会被删除。"
 
-# App.cpp:2665  if (ImGui::Button(tr("Purge"), ImVec2(120, 0)) && _purgeName[0]) {
+# App.cpp:2678  if (ImGui::Button(tr("Purge"), ImVec2(120, 0)) && _purgeName[0]) {
 en "Purge"
 tr "清除"
 
-# App.cpp:2668  markEdited(Fmt(tr("Purged %s: %zu threads, %zu stacks, %zu messages, %zu instances, %zu spawned objects"), _purgeName, x.threads, x.stacks,
+# App.cpp:2681  markEdited(Fmt(tr("Purged %s: %zu threads, %zu stacks, %zu messages, %zu instances, %zu spawned objects"), _purgeName, x.threads, x.stacks,
 en "Purged %s: %zu threads, %zu stacks, %zu messages, %zu instances, %zu spawned objects"
 tr "已清除 %s：%zu 个线程、%zu 个栈、%zu 条消息、%zu 个实例、%zu 个生成对象"
 
-# App.cpp:2672  tips::Tip(tr("Remove it now. Nothing is written to disk until you save."));
+# App.cpp:2685  tips::Tip(tr("Remove it now. Nothing is written to disk until you save."));
 en "Remove it now. Nothing is written to disk until you save."
 tr "立即移除。保存之前不会写入磁盘。"
 
-# App.cpp:2682  ImGui::OpenPopup(trId("Open save"));
-# App.cpp:2685  if (ImGui::BeginPopupModal(trId("Open save"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+# App.cpp:2695  ImGui::OpenPopup(trId("Open save"));
+# App.cpp:2698  if (ImGui::BeginPopupModal(trId("Open save"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 en "Open save"
 tr "打开存档"
 
-# App.cpp:2688  tips::Tip(tr("Full path of the save file to open."));
+# App.cpp:2701  tips::Tip(tr("Full path of the save file to open."));
 en "Full path of the save file to open."
 tr "要打开的存档文件的完整路径。"
 
-# App.cpp:2689  if (ImGui::Button(tr("Open"), ImVec2(120, 0))) {
+# App.cpp:2702  if (ImGui::Button(tr("Open"), ImVec2(120, 0))) {
 # AppAi.cpp:499  if (ImGui::SmallButton(tr("Open"))) {
 # AppStarfield.cpp:1248  if (ImGui::SmallButton(tr("Open"))) {
 en "Open"
 tr "打开"
 
-# App.cpp:2693  tips::Tip(tr("Open this save."));
+# App.cpp:2706  tips::Tip(tr("Open this save."));
 en "Open this save."
 tr "打开此存档。"
 
-# App.cpp:2702  ImGui::OpenPopup(trId("Save as"));
-# App.cpp:2705  if (ImGui::BeginPopupModal(trId("Save as"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+# App.cpp:2715  ImGui::OpenPopup(trId("Save as"));
+# App.cpp:2718  if (ImGui::BeginPopupModal(trId("Save as"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 en "Save as"
 tr "另存为"
 
-# App.cpp:2708  tips::Tip(tr("Full path of the new save file."));
+# App.cpp:2721  tips::Tip(tr("Full path of the new save file."));
 en "Full path of the new save file."
 tr "新存档文件的完整路径。"
 
-# App.cpp:2713  tips::Tip(tr("Write the save to this path."));
+# App.cpp:2726  tips::Tip(tr("Write the save to this path."));
 en "Write the save to this path."
 tr "把存档写入此路径。"
 
-# App.cpp:2723  ImGui::OpenPopup(trId("About ReSaver++"));
-# App.cpp:2726  if (ImGui::BeginPopupModal(trId("About ReSaver++"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+# App.cpp:2736  ImGui::OpenPopup(trId("About ReSaver++"));
+# App.cpp:2739  if (ImGui::BeginPopupModal(trId("About ReSaver++"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 en "About ReSaver++"
 tr "关于 ReSaver++"
 
-# App.cpp:2727  ImGui::TextUnformatted(Fmt(tr("ReSaver++ version %s  -  Skyrim SE/AE/VR/LE save editor"), RESAVERPP_VERSION).c_str());
+# App.cpp:2740  ImGui::TextUnformatted(Fmt(tr("ReSaver++ version %s  -  Skyrim SE/AE/VR/LE save editor"), RESAVERPP_VERSION).c_str());
 en "ReSaver++ version %s  -  Skyrim SE/AE/VR/LE save editor"
 tr "ReSaver++ 版本 %s  -  天际 SE/AE/VR/LE 存档编辑器"
 
-# App.cpp:2729  ImGui::TextUnformatted(tr("A C++ port of ReSaver (FallrimTools) by Mark Fairchild."));
+# App.cpp:2742  ImGui::TextUnformatted(tr("A C++ port of ReSaver (FallrimTools) by Mark Fairchild."));
 en "A C++ port of ReSaver (FallrimTools) by Mark Fairchild."
 tr "Mark Fairchild 的 ReSaver（FallrimTools）的 C++ 移植版。"
 
-# App.cpp:2730  ImGui::TextUnformatted(tr("Licensed under the Apache License 2.0, like the original."));
+# App.cpp:2743  ImGui::TextUnformatted(tr("Licensed under the Apache License 2.0, like the original."));
 en "Licensed under the Apache License 2.0, like the original."
 tr "与原版一样，遵循 Apache License 2.0 许可。"
 
-# App.cpp:2732  ImGui::TextDisabled("%s", tr("Uses Dear ImGui (MIT), GLFW (zlib), LZ4 (BSD-2), miniz (MIT), ImGuiColorTextEdit (MIT)."));
+# App.cpp:2745  ImGui::TextDisabled("%s", tr("Uses Dear ImGui (MIT), GLFW (zlib), LZ4 (BSD-2), miniz (MIT), ImGuiColorTextEdit (MIT)."));
 en "Uses Dear ImGui (MIT), GLFW (zlib), LZ4 (BSD-2), miniz (MIT), ImGuiColorTextEdit (MIT)."
 tr "使用 Dear ImGui（MIT）、GLFW（zlib）、LZ4（BSD-2）、miniz（MIT）、ImGuiColorTextEdit（MIT）。"
 
-# App.cpp:2733  if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
+# App.cpp:2746  if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
 # AppCheck.cpp:1056  if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
 # AppCollect.cpp:422  if (ImGui::Button(tr("Close"))) {
 en "Close"
 tr "关闭"
 
-# App.cpp:2736  tips::Tip(tr("Close this window."));
+# App.cpp:2749  tips::Tip(tr("Close this window."));
 en "Close this window."
 tr "关闭此窗口。"
 
-# App.cpp:2772  TextColored(theme::Warn(), tr("UNSAVED EDITS"));
+# App.cpp:2785  TextColored(theme::Warn(), tr("UNSAVED EDITS"));
 en "UNSAVED EDITS"
 tr "未保存的修改"
 
-# App.cpp:2823  TextColored(theme::Good(), tr("watching saves"));
+# App.cpp:2836  TextColored(theme::Good(), tr("watching saves"));
 en "watching saves"
 tr "正在监视存档"
 
-# App.cpp:2868  ImGui::OpenPopup(trId("Edit value"));
-# App.cpp:2872  if (!ImGui::BeginPopupModal(trId("Edit value"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+# App.cpp:2881  ImGui::OpenPopup(trId("Edit value"));
+# App.cpp:2885  if (!ImGui::BeginPopupModal(trId("Edit value"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 en "Edit value"
 tr "编辑值"
 
-# App.cpp:2899  ImGui::Text(tr("Type: %s"), VTypeName(v->type));
+# App.cpp:2912  ImGui::Text(tr("Type: %s"), VTypeName(v->type));
 en "Type: %s"
 tr "类型：%s"
 
-# App.cpp:2900  ImGui::TextWrapped(tr("Current: %s"), describeVar(*_editVar).c_str());
+# App.cpp:2913  ImGui::TextWrapped(tr("Current: %s"), describeVar(*_editVar).c_str());
 en "Current: %s"
 tr "当前：%s"
 
-# App.cpp:2902  ImGui::TextDisabled(tr("Set on all %zu objects that have this script"), _editAllTargets.size());
+# App.cpp:2915  ImGui::TextDisabled(tr("Set on all %zu objects that have this script"), _editAllTargets.size());
 en "Set on all %zu objects that have this script"
 tr "在所有 %zu 个挂有该脚本的对象上设置"
 
-# App.cpp:2911  tips::Tip(tr("The new whole-number value."));
+# App.cpp:2924  tips::Tip(tr("The new whole-number value."));
 en "The new whole-number value."
 tr "新的整数值。"
 
-# App.cpp:2912  apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
-# App.cpp:2921  apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
-# App.cpp:2932  apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
+# App.cpp:2925  apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
+# App.cpp:2934  apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
+# App.cpp:2945  apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
 en "Apply"
 tr "应用"
 
-# App.cpp:2913  tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
-# App.cpp:2922  tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
-# App.cpp:2933  tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
+# App.cpp:2926  tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
+# App.cpp:2935  tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
+# App.cpp:2946  tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
 en "Use this value. Nothing is written to disk until you save."
 tr "使用此值。保存之前不会写入磁盘。"
 
-# App.cpp:2920  tips::Tip(tr("The new decimal value."));
+# App.cpp:2933  tips::Tip(tr("The new decimal value."));
 en "The new decimal value."
 tr "新的小数值。"
 
-# App.cpp:2930  ImGui::Checkbox(tr("True"), &_editBool);
+# App.cpp:2943  ImGui::Checkbox(tr("True"), &_editBool);
 en "True"
 tr "是"
 
-# App.cpp:2931  tips::Tip(tr("Ticked = True, unticked = False."));
+# App.cpp:2944  tips::Tip(tr("Ticked = True, unticked = False."));
 en "Ticked = True, unticked = False."
 tr "勾选 = 是，未勾选 = 否。"
 
-# App.cpp:2941  tips::Tip(tr("The new text."));
+# App.cpp:2954  tips::Tip(tr("The new text."));
 en "The new text."
 tr "新的文本。"
 
-# App.cpp:2965  ImGui::TextDisabled("%s", tr("This variable holds nothing, and its type is not known here; there is no value to edit."));
+# App.cpp:2978  ImGui::TextDisabled("%s", tr("This variable holds nothing, and its type is not known here; there is no value to edit."));
 en "This variable holds nothing, and its type is not known here; there is no value to edit."
 tr "此变量不保存任何内容，且此处无法确定其类型；没有可编辑的值。"
 
-# App.cpp:2970  ImGui::TextWrapped("%s", tr("Array and struct links can only be cleared. Clearing makes the script see None here."));
+# App.cpp:2983  ImGui::TextWrapped("%s", tr("Array and struct links can only be cleared. Clearing makes the script see None here."));
 en "Array and struct links can only be cleared. Clearing makes the script see None here."
 tr "数组和结构体链接只能清除。清除后脚本在此处会看到 None。"
 
-# App.cpp:2971  apply = v->value != 0 && ImGui::Button(tr("Set to None"), ImVec2(160, 0));
+# App.cpp:2984  apply = v->value != 0 && ImGui::Button(tr("Set to None"), ImVec2(160, 0));
 en "Set to None"
 tr "设为 None"
 
-# App.cpp:2973  tips::Tip(tr("Clear the link: the script will see None here. Scripts not expecting None may log errors."));
+# App.cpp:2986  tips::Tip(tr("Clear the link: the script will see None here. Scripts not expecting None may log errors."));
 en "Clear the link: the script will see None here. Scripts not expecting None may log errors."
 tr "清除链接：脚本在此处会看到 None。不接受 None 的脚本可能会记录错误。"
 
-# App.cpp:2988  _editDone = Fmt(tr("%s set on %zu objects"), _propName.c_str(), _editAllTargets.size());
+# App.cpp:3001  _editDone = Fmt(tr("%s set on %zu objects"), _propName.c_str(), _editAllTargets.size());
 en "%s set on %zu objects"
 tr "%s 已在 %zu 个对象上设置"
 
-# App.cpp:2992  markChanged(_editDone.empty() ? std::string(tr("Edited a variable")) : _editDone);
+# App.cpp:3005  markChanged(_editDone.empty() ? std::string(tr("Edited a variable")) : _editDone);
 en "Edited a variable"
 tr "已编辑一个变量"
 
-# App.cpp:3305  _detectNote = tr("Using Mod Organizer ") + _mo2Ini + tr(", profile \"") + _profile + "\"";
+# App.cpp:3318  _detectNote = tr("Using Mod Organizer ") + _mo2Ini + tr(", profile \"") + _profile + "\"";
 en "Using Mod Organizer "
 tr "使用 Mod Organizer "
 
-# App.cpp:3305  _detectNote = tr("Using Mod Organizer ") + _mo2Ini + tr(", profile \"") + _profile + "\"";
+# App.cpp:3318  _detectNote = tr("Using Mod Organizer ") + _mo2Ini + tr(", profile \"") + _profile + "\"";
 en ", profile \""
 tr "，配置「"
 
-# App.cpp:3368  _status = tr("Scanning your mods for scripts...");
+# App.cpp:3392  _status = tr("Scanning your mods for scripts...");
 en "Scanning your mods for scripts..."
 tr "正在扫描你的模组以查找脚本……"
 
-# App.cpp:3398  _error = tr("Could not scan ") + platform::ToUtf8(a_root) + ":\n\n" + _scanResult->errors.front();
+# App.cpp:3422  _error = tr("Could not scan ") + platform::ToUtf8(a_root) + ":\n\n" + _scanResult->errors.front();
 en "Could not scan "
 tr "无法扫描 "
 
-# App.cpp:3414  _status = Fmt(tr("Scanned %zu mods%s: %zu scripts found (%zu BSAs read%s)"), _sources->modsScanned,
+# App.cpp:3438  _status = Fmt(tr("Scanned %zu mods%s: %zu scripts found (%zu BSAs read%s)"), _sources->modsScanned,
 en "Scanned %zu mods%s: %zu scripts found (%zu BSAs read%s)"
 tr "已扫描 %zu 个模组%s：找到 %zu 个脚本（读取了 %zu 个 BSA%s）"
 
-# App.cpp:3415  _sources->vortex ? tr(" deployed by Vortex") : _sources->ranked ? (tr(" in MO2 profile '") + _profile + tr("' order")).c_str() : "", _sources->pexFoun
+# App.cpp:3439  _sources->vortex ? tr(" deployed by Vortex") : _sources->ranked ? (tr(" in MO2 profile '") + _profile + tr("' order")).c_str() : "", _sources->pexFoun
 en " deployed by Vortex"
 tr " 由 Vortex 部署"
 
-# App.cpp:3415  _sources->vortex ? tr(" deployed by Vortex") : _sources->ranked ? (tr(" in MO2 profile '") + _profile + tr("' order")).c_str() : "", _sources->pexFoun
+# App.cpp:3439  _sources->vortex ? tr(" deployed by Vortex") : _sources->ranked ? (tr(" in MO2 profile '") + _profile + tr("' order")).c_str() : "", _sources->pexFoun
 en " in MO2 profile '"
 tr " 位于 MO2 配置「"
 
-# App.cpp:3415  _sources->vortex ? tr(" deployed by Vortex") : _sources->ranked ? (tr(" in MO2 profile '") + _profile + tr("' order")).c_str() : "", _sources->pexFoun
+# App.cpp:3439  _sources->vortex ? tr(" deployed by Vortex") : _sources->ranked ? (tr(" in MO2 profile '") + _profile + tr("' order")).c_str() : "", _sources->pexFoun
 en "' order"
 tr "」顺序"
 
-# App.cpp:3416  _sources->errors.empty() ? "" : Fmt(tr(", %zu unreadable"), _sources->errors.size()).c_str());
+# App.cpp:3440  _sources->errors.empty() ? "" : Fmt(tr(", %zu unreadable"), _sources->errors.size()).c_str());
 en ", %zu unreadable"
 tr "，%zu 个无法读取"
 
-# App.cpp:3454  case mods::Kind::kPlugin: return tr("plugin");
+# App.cpp:3478  case mods::Kind::kPlugin: return tr("plugin");
 # AppF4Bloat.cpp:953  : tr("plugin");
 en "plugin"
 tr "插件"
 
-# App.cpp:3455  case mods::Kind::kLight: return tr("light plugin (ESL)");
+# App.cpp:3479  case mods::Kind::kLight: return tr("light plugin (ESL)");
 en "light plugin (ESL)"
 tr "轻型插件（ESL）"
 
-# App.cpp:3456  case mods::Kind::kMedium: return tr("medium plugin");
+# App.cpp:3480  case mods::Kind::kMedium: return tr("medium plugin");
 en "medium plugin"
 tr ""
 
-# App.cpp:3457  case mods::Kind::kCreated: return tr("objects spawned during play (FF......)");
+# App.cpp:3481  case mods::Kind::kCreated: return tr("objects spawned during play (FF......)");
 en "objects spawned during play (FF......)"
 tr "游戏过程中生成的对象（FF......）"
 
-# App.cpp:3458  case mods::Kind::kUnattached: return tr("instances attached to nothing");
+# App.cpp:3482  case mods::Kind::kUnattached: return tr("instances attached to nothing");
 en "instances attached to nothing"
 tr "未附着到任何对象的实例"
 
-# App.cpp:3459  case mods::Kind::kGlobal: return tr("threads with no object and no known mod");
+# App.cpp:3483  case mods::Kind::kGlobal: return tr("threads with no object and no known mod");
 en "threads with no object and no known mod"
 tr "既无对象也无已知模组的线程"
 
-# App.cpp:3460  case mods::Kind::kFolder: return tr("mod folder without a plugin (scripts only)");
+# App.cpp:3484  case mods::Kind::kFolder: return tr("mod folder without a plugin (scripts only)");
 en "mod folder without a plugin (scripts only)"
 tr "没有插件的模组文件夹（仅脚本）"
 
-# App.cpp:3475  bool changed = ImGui::InputTextWithHint("##modfilter", tr("filter mods"), _filter, sizeof(_filter));
+# App.cpp:3499  bool changed = ImGui::InputTextWithHint("##modfilter", tr("filter mods"), _filter, sizeof(_filter));
 en "filter mods"
 tr "筛选模组"
 
-# App.cpp:3476  tips::Tip(tr("Show only mods whose name contains this text."));
+# App.cpp:3500  tips::Tip(tr("Show only mods whose name contains this text."));
 en "Show only mods whose name contains this text."
 tr "只显示名称包含此文本的模组。"
 
-# App.cpp:3478  changed |= ImGui::Checkbox(tr("only mods with scripts or enchanted items"), &_modsOnlyScripts);
+# App.cpp:3502  changed |= ImGui::Checkbox(tr("only mods with scripts or enchanted items"), &_modsOnlyScripts);
 en "only mods with scripts or enchanted items"
 tr "仅显示有脚本或附魔物品的模组"
 
-# App.cpp:3479  tips::Tip(tr("Hide plugins that have no scripts (none in this save, and once your mods are scanned none shipped)\nand no enchanted or charged items in
+# App.cpp:3503  tips::Tip(tr("Hide plugins that have no scripts (none in this save, and once your mods are scanned none shipped)\nand no enchanted or charged items in
 en "Hide plugins that have no scripts (none in this save, and once your mods are scanned none shipped)\nand no enchanted or charged items in any inventory. Untick to list every plugin in the save."
 tr "隐藏既没有脚本（此存档中没有，扫描模组后也未找到的）\n在任何物品栏中也没有附魔或充能物品的插件。取消勾选可列出存档中的所有插件。"
 
-# App.cpp:3480  if (ImGui::Checkbox(tr("hide the game's own plugins (base game, DLC, Creation Club)"), &_hideGameScripts)) {
+# App.cpp:3504  if (ImGui::Checkbox(tr("hide the game's own plugins (base game, DLC, Creation Club)"), &_hideGameScripts)) {
 en "hide the game's own plugins (base game, DLC, Creation Club)"
 tr "隐藏游戏自带的插件（基础游戏、DLC、Creation Club）"
 
-# App.cpp:3485  tips::Tip(tr("Hide the base game's, the official DLC's and the Creation Club's plugins, so only your mods are listed. In the script "
+# App.cpp:3509  tips::Tip(tr("Hide the base game's, the official DLC's and the Creation Club's plugins, so only your mods are listed. In the script "
 en "Hide the base game's, the official DLC's and the Creation Club's plugins, so only your mods are listed. In the script lists the game's own scripts are marked * and hidden the same way."
 tr "隐藏基础游戏、官方 DLC 和 Creation Club 的插件，只列出你的模组。在脚本列表中，游戏自带的脚本会标记 * 并以同样方式隐藏。"
 
-# App.cpp:3490  ImGui::TextDisabled("%s", tr("Starfield: scripts are credited to the plugin whose object runs them (mods folders are not scanned)."));
+# App.cpp:3514  ImGui::TextDisabled("%s", tr("Starfield: scripts are credited to the plugin whose object runs them (mods folders are not scanned)."));
 en "Starfield: scripts are credited to the plugin whose object runs them (mods folders are not scanned)."
 tr ""
 
-# App.cpp:3493  ImGui::TextWrapped(tr("%zu plugin(s) of this save are not loaded by your game."), _missing.size());
+# App.cpp:3517  ImGui::TextWrapped(tr("%zu plugin(s) of this save are not loaded by your game."), _missing.size());
 en "%zu plugin(s) of this save are not loaded by your game."
 tr ""
 
-# App.cpp:3496  if (ImGui::SmallButton(tr("Mods no longer installed..."))) {
+# App.cpp:3520  if (ImGui::SmallButton(tr("Mods no longer installed..."))) {
 en "Mods no longer installed..."
 tr ""
 
-# App.cpp:3500  } else if (ImGui::Button(_sources->empty() ? tr("Find script sources (.pex)...") : tr("Rescan script sources..."))) {
+# App.cpp:3524  } else if (ImGui::Button(_sources->empty() ? tr("Find script sources (.pex)...") : tr("Rescan script sources..."))) {
 en "Find script sources (.pex)..."
 tr "查找脚本源文件（.pex）……"
 
-# App.cpp:3500  } else if (ImGui::Button(_sources->empty() ? tr("Find script sources (.pex)...") : tr("Rescan script sources..."))) {
+# App.cpp:3524  } else if (ImGui::Button(_sources->empty() ? tr("Find script sources (.pex)...") : tr("Rescan script sources..."))) {
 en "Rescan script sources..."
 tr "重新扫描脚本源文件……"
 
-# App.cpp:3502  if (auto p = platform::PickFolderDialog(tr("Pick your Mod Organizer \"mods\" folder (or the game's Data folder)"))) {
+# App.cpp:3526  if (auto p = platform::PickFolderDialog(tr("Pick your Mod Organizer \"mods\" folder (or the game's Data folder)"))) {
 # AppMore.cpp:885  if (auto p = platform::PickFolderDialog(tr("Pick your Mod Organizer \"mods\" folder (or the game's Data folder)"))) {
 en "Pick your Mod Organizer \"mods\" folder (or the game's Data folder)"
 tr "选择你的 Mod Organizer「模组」文件夹（或游戏的 Data 文件夹）"
 
-# App.cpp:3511  tips::Tip(tr("Point ReSaver++ at your mods (Mod Organizer 'mods' folder or Data) so each script is credited to the mod that ships it, and missing mods
+# App.cpp:3535  tips::Tip(tr("Point ReSaver++ at your mods (Mod Organizer 'mods' folder or Data) so each script is credited to the mod that ships it, and missing mods
 en "Point ReSaver++ at your mods (Mod Organizer 'mods' folder or Data) so each script is credited to the mod that ships it, and missing mods are spotted. Nothing is changed."
 tr "将 ReSaver++ 指向你的模组（Mod Organizer 的模组文件夹或 Data），以便把每个脚本归给提供它的模组，并发现缺失的模组。不会修改任何东西。"
 
-# App.cpp:3516  ImGui::TextDisabled("%s", tr("not scanned: scripts are credited to the mod whose object runs them"));
+# App.cpp:3540  ImGui::TextDisabled("%s", tr("not scanned: scripts are credited to the mod whose object runs them"));
 en "not scanned: scripts are credited to the mod whose object runs them"
 tr "未扫描：脚本归给运行它的对象所属模组"
 
-# App.cpp:3518  ImGui::TextDisabled(tr("%s  (%zu mods, %zu scripts)"), _sourcesPath.c_str(), _sources->modsScanned, _sources->pexFound);
+# App.cpp:3542  ImGui::TextDisabled(tr("%s  (%zu mods, %zu scripts)"), _sourcesPath.c_str(), _sources->modsScanned, _sources->pexFound);
 en "%s  (%zu mods, %zu scripts)"
 tr "%s  （%zu 个模组，%zu 个脚本）"
 
-# App.cpp:3520  ImGui::TextDisabled("%s", tr("MO2 profile:"));
+# App.cpp:3544  ImGui::TextDisabled("%s", tr("MO2 profile:"));
 en "MO2 profile:"
 tr "MO2 配置："
 
-# App.cpp:3524  tips::Tip(tr("The Mod Organizer profile whose mod order decides which mod gets credit for a script several mods ship."));
+# App.cpp:3548  tips::Tip(tr("The Mod Organizer profile whose mod order decides which mod gets credit for a script several mods ship."));
 en "The Mod Organizer profile whose mod order decides which mod gets credit for a script several mods ship."
 tr "用于决定多个模组提供同一脚本时归给谁的 Mod Organizer 配置（依据其模组顺序）。"
 
-# App.cpp:3527  const std::string label = pr + (pr == _mo2->selectedProfile ? tr("  (active in MO2)") : "");
+# App.cpp:3551  const std::string label = pr + (pr == _mo2->selectedProfile ? tr("  (active in MO2)") : "");
 en "  (active in MO2)"
 tr "  （MO2 中当前使用）"
 
-# App.cpp:3537  ImGui::TextDisabled(tr("Vortex: %zu deployed mods; each script is credited to the mod Vortex deployed it from"), _vortex->mods.size());
+# App.cpp:3561  ImGui::TextDisabled(tr("Vortex: %zu deployed mods; each script is credited to the mod Vortex deployed it from"), _vortex->mods.size());
 en "Vortex: %zu deployed mods; each script is credited to the mod Vortex deployed it from"
 tr "Vortex：已部署 %zu 个模组；每个脚本归给 Vortex 部署它的模组"
 
-# App.cpp:3539  ImGui::TextDisabled("%s", tr("no MO2 mod order found: when several mods ship the same script, the credit may go to the wrong one"));
+# App.cpp:3563  ImGui::TextDisabled("%s", tr("no MO2 mod order found: when several mods ship the same script, the credit may go to the wrong one"));
 en "no MO2 mod order found: when several mods ship the same script, the credit may go to the wrong one"
 tr "未找到 MO2 模组顺序：当多个模组提供同一脚本时可能出现归属错误"
 
-# App.cpp:3587  ImGui::TableSetupColumn(tr("Load"), ImGuiTableColumnFlags_DefaultSort, 60);
+# App.cpp:3611  ImGui::TableSetupColumn(tr("Load"), ImGuiTableColumnFlags_DefaultSort, 60);
 en "Load"
 tr "加载"
 
-# App.cpp:3588  ImGui::TableSetupColumn(tr("Mod"), ImGuiTableColumnFlags_WidthStretch);
+# App.cpp:3612  ImGui::TableSetupColumn(tr("Mod"), ImGuiTableColumnFlags_WidthStretch);
 # AppExtras.cpp:596  ImGui::TableSetupColumn(tr("Mod"), ImGuiTableColumnFlags_WidthStretch, 1.5f);
 # AppF4Bloat.cpp:423  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
 en "Mod"
 tr "模组"
 
-# App.cpp:3591  ImGui::TableSetupColumn(tr("Running"), ImGuiTableColumnFlags_PreferSortDescending, 70);
-# App.cpp:3811  ImGui::TableSetupColumn(tr("Running"), ImGuiTableColumnFlags_DefaultSort | ImGuiTableColumnFlags_PreferSortDescending, 65, 2);
+# App.cpp:3615  ImGui::TableSetupColumn(tr("Running"), ImGuiTableColumnFlags_PreferSortDescending, 70);
+# App.cpp:3835  ImGui::TableSetupColumn(tr("Running"), ImGuiTableColumnFlags_DefaultSort | ImGuiTableColumnFlags_PreferSortDescending, 65, 2);
 # AppStarfield.cpp:1200  ImGui::RadioButton(tr("Running"), &show, 1);
 en "Running"
 tr "运行中"
 
-# App.cpp:3593  ImGui::TableSetupColumn(tr("Provides"), ImGuiTableColumnFlags_PreferSortDescending, 75);
+# App.cpp:3617  ImGui::TableSetupColumn(tr("Provides"), ImGuiTableColumnFlags_PreferSortDescending, 75);
 en "Provides"
 tr "提供"
 
-# App.cpp:3638  tips::Tip(tr("Click to see this mod's scripts and what they are doing."));
+# App.cpp:3662  tips::Tip(tr("Click to see this mod's scripts and what they are doing."));
 en "Click to see this mod's scripts and what they are doing."
 tr "点击查看此模组的脚本及其运行情况。"
 
-# App.cpp:3644  TextColored(theme::Warn(), r.name + tr("  (not loaded)"));
+# App.cpp:3668  TextColored(theme::Warn(), r.name + tr("  (not loaded)"));
 en "  (not loaded)"
 tr ""
 
-# App.cpp:3649  ImGui::Text(tr("%zu"), r.scriptCount);
-# App.cpp:3651  ImGui::Text(tr("%zu"), r.instanceCount);
-# App.cpp:3656  ImGui::Text(tr("%zu"), r.threadCount);
+# App.cpp:3673  ImGui::Text(tr("%zu"), r.scriptCount);
+# App.cpp:3675  ImGui::Text(tr("%zu"), r.instanceCount);
+# App.cpp:3680  ImGui::Text(tr("%zu"), r.threadCount);
 en "%zu"
 tr "%zu"
 
-# App.cpp:3663  ImGui::TextDisabled(tr("of %zu"), r.shipped.size());
+# App.cpp:3687  ImGui::TextDisabled(tr("of %zu"), r.shipped.size());
 en "of %zu"
 tr " / %zu"
 
-# App.cpp:3664  tips::Tipf(tr("%zu of the %zu scripts this mod ships are in this save."), r.providedInSave, r.shipped.size());
+# App.cpp:3688  tips::Tipf(tr("%zu of the %zu scripts this mod ships are in this save."), r.providedInSave, r.shipped.size());
 en "%zu of the %zu scripts this mod ships are in this save."
 tr "此模组提供的 %zu 个脚本中，有 %zu 个在此存档中。"
 
-# App.cpp:3678  confirm(tr("Terminate ") + a_what,
+# App.cpp:3702  confirm(tr("Terminate ") + a_what,
 en "Terminate "
 tr "终止 "
 
-# App.cpp:3679  Fmt(tr("Terminate %zu running thread(s) of %s?\n\nTheir code is replaced with no-ops, so each one ends the moment the game resumes it. "
+# App.cpp:3703  Fmt(tr("Terminate %zu running thread(s) of %s?\n\nTheir code is replaced with no-ops, so each one ends the moment the game resumes it. "
 en "Terminate %zu running thread(s) of %s?\n\nTheir code is replaced with no-ops, so each one ends the moment the game resumes it. The scripts stay attached and can start again on their next event."
 tr "终止 %zu 个运行中线程（属于 %s）？\n\n它们的代码会被替换为空操作，因此游戏恢复时它们就会结束。脚本仍保持附着，可在下次事件时重新启动。"
 
-# App.cpp:3682  [this, a_threads, a_what] { markChanged(Fmt(tr("Terminated %zu threads of %s"), ops::TerminateThreads(*_save->papyrus(), a_threads), a_what.c_str()));
+# App.cpp:3706  [this, a_threads, a_what] { markChanged(Fmt(tr("Terminated %zu threads of %s"), ops::TerminateThreads(*_save->papyrus(), a_threads), a_what.c_str()));
 en "Terminated %zu threads of %s"
 tr "已终止 %zu 个线程（属于 %s）"
 
-# App.cpp:3686  confirm(tr("Stop ") + a_what,
+# App.cpp:3710  confirm(tr("Stop ") + a_what,
 en "Stop "
 tr "停止 "
 
-# App.cpp:3687  Fmt(tr("Stop %s?\n\n- delete %zu running thread(s) with their suspended stacks and queued calls\n\n"
+# App.cpp:3711  Fmt(tr("Stop %s?\n\n- delete %zu running thread(s) with their suspended stacks and queued calls\n\n"
 en "Stop %s?\n\n- delete %zu running thread(s) with their suspended stacks and queued calls\n\nThe script instances and their data (settings, properties other scripts point at) are kept, so this is the safe choice for a mod you keep installed, e.g. a stuck MCM registration. The script can run again on its next event.\nWrite the result with File > Save As."
 tr "停止 %s？\n\n- 删除 %zu 个运行中线程及其挂起的栈和排队调用\n\n脚本实例及其数据（设置、其它脚本指向的属性）都会保留，因此对于你仍保留安装的模组（例如卡住的 MCM 注册）这是安全的选择。脚本可在下次事件时再次运行。\n用 文件 > 另存为 写出结果。"
 
-# App.cpp:3694  markChanged(Fmt(tr("Stopped %s: %zu threads deleted"), a_what.c_str(), t));
+# App.cpp:3718  markChanged(Fmt(tr("Stopped %s: %zu threads deleted"), a_what.c_str(), t));
 en "Stopped %s: %zu threads deleted"
 tr "已停止 %s：删除了 %zu 个线程"
 
-# App.cpp:3709  confirm(tr("Kill ") + a_what,
-# App.cpp:3966  confirm(tr("Kill ") + n + tr(" everywhere"),
+# App.cpp:3733  confirm(tr("Kill ") + a_what,
+# App.cpp:3990  confirm(tr("Kill ") + n + tr(" everywhere"),
 en "Kill "
 tr "彻底清除 "
 
-# App.cpp:3710  Fmt(tr("Kill %s?\n\n- delete %zu running thread(s) with their suspended stacks and queued calls\n- delete %zu script instance(s)%s\n\n"
+# App.cpp:3734  Fmt(tr("Kill %s?\n\n- delete %zu running thread(s) with their suspended stacks and queued calls\n- delete %zu script instance(s)%s\n\n"
 en "Kill %s?\n\n- delete %zu running thread(s) with their suspended stacks and queued calls\n- delete %zu script instance(s)%s\n\nObjects that come from a plugin get a fresh copy of their script (default property values) the next time the game loads the save. Write the result with File > Save As."
 tr "彻底清除 %s？\n\n- 删除 %zu 个运行中线程及其挂起的栈和排队调用\n- 删除 %zu 个脚本实例%s\n\n来自插件的对象会在游戏下次载入存档时获得脚本的全新副本（默认属性值）。用 文件 > 另存为 写出结果。"
 
-# App.cpp:3714  forms.empty() ? "" : Fmt(tr("\n- delete %zu spawned object(s) they sit on"), forms.size()).c_str()),
+# App.cpp:3738  forms.empty() ? "" : Fmt(tr("\n- delete %zu spawned object(s) they sit on"), forms.size()).c_str()),
 en "\n- delete %zu spawned object(s) they sit on"
 tr "\n- 删除它们所在的 %zu 个生成对象"
 
-# App.cpp:3720  markChanged(Fmt(tr("Killed %s: %zu threads, %zu instances, %zu spawned objects"), a_what.c_str(), t, i, f));
+# App.cpp:3744  markChanged(Fmt(tr("Killed %s: %zu threads, %zu instances, %zu spawned objects"), a_what.c_str(), t, i, f));
 en "Killed %s: %zu threads, %zu instances, %zu spawned objects"
 tr "已彻底清除 %s：%zu 个线程、%zu 个实例、%zu 个生成对象"
 
-# App.cpp:3734  r.kind == mods::Kind::kPlugin  ? Fmt(tr(", load index %02X"), r.index).c_str()
+# App.cpp:3758  r.kind == mods::Kind::kPlugin  ? Fmt(tr(", load index %02X"), r.index).c_str()
 en ", load index %02X"
 tr "，加载索引 %02X"
 
-# App.cpp:3735  : r.kind == mods::Kind::kLight ? Fmt(tr(", FE:%03X"), r.index).c_str()
+# App.cpp:3759  : r.kind == mods::Kind::kLight ? Fmt(tr(", FE:%03X"), r.index).c_str()
 en ", FE:%03X"
 tr "，FE:%03X"
 
-# App.cpp:3736  : r.kind == mods::Kind::kMedium ? Fmt(tr(", FD:%02X"), r.index).c_str()
+# App.cpp:3760  : r.kind == mods::Kind::kMedium ? Fmt(tr(", FD:%02X"), r.index).c_str()
 en ", FD:%02X"
 tr ""
 
-# App.cpp:3741  ImGui::TextDisabled(tr("installed in mod folder: %s"), it->second.c_str());
+# App.cpp:3765  ImGui::TextDisabled(tr("installed in mod folder: %s"), it->second.c_str());
 en "installed in mod folder: %s"
 tr "安装在模组文件夹：%s"
 
-# App.cpp:3744  ImGui::Text(tr("%zu scripts on its objects  |  %zu instances  |  %zu running threads"), r.scriptCount, r.instanceCount, r.threadCount);
+# App.cpp:3768  ImGui::Text(tr("%zu scripts on its objects  |  %zu instances  |  %zu running threads"), r.scriptCount, r.instanceCount, r.threadCount);
 en "%zu scripts on its objects  |  %zu instances  |  %zu running threads"
 tr "其对象上有 %zu 个脚本  |  %zu 个实例  |  %zu 个运行中线程"
 
-# App.cpp:3756  if (ImGui::Button(Fmt(tr("Terminate all its running scripts (%zu)"), allThreads.size()).c_str())) {
+# App.cpp:3780  if (ImGui::Button(Fmt(tr("Terminate all its running scripts (%zu)"), allThreads.size()).c_str())) {
 en "Terminate all its running scripts (%zu)"
 tr "终止其所有正在运行的脚本（%zu）"
 
-# App.cpp:3757  killThreads(allThreads, {}, tr("all scripts of ") + r.name, true);
-# App.cpp:3771  killThreads(allThreads, allInst, tr("all scripts of ") + r.name, false);
+# App.cpp:3781  killThreads(allThreads, {}, tr("all scripts of ") + r.name, true);
+# App.cpp:3795  killThreads(allThreads, allInst, tr("all scripts of ") + r.name, false);
 en "all scripts of "
 tr "此模组的全部脚本："
 
-# App.cpp:3760  tips::Tip(tr("End every running script of this mod. They stop the moment the game resumes them; scripts and data stay."));
+# App.cpp:3784  tips::Tip(tr("End every running script of this mod. They stop the moment the game resumes them; scripts and data stay."));
 en "End every running script of this mod. They stop the moment the game resumes them; scripts and data stay."
 tr "结束此模组所有正在运行的脚本。游戏恢复它们时即停止；脚本和数据仍保留。"
 
-# App.cpp:3763  if (ImGui::Button(Fmt(tr("Stop all (%zu)"), allThreads.size()).c_str())) {
+# App.cpp:3787  if (ImGui::Button(Fmt(tr("Stop all (%zu)"), allThreads.size()).c_str())) {
 en "Stop all (%zu)"
 tr "全部停止（%zu）"
 
-# App.cpp:3764  killThreads(allThreads, {}, tr("all running scripts of ") + r.name, false);
+# App.cpp:3788  killThreads(allThreads, {}, tr("all running scripts of ") + r.name, false);
 en "all running scripts of "
 tr "此模组的全部运行中脚本："
 
-# App.cpp:3767  tips::Tip(tr("Delete this mod's running threads and their queued calls, keeping its scripts and data. Safe for a mod you keep."));
+# App.cpp:3791  tips::Tip(tr("Delete this mod's running threads and their queued calls, keeping its scripts and data. Safe for a mod you keep."));
 en "Delete this mod's running threads and their queued calls, keeping its scripts and data. Safe for a mod you keep."
 tr "删除此模组的运行中线程及其排队调用，保留其脚本和数据。对你仍保留的模组是安全的。"
 
-# App.cpp:3770  if (ImGui::Button(Fmt(tr("Kill all its scripts (%zu)"), allInst.size()).c_str())) {
+# App.cpp:3794  if (ImGui::Button(Fmt(tr("Kill all its scripts (%zu)"), allInst.size()).c_str())) {
 en "Kill all its scripts (%zu)"
 tr "彻底清除其全部脚本（%zu）"
 
-# App.cpp:3774  tips::Tip(tr("Deletes its running threads and the instances of its own scripts.\nThe game's engine bindings (Form, Quest, ReferenceAlias, ...) are lef
+# App.cpp:3798  tips::Tip(tr("Deletes its running threads and the instances of its own scripts.\nThe game's engine bindings (Form, Quest, ReferenceAlias, ...) are lef
 en "Deletes its running threads and the instances of its own scripts.\nThe game's engine bindings (Form, Quest, ReferenceAlias, ...) are left alone."
 tr "删除其运行中线程及自身脚本的实例。\n游戏引擎绑定（Form、Quest、ReferenceAlias……）不受影响。"
 
-# App.cpp:3776  if (ImGui::Button(Fmt(tr("Kill all instances (%zu)"), everyInst.size()).c_str())) {
+# App.cpp:3800  if (ImGui::Button(Fmt(tr("Kill all instances (%zu)"), everyInst.size()).c_str())) {
 en "Kill all instances (%zu)"
 tr "彻底清除全部实例（%zu）"
 
-# App.cpp:3777  killThreads(allThreads, everyInst, tr("every script instance on ") + r.name + tr("'s objects (engine bindings included)"), false);
+# App.cpp:3801  killThreads(allThreads, everyInst, tr("every script instance on ") + r.name + tr("'s objects (engine bindings included)"), false);
 en "every script instance on "
 tr "以下对象上的每个脚本实例："
 
-# App.cpp:3777  killThreads(allThreads, everyInst, tr("every script instance on ") + r.name + tr("'s objects (engine bindings included)"), false);
+# App.cpp:3801  killThreads(allThreads, everyInst, tr("every script instance on ") + r.name + tr("'s objects (engine bindings included)"), false);
 en "'s objects (engine bindings included)"
 tr " 的对象（含引擎绑定）"
 
-# App.cpp:3780  tips::Tip(tr("Deletes its running threads and EVERY script instance on its objects, including the game's\n"
+# App.cpp:3804  tips::Tip(tr("Deletes its running threads and EVERY script instance on its objects, including the game's\n"
 en "Deletes its running threads and EVERY script instance on its objects, including the game's\nengine bindings (Form, Quest, ReferenceAlias, ...). The game recreates the bindings of plugin\nobjects on the next load with default values; spawned objects they sit on are deleted."
 tr "删除其运行中线程及其对象上的每一个脚本实例，包括游戏的\n引擎绑定（Form、Quest、ReferenceAlias……）。游戏会在下次载入时以默认值重建插件\n对象的绑定；它们所在的生成对象会被删除。"
 
-# App.cpp:3787  tips::Tip(tr("Write a report: every mod with its scripts and instances, and the anomalies found (text or PDF)."));
+# App.cpp:3811  tips::Tip(tr("Write a report: every mod with its scripts and instances, and the anomalies found (text or PDF)."));
 en "Write a report: every mod with its scripts and instances, and the anomalies found (text or PDF)."
 tr "写出报告：每个模组及其脚本和实例，以及发现的异常（文本或 PDF）。"
 
-# App.cpp:3792  if (ImGui::Button(tr("Remove mod from save..."))) {
+# App.cpp:3816  if (ImGui::Button(tr("Remove mod from save..."))) {
 en "Remove mod from save..."
 tr "从存档中移除模组……"
 
-# App.cpp:3798  tips::Tip(tr("Safety check first, then removes its scripts, threads, queued calls and the saved state of its forms,\n"
+# App.cpp:3822  tips::Tip(tr("Safety check first, then removes its scripts, threads, queued calls and the saved state of its forms,\n"
 en "Safety check first, then removes its scripts, threads, queued calls and the saved state of its forms,\nand writes the result to a NEW save file. Your current save is not overwritten."
 tr "先做安全检查，然后移除其脚本、线程、排队调用及其表单的保存状态，\n并把结果写入新的存档文件。当前存档不会被覆盖。"
 
-# App.cpp:3802  ImGui::SeparatorText(tr("Scripts running on this mod's objects"));
+# App.cpp:3826  ImGui::SeparatorText(tr("Scripts running on this mod's objects"));
 en "Scripts running on this mod's objects"
 tr "在此模组对象上运行的脚本"
 
-# App.cpp:3809  ImGui::TableSetupColumn(tr("Script"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortAscending, 1.0f, 0);
-# App.cpp:3936  ImGui::TableSetupColumn(tr("Script"), ImGuiTableColumnFlags_WidthStretch);
+# App.cpp:3833  ImGui::TableSetupColumn(tr("Script"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortAscending, 1.0f, 0);
+# App.cpp:3960  ImGui::TableSetupColumn(tr("Script"), ImGuiTableColumnFlags_WidthStretch);
 # AppExtras.cpp:595  ImGui::TableSetupColumn(tr("Script"), ImGuiTableColumnFlags_WidthStretch, 1.5f);
 en "Script"
 tr "脚本"
 
-# App.cpp:3813  ImGui::TableSetupColumn(tr(".pex from"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortAscending, 0.6f, 3);
+# App.cpp:3837  ImGui::TableSetupColumn(tr(".pex from"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortAscending, 0.6f, 3);
 en ".pex from"
 tr ".pex 来自"
 
-# App.cpp:3817  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
-# App.cpp:3895  if (ImGui::SmallButton(trc("row", "Terminate"))) {
+# App.cpp:3841  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
+# App.cpp:3919  if (ImGui::SmallButton(trc("row", "Terminate"))) {
 en "row|Terminate"
 tr "终止"
 
-# App.cpp:3817  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
-# App.cpp:3902  if (ImGui::SmallButton(trc("row", "Stop"))) {
+# App.cpp:3841  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
+# App.cpp:3926  if (ImGui::SmallButton(trc("row", "Stop"))) {
 en "row|Stop"
 tr "停止"
 
-# App.cpp:3817  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
-# App.cpp:3909  if (ImGui::SmallButton(trc("row", "Kill"))) {
+# App.cpp:3841  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
+# App.cpp:3933  if (ImGui::SmallButton(trc("row", "Kill"))) {
 en "row|Kill"
 tr "彻底清除"
 
-# App.cpp:3817  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
-# App.cpp:3915  if (ImGui::SmallButton(trc("row", "Show"))) {
+# App.cpp:3841  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
+# App.cpp:3939  if (ImGui::SmallButton(trc("row", "Show"))) {
 en "row|Show"
 tr "显示"
 
-# App.cpp:3874  TextColored(theme::Dim(), s->script + tr("  (engine type)"));
+# App.cpp:3898  TextColored(theme::Dim(), s->script + tr("  (engine type)"));
 en "  (engine type)"
 tr "  （引擎类型）"
 
-# App.cpp:3875  tips::Tipf(tr("Not a mod script: this is the game's own link between a %s and Papyrus.\nIt is left alone by Kill."), s->script.c_str());
+# App.cpp:3899  tips::Tipf(tr("Not a mod script: this is the game's own link between a %s and Papyrus.\nIt is left alone by Kill."), s->script.c_str());
 en "Not a mod script: this is the game's own link between a %s and Papyrus.\nIt is left alone by Kill."
 tr "不是模组脚本：这是游戏自身在 %s 与 Papyrus 之间的连接。\n「彻底清除」不会动它。"
 
-# App.cpp:3896  killThreads(s->threads, {}, s->script + tr(" on ") + r.name, true);
-# App.cpp:3903  killThreads(s->threads, {}, s->script + tr(" on ") + r.name, false);
-# App.cpp:3910  killThreads(s->threads, s->engineType ? std::set<EID>{} : s->instances, s->script + tr(" on ") + r.name, false);
+# App.cpp:3920  killThreads(s->threads, {}, s->script + tr(" on ") + r.name, true);
+# App.cpp:3927  killThreads(s->threads, {}, s->script + tr(" on ") + r.name, false);
+# App.cpp:3934  killThreads(s->threads, s->engineType ? std::set<EID>{} : s->instances, s->script + tr(" on ") + r.name, false);
 en " on "
 tr " 于 "
 
-# App.cpp:3899  tips::Tip(tr("Terminate: its running threads end the moment the game resumes them."));
+# App.cpp:3923  tips::Tip(tr("Terminate: its running threads end the moment the game resumes them."));
 en "Terminate: its running threads end the moment the game resumes them."
 tr "终止：游戏恢复它们时，其运行中线程即结束。"
 
-# App.cpp:3906  tips::Tip(tr("Stop: delete its running threads and their queued calls; keep the script and its data.\nSafe for a mod you keep (e.g. a stuck MCM)."));
+# App.cpp:3930  tips::Tip(tr("Stop: delete its running threads and their queued calls; keep the script and its data.\nSafe for a mod you keep (e.g. a stuck MCM)."));
 en "Stop: delete its running threads and their queued calls; keep the script and its data.\nSafe for a mod you keep (e.g. a stuck MCM)."
 tr "停止：删除其运行中线程及其排队调用；保留脚本和数据。\n对保留的模组（例如卡住的 MCM）是安全的。"
 
-# App.cpp:3913  tips::Tip(tr("Delete its running threads and its instances (for engine types, only the threads). For a mod you are removing."));
+# App.cpp:3937  tips::Tip(tr("Delete its running threads and its instances (for engine types, only the threads). For a mod you are removing."));
 en "Delete its running threads and its instances (for engine types, only the threads). For a mod you are removing."
 tr "删除其运行中线程和实例（引擎类型只删线程）。用于你准备移除的模组。"
 
-# App.cpp:3925  tips::Tip(tr("List its threads (or instances) in the main list."));
+# App.cpp:3949  tips::Tip(tr("List its threads (or instances) in the main list."));
 en "List its threads (or instances) in the main list."
 tr "在主列表中列出其线程（或实例）。"
 
-# App.cpp:3932  ImGui::SeparatorText(Fmt(tr("Scripts this mod provides (.pex) that are in the save (%zu)"), r.provided.size()).c_str());
+# App.cpp:3956  ImGui::SeparatorText(Fmt(tr("Scripts this mod provides (.pex) that are in the save (%zu)"), r.provided.size()).c_str());
 en "Scripts this mod provides (.pex) that are in the save (%zu)"
 tr "此模组提供且存档中存在的脚本（.pex）（%zu）"
 
-# App.cpp:3937  ImGui::TableSetupColumn(tr("Instances (all mods)"), 0, 140);
+# App.cpp:3961  ImGui::TableSetupColumn(tr("Instances (all mods)"), 0, 140);
 en "Instances (all mods)"
 tr "实例（所有模组）"
 
-# App.cpp:3938  ImGui::TableSetupColumn(tr("Running (all mods)"), 0, 130);
+# App.cpp:3962  ImGui::TableSetupColumn(tr("Running (all mods)"), 0, 130);
 en "Running (all mods)"
 tr "运行中（所有模组）"
 
-# App.cpp:3956  TextColored(theme::Dim(), tr("(also in: ") + others + ")");
+# App.cpp:3980  TextColored(theme::Dim(), tr("(also in: ") + others + ")");
 en "(also in: "
 tr "（也在："
 
-# App.cpp:3964  if (ImGui::SmallButton(tr("Kill everywhere"))) {
+# App.cpp:3988  if (ImGui::SmallButton(tr("Kill everywhere"))) {
 en "Kill everywhere"
 tr "全局清除"
 
-# App.cpp:3966  confirm(tr("Kill ") + n + tr(" everywhere"),
+# App.cpp:3990  confirm(tr("Kill ") + n + tr(" everywhere"),
 en " everywhere"
 tr " 全局"
 
-# App.cpp:3967  tr("Remove every thread, suspended stack, queued call and instance of '") + n + tr("' in the whole save, plus the spawned objects they sit on?"),
+# App.cpp:3991  tr("Remove every thread, suspended stack, queued call and instance of '") + n + tr("' in the whole save, plus the spawned objects they sit on?"),
 en "Remove every thread, suspended stack, queued call and instance of '"
 tr "移除整个存档中「"
 
-# App.cpp:3967  tr("Remove every thread, suspended stack, queued call and instance of '") + n + tr("' in the whole save, plus the spawned objects they sit on?"),
+# App.cpp:3991  tr("Remove every thread, suspended stack, queued call and instance of '") + n + tr("' in the whole save, plus the spawned objects they sit on?"),
 en "' in the whole save, plus the spawned objects they sit on?"
 tr "」的所有线程、挂起的栈、排队调用和实例，以及它们所在的生成对象？"
 
-# App.cpp:3970  markChanged(Fmt(tr("Killed %s everywhere: %zu threads, %zu instances, %zu spawned objects"), n.c_str(), x.threads, x.instances, x.forms) +
+# App.cpp:3994  markChanged(Fmt(tr("Killed %s everywhere: %zu threads, %zu instances, %zu spawned objects"), n.c_str(), x.threads, x.instances, x.forms) +
 en "Killed %s everywhere: %zu threads, %zu instances, %zu spawned objects"
 tr "已全局清除 %s：%zu 个线程、%zu 个实例、%zu 个生成对象"
 
-# App.cpp:3976  tips::Tip(tr("Remove every thread, queued call and instance of this script in the whole save, plus the spawned objects they sit on."));
+# App.cpp:4000  tips::Tip(tr("Remove every thread, queued call and instance of this script in the whole save, plus the spawned objects they sit on."));
 en "Remove every thread, queued call and instance of this script in the whole save, plus the spawned objects they sit on."
 tr "移除整个存档中此脚本的所有线程、排队调用和实例，以及它们所在的生成对象。"
 
-# App.cpp:3994  ImGui::SeparatorText(Fmt(tr("Other scripts this mod ships, not in this save (%zu)"), idle.size()).c_str());
+# App.cpp:4018  ImGui::SeparatorText(Fmt(tr("Other scripts this mod ships, not in this save (%zu)"), idle.size()).c_str());
 en "Other scripts this mod ships, not in this save (%zu)"
 tr "此模组提供的其他脚本，但不在本存档中（%zu）"
 
-# App.cpp:3998  ImGui::TextDisabled("%s", tr("Not running and with no saved data, e.g. magic effect scripts that only exist while the effect is active.\n"
+# App.cpp:4022  ImGui::TextDisabled("%s", tr("Not running and with no saved data, e.g. magic effect scripts that only exist while the effect is active.\n"
 en "Not running and with no saved data, e.g. magic effect scripts that only exist while the effect is active.\nDouble-click one to view it."
 tr "未运行且没有保存的数据，例如只在效果生效期间存在的法术效果脚本。\n双击可查看。"
 
-# App.cpp:4018  ImGui::OpenPopup(trId("Remove mod from save"));
-# App.cpp:4022  if (!ImGui::BeginPopupModal(trId("Remove mod from save"))) {
+# App.cpp:4042  ImGui::OpenPopup(trId("Remove mod from save"));
+# App.cpp:4046  if (!ImGui::BeginPopupModal(trId("Remove mod from save"))) {
 en "Remove mod from save"
 tr "从存档中移除模组"
 
-# App.cpp:4033  replan |= ImGui::Checkbox(tr("Also remove its scripts from other mods' objects (scripts only this mod provides)"), &_removeOpt.otherObjects);
+# App.cpp:4057  replan |= ImGui::Checkbox(tr("Also remove its scripts from other mods' objects (scripts only this mod provides)"), &_removeOpt.otherObjects);
 en "Also remove its scripts from other mods' objects (scripts only this mod provides)"
 tr "同时从其他模组的对象上移除其脚本（仅限只有此模组提供的脚本）"
 
-# App.cpp:4034  tips::Tip(tr("Also remove this mod's scripts where they are attached to objects of other mods (only scripts nothing else provides)."));
+# App.cpp:4058  tips::Tip(tr("Also remove this mod's scripts where they are attached to objects of other mods (only scripts nothing else provides)."));
 en "Also remove this mod's scripts where they are attached to objects of other mods (only scripts nothing else provides)."
 tr "同时移除此模组附着在其他模组对象上的脚本（仅限没有其他来源的脚本）。"
 
-# App.cpp:4035  replan |= ImGui::Checkbox(tr("Delete spawned objects that only carried its scripts"), &_removeOpt.spawnedObjects);
+# App.cpp:4059  replan |= ImGui::Checkbox(tr("Delete spawned objects that only carried its scripts"), &_removeOpt.spawnedObjects);
 en "Delete spawned objects that only carried its scripts"
 tr "删除仅用于承载其脚本的生成对象"
 
-# App.cpp:4036  tips::Tip(tr("Delete in-game-created objects whose only purpose was to carry this mod's scripts."));
+# App.cpp:4060  tips::Tip(tr("Delete in-game-created objects whose only purpose was to carry this mod's scripts."));
 en "Delete in-game-created objects whose only purpose was to carry this mod's scripts."
 tr "删除仅用于承载此模组脚本的游戏内创建对象。"
 
-# App.cpp:4044  TextColored(theme::Warn(), tr("Tip: use \"Find script sources (.pex)...\" first, so masters, DLLs and its scripts on other objects are checked."));
+# App.cpp:4068  TextColored(theme::Warn(), tr("Tip: use \"Find script sources (.pex)...\" first, so masters, DLLs and its scripts on other objects are checked."));
 en "Tip: use \"Find script sources (.pex)...\" first, so masters, DLLs and its scripts on other objects are checked."
 tr "提示：先使用「查找脚本源文件（.pex）……」，以便检查主文件、DLL 以及它附着在其他对象上的脚本。"
 
-# App.cpp:4051  ImGui::TextWrapped(tr("CANNOT REMOVE: %s"), b.c_str());
+# App.cpp:4075  ImGui::TextWrapped(tr("CANNOT REMOVE: %s"), b.c_str());
 en "CANNOT REMOVE: %s"
 tr "无法移除：%s"
 
-# App.cpp:4070  ImGui::TextDisabled(tr("New file: %s"), platform::ToUtf8(target.filename()).c_str());
+# App.cpp:4094  ImGui::TextDisabled(tr("New file: %s"), platform::ToUtf8(target.filename()).c_str());
 en "New file: %s"
 tr "新文件：%s"
 
-# App.cpp:4072  if (ImGui::Button(tr("Remove and write new save"), ImVec2(240, 0))) {
+# App.cpp:4096  if (ImGui::Button(tr("Remove and write new save"), ImVec2(240, 0))) {
 # AppMissing.cpp:789  if (ImGui::Button(tr("Remove and write new save"), ImVec2(280, 0))) {
 en "Remove and write new save"
 tr "移除并写出新存档"
 
-# App.cpp:4077  markEdited(tr("Removed ") + what);
-# App.cpp:4082  _status = tr("Removed ") + what + " (" + res.text() + tr(") and wrote ") + platform::ToUtf8(target.filename());
+# App.cpp:4101  markEdited(tr("Removed ") + what);
+# App.cpp:4106  _status = tr("Removed ") + what + " (" + res.text() + tr(") and wrote ") + platform::ToUtf8(target.filename());
 # AppCharEffects.cpp:321  [this, item, label, done] { done(cf::RemovePlayerItem(*_save, item), tr("Removed ") + label + tr(" from the player")); });
 en "Removed "
 tr "已移除 "
 
-# App.cpp:4082  _status = tr("Removed ") + what + " (" + res.text() + tr(") and wrote ") + platform::ToUtf8(target.filename());
+# App.cpp:4106  _status = tr("Removed ") + what + " (" + res.text() + tr(") and wrote ") + platform::ToUtf8(target.filename());
 en ") and wrote "
 tr "）并写出 "
 
-# App.cpp:4086  tips::Tip(tr("Apply the plan and write a NEW save file (named below). Your current save is not overwritten."));
+# App.cpp:4110  tips::Tip(tr("Apply the plan and write a NEW save file (named below). Your current save is not overwritten."));
 en "Apply the plan and write a NEW save file (named below). Your current save is not overwritten."
 tr "执行此方案并写出新的存档文件（名称如下）。当前存档不会被覆盖。"
 
-# App.cpp:4103  _status = tr("No SkyUI MCM registration work is in progress in this save; nothing to fix.");
+# App.cpp:4127  _status = tr("No SkyUI MCM registration work is in progress in this save; nothing to fix.");
 en "No SkyUI MCM registration work is in progress in this save; nothing to fix."
 tr "此存档中没有正在进行的 SkyUI MCM 注册工作；无需修复。"
 
-# App.cpp:4106  confirm(tr("Fix SkyUI MCM registration jam"),
+# App.cpp:4130  confirm(tr("Fix SkyUI MCM registration jam"),
 en "Fix SkyUI MCM registration jam"
 tr "修复 SkyUI MCM 注册卡死"
 
-# App.cpp:4107  Fmt(tr("The save was made while SkyUI was registering MCM menus. This removes the stuck registration work:\n\n"
+# App.cpp:4131  Fmt(tr("The save was made while SkyUI was registering MCM menus. This removes the stuck registration work:\n\n"
 en "The save was made while SkyUI was registering MCM menus. This removes the stuck registration work:\n\n- %zu thread(s) registering a menu or running inside SKI_ConfigManager\n- %zu suspended RegisterMod call(s) and %zu queued call(s)\n%s\nThe %zu menus that are already registered stay registered. Every MCM keeps its settings. On the next load SkyUI announces itself again and the remaining menus register normally (give it a minute in game, unpaused, before opening the MCM or saving).\n\nWrite the result with File > Save As."
 tr "生成存档时 SkyUI 正在注册 MCM 菜单。此操作会移除卡住的注册工作：\n\n- %zu 个正在注册菜单或运行在 SKI_ConfigManager 内的线程\n- %zu 个挂起的 RegisterMod 调用和 %zu 条排队调用\n%s\n已经注册的 %zu 个菜单会保持注册状态。每个 MCM 都会保留其设置。下次载入时 SkyUI 会重新弹出自述，其余菜单会正常注册（进入游戏后请先在未暂停状态下等待一会，再打开 MCM 或保存）。\n\n用 文件 > 另存为 写出结果。"
 
-# App.cpp:4115  dry.stateReset ? tr("- SKI_ConfigManager was saved in its BUSY state; it is set back to normal\n") : "", dry.registered),
+# App.cpp:4139  dry.stateReset ? tr("- SKI_ConfigManager was saved in its BUSY state; it is set back to normal\n") : "", dry.registered),
 en "- SKI_ConfigManager was saved in its BUSY state; it is set back to normal\n"
 tr "- SKI_ConfigManager 保存时处于 BUSY 状态；已恢复为正常\n"
 
-# App.cpp:4118  markEdited(tr("Fixed MCM jam: ") + r.text());
+# App.cpp:4142  markEdited(tr("Fixed MCM jam: ") + r.text());
 en "Fixed MCM jam: "
 tr "已修复 MCM 卡死："
 
-# App.cpp:4127  if (j.name.rfind(tr("Opening "), 0) == 0 || j.name == tr("Scanning your mods") || j.name == tr("Working out the results for your mods") ||
+# App.cpp:4151  if (j.name.rfind(tr("Opening "), 0) == 0 || j.name == tr("Scanning your mods") || j.name == tr("Working out the results for your mods") ||
 # AppBackground.cpp:182  _status = tr("Opening ") + platform::ToUtf8(a_path.filename()) + "...";
-# AppBackground.cpp:640  r.name = tr("Opening ") + platform::ToUtf8(_openJob->path.filename());
+# AppBackground.cpp:651  r.name = tr("Opening ") + platform::ToUtf8(_openJob->path.filename());
 en "Opening "
 tr "正在打开 "
 
-# App.cpp:4127  if (j.name.rfind(tr("Opening "), 0) == 0 || j.name == tr("Scanning your mods") || j.name == tr("Working out the results for your mods") ||
-# AppBackground.cpp:657  r.name = tr("Scanning your mods");
+# App.cpp:4151  if (j.name.rfind(tr("Opening "), 0) == 0 || j.name == tr("Scanning your mods") || j.name == tr("Working out the results for your mods") ||
+# AppBackground.cpp:668  r.name = tr("Scanning your mods");
 en "Scanning your mods"
 tr "正在扫描你的模组"
 
-# App.cpp:4127  if (j.name.rfind(tr("Opening "), 0) == 0 || j.name == tr("Scanning your mods") || j.name == tr("Working out the results for your mods") ||
-# AppBackground.cpp:667  r.name = tr("Working out the results for your mods");
+# App.cpp:4151  if (j.name.rfind(tr("Opening "), 0) == 0 || j.name == tr("Scanning your mods") || j.name == tr("Working out the results for your mods") ||
+# AppBackground.cpp:678  r.name = tr("Working out the results for your mods");
 # AppSkyFollowers.cpp:200  if (!drawJobsInline({ N_("Opening "), N_("Working out the results for your mods") })) {
 en "Working out the results for your mods"
 tr "正在汇总模组结果"
 
-# App.cpp:4128  j.name == tr("Reading plugin names")) {
-# AppBackground.cpp:675  r.name = tr("Reading plugin names");
+# App.cpp:4152  j.name == tr("Reading plugin names")) {
+# AppBackground.cpp:686  r.name = tr("Reading plugin names");
 en "Reading plugin names"
 tr "正在读取插件名称"
 
@@ -3022,12 +3032,6 @@ tr "你"
 en "AI"
 tr "AI"
 
-# AppAi.cpp:2099  if (ImGui::SmallButton(tr("Copy"))) {
-# AppCosave.cpp:582  ImGui::TableSetupColumn(tr("Copy"), ImGuiTableColumnFlags_WidthFixed, 50);
-# AppMore.cpp:751  if (ImGui::Button(tr("Copy"))) {
-en "Copy"
-tr "复制"
-
 # AppAi.cpp:2109  m.shown.empty() ? m.toolName.c_str() : m.shown.c_str(), m.error ? tr("  (failed)") : "");
 en "  (failed)"
 tr "  （失败）"
@@ -3264,117 +3268,125 @@ en "Restores it as a new save (as the button before) and opens it here to look a
 tr "作为新存档恢复（同上一个按钮）并在此打开，以便查看或清理。"
 
 # AppBackground.cpp:219  a_job.setCurrent(N_("reading the save file"));
-# AppBackground.cpp:564  job->setCurrent(N_("reading the save file"));
+# AppBackground.cpp:575  job->setCurrent(N_("reading the save file"));
 en "reading the save file"
 tr "正在读取存档文件"
 
-# AppBackground.cpp:224  throw std::runtime_error(tr("the save has no Papyrus section"));
+# AppBackground.cpp:226  a_job.setCurrent(N_("finding out what is wrong with the save"));
+en "finding out what is wrong with the save"
+tr ""
+
+# AppBackground.cpp:231  throw std::runtime_error(std::string(e.what()) + "\n\n" + tr("What is wrong with this save:") + d);
+en "What is wrong with this save:"
+tr ""
+
+# AppBackground.cpp:235  throw std::runtime_error(tr("the save has no Papyrus section"));
 en "the save has no Papyrus section"
 tr "存档没有 Papyrus 段"
 
-# AppBackground.cpp:229  a_job.setCurrent(N_("checking the save"));
+# AppBackground.cpp:240  a_job.setCurrent(N_("checking the save"));
 en "checking the save"
 tr "正在检查存档"
 
-# AppBackground.cpp:257  a_job.setCurrent(N_("matching the Mod Organizer profile"));
+# AppBackground.cpp:268  a_job.setCurrent(N_("matching the Mod Organizer profile"));
 en "matching the Mod Organizer profile"
 tr "正在匹配 Mod Organizer 配置"
 
-# AppBackground.cpp:282  tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") + platform::ToUtf8(job->path.filename()) +
+# AppBackground.cpp:293  tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") + platform::ToUtf8(job->path.filename()) +
 # AppGallery.cpp:239  confirm(tr("Unsaved changes"), tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") +
 en "The edits to "
 tr "以下文件："
 
-# AppBackground.cpp:282  tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") + platform::ToUtf8(job->path.filename()) +
+# AppBackground.cpp:293  tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") + platform::ToUtf8(job->path.filename()) +
 # AppGallery.cpp:239  confirm(tr("Unsaved changes"), tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") +
 en " have not been saved. Open "
 tr " 的修改尚未保存。仍要打开 "
 
-# AppBackground.cpp:283  tr(" anyway (the edits are lost)?"),
+# AppBackground.cpp:294  tr(" anyway (the edits are lost)?"),
 # AppGallery.cpp:240  platform::ToUtf8(a_path.filename()) + tr(" anyway (the edits are lost)?"),
 en " anyway (the edits are lost)?"
 tr " 吗（修改将丢失）？"
 
-# AppBackground.cpp:296  const std::string why = a_job.error.empty() ? std::string(tr("cancelled")) : a_job.error;
+# AppBackground.cpp:307  const std::string why = a_job.error.empty() ? std::string(tr("cancelled")) : a_job.error;
 en "cancelled"
 tr "已取消"
 
-# AppBackground.cpp:297  _error = std::string(tr("Could not open ")) + platform::ToUtf8(a_path.filename()) + ":\n\n" + why;
-# AppBackground.cpp:446  _error = std::string(tr("Could not open ")) + platform::ToUtf8(a_path.filename()) + ":\n\n" + e.what();
+# AppBackground.cpp:308  _error = std::string(tr("Could not open ")) + platform::ToUtf8(a_path.filename()) + ":\n\n" + why;
+# AppBackground.cpp:457  _error = std::string(tr("Could not open ")) + platform::ToUtf8(a_path.filename()) + ":\n\n" + e.what();
 # AppScripts.cpp:502  _error = tr("Could not open ") + a_script + ":\n\n" + e.what();
 en "Could not open "
 tr "无法打开 "
 
-# AppBackground.cpp:420  _status = tr("Loaded ") + platform::ToUtf8(a_path.filename()) + (_save->isFO4() ? tr("  (Fallout 4 save)") : _save->isSF() ? tr("  (Starfield save)") 
+# AppBackground.cpp:431  _status = tr("Loaded ") + platform::ToUtf8(a_path.filename()) + (_save->isFO4() ? tr("  (Fallout 4 save)") : _save->isSF() ? tr("  (Starfield save)") 
 en "Loaded "
 tr "已载入 "
 
-# AppBackground.cpp:420  _status = tr("Loaded ") + platform::ToUtf8(a_path.filename()) + (_save->isFO4() ? tr("  (Fallout 4 save)") : _save->isSF() ? tr("  (Starfield save)") 
+# AppBackground.cpp:431  _status = tr("Loaded ") + platform::ToUtf8(a_path.filename()) + (_save->isFO4() ? tr("  (Fallout 4 save)") : _save->isSF() ? tr("  (Starfield save)") 
 en "  (Fallout 4 save)"
 tr "  （辐射4存档）"
 
-# AppBackground.cpp:420  _status = tr("Loaded ") + platform::ToUtf8(a_path.filename()) + (_save->isFO4() ? tr("  (Fallout 4 save)") : _save->isSF() ? tr("  (Starfield save)") 
+# AppBackground.cpp:431  _status = tr("Loaded ") + platform::ToUtf8(a_path.filename()) + (_save->isFO4() ? tr("  (Fallout 4 save)") : _save->isSF() ? tr("  (Starfield save)") 
 en "  (Starfield save)"
 tr ""
 
-# AppBackground.cpp:442  _status += tr("  -  READ-ONLY (damaged save: see the Save check)");
+# AppBackground.cpp:453  _status += tr("  -  READ-ONLY (damaged save: see the Save check)");
 en "  -  READ-ONLY (damaged save: see the Save check)"
 tr "  -  只读（存档损坏：见「存档检查」）"
 
-# AppBackground.cpp:500  a_step(N_("matching scripts to your mods"));
+# AppBackground.cpp:511  a_step(N_("matching scripts to your mods"));
 en "matching scripts to your mods"
 tr "正在把脚本与你的模组对应"
 
-# AppBackground.cpp:506  a_step(N_("enchanted items and quests"));
+# AppBackground.cpp:517  a_step(N_("enchanted items and quests"));
 en "enchanted items and quests"
 tr "附魔物品和任务"
 
-# AppBackground.cpp:514  a_step(N_("followers, beast form and quests"));
+# AppBackground.cpp:525  a_step(N_("followers, beast form and quests"));
 en "followers, beast form and quests"
 tr "同伴、变身和任务"
 
-# AppBackground.cpp:571  job->setCurrent(N_("character effects"));
+# AppBackground.cpp:582  job->setCurrent(N_("character effects"));
 en "character effects"
 tr "角色效果"
 
-# AppBackground.cpp:583  job->setCurrent(N_("mods no longer in your load order"));
+# AppBackground.cpp:594  job->setCurrent(N_("mods no longer in your load order"));
 en "mods no longer in your load order"
 tr "已不在你加载顺序中的模组"
 
-# AppBackground.cpp:650  _status = tr("Opening cancelled");
+# AppBackground.cpp:661  _status = tr("Opening cancelled");
 en "Opening cancelled"
 tr "已取消打开"
 
-# AppBackground.cpp:693  const std::string label = a_job.total ? Fmt(tr("%s: %zu of %zu%s%s"), a_job.name.c_str(), a_job.done, a_job.total, a_job.current.empty() ? "" : "  -  
+# AppBackground.cpp:704  const std::string label = a_job.total ? Fmt(tr("%s: %zu of %zu%s%s"), a_job.name.c_str(), a_job.done, a_job.total, a_job.current.empty() ? "" : "  -  
 en "%s: %zu of %zu%s%s"
 tr "%s：%zu / %zu%s%s"
 
-# AppBackground.cpp:716  tips::Tip(tr("Stop this job. What it did so far is dropped."));
+# AppBackground.cpp:727  tips::Tip(tr("Stop this job. What it did so far is dropped."));
 en "Stop this job. What it did so far is dropped."
 tr "停止此任务。目前已完成的部分将被丢弃。"
 
-# AppBackground.cpp:728  const float moreW = jobs.size() > 1 ? ImGui::CalcTextSize(Fmt(tr("+%zu more"), jobs.size() - 1).c_str()).x + ImGui::GetStyle().FramePadding.x * 2 + 6 
-# AppBackground.cpp:732  if (ImGui::SmallButton(Fmt(tr("+%zu more"), jobs.size() - 1).c_str())) {
+# AppBackground.cpp:739  const float moreW = jobs.size() > 1 ? ImGui::CalcTextSize(Fmt(tr("+%zu more"), jobs.size() - 1).c_str()).x + ImGui::GetStyle().FramePadding.x * 2 + 6 
+# AppBackground.cpp:743  if (ImGui::SmallButton(Fmt(tr("+%zu more"), jobs.size() - 1).c_str())) {
 en "+%zu more"
 tr "还有 +%zu 项"
 
-# AppBackground.cpp:735  tips::Tip(tr("Show every job running in the background."));
+# AppBackground.cpp:746  tips::Tip(tr("Show every job running in the background."));
 en "Show every job running in the background."
 tr "显示所有正在后台运行的任务。"
 
-# AppBackground.cpp:743  if (ImGui::Begin(trId("Background jobs"), &_jobsPopup, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSetti
+# AppBackground.cpp:754  if (ImGui::Begin(trId("Background jobs"), &_jobsPopup, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSetti
 en "Background jobs"
 tr "后台任务"
 
-# AppBackground.cpp:776  r.name = tr("Building the merged patch");
+# AppBackground.cpp:787  r.name = tr("Building the merged patch");
 en "Building the merged patch"
 tr "正在生成合并补丁"
 
-# AppBackground.cpp:785  r.name = tr("Finding file conflicts");
+# AppBackground.cpp:796  r.name = tr("Finding file conflicts");
 en "Finding file conflicts"
 tr "正在查找文件冲突"
 
-# AppBackground.cpp:794  r.name = tr("Reading the character's saves (save history)");
+# AppBackground.cpp:805  r.name = tr("Reading the character's saves (save history)");
 en "Reading the character's saves (save history)"
 tr "正在读取该角色的存档（存档历史）"
 

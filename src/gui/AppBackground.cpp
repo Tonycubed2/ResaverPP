@@ -218,7 +218,18 @@ void App::RunOpenJob(OpenJob& a_job)
 		a_job.time = std::filesystem::last_write_time(a_job.path, ec);
 		a_job.setCurrent(N_("reading the save file"));
 		std::optional<watchdog::Timed> tm(std::in_place, "open: reading the file");
-		auto s = SaveFile::load(a_job.path);
+		std::unique_ptr<SaveFile> s;
+		try {
+			s = SaveFile::load(a_job.path);
+		} catch (const std::exception& e) {
+			// cannot be opened: look at the file in a forgiving way and say what is wrong with it
+			a_job.setCurrent(N_("finding out what is wrong with the save"));
+			std::string d;
+			for (const auto& line : DiagnoseDamagedSave(a_job.path)) {
+				d += "\n" + line;
+			}
+			throw std::runtime_error(std::string(e.what()) + "\n\n" + tr("What is wrong with this save:") + d);
+		}
 		tm.reset();
 		if (!s->papyrus()) {
 			throw std::runtime_error(tr("the save has no Papyrus section"));

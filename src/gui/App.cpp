@@ -2630,12 +2630,25 @@ void App::drawModals()
 	}
 	ImGui::SetNextWindowSize(ImVec2(560, 0));
 	if (ImGui::BeginPopupModal(tr("Error##err"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+		// a long message (what is wrong with a save that cannot be opened) scrolls, and can be copied for a support request
+		const bool longText = std::count(_error.begin(), _error.end(), '\n') > 12;
+		if (longText) {
+			ImGui::BeginChild("##errtext", ImVec2(ImGui::GetContentRegionAvail().x, 420), ImGuiChildFlags_Borders);
+		}
 		ImGui::TextWrapped("%s", _error.c_str());
+		if (longText) {
+			ImGui::EndChild();
+		}
 		if (ImGui::Button(tr("OK"), ImVec2(120, 0))) {
 			_error.clear();
 			ImGui::CloseCurrentPopup();
 		}
 		tips::Tip(tr("Close this message."));
+		ImGui::SameLine();
+		if (ImGui::Button(tr("Copy##err"), ImVec2(120, 0))) {
+			ImGui::SetClipboardText(_error.c_str());
+		}
+		tips::Tip(tr("Copy this message, to paste it in a bug report or a post."));
 		ImGui::EndPopup();
 	}
 

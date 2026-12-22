@@ -554,6 +554,248 @@ namespace ess
 		return save;
 	}
 
+	// ---- a save that cannot be opened: what is wrong with it ---------------------------------------------------
+
+	std::vector<std::string> DiagnoseDamagedSave(const std::filesystem::path& a_path)
+	{
+		std::vector<std::string> out;
+		auto add = [&](std::string a_line) { out.push_back(std::move(a_line)); };
+		auto mb = [](std::size_t a_bytes) {
+			char b[32];
+			std::snprintf(b, sizeof(b), "%.1f MB", a_bytes / 1048576.0);
+			return std::string(b);
+		};
+		constexpr std::size_t kLimit = 0x08000000;  // the game writes at most 128 MB of save data (134,217,728 bytes)
+
+		std::vector<std::uint8_t> file;
+		try {
+			file = ReadFile(a_path);
+		} catch (const std::exception& e) {
+			add(std::string("The file cannot be read: ") + e.what());
+			return out;
+		}
+		add("File size: " + std::to_string(file.size()) + " bytes (" + mb(file.size()) + ").");
+		if (file.empty() || std::all_of(file.begin(), file.end(), [](std::uint8_t c) { return c == 0; })) {
+			add("VERDICT: the file holds nothing but zeros: the game or Windows never wrote the save to disk (crash or power loss "
+				"while saving). It cannot be repaired. Load an earlier save.");
+			return out;
+		}
+		if (file.size() >= 12 && (std::memcmp(file.data(), "BCPS", 4) == 0 || std::memcmp(file.data(), "SFS_SAVEGAME", 12) == 0)) {
+			add("Starfield save: no further analysis for it.");
+			return out;
+		}
+
+		SaveFile s;
+		Reader   hr(file.data(), file.size());
+		try {
+			s.header.read(hr);
+		} catch (const std::exception& e) {
+			add(std::string("VERDICT: the start of the file (the header) is damaged or this is not a Skyrim or Fallout 4 save: ") + e.what() +
+				". It cannot be repaired. Load an earlier save.");
+			return out;
+		}
+		const auto& h = s.header;
+		add("Character: " + h.playerName + ", level " + std::to_string(h.playerLevel) + ", " + h.location + ", save number " +
+			std::to_string(h.saveNumber) + ".");
+
+		// the body, unpacked as far as the file has it
+		std::vector<std::uint8_t> bodyStore;
+		const std::uint8_t*       body = nullptr;
+		std::size_t               bodyLen = 0;
+		bool                      cutOnDisk = false;
+		std::size_t               expected = 0;
+		if (h.compression == Compression::kNone) {
+			body = file.data() + hr.pos();
+			bodyLen = file.size() - hr.pos();
+		} else {
+			if (hr.remaining() < 8) {
+				add("VERDICT: the file ends right after the header: the rest of the save was never written to disk. It cannot be "
+					"repaired. Load an earlier save.");
+				return out;
+			}
+			const auto uncompressed = hr.u32();
+			const auto compressed = hr.u32();
+			expected = uncompressed;
+			const std::size_t have = std::min<std::size_t>(compressed, hr.remaining());
+			if (have < compressed) {
+				cutOnDisk = true;
+				add("The file is cut off: only " + std::to_string(have) + " of the " + std::to_string(compressed) +
+					" bytes of packed save data are in it. The game, Windows or a cloud sync stopped while the file was written.");
+			}
+			bodyStore.resize(uncompressed);
+			if (h.compression == Compression::kLZ4) {
+				const int n = LZ4_decompress_safe_partial(reinterpret_cast<const char*>(hr.here()), reinterpret_cast<char*>(bodyStore.data()),
+					static_cast<int>(have), static_cast<int>(uncompressed), static_cast<int>(uncompressed));
+				bodyStore.resize(n > 0 ? static_cast<std::size_t>(n) : 0);
+			} else {
+				try {
+					bodyStore = DecompressZlib(hr.here(), have, uncompressed);
+				} catch (const std::exception&) {
+					bodyStore.clear();
+				}
+			}
+			if (bodyStore.size() < uncompressed) {
+				add("Only " + std::to_string(bodyStore.size()) + " of " + std::to_string(uncompressed) +
+					" bytes of save data could be unpacked" + (cutOnDisk ? " (the file is cut off)." : ": the packed data is damaged."));
+			}
+			body = bodyStore.data();
+			bodyLen = bodyStore.size();
+		}
+		const std::size_t base = h.totalSize();
+		const bool        atLimit = expected ? base + expected >= kLimit : base + bodyLen >= kLimit;
+		if (atLimit) {
+			add("The save data is " + std::to_string(base + (expected ? expected : bodyLen)) +
+				" bytes: exactly the game's limit of 128 MB (134,217,728 bytes). The game cannot write a bigger save: it stopped "
+				"writing there without a warning, and everything after that point is missing from the file.");
+		}
+
+		Reader r(body, bodyLen);
+		std::vector<std::string> missing;
+		std::string              stopped;  // the part where reading stopped
+		std::unique_ptr<Papyrus> pap;
+		std::size_t              papSize = 0, papHave = 0, cfBytes = 0;
+		std::uint32_t            cfRead = 0;
+		try {
+			s.formVersion = r.u8();
+			if (s.isFO4()) {
+				s.gameVersion = r.wstring();
+			}
+			const auto infoSize = r.u32();
+			r.seek(r.pos() + infoSize);
+			auto& t = s.flt;
+			t.formIDArrayCountOffset = r.u32();
+			t.unknownTable3Offset = r.u32();
+			t.table1Offset = r.u32();
+			t.table2Offset = r.u32();
+			t.changeFormsOffset = r.u32();
+			t.table3Offset = r.u32();
+			t.table1Count = r.u32();
+			t.table2Count = r.u32();
+			t.table3Count = r.u32() + (s.isFO4() ? 0 : 1);
+			t.changeFormCount = r.u32();
+
+			const std::size_t end = base + bodyLen;
+			auto gone = [&](std::uint32_t a_off, const char* a_what) {
+				if (a_off >= end) {
+					missing.push_back(a_what);
+				}
+			};
+			gone(t.table1Offset, "global data table 1");
+			gone(t.table2Offset, "global data table 2");
+			gone(t.changeFormsOffset, "the change forms");
+			gone(t.table3Offset, "global data table 3");
+			gone(t.formIDArrayCountOffset, "the form ID list (what every reference in the save points to)");
+			gone(t.unknownTable3Offset, "the visited worldspaces and the last table");
+
+			const auto widths = WidthsOf(s);
+			auto readGlobals = [&](std::uint32_t a_count, const char* a_what) {
+				for (std::uint32_t i = 0; i < a_count; ++i) {
+					stopped = a_what;
+					const auto type = r.u32();
+					const auto size = r.u32();
+					if (type == 1001) {
+						papSize = size;
+						papHave = std::min<std::size_t>(size, r.remaining());
+						Reader sub(r.here(), papHave);
+						widths.apply(sub);
+						pap = std::make_unique<Papyrus>();
+						stopped = "the scripts (Papyrus)";
+						pap->read(sub);  // throws where it stops; what was read stays in *pap
+					}
+					r.need(size);
+					r.seek(r.pos() + size);
+				}
+			};
+			if (t.table1Offset < base) {
+				throw FormatError("file location table damaged", r.pos());
+			}
+			r.seek(t.table1Offset - base);
+			readGlobals(t.table1Count, "global data table 1");
+			readGlobals(t.table2Count, "global data table 2");
+			stopped = "the change forms";
+			const auto cfStart = r.pos();
+			for (; cfRead < t.changeFormCount; ++cfRead) {
+				ReadChangeForm(r);
+			}
+			cfBytes = r.pos() - cfStart;
+			readGlobals(t.table3Count, "global data table 3");
+			stopped.clear();
+		} catch (const std::exception& e) {
+			if (stopped.empty()) {
+				stopped = "the plugin list / file location table";
+			}
+			add("Reading stops in " + stopped + ": " + e.what());
+		}
+		if (cfBytes) {
+			add("Change forms: " + std::to_string(cfRead) + " (" + mb(cfBytes) + ").");
+		}
+		if (!missing.empty()) {
+			std::string m;
+			for (const auto& x : missing) {
+				m += (m.empty() ? "" : ", ") + x;
+			}
+			add("Missing from the file (never written): " + m + ".");
+		}
+
+		// the scripts: what fills them
+		bool flood = false;
+		if (pap) {
+			auto& p = *pap;
+			std::size_t withData = 0;
+			std::map<std::string, std::size_t> bottom, top;
+			for (const auto& as : p.activeScripts) {
+				if (!as.data || as.data->frames.empty()) {
+					continue;
+				}
+				++withData;
+				const auto& b = as.data->frames.front();
+				const auto& t = as.data->frames.back();
+				++bottom[p.str(b.scriptName) + "." + p.str(b.event)];
+				++top[p.str(t.scriptName) + "." + p.str(t.event)];
+			}
+			add("Scripts (Papyrus): " + mb(papSize) + (papHave < papSize ? " (only " + mb(papHave) + " of it in the file)" : std::string()) +
+				"; " + std::to_string(p.instances.size()) + " script instances, " + std::to_string(p.activeScripts.size()) +
+				" running threads (a normal save has a few hundred), " + std::to_string(p.suspended1.size() + p.suspended2.size()) +
+				" queued calls.");
+			flood = p.activeScripts.size() > 5000 || p.suspended1.size() + p.suspended2.size() > 5000;
+			auto list = [&](const std::map<std::string, std::size_t>& a_m, const char* a_title) {
+				std::vector<std::pair<std::size_t, std::string>> v;
+				for (const auto& [k, n] : a_m) {
+					v.emplace_back(n, k);
+				}
+				std::sort(v.begin(), v.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
+				add(a_title);
+				for (std::size_t i = 0; i < v.size() && i < 10; ++i) {
+					add("    " + std::to_string(v[i].first) + "  " + v[i].second);
+				}
+			};
+			if (withData) {
+				add("Of the " + std::to_string(withData) + " threads that could be read:");
+				list(bottom, "  started by (script.event):");
+				list(top, "  running now (script.function):");
+			}
+		}
+
+		// the verdict, in plain words
+		const bool tailGone = !missing.empty() || cutOnDisk || (expected && bodyLen < expected);
+		if (atLimit) {
+			add(std::string("VERDICT: the save hit the game's 128 MB limit and the game never wrote its end. It cannot be repaired: the "
+							"missing parts cannot be rebuilt. Saves made after it in the same game will most likely have the same problem.") +
+				(flood ? " The cause is the flood of running scripts above: they piled up until the save was too big. Load an earlier "
+						 "save, open it in ReSaver Plus, clear the flood (Save check), and fix or remove the mod whose script floods."
+					   : " Load an earlier save and look for what makes the saves grow (Save check in ReSaver Plus)."));
+		} else if (tailGone) {
+			add("VERDICT: the end of the save is missing from the file. It cannot be repaired. Load an earlier save.");
+		} else if (flood) {
+			add("VERDICT: the scripts in this save are flooded (see above), and part of them could not be read. Load an earlier save, "
+				"open it in ReSaver Plus and clear the flood (Save check), then fix or remove the mod whose script floods.");
+		} else {
+			add("VERDICT: the file is complete, but the part named above is damaged or in a form ReSaver Plus does not know. Please "
+				"report it with this text and the save.");
+		}
+		return out;
+	}
+
 	std::vector<std::uint8_t> SaveFile::buildBody() const
 	{
 		if (isSF()) {

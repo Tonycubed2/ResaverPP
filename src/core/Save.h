@@ -516,6 +516,10 @@ namespace ess
 	// widths, every thread (a_detail), and the problems found.
 	std::vector<std::string> DescribeSave(const SaveFile& a_save, bool a_detail);
 
+	// A save that cannot be opened: what is wrong with it (cut off, the game's 128 MB limit, which parts are missing,
+	// what fills the scripts), one line each, ending with a "VERDICT:" line in plain words. Never throws.
+	std::vector<std::string> DiagnoseDamagedSave(const std::filesystem::path& a_path);
+
 	// Only the header and screenshot of a save (the first few hundred KB of the file): for the save gallery.
 	// False if the file is not a Skyrim save.
 	bool ReadSaveHeader(const std::filesystem::path& a_save, Header& a_header);
