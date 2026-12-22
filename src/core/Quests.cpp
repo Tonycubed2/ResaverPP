@@ -889,6 +889,85 @@ namespace ess::quests
 		}
 	}
 
+	namespace
+	{
+		// Skyrim: where the player's journal list is in the player's record (ACHR 00000014), found by its shape
+		struct JournalSpan
+		{
+			const ChangeForm*         player = nullptr;
+			std::vector<std::uint8_t> body;  // the player's record, unpacked
+			std::size_t               countAt = 0, countLen = 0, at = 0, n = 0;  // the vsval count, then n entries of 15 bytes
+			bool                      found = false;
+		};
+
+		JournalSpan FindJournalSkyrim(const SaveFile& a_save)
+		{
+			JournalSpan out;
+			const ChangeForm* player = nullptr;
+			for (const auto& c : a_save.changeForms) {
+				if (static_cast<ChangeFormType>(c.typeCode()) == ChangeFormType::ACHR && a_save.formIDOf(c.refID) == 0x14) {
+					player = &c;
+					break;
+				}
+			}
+			if (!player) {
+				return out;
+			}
+			out.player = player;
+			auto& d = out.body;
+			if (!cf::TryBody(*player, d)) {
+				return out;  // the player's data cannot be read (zlib data damaged): the journal is not known
+			}
+			auto       u32 = [&](std::size_t p) { return static_cast<std::uint32_t>(d[p]) | (d[p + 1] << 8) | (d[p + 2] << 16) | (static_cast<std::uint32_t>(d[p + 3]) << 24); };
+			// a vsval count: the low 2 bits say 1, 2 or 4 bytes
+			auto vsval = [&](std::size_t p, std::size_t& a_len) -> std::uint32_t {
+				const auto sz = d[p] & 3;
+				if (sz == 0) {
+					a_len = 1;
+					return d[p] >> 2;
+				}
+				if (sz == 1 && p + 1 < d.size()) {
+					a_len = 2;
+					return (d[p] | (d[p + 1] << 8)) >> 2;
+				}
+				if (sz == 2 && p + 3 < d.size()) {
+					a_len = 4;
+					return u32(p) >> 2;
+				}
+				a_len = 0;
+				return 0;
+			};
+			auto entryOk = [&](std::size_t r) {
+				const std::uint32_t ref = (d[r] << 16) | (d[r + 1] << 8) | d[r + 2];
+				// objective indices are 16-bit (mods use 1000, 2000, 4101...); instances are small; states 0 to 5
+				return ref != 0 && (ref >> 22) != 3 && u32(r + 3) <= 0xFFFF && u32(r + 7) <= 0xFFFF && u32(r + 11) <= 5;
+			};
+			// the longest run of well-formed entries preceded by its own count
+			std::size_t bestAt = 0, bestN = 0;
+			for (std::size_t p = 0; p + 4 < d.size(); ++p) {
+				std::size_t len = 0;
+				const auto  n = vsval(p, len);
+				if (n == 0 || n > 1000000 || n <= bestN || p + len + 15 * static_cast<std::size_t>(n) > d.size()) {
+					continue;
+				}
+				bool good = true;
+				for (std::uint32_t k = 0; k < n && good; ++k) {
+					good = entryOk(p + len + 15 * k);
+				}
+				if (good) {
+					bestAt = p + len;
+					bestN = n;
+					out.countAt = p;
+					out.countLen = len;
+				}
+			}
+			out.at = bestAt;
+			out.n = bestN;
+			out.found = bestN > 0;
+			return out;
+		}
+	}
+
 	std::vector<LogShown> ReadQuestLog(const SaveFile& a_save, bool* a_found)
 	{
 		if (a_found) {
@@ -940,61 +1019,11 @@ namespace ess::quests
 			}
 			return out;
 		}
-		const ChangeForm* player = nullptr;
-		for (const auto& c : a_save.changeForms) {
-			if (static_cast<ChangeFormType>(c.typeCode()) == ChangeFormType::ACHR && a_save.formIDOf(c.refID) == 0x14) {
-				player = &c;
-				break;
-			}
-		}
-		if (!player) {
-			return {};
-		}
-		std::vector<std::uint8_t> d;
-		if (!cf::TryBody(*player, d)) {
-			return {};  // the player's data cannot be read (zlib data damaged): the journal is not known
-		}
-		auto       u32 = [&](std::size_t p) { return static_cast<std::uint32_t>(d[p]) | (d[p + 1] << 8) | (d[p + 2] << 16) | (static_cast<std::uint32_t>(d[p + 3]) << 24); };
-		// a vsval count: the low 2 bits say 1, 2 or 4 bytes
-		auto vsval = [&](std::size_t p, std::size_t& a_len) -> std::uint32_t {
-			const auto sz = d[p] & 3;
-			if (sz == 0) {
-				a_len = 1;
-				return d[p] >> 2;
-			}
-			if (sz == 1 && p + 1 < d.size()) {
-				a_len = 2;
-				return (d[p] | (d[p + 1] << 8)) >> 2;
-			}
-			if (sz == 2 && p + 3 < d.size()) {
-				a_len = 4;
-				return u32(p) >> 2;
-			}
-			a_len = 0;
-			return 0;
-		};
-		auto entryOk = [&](std::size_t r) {
-			const std::uint32_t ref = (d[r] << 16) | (d[r + 1] << 8) | d[r + 2];
-			// objective indices are 16-bit (mods use 1000, 2000, 4101...); instances are small; states 0 to 5
-			return ref != 0 && (ref >> 22) != 3 && u32(r + 3) <= 0xFFFF && u32(r + 7) <= 0xFFFF && u32(r + 11) <= 5;
-		};
-		// the longest run of well-formed entries preceded by its own count
-		std::size_t bestAt = 0, bestN = 0;
-		for (std::size_t p = 0; p + 4 < d.size(); ++p) {
-			std::size_t len = 0;
-			const auto  n = vsval(p, len);
-			if (n == 0 || n > 5000 || n <= bestN || p + len + 15 * static_cast<std::size_t>(n) > d.size()) {
-				continue;
-			}
-			bool good = true;
-			for (std::uint32_t k = 0; k < n && good; ++k) {
-				good = entryOk(p + len + 15 * k);
-			}
-			if (good) {
-				bestAt = p + len;
-				bestN = n;
-			}
-		}
+		const auto  sp = FindJournalSkyrim(a_save);
+		const auto& d = sp.body;
+		auto        u32 = [&](std::size_t p) { return static_cast<std::uint32_t>(d[p]) | (d[p + 1] << 8) | (d[p + 2] << 16) | (static_cast<std::uint32_t>(d[p + 3]) << 24); };
+		const auto  bestAt = sp.at;
+		const auto  bestN = sp.n;
 		std::vector<JournalEntry> out;
 		for (std::size_t k = 0; k < bestN; ++k) {
 			const auto r = bestAt + 15 * k;
@@ -1094,5 +1123,127 @@ namespace ess::quests
 			}
 		}
 		return out;
+	}
+
+	// ---- the journal list's lost quests ---------------------------------------------------------------
+
+	std::vector<JournalEntry> LostJournalEntries(const SaveFile& a_save, const std::vector<QuestState>& a_states)
+	{
+		// The list gets an entry for each objective whose state the game sets (shown, completed, failed: 40510 finds or adds
+		// it) and keeps it, whatever happens to the quest later (only an unknown quest or objective is dropped on load). So
+		// an objective whose saved state is not dormant but has no entry for the quest's current run was dropped from it.
+		std::vector<JournalEntry> out;
+		if (a_save.isFO4()) {
+			return out;
+		}
+		for (const auto& q : a_states) {
+			if (!q.journalKnown || !q.decoded) {
+				continue;  // the journal / the quest's data is not known
+			}
+			for (const auto& o : q.objectives) {
+				if (o.state == 0) {
+					continue;
+				}
+				bool listed = false;
+				for (const auto& j : q.journal) {
+					listed = listed || (j.index == o.index && j.instance == q.currentInstance);
+				}
+				if (!listed) {
+					out.push_back({ q.formID, static_cast<std::uint32_t>(o.index), q.currentInstance, static_cast<std::uint32_t>(o.state) });
+				}
+			}
+		}
+		return out;
+	}
+
+	std::size_t RestoreLostJournal(SaveFile& a_save)
+	{
+		const auto states = ReadStates(a_save);
+		const auto lost = LostJournalEntries(a_save, states);
+		if (lost.empty()) {
+			return 0;
+		}
+		auto sp = FindJournalSkyrim(a_save);
+		if (!sp.found) {
+			return 0;
+		}
+		// the quests' RefIDs as the save writes them (each has its own change form)
+		std::unordered_map<std::uint32_t, RefID> refOf;
+		for (const auto& c : a_save.changeForms) {
+			if (static_cast<ChangeFormType>(c.typeCode()) == ChangeFormType::QUST) {
+				refOf.emplace(a_save.formIDOf(c.refID), c.refID);
+			}
+		}
+		std::vector<std::uint8_t> entries;
+		std::size_t               added = 0;
+		for (const auto& e : lost) {
+			const auto it = refOf.find(e.quest);
+			if (it == refOf.end()) {
+				continue;
+			}
+			const auto r = it->second.data;
+			entries.push_back(static_cast<std::uint8_t>(r >> 16));
+			entries.push_back(static_cast<std::uint8_t>(r >> 8));
+			entries.push_back(static_cast<std::uint8_t>(r));
+			for (const std::uint32_t v : { e.index, e.instance, e.state }) {
+				for (int b = 0; b < 4; ++b) {
+					entries.push_back(static_cast<std::uint8_t>(v >> (8 * b)));
+				}
+			}
+			++added;
+		}
+		if (!added) {
+			return 0;
+		}
+		// the new count (vsval: 1, 2 or 4 bytes), the restored entries first (the game keeps the oldest at the front and,
+		// past iMaxQuestObjectives, drops the front quest: SkyrimSE.exe 1.6.1170 40510 0x737cd0), then the list as it was
+		const std::uint32_t       n = static_cast<std::uint32_t>(sp.n + added);
+		std::vector<std::uint8_t> cnt;
+		if (n < 0x40) {
+			cnt = { static_cast<std::uint8_t>(n << 2) };
+		} else if (n < 0x4000) {
+			const std::uint32_t v = (n << 2) | 1;
+			cnt = { static_cast<std::uint8_t>(v), static_cast<std::uint8_t>(v >> 8) };
+		} else {
+			const std::uint32_t v = (n << 2) | 2;
+			cnt = { static_cast<std::uint8_t>(v), static_cast<std::uint8_t>(v >> 8), static_cast<std::uint8_t>(v >> 16), static_cast<std::uint8_t>(v >> 24) };
+		}
+		const auto&               d = sp.body;
+		std::vector<std::uint8_t> nb(d.begin(), d.begin() + sp.countAt);
+		nb.insert(nb.end(), cnt.begin(), cnt.end());
+		nb.insert(nb.end(), entries.begin(), entries.end());
+		nb.insert(nb.end(), d.begin() + sp.at, d.end());
+		cf::SetBody(const_cast<ChangeForm&>(*sp.player), nb);
+		return added;
+	}
+
+	std::size_t DropJournalFrontQuest(SaveFile& a_save)
+	{
+		auto sp = FindJournalSkyrim(a_save);
+		if (!sp.found || a_save.isFO4()) {
+			return 0;
+		}
+		const auto& d = sp.body;
+		auto        ref = [&](std::size_t k) { const auto r = sp.at + 15 * k; return (d[r] << 16) | (d[r + 1] << 8) | d[r + 2]; };
+		std::size_t m = 1;
+		while (m < sp.n && ref(m) == ref(0)) {
+			++m;  // the game drops the front quest's run of entries (40510 0x737e18)
+		}
+		const std::uint32_t       n = static_cast<std::uint32_t>(sp.n - m);
+		std::vector<std::uint8_t> cnt;
+		if (n < 0x40) {
+			cnt = { static_cast<std::uint8_t>(n << 2) };
+		} else if (n < 0x4000) {
+			const std::uint32_t v = (n << 2) | 1;
+			cnt = { static_cast<std::uint8_t>(v), static_cast<std::uint8_t>(v >> 8) };
+		} else {
+			const std::uint32_t v = (n << 2) | 2;
+			cnt = { static_cast<std::uint8_t>(v), static_cast<std::uint8_t>(v >> 8), static_cast<std::uint8_t>(v >> 16), static_cast<std::uint8_t>(v >> 24) };
+		}
+		std::vector<std::uint8_t> nb(d.begin(), d.begin() + sp.countAt);
+		nb.insert(nb.end(), cnt.begin(), cnt.end());
+		nb.insert(nb.end(), d.begin() + sp.at + 15 * m, d.end());
+		cf::SetBody(const_cast<ChangeForm&>(*sp.player), nb);
+		return m;
 	}
 }

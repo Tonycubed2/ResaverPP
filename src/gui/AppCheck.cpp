@@ -894,13 +894,41 @@ std::vector<App::CheckItem> App::computeCheckItems()
 		for (const auto& q : questStates()) {
 			entries += q.journal.size();
 		}
-		if (entries >= kJournalFullAt) {
+		// what the game dropped from the list and the quests' own data still has (their current run)
+		const auto  lost = quests::LostJournalEntries(*_save, questStates());
+		std::size_t lostQuests = 0;
+		{
+			std::set<std::uint32_t> lq;
+			for (const auto& e : lost) {
+				lq.insert(e.quest);
+			}
+			lostQuests = lq.size();
+		}
+		if (entries >= kJournalFullAt || !lost.empty()) {
 			CheckItem it;
 			it.level = Risk::kInfo;
-			it.title = Fmt(tr("Your journal's list is full: %zu of %u entries"), entries, kJournalLimit);
+			it.title = entries >= kJournalFullAt ? Fmt(tr("Your journal's list is full: %zu of %u entries"), entries, kJournalLimit)
+			                                     : Fmt(tr("Your journal's list has %zu entries"), entries);
 			it.what = tr("The game keeps at most 3000 objectives in the journal (iMaxQuestObjectives, unless a mod changes it). When a new "
 						 "objective is shown, it removes the oldest quest's entries to make room: old quests, mostly completed ones, leave the "
 						 "journal. Quests themselves are not changed.");
+			if (!lost.empty()) {
+				it.what += "\n";
+				it.what += Fmt(tr("%zu quest(s) lost %zu journal entries this way. Their own saved data still has those objectives, so "
+								  "they can be put back. Entries of earlier runs of repeating quests (radiant quests) cannot: the save no "
+								  "longer has them."),
+					lostQuests, lost.size());
+				CheckOption r;
+				r.label = Fmt(tr("Put back %zu lost journal entries (%zu quests)"), lost.size(), lostQuests);
+				r.risk = Risk::kCaution;
+				r.why = tr("Adds them at the old end of the journal's list, as the game keeps them. Install the Bigger Quest Journal "
+						   "mod first: it raises the game's limit. Without it the game removes them again, one quest at each new objective.");
+				r.act = [this] {
+					const auto n = quests::RestoreLostJournal(*_save);
+					markEdited(Fmt(tr("Put back %zu lost journal entries"), n));
+				};
+				it.options.push_back(std::move(r));
+			}
 			CheckOption q;
 			q.label = tr("Show the Quests page");
 			q.risk = Risk::kSafe;

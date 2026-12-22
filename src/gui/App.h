@@ -107,6 +107,8 @@ public:
 	{
 		if (w == "report") {
 			_reportOpen = true;
+		} else if (w == "check") {
+			_showCheck = true;
 		} else if (w == "batch") {
 			_batchOpen = true;
 			std::snprintf(_batchBuf, sizeof(_batchBuf), "QuickLootIEMCM\nSKI_Config* @@ only the SkyUI ones\n");

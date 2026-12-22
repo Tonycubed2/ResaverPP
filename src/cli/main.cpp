@@ -682,6 +682,8 @@ int main(int argc, char** argv)
 	bool          effectsView = false;
 	std::vector<std::size_t> removeEffects;
 	int           playerGold = -1;
+	bool          journalInfo = false, restoreJournal = false;
+	int           dropJournalFront = 0;  // test: drop the first N quests' entries, as the game does when the list is full
 	std::vector<std::pair<std::uint32_t, int>> fo4PerkEdits;
 	int           fo4Level = -1;
 	std::string   fo4Transplant;  // --fo4-transplant <old save>
@@ -804,6 +806,12 @@ int main(int argc, char** argv)
 					start = i + 1;
 				}
 			}
+		} else if (a == "--journal") {
+			journalInfo = true;
+		} else if (a == "--restore-journal") {
+			restoreJournal = true;
+		} else if (a == "--drop-journal-front") {
+			dropJournalFront = std::atoi(next().c_str());
 		} else if (a == "--set-gold") {
 			playerGold = std::atoi(next().c_str());
 		} else if (a == "--set-skill") {
@@ -986,7 +994,7 @@ int main(int argc, char** argv)
 				std::fprintf(stderr, "  - %s\n", pr.c_str());
 			}
 		}
-		const bool edits = !purge.empty() || unattached || undefined || termUndef || stranded || clearFloods || nonexist || !removeMod.empty() || fixMcm || havok || purify || !batchFile.empty() || spawnedGone || fixCharges > 0 || fixPathIdles || removeFlagBit >= 0 || !removeExtraName.empty() || resetAiForm != 0 || !moveToPlayer.empty() || !renamePlugins.empty() || !placeholders.empty() || playerGold >= 0 || !fo4PerkEdits.empty() || fo4Level >= 0 || fo4Xp >= 0 || fo4TransplantWrite || !fo4Budgets.empty() || !playerSkills.empty() || !playerBounties.empty() || !playerEdits.empty() || !setProps.empty() || removeCrashActors || !deleteForms.empty() || !removeEffects.empty() || fixFollowerCount || fixAnimalCount || clearStuckMovement || !clearTeammates.empty();
+		const bool edits = !purge.empty() || unattached || undefined || termUndef || stranded || clearFloods || nonexist || !removeMod.empty() || fixMcm || havok || purify || !batchFile.empty() || spawnedGone || fixCharges > 0 || fixPathIdles || removeFlagBit >= 0 || !removeExtraName.empty() || resetAiForm != 0 || !moveToPlayer.empty() || !renamePlugins.empty() || !placeholders.empty() || playerGold >= 0 || restoreJournal || dropJournalFront > 0 || !fo4PerkEdits.empty() || fo4Level >= 0 || fo4Xp >= 0 || fo4TransplantWrite || !fo4Budgets.empty() || !playerSkills.empty() || !playerBounties.empty() || !playerEdits.empty() || !setProps.empty() || removeCrashActors || !deleteForms.empty() || !removeEffects.empty() || fixFollowerCount || fixAnimalCount || clearStuckMovement || !clearTeammates.empty();
 		std::vector<crashlog::Finding> crashFindings;
 		if (!crashLogFile.empty()) {
 			const auto log = crashlog::Read(crashLogFile);
@@ -2153,6 +2161,32 @@ int main(int argc, char** argv)
 			}
 			if (rank < 0) std::printf("removed perk %08X from the player\n", perk);
 			else std::printf("player perk %08X: rank %d\n", perk, rank);
+		}
+		if (journalInfo || restoreJournal || dropJournalFront > 0) {
+			auto info = [&](const char* a_when) {
+				bool       found = false;
+				const auto j = quests::ReadJournal(*save, &found);
+				const auto lost = quests::LostJournalEntries(*save, quests::ReadStates(*save));
+				std::set<std::uint32_t> lq;
+				for (const auto& e : lost) {
+					lq.insert(e.quest);
+				}
+				std::printf("journal%s: %s, %zu entries; lost (quests with shown objectives the list no longer names): %zu quests, %zu entries\n",
+					a_when, found ? "found" : "NOT found", j.size(), lq.size(), lost.size());
+			};
+			info("");
+			if (dropJournalFront > 0) {
+				std::size_t removed = 0;
+				for (int k = 0; k < dropJournalFront; ++k) {
+					removed += quests::DropJournalFrontQuest(*save);
+				}
+				std::printf("dropped %zu entries of the first %d quests\n", removed, dropJournalFront);
+				info(" after dropping");
+			}
+			if (restoreJournal) {
+				std::printf("put back %zu journal entries\n", quests::RestoreLostJournal(*save));
+				info(" after restoring");
+			}
 		}
 		if (playerGold >= 0) {
 			const auto why = cf::SetPlayerGold(*save, playerGold);

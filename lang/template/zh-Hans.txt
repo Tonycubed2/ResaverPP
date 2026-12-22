@@ -2020,7 +2020,7 @@ en "Uses Dear ImGui (MIT), GLFW (zlib), LZ4 (BSD-2), miniz (MIT), ImGuiColorText
 tr ""
 
 # App.cpp:2788  if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
-# AppCheck.cpp:1056  if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
+# AppCheck.cpp:1084  if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
 # AppCollect.cpp:422  if (ImGui::Button(tr("Close"))) {
 en "Close"
 tr ""
@@ -2626,15 +2626,15 @@ tr ""
 en "Reading plugin names"
 tr ""
 
-# App.h:259  std::string                                                 statusLine() const { return _error.empty() ? _status : _status + tr("  |  error: ") + _err
+# App.h:261  std::string                                                 statusLine() const { return _error.empty() ? _status : _status + tr("  |  error: ") + _err
 en "  |  error: "
 tr ""
 
-# App.h:867  static constexpr const char* kSkyrimOnlyTip = N_("Skyrim saves only for now: this tool reads Skyrim's own data.");
+# App.h:869  static constexpr const char* kSkyrimOnlyTip = N_("Skyrim saves only for now: this tool reads Skyrim's own data.");
 en "Skyrim saves only for now: this tool reads Skyrim's own data."
 tr ""
 
-# App.h:1167  std::string                    _status = N_("Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window).");
+# App.h:1169  std::string                    _status = N_("Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window).");
 en "Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window)."
 tr ""
 
@@ -4960,7 +4960,7 @@ en "\n\nCompleted quests and earlier runs of repeated quests are your journal's 
 tr ""
 
 # AppCheck.cpp:873  q.label = tr("Show the Quests page");
-# AppCheck.cpp:905  q.label = tr("Show the Quests page");
+# AppCheck.cpp:933  q.label = tr("Show the Quests page");
 # AppF4Companions.cpp:240  s.label = tr("Show the Quests page");
 en "Show the Quests page"
 tr ""
@@ -4969,279 +4969,299 @@ tr ""
 en "Only shows information. Each quest's page says whether it repeats before you complete or stop it there."
 tr ""
 
-# AppCheck.cpp:900  it.title = Fmt(tr("Your journal's list is full: %zu of %u entries"), entries, kJournalLimit);
+# AppCheck.cpp:910  it.title = entries >= kJournalFullAt ? Fmt(tr("Your journal's list is full: %zu of %u entries"), entries, kJournalLimit)
 en "Your journal's list is full: %zu of %u entries"
 tr ""
 
-# AppCheck.cpp:901  it.what = tr("The game keeps at most 3000 objectives in the journal (iMaxQuestObjectives, unless a mod changes it). When a new "
+# AppCheck.cpp:911  : Fmt(tr("Your journal's list has %zu entries"), entries);
+en "Your journal's list has %zu entries"
+tr ""
+
+# AppCheck.cpp:912  it.what = tr("The game keeps at most 3000 objectives in the journal (iMaxQuestObjectives, unless a mod changes it). When a new "
 en "The game keeps at most 3000 objectives in the journal (iMaxQuestObjectives, unless a mod changes it). When a new objective is shown, it removes the oldest quest's entries to make room: old quests, mostly completed ones, leave the journal. Quests themselves are not changed."
 tr ""
 
-# AppCheck.cpp:955  confirm(tr("Clear queued calls"),
+# AppCheck.cpp:917  it.what += Fmt(tr("%zu quest(s) lost %zu journal entries this way. Their own saved data still has those objectives, so "
+en "%zu quest(s) lost %zu journal entries this way. Their own saved data still has those objectives, so they can be put back. Entries of earlier runs of repeating quests (radiant quests) cannot: the save no longer has them."
+tr ""
+
+# AppCheck.cpp:922  r.label = Fmt(tr("Put back %zu lost journal entries (%zu quests)"), lost.size(), lostQuests);
+en "Put back %zu lost journal entries (%zu quests)"
+tr ""
+
+# AppCheck.cpp:924  r.why = tr("Adds them at the old end of the journal's list, as the game keeps them. Install the Bigger Quest Journal "
+en "Adds them at the old end of the journal's list, as the game keeps them. Install the Bigger Quest Journal mod first: it raises the game's limit. Without it the game removes them again, one quest at each new objective."
+tr ""
+
+# AppCheck.cpp:928  markEdited(Fmt(tr("Put back %zu lost journal entries"), n));
+en "Put back %zu lost journal entries"
+tr ""
+
+# AppCheck.cpp:983  confirm(tr("Clear queued calls"),
 en "Clear queued calls"
 tr ""
 
-# AppCheck.cpp:956  Fmt(tr("Remove %zu queued event call(s) that never started, each with its thread?\n\nThreads that already run are left alone. %s"
+# AppCheck.cpp:984  Fmt(tr("Remove %zu queued event call(s) that never started, each with its thread?\n\nThreads that already run are left alone. %s"
 en "Remove %zu queued event call(s) that never started, each with its thread?\n\nThreads that already run are left alone. %s\n\nOnly the save in memory changes: write it with File > Save As."
 tr ""
 
-# AppCheck.cpp:959  verified ? "" : tr("What the game does with such calls was checked in Skyrim Special Edition only.")),
+# AppCheck.cpp:987  verified ? "" : tr("What the game does with such calls was checked in Skyrim Special Edition only.")),
 en "What the game does with such calls was checked in Skyrim Special Edition only."
 tr ""
 
-# AppCheck.cpp:965  check = Fmt(tr("; reading it back FAILED: %s"), back.error.c_str());
+# AppCheck.cpp:993  check = Fmt(tr("; reading it back FAILED: %s"), back.error.c_str());
 en "; reading it back FAILED: %s"
 tr ""
 
-# AppCheck.cpp:967  check = Fmt(tr("; read back: %zu threads, %zu suspended stacks, %zu stranded threads"), back.threads, back.suspended, back.stranded);
+# AppCheck.cpp:995  check = Fmt(tr("; read back: %zu threads, %zu suspended stacks, %zu stranded threads"), back.threads, back.suspended, back.stranded);
 en "; read back: %zu threads, %zu suspended stacks, %zu stranded threads"
 tr ""
 
-# AppCheck.cpp:969  check = Fmt(tr("; read back: %zu threads, %zu suspended stacks"), back.threads, back.suspended);
+# AppCheck.cpp:997  check = Fmt(tr("; read back: %zu threads, %zu suspended stacks"), back.threads, back.suspended);
 en "; read back: %zu threads, %zu suspended stacks"
 tr ""
 
-# AppCheck.cpp:971  markEdited(Fmt(tr("Cleared %zu queued calls that never started (%zu threads); left alone %zu"), r.calls, r.threads,
+# AppCheck.cpp:999  markEdited(Fmt(tr("Cleared %zu queued calls that never started (%zu threads); left alone %zu"), r.calls, r.threads,
 en "Cleared %zu queued calls that never started (%zu threads); left alone %zu"
 tr ""
 
-# AppCheck.cpp:986  if (!ImGui::Begin(trId("Save check"), &_showCheck, ImGuiWindowFlags_NoCollapse)) {
+# AppCheck.cpp:1014  if (!ImGui::Begin(trId("Save check"), &_showCheck, ImGuiWindowFlags_NoCollapse)) {
 en "Save check"
 tr ""
 
-# AppCheck.cpp:991  ImGui::TextUnformatted((tr("Save check:  ") + platform::ToUtf8(_path.filename())).c_str());
+# AppCheck.cpp:1019  ImGui::TextUnformatted((tr("Save check:  ") + platform::ToUtf8(_path.filename())).c_str());
 en "Save check:  "
 tr ""
 
-# AppCheck.cpp:994  ImGui::TextUnformatted(tr("Safe"));
+# AppCheck.cpp:1022  ImGui::TextUnformatted(tr("Safe"));
 # AppMore.cpp:421  edit(tr("Safe"), rc.good);
 # AppMore.cpp:439  TextColored(theme::Good(), tr("Safe"));
 en "Safe"
 tr ""
 
-# AppCheck.cpp:997  ImGui::TextUnformatted(tr("Caution: read why first"));
+# AppCheck.cpp:1025  ImGui::TextUnformatted(tr("Caution: read why first"));
 en "Caution: read why first"
 tr ""
 
-# AppCheck.cpp:1000  ImGui::TextUnformatted(tr("Risky: can break a mod or quest"));
+# AppCheck.cpp:1028  ImGui::TextUnformatted(tr("Risky: can break a mod or quest"));
 en "Risky: can break a mod or quest"
 tr ""
 
-# AppCheck.cpp:1001  ImGui::TextDisabled("%s", tr("Nothing here changes your save file until you use File > Save or Save As (the previous file is kept as .bak).\n"
+# AppCheck.cpp:1029  ImGui::TextDisabled("%s", tr("Nothing here changes your save file until you use File > Save or Save As (the previous file is kept as .bak).\n"
 en "Nothing here changes your save file until you use File > Save or Save As (the previous file is kept as .bak).\nRemoving mods writes a NEW save next to the old one. Make a backup of saves you care about anyway."
 tr ""
 
-# AppCheck.cpp:1004  ImGui::TextDisabled("%s", tr("Reading your mods in the background: this list updates when it is done."));
+# AppCheck.cpp:1032  ImGui::TextDisabled("%s", tr("Reading your mods in the background: this list updates when it is done."));
 en "Reading your mods in the background: this list updates when it is done."
 tr ""
 
-# AppCheck.cpp:1009  ImGui::TextDisabled("%s", tr("The check for characters that crash a save on load starts when your mods have been read."));
+# AppCheck.cpp:1037  ImGui::TextDisabled("%s", tr("The check for characters that crash a save on load starts when your mods have been read."));
 en "The check for characters that crash a save on load starts when your mods have been read."
 tr ""
 
-# AppCheck.cpp:1011  ImGui::TextDisabled(tr("Still checking the characters for the crash-on-load problem: %zu of %zu"), _stuckPathNext, _stuckPathTotal);
+# AppCheck.cpp:1039  ImGui::TextDisabled(tr("Still checking the characters for the crash-on-load problem: %zu of %zu"), _stuckPathNext, _stuckPathTotal);
 en "Still checking the characters for the crash-on-load problem: %zu of %zu"
 tr ""
 
-# AppCheck.cpp:1019  Wrapped(theme::Good(), tr("No problems found in this save."));
+# AppCheck.cpp:1047  Wrapped(theme::Good(), tr("No problems found in this save."));
 en "No problems found in this save."
 tr ""
 
-# AppCheck.cpp:1020  ImGui::TextDisabled("%s", tr("Everything else (scripts, threads, quests, plugins) is on the pages on the left."));
+# AppCheck.cpp:1048  ImGui::TextDisabled("%s", tr("Everything else (scripts, threads, quests, plugins) is on the pages on the left."));
 en "Everything else (scripts, threads, quests, plugins) is on the pages on the left."
 tr ""
 
-# AppCheck.cpp:1039  tips::Tip(o.risk == Risk::kRisky ? tr("Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save.") : o.risk == R
+# AppCheck.cpp:1067  tips::Tip(o.risk == Risk::kRisky ? tr("Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save.") : o.risk == R
 en "Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save."
 tr ""
 
-# AppCheck.cpp:1039  tips::Tip(o.risk == Risk::kRisky ? tr("Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save.") : o.risk == R
+# AppCheck.cpp:1067  tips::Tip(o.risk == Risk::kRisky ? tr("Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save.") : o.risk == R
 en "Look first: usually fine, but read the note beside it before using it."
 tr ""
 
-# AppCheck.cpp:1039  tips::Tip(o.risk == Risk::kRisky ? tr("Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save.") : o.risk == R
+# AppCheck.cpp:1067  tips::Tip(o.risk == Risk::kRisky ? tr("Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save.") : o.risk == R
 en "Safe: does not harm the game. Nothing is written until you save (File > Save or Save As)."
 tr ""
 
-# AppCheck.cpp:1050  if (ImGui::Checkbox(tr("Show this when a save opens"), &_checkOnOpen)) {
+# AppCheck.cpp:1078  if (ImGui::Checkbox(tr("Show this when a save opens"), &_checkOnOpen)) {
 en "Show this when a save opens"
 tr ""
 
-# AppCheck.cpp:1053  tips::Tip(tr("Open this save check window by itself every time you open a save."));
+# AppCheck.cpp:1081  tips::Tip(tr("Open this save check window by itself every time you open a save."));
 en "Open this save check window by itself every time you open a save."
 tr ""
 
-# AppCheck.cpp:1059  tips::Tip(tr("Close the save check. Open it again with Tools > Save check (F2) or the button on the Overview page."));
+# AppCheck.cpp:1087  tips::Tip(tr("Close the save check. Open it again with Tools > Save check (F2) or the button on the Overview page."));
 en "Close the save check. Open it again with Tools > Save check (F2) or the button on the Overview page."
 tr ""
 
-# AppCheck.cpp:1069  a_why = tr("Needs the game running with ReSaverHelper and \"Connect to the running game\" on (Settings). Not connected now.");
+# AppCheck.cpp:1097  a_why = tr("Needs the game running with ReSaverHelper and \"Connect to the running game\" on (Settings). Not connected now.");
 en "Needs the game running with ReSaverHelper and \"Connect to the running game\" on (Settings). Not connected now."
 tr ""
 
-# AppCheck.cpp:1073  a_why = tr("Needs the Skyrim SE / AE helper (ReSaverHelper 15 or later). The connected helper cannot do it.");
+# AppCheck.cpp:1101  a_why = tr("Needs the Skyrim SE / AE helper (ReSaverHelper 15 or later). The connected helper cannot do it.");
 en "Needs the Skyrim SE / AE helper (ReSaverHelper 15 or later). The connected helper cannot do it."
 tr ""
 
-# AppCheck.cpp:1077  a_why = Fmt(tr("Needs ReSaverHelper 15 or later (the game has version %s): update the helper."), info.helperVersion.c_str());
+# AppCheck.cpp:1105  a_why = Fmt(tr("Needs ReSaverHelper 15 or later (the game has version %s): update the helper."), info.helperVersion.c_str());
 en "Needs ReSaverHelper 15 or later (the game has version %s): update the helper."
 tr ""
 
-# AppCheck.cpp:1081  a_why = tr("Load the save in the game first (the helper is connected, but no save is loaded).");
+# AppCheck.cpp:1109  a_why = tr("Load the save in the game first (the helper is connected, but no save is loaded).");
 en "Load the save in the game first (the helper is connected, but no save is loaded)."
 tr ""
 
-# AppCheck.cpp:1126  ImGui::SeparatorText(tr("Remove them in the running game"));
+# AppCheck.cpp:1154  ImGui::SeparatorText(tr("Remove them in the running game"));
 en "Remove them in the running game"
 tr ""
 
-# AppCheck.cpp:1127  if (ImGui::SmallButton(tr("Select all"))) {
+# AppCheck.cpp:1155  if (ImGui::SmallButton(tr("Select all"))) {
 en "Select all"
 tr ""
 
-# AppCheck.cpp:1131  if (ImGui::SmallButton(tr("Select none"))) {
+# AppCheck.cpp:1159  if (ImGui::SmallButton(tr("Select none"))) {
 en "Select none"
 tr ""
 
-# AppCheck.cpp:1158  ImGui::TextUnformatted(r.done()                       ? tr("removed")
+# AppCheck.cpp:1186  ImGui::TextUnformatted(r.done()                       ? tr("removed")
 en "removed"
 tr ""
 
-# AppCheck.cpp:1159  : r.word == "not found"           ? tr("not in the running game")
+# AppCheck.cpp:1187  : r.word == "not found"           ? tr("not in the running game")
 en "not in the running game"
 tr ""
 
-# AppCheck.cpp:1160  : r.word == "not a created actor" ? tr("not a spawned character in the running game: left alone")
+# AppCheck.cpp:1188  : r.word == "not a created actor" ? tr("not a spawned character in the running game: left alone")
 en "not a spawned character in the running game: left alone"
 tr ""
 
-# AppCheck.cpp:1161  : r.word == "not marked"          ? tr("the game did not mark it for delete")
+# AppCheck.cpp:1189  : r.word == "not marked"          ? tr("the game did not mark it for delete")
 en "the game did not mark it for delete"
 tr ""
 
-# AppCheck.cpp:1173  Wrapped(theme::Bad(), tr("Risk: touching a broken character can crash the game. Removing it is the console's disable and "
+# AppCheck.cpp:1201  Wrapped(theme::Bad(), tr("Risk: touching a broken character can crash the game. Removing it is the console's disable and "
 en "Risk: touching a broken character can crash the game. Removing it is the console's disable and markfordelete on it, nothing more, but the character itself may already be damaged."
 tr ""
 
-# AppCheck.cpp:1175  ImGui::TextWrapped("%s", tr("Before you start: make a save in the game (a new save, not over an old one).\n"
+# AppCheck.cpp:1203  ImGui::TextWrapped("%s", tr("Before you start: make a save in the game (a new save, not over an old one).\n"
 en "Before you start: make a save in the game (a new save, not over an old one).\nIf the game crashes: load that save again, open ReSaverHelper.log in the SKSE log folder (its last lines name the character it was working on), untick that one here and try again with the others. Or use the console commands below one character at a time."
 tr ""
 
-# AppCheck.cpp:1179  ImGui::Checkbox(tr("I understand the risk"), &u.risk);
+# AppCheck.cpp:1207  ImGui::Checkbox(tr("I understand the risk"), &u.risk);
 en "I understand the risk"
 tr ""
 
-# AppCheck.cpp:1186  if (ImGui::Button(Fmt(tr("Remove the selected in the running game (%zu)"), picked.size()).c_str())) {
+# AppCheck.cpp:1214  if (ImGui::Button(Fmt(tr("Remove the selected in the running game (%zu)"), picked.size()).c_str())) {
 en "Remove the selected in the running game (%zu)"
 tr ""
 
-# AppCheck.cpp:1190  _status = tr("Asking the game to remove the selected characters...");
+# AppCheck.cpp:1218  _status = tr("Asking the game to remove the selected characters...");
 en "Asking the game to remove the selected characters..."
 tr ""
 
-# AppCheck.cpp:1195  v.error = tr("The game said: ") + LiveLink::Error(r);
-# AppCheck.cpp:1242  _ghostUi.error = tr("The game said: ") + LiveLink::Error(r);
+# AppCheck.cpp:1223  v.error = tr("The game said: ") + LiveLink::Error(r);
+# AppCheck.cpp:1270  _ghostUi.error = tr("The game said: ") + LiveLink::Error(r);
 # AppLiveGame.cpp:121  _liveGameResult = tr("The game said: ") + LiveLink::Error(r);
 en "The game said: "
 tr ""
 
-# AppCheck.cpp:1201  v.error = tr("The helper's answer could not be read. Look in ReSaverHelper.log.");
+# AppCheck.cpp:1229  v.error = tr("The helper's answer could not be read. Look in ReSaverHelper.log.");
 en "The helper's answer could not be read. Look in ReSaverHelper.log."
 tr ""
 
-# AppCheck.cpp:1213  _status = Fmt(tr("%d of %zu character(s) removed in the game. Now save the game."), static_cast<int>(done), res.size());
+# AppCheck.cpp:1241  _status = Fmt(tr("%d of %zu character(s) removed in the game. Now save the game."), static_cast<int>(done), res.size());
 en "%d of %zu character(s) removed in the game. Now save the game."
 tr ""
 
-# AppCheck.cpp:1217  tips::Tip(tr("For each ticked character, in the running game: the console's disable, then markfordelete (as prid <id>, disable, "
+# AppCheck.cpp:1245  tips::Tip(tr("For each ticked character, in the running game: the console's disable, then markfordelete (as prid <id>, disable, "
 en "For each ticked character, in the running game: the console's disable, then markfordelete (as prid <id>, disable, markfordelete), one at a time. ReSaverHelper writes each step to its log first. Needs ReSaverHelper 15 or later."
 tr ""
 
-# AppCheck.cpp:1221  ImGui::TextDisabled("%s", tr("working..."));
+# AppCheck.cpp:1249  ImGui::TextDisabled("%s", tr("working..."));
 en "working..."
 tr ""
 
-# AppCheck.cpp:1230  Wrapped(theme::Good(), Fmt(tr("%d character(s) removed in the running game. Now save the game as a NEW save (the removal "
+# AppCheck.cpp:1258  Wrapped(theme::Good(), Fmt(tr("%d character(s) removed in the running game. Now save the game as a NEW save (the removal "
 en "%d character(s) removed in the running game. Now save the game as a NEW save (the removal is only kept in a save made after it), then open that save here to check it."
 tr ""
 
-# AppCheck.cpp:1234  if (ImGui::Button(tr("Save the game now (a new save)"))) {
+# AppCheck.cpp:1262  if (ImGui::Button(tr("Save the game now (a new save)"))) {
 en "Save the game now (a new save)"
 tr ""
 
-# AppCheck.cpp:1240  _status = tr("The game was saved as ") + _ghostUi.savedAs + tr(" (a new save: nothing was overwritten).");
+# AppCheck.cpp:1268  _status = tr("The game was saved as ") + _ghostUi.savedAs + tr(" (a new save: nothing was overwritten).");
 # AppLiveGame.cpp:141  _liveGameResult = tr("The game was saved as ") + LiveLink::Field(r, 0) + tr(" (a new save: nothing was overwritten).");
 en "The game was saved as "
 tr ""
 
-# AppCheck.cpp:1240  _status = tr("The game was saved as ") + _ghostUi.savedAs + tr(" (a new save: nothing was overwritten).");
+# AppCheck.cpp:1268  _status = tr("The game was saved as ") + _ghostUi.savedAs + tr(" (a new save: nothing was overwritten).");
 # AppLiveGame.cpp:141  _liveGameResult = tr("The game was saved as ") + LiveLink::Field(r, 0) + tr(" (a new save: nothing was overwritten).");
 en " (a new save: nothing was overwritten)."
 tr ""
 
-# AppCheck.cpp:1247  tips::Tip(tr("The helper saves the game as ReSaverPP_Rescue_<date>_<time>. Or save in the game yourself."));
+# AppCheck.cpp:1275  tips::Tip(tr("The helper saves the game as ReSaverPP_Rescue_<date>_<time>. Or save in the game yourself."));
 en "The helper saves the game as ReSaverPP_Rescue_<date>_<time>. Or save in the game yourself."
 tr ""
 
-# AppCheck.cpp:1249  if (ImGui::Button(u.savedAs.empty() ? tr("Check the newest save") : tr("Check the new save"))) {
+# AppCheck.cpp:1277  if (ImGui::Button(u.savedAs.empty() ? tr("Check the newest save") : tr("Check the new save"))) {
 en "Check the newest save"
 tr ""
 
-# AppCheck.cpp:1249  if (ImGui::Button(u.savedAs.empty() ? tr("Check the newest save") : tr("Check the new save"))) {
+# AppCheck.cpp:1277  if (ImGui::Button(u.savedAs.empty() ? tr("Check the newest save") : tr("Check the new save"))) {
 en "Check the new save"
 tr ""
 
-# AppCheck.cpp:1255  _status = tr("No save found in the saves folder.");
+# AppCheck.cpp:1283  _status = tr("No save found in the saves folder.");
 en "No save found in the saves folder."
 tr ""
 
-# AppCheck.cpp:1260  tips::Tip(tr("Opens that save here: its Save check should no longer list the removed characters. (Give the game a few "
+# AppCheck.cpp:1288  tips::Tip(tr("Opens that save here: its Save check should no longer list the removed characters. (Give the game a few "
 en "Opens that save here: its Save check should no longer list the removed characters. (Give the game a few seconds to finish writing the save first.)"
 tr ""
 
-# AppCheck.cpp:1265  if (ImGui::TreeNode(tr("Without the helper: the console commands"))) {
+# AppCheck.cpp:1293  if (ImGui::TreeNode(tr("Without the helper: the console commands"))) {
 en "Without the helper: the console commands"
 tr ""
 
-# AppCheck.cpp:1266  ImGui::TextWrapped("%s", tr("Make a save first. In the game, right after loading, open the console (~) and type these lines, "
+# AppCheck.cpp:1294  ImGui::TextWrapped("%s", tr("Make a save first. In the game, right after loading, open the console (~) and type these lines, "
 en "Make a save first. In the game, right after loading, open the console (~) and type these lines, one at a time (prid selects the character, disable hides it, markfordelete lets the game delete it). Then save as a new save and open it here to check."
 tr ""
 
-# AppCheck.cpp:1270  ImGui::TextUnformatted(text.empty() ? tr("(tick the characters above)") : text.c_str());
+# AppCheck.cpp:1298  ImGui::TextUnformatted(text.empty() ? tr("(tick the characters above)") : text.c_str());
 en "(tick the characters above)"
 tr ""
 
-# AppCheck.cpp:1272  if (ImGui::Button(tr("Copy the console commands"))) {
+# AppCheck.cpp:1300  if (ImGui::Button(tr("Copy the console commands"))) {
 # AppF4Companions.cpp:166  o.label = tr("Copy the console commands");
 # AppF4Companions.cpp:340  if (ImGui::Button(tr("Copy the console commands"))) {
 en "Copy the console commands"
 tr ""
 
-# AppCheck.cpp:1274  _status = tr("Copied: the console commands for the ticked characters.");
+# AppCheck.cpp:1302  _status = tr("Copied: the console commands for the ticked characters.");
 en "Copied: the console commands for the ticked characters."
 tr ""
 
-# AppCheck.cpp:1307  Wrapped(theme::Good(), tr("Save check: no problems found."));
+# AppCheck.cpp:1335  Wrapped(theme::Good(), tr("Save check: no problems found."));
 en "Save check: no problems found."
 tr ""
 
-# AppCheck.cpp:1310  ImGui::TextUnformatted(Fmt(tr("Save check: %zu thing(s) to look at%s"), items.size(),
+# AppCheck.cpp:1338  ImGui::TextUnformatted(Fmt(tr("Save check: %zu thing(s) to look at%s"), items.size(),
 en "Save check: %zu thing(s) to look at%s"
 tr ""
 
-# AppCheck.cpp:1311  red ? Fmt(tr(" (%zu risky)"), red).c_str() : yellow ? Fmt(tr(" (%zu to read first)"), yellow).c_str() : "")
+# AppCheck.cpp:1339  red ? Fmt(tr(" (%zu risky)"), red).c_str() : yellow ? Fmt(tr(" (%zu to read first)"), yellow).c_str() : "")
 en " (%zu risky)"
 tr ""
 
-# AppCheck.cpp:1311  red ? Fmt(tr(" (%zu risky)"), red).c_str() : yellow ? Fmt(tr(" (%zu to read first)"), yellow).c_str() : "")
+# AppCheck.cpp:1339  red ? Fmt(tr(" (%zu risky)"), red).c_str() : yellow ? Fmt(tr(" (%zu to read first)"), yellow).c_str() : "")
 en " (%zu to read first)"
 tr ""
 
-# AppCheck.cpp:1316  if (ImGui::Button(tr("Open save check"))) {
+# AppCheck.cpp:1344  if (ImGui::Button(tr("Open save check"))) {
 en "Open save check"
 tr ""
 
-# AppCheck.cpp:1320  tips::Tip(tr("Open the list of everything ReSaver++ noticed about this save, with what can safely be done about each (F2)."));
+# AppCheck.cpp:1348  tips::Tip(tr("Open the list of everything ReSaver++ noticed about this save, with what can safely be done about each (F2)."));
 en "Open the list of everything ReSaver++ noticed about this save, with what can safely be done about each (F2)."
 tr ""
 

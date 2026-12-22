@@ -242,6 +242,17 @@ namespace ess::quests
 	// vsval count of { quest RefID, objective index u32, instance u32, state u32 }, element reader 0x61E170).
 	std::vector<JournalEntry> ReadJournal(const SaveFile& a_save, bool* a_found = nullptr);
 
+	// Skyrim: the journal entries the game dropped from the player's list when it was full (it holds at most
+	// iMaxQuestObjectives entries, 3000 unless a mod raises it, and drops the oldest quest's entries to make room): every
+	// objective whose state the quest's own saved data has (not dormant) without an entry for the quest's current run.
+	std::vector<JournalEntry> LostJournalEntries(const SaveFile& a_save, const std::vector<QuestState>& a_states);
+	// Puts them back at the front of the list (the oldest end), as the game keeps them. Returns how many entries were
+	// added (0: none, or the list was not found). Unless the game's limit is raised, it drops them again at the next new
+	// objective, one quest at a time.
+	std::size_t RestoreLostJournal(SaveFile& a_save);
+	// (tests) drops the front quest's entries from the list, as the game does when the list is full; returns how many
+	std::size_t DropJournalFrontQuest(SaveFile& a_save);
+
 	// Fallout 4: the player's quest log, the log entries the Pip-Boy shows (empty for Skyrim)
 	struct LogShown
 	{
