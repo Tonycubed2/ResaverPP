@@ -745,6 +745,10 @@ bool ImGui::ButtonEx(const char* label, const ImVec2& size_arg, ImGuiButtonFlags
     if ((flags & ImGuiButtonFlags_AlignTextBaseLine) && style.FramePadding.y < window->DC.CurrLineTextBaseOffset) // Try to vertically align buttons that are smaller/have no padding so that text baseline matches (bit hacky, since it shouldn't be a flag)
         pos.y += window->DC.CurrLineTextBaseOffset - style.FramePadding.y;
     ImVec2 size = CalcItemSize(size_arg, label_size.x + style.FramePadding.x * 2.0f, label_size.y + style.FramePadding.y * 2.0f);
+    // ReSaver Plus: a button given a fixed width is never narrower than its text (translations are often longer than the
+    // English, and the label was cut off: Russian, ReSaver Plus 122)
+    if (size_arg.x > 0.0f && size.x < label_size.x + style.FramePadding.x * 2.0f)
+        size.x = label_size.x + style.FramePadding.x * 2.0f;
 
     const ImRect bb(pos, pos + size);
     ItemSize(size, style.FramePadding.y);

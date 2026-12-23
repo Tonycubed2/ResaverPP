@@ -844,8 +844,13 @@ void App::draw()
 		centered(tr("Skyrim Special Edition / Anniversary Edition / VR / Legendary Edition save editor"), true);
 		ImGui::Spacing();
 		ImGui::Spacing();
-		ImGui::SetCursorPosX((ImGui::GetWindowWidth() - 180) * 0.5f);
-		if (ImGui::Button(tr("Open save..."), ImVec2(180, 0))) {
+		// button widths: at least the English layout's, wider when a translation needs it (and the rows stay centred)
+		auto fit = [](const char* a_label, float a_min) {
+			return std::max(a_min, ImGui::CalcTextSize(a_label, nullptr, true).x + ImGui::GetStyle().FramePadding.x * 2.0f);
+		};
+		const float wOpen = fit(tr("Open save..."), 180);
+		ImGui::SetCursorPosX((ImGui::GetWindowWidth() - wOpen) * 0.5f);
+		if (ImGui::Button(tr("Open save..."), ImVec2(wOpen, 0))) {
 			startOpenDialog();
 		}
 		tips::Tip(tr("Pick a Skyrim save (.ess) to inspect and clean."));
@@ -853,8 +858,10 @@ void App::draw()
 		centered(tr("or drag a .ess file onto this window (a .pex script shows its code)"), true);
 		ImGui::Spacing();
 		ImGui::Spacing();
-		ImGui::SetCursorPosX((ImGui::GetWindowWidth() - 368) * 0.5f);
-		if (ImGui::Button(fo4Game() ? tr("Analyze Fallout 4 logs") : tr("Analyze Skyrim logs"), ImVec2(180, 0))) {
+		const char* logsLabel = fo4Game() ? tr("Analyze Fallout 4 logs") : tr("Analyze Skyrim logs");
+		const float wLogs = fit(logsLabel, 180), wAi = fit(tr("Ask the AI"), 180);
+		ImGui::SetCursorPosX((ImGui::GetWindowWidth() - (wLogs + 8 + wAi)) * 0.5f);
+		if (ImGui::Button(logsLabel, ImVec2(wLogs, 0))) {
 			openSkyrimLogs();
 		}
 		tips::Tip(fo4Game() ? tr("Read your F4SE logs, Buffout 4 crash logs, the Papyrus log and the mods' own logs, and list the problems "
@@ -862,21 +869,22 @@ void App::draw()
 		                    : tr("Read your SKSE logs, crash logs, the Papyrus log and the mods' own logs, and list the problems found. "
 		                      "No save needed."));
 		ImGui::SameLine(0, 8);
-		if (ImGui::Button(tr("Ask the AI"), ImVec2(180, 0))) {
+		if (ImGui::Button(tr("Ask the AI"), ImVec2(wAi, 0))) {
 			_showAi = true;
 		}
 		tips::Tip(tr("Chat with an AI engine that can use ReSaver Plus for you: describe the problem in plain English."));
 		ImGui::Spacing();
 		ImGui::Spacing();
 		centered(tr("No save needed: work on the game while it runs"), true);
-		ImGui::SetCursorPosX((ImGui::GetWindowWidth() - 448) * 0.5f);
-		if (ImGui::Button(tr("Work on the running game"), ImVec2(220, 0))) {
+		const float wLive = fit(tr("Work on the running game"), 220), wGather = fit(tr("Gather followers"), 220);
+		ImGui::SetCursorPosX((ImGui::GetWindowWidth() - (wLive + 8 + wGather)) * 0.5f);
+		if (ImGui::Button(tr("Work on the running game"), ImVec2(wLive, 0))) {
 			_showLiveGame = true;
 		}
 		tips::Tip(tr("Act in the game while it runs, with no save open (needs ReSaverHelper, the optional SKSE plugin): gather your "
 		          "followers, get your controls back, save the game."));
 		ImGui::SameLine(0, 8);
-		if (ImGui::Button(tr("Gather followers"), ImVec2(220, 0))) {
+		if (ImGui::Button(tr("Gather followers"), ImVec2(wGather, 0))) {
 			shortcut(Sc::kGather);
 		}
 		tips::Tip(tr("Bring every follower next to you in the running game, wherever they are (lost, stuck, left behind). Needs "

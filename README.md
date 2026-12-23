@@ -217,3 +217,7 @@ cmake --build --preset release
 The programs are written to `build\release\`.
 
 `prebuilt\` holds MinGW-built copies of both programs that run without building anything.
+
+## Translations
+
+- Russian (lang/ru.txt, README.ru.md): subirs (Sergei_iz)
