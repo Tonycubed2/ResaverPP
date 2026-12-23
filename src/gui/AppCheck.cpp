@@ -18,6 +18,8 @@
 #include <cctype>
 #include <optional>
 #include <set>
+#include <fstream>
+#include <filesystem>
 #include <cstdio>
 
 using namespace ess;
@@ -26,7 +28,38 @@ namespace
 {
 	// the game's limit on the player's journal list (iMaxQuestObjectives, SkyrimSE.exe 1.6.1170: 3000) and when to say so
 	constexpr unsigned    kJournalLimit = 3000;
-	constexpr std::size_t kJournalFullAt = 2950;
+
+	// (123) the limit Bigger Quest Journal set the last time the game ran: its log, Documents\My Games\<game>\SKSE\
+	// BiggerQuestJournal.log, has "iMaxQuestObjectives 3000 -> 20000" lines; the last one is the value in use. 0 if there
+	// is no such log (the mod is not installed, or the game never ran with it).
+	unsigned BiggerJournalLimit(const std::vector<std::filesystem::path>& a_skseFolders)
+	{
+		std::filesystem::file_time_type newest{};
+		unsigned                        limit = 0;
+		for (const auto& d : a_skseFolders) {
+			const auto      f = d / "BiggerQuestJournal.log";
+			std::error_code ec;
+			const auto      t = std::filesystem::last_write_time(f, ec);
+			if (ec || (limit && t <= newest)) {
+				continue;
+			}
+			std::ifstream in(f, std::ios::binary);
+			std::string   line;
+			unsigned      v = 0;
+			while (std::getline(in, line)) {
+				const auto at = line.find("iMaxQuestObjectives ");
+				const auto arrow = at == std::string::npos ? std::string::npos : line.find("-> ", at);
+				if (arrow != std::string::npos) {
+					v = static_cast<unsigned>(std::strtoul(line.c_str() + arrow + 3, nullptr, 10));
+				}
+			}
+			if (v) {
+				limit = v;
+				newest = t;
+			}
+		}
+		return limit;
+	}
 
 	std::string Fmt(const char* f, auto... args)
 	{
@@ -948,6 +981,22 @@ std::vector<App::CheckItem> App::computeCheckItems()
 		}
 		// the player's journal list is (nearly) full: PlayerCharacter's objective list (SkyrimSE.exe 1.6.1170 40510 0x737cd0)
 		// drops the oldest quest's entries once it holds more than iMaxQuestObjectives (3000 in the exe, 0x20140f8)
+		// (123) with Bigger Quest Journal the limit is its own (the save does not record it): read from its log
+		std::vector<std::filesystem::path> skse;
+		for (auto p = _path.parent_path(); !p.empty() && p.has_parent_path() && p.parent_path() != p; p = p.parent_path()) {
+			skse.push_back(p / "SKSE");  // the save's own My Games folder (Saves is next to SKSE)
+			if (skse.size() >= 3) {
+				break;
+			}
+		}
+		for (const auto& mg : myGamesFolders()) {
+			for (const char* g : { "Skyrim Special Edition", "Skyrim Special Edition GOG", "Skyrim Special Edition MS", "Skyrim VR" }) {
+				skse.push_back(mg / g / "SKSE");
+			}
+		}
+		const unsigned    bigger = _save->isLE() ? 0 : BiggerJournalLimit(skse);
+		const unsigned    limit = bigger ? bigger : kJournalLimit;
+		const std::size_t fullAt = limit > 50 ? limit - 50 : limit;
 		std::size_t entries = 0;
 		for (const auto& q : questStates()) {
 			entries += q.journal.size();
@@ -962,14 +1011,20 @@ std::vector<App::CheckItem> App::computeCheckItems()
 			}
 			lostQuests = lq.size();
 		}
-		if (entries >= kJournalFullAt || !lost.empty()) {
+		if (entries >= fullAt || !lost.empty()) {
 			CheckItem it;
 			it.level = Risk::kInfo;
-			it.title = entries >= kJournalFullAt ? Fmt(tr("Your journal's list is full: %zu of %u entries"), entries, kJournalLimit)
-			                                     : Fmt(tr("Your journal's list has %zu entries"), entries);
-			it.what = tr("The game keeps at most 3000 objectives in the journal (iMaxQuestObjectives, unless a mod changes it). When a new "
-						 "objective is shown, it removes the oldest quest's entries to make room: old quests, mostly completed ones, leave the "
-						 "journal. Quests themselves are not changed.");
+			it.title = entries >= fullAt ? Fmt(tr("Your journal's list is full: %zu of %u entries"), entries, limit)
+			                             : Fmt(tr("Your journal's list has %zu entries"), entries);
+			if (bigger) {
+				it.what = Fmt(tr("Bigger Quest Journal is installed: the journal now keeps up to %u objectives (its log from the last time the "
+								 "game ran). Entries the game removed before it was installed stay removed until you put them back here."),
+					bigger);
+			} else {
+				it.what = tr("The game keeps at most 3000 objectives in the journal (iMaxQuestObjectives, unless a mod changes it). When a new "
+							 "objective is shown, it removes the oldest quest's entries to make room: old quests, mostly completed ones, leave the "
+							 "journal. Quests themselves are not changed.");
+			}
 			if (!lost.empty()) {
 				it.what += "\n";
 				it.what += Fmt(tr("%zu quest(s) lost %zu journal entries this way. Their own saved data still has those objectives, so "
@@ -979,7 +1034,9 @@ std::vector<App::CheckItem> App::computeCheckItems()
 				CheckOption r;
 				r.label = Fmt(tr("Put back %zu lost journal entries (%zu quests)"), lost.size(), lostQuests);
 				r.risk = Risk::kCaution;
-				r.why = tr("Adds them at the old end of the journal's list, as the game keeps them. Install the Bigger Quest Journal "
+				r.why = bigger ? Fmt(tr("Adds them at the old end of the journal's list, as the game keeps them. Bigger Quest Journal (limit "
+										"%u) keeps them there."), bigger)
+				               : tr("Adds them at the old end of the journal's list, as the game keeps them. Install the Bigger Quest Journal "
 						   "mod first: it raises the game's limit. Without it the game removes them again, one quest at each new objective.");
 				r.act = [this] {
 					const auto n = quests::RestoreLostJournal(*_save);
