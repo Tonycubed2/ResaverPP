@@ -66,7 +66,13 @@ namespace ess::placeholder
 				} else if (a_kind == 1) {
 					flags |= 0x200u;
 				}
-				if (s.isFO4()) {
+				if (s.isFNV()) {
+					// Fallout New Vegas: FalloutNV.esm's header version; no light plugins in this game
+					flags &= 0x1u;
+					hedr = 1.34f;
+					recordVersion = 15;
+					master = "FalloutNV.esm";
+				} else if (s.isFO4()) {
 					hedr = 1.0f;
 					recordVersion = 131;
 					master = "Fallout4.esm";
@@ -96,6 +102,8 @@ namespace ess::placeholder
 			Sub(subs, "MAST", Z(master));
 			if (!s.isSF()) {
 				Sub(subs, "DATA", std::vector<std::uint8_t>(8, 0));
+			}
+			if (!s.isSF() && !s.isFNV()) {
 				std::vector<std::uint8_t> one;
 				Put32(one, 1);
 				Sub(subs, "INTV", one);

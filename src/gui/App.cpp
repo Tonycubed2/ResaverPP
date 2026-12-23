@@ -973,6 +973,8 @@ void App::draw()
 		watchdog::Section("drawPlayer");
 		if (fo4()) {
 			drawPlayerFO4();
+		} else if (fnv()) {
+			drawPlayerFNV();
 		} else {
 			drawPlayer();
 		}
@@ -1287,7 +1289,7 @@ void App::drawMenu()
 		}
 		tips::Tip(tr("Write a report of the save (mods, scripts, anomalies) as text or PDF, e.g. to share when asking for help."));
 		ImGui::Separator();
-		ImGui::MenuItem(tr("Find form by name / editor ID..."), nullptr, &_showLookup, !fnv());
+		ImGui::MenuItem(tr("Find form by name / editor ID..."), nullptr, &_showLookup);
 		if (sf()) {
 			// Starfield's own: the character, inventory, quests, ships
 			if (ImGui::MenuItem(tr("Your character (name, level and XP, face and body)..."))) {
@@ -1307,12 +1309,12 @@ void App::drawMenu()
 			}
 		}
 		tips::Tip(tr("Search the installed plugins for a form by its in-game name or editor ID, and see whether this save changed it."));
-		if (!sf() && !fnv() && ImGui::MenuItem(fo4() ? tr("Edit player (level, caps, S.P.E.C.I.A.L., perks)...") : tr("Edit player (gold, skills, bounty)..."), nullptr, &_showPlayer)) {
+		if (!sf() && ImGui::MenuItem(fnv() ? tr("Edit player (level, caps, S.P.E.C.I.A.L., skills, followers)...") : fo4() ? tr("Edit player (level, caps, S.P.E.C.I.A.L., perks)...") : tr("Edit player (gold, skills, bounty)..."), nullptr, &_showPlayer)) {
 			_pvLoaded = false;
 			_homePanel = false;
 		}
 		tips::Tip(tr("Edit your character: gold, level, skills, perk points, stats, inventory, spells and bounties."));
-		ImGui::MenuItem(tr("Find NPCs (where they are, bring one to you)..."), nullptr, &_showActors, !fo4() && !fnv());
+		ImGui::MenuItem(tr("Find NPCs (where they are, bring one to you)..."), nullptr, &_showActors, !fo4());
 		if (fo4()) {
 			ImGui::MenuItem(tr("Settlements (build budget)..."), nullptr, &_showSettlements);
 			tips::Tip(tr("Every settlement with its build budget, population and happiness; reset the used budget of a settlement whose "
@@ -1350,7 +1352,7 @@ void App::drawMenu()
 		}
 		tips::Tip(tr("A paper doll of what your character wears, every magic effect grouped by where it comes from, and the effects stuck "
 				  "on you (an enchantment of an item you no longer wear), with a button to remove them."));
-		if (ImGui::MenuItem(sf() ? tr("SFSE co-save (.sfse)...") : fo4() ? tr("F4SE co-save (.f4se)...") : tr("SKSE co-save (.skse)..."), nullptr, false, !fnv())) {
+		if (ImGui::MenuItem(sf() ? tr("SFSE co-save (.sfse)...") : fnv() ? tr("NVSE co-save (.nvse)...") : fo4() ? tr("F4SE co-save (.f4se)...") : tr("SKSE co-save (.skse)..."))) {
 			shortcut(Sc::kCosave);
 		}
 		tips::Tip(tr("What each script extender plugin keeps in the save's co-save, which of them are no longer installed, PapyrusUtil's "
@@ -1567,7 +1569,7 @@ void App::drawCategories()
 		}
 		item(Cat::kMods, withScripts);
 	}
-	if (!fnv()) {  // (Fallout New Vegas: quests not read yet)
+	{
 		std::size_t inJournal = 0, stale = 0;
 		for (const auto& q : questStates()) {
 			if (q.shownObjectives()) {
@@ -2531,7 +2533,7 @@ void App::drawOverview()
 						   tr("  (the Skyrim-only tools, Find NPCs and the MCM fix, are greyed out)"));
 		}
 		if (_save->isFNV()) {
-			KV(tr("Game"), std::string("Fallout New Vegas") + tr("  (no Papyrus scripts in these saves; the tools that read Skyrim's or Fallout 4's data are greyed out)"));
+			KV(tr("Game"), std::string("Fallout New Vegas") + tr("  (no Papyrus section in these saves: the scripts keep their variables in the change forms)"));
 			KV(tr("Karma"), text::ToUtf8(h.fnvKarma));
 			KV(tr("Play time"), text::ToUtf8(h.gameDate));
 		}

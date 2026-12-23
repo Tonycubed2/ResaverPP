@@ -12,6 +12,8 @@
 #include "core/Batch.h"
 #include "core/ChangeFormData.h"
 #include "core/ChangeFormFO4.h"
+#include "core/FNVTools.h"
+#include "core/CosaveNVSE.h"
 #include "core/CrashLog.h"
 #include "core/Compare.h"
 #include "core/SaveCopy.h"
@@ -805,6 +807,15 @@ private:
 	void        drawLookup();
 	void        drawPlayer();
 	void        drawPlayerFO4();  // AppPlayerFO4.cpp
+	// Fallout New Vegas (AppFNV.cpp): Edit player (caps, level, experience, S.P.E.C.I.A.L., skills, perks, followers) and the
+	// .nvse co-save
+	void        drawPlayerFNV();
+	void        drawCosaveNVSE();
+	ess::fnv::Player _fnvPlayer;
+	int         _fnvSpecialEdit[7]{}, _fnvCapsEdit = 0, _fnvLevelEdit = 1;
+	float       _fnvAVEdit[77]{};
+	std::vector<char> _nvseRemove;
+	const void* _nvseFor = nullptr;
 	// Fallout 4 settlements: build budget, its reset, the Save check's settlement findings (AppF4Settlements.cpp)
 	struct WsState;
 	std::shared_ptr<WsState> _ws;

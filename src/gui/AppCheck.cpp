@@ -154,11 +154,18 @@ std::vector<App::CheckItem> App::computeCheckItemsFNV()
 		CheckItem it;
 		it.level = Risk::kInfo;
 		it.title = tr("Fallout New Vegas: what ReSaver Plus reads in this save");
-		it.what = Fmt(tr("The header, the screenshot, the %zu plugins, the %zu change forms (their ids, types, plugins and sizes) and the "
-						 "rest of the file, and it writes the save back byte for byte. New Vegas saves have no Papyrus script data, so "
-						 "there are no scripts, threads or script floods to check. What is inside each change form (inventories, "
-						 "positions, quest stages) is not decoded yet, so the tools that need that are greyed out."),
-			_save->plugins.full.size(), _save->changeForms.size());
+		std::size_t bad = 0;
+		for (const auto& c : _save->changeForms) {
+			bad += fnv::Decode(*_save, c).ok ? 0 : 1;
+		}
+		it.what = Fmt(tr("Everything: the header, the screenshot, the %zu plugins and all %zu change forms (inventories, positions, quests, "
+						 "actors and their AI, the player), %zu of which could not be read; it writes the save back byte for byte. New "
+						 "Vegas saves have no Papyrus section: the game's scripts keep their variables inside the change forms, so there "
+						 "are no script threads or floods to clean."),
+			_save->plugins.full.size(), _save->changeForms.size(), bad);
+		if (bad) {
+			it.level = Risk::kCaution;
+		}
 		v.push_back(std::move(it));
 	}
 	if (!_missing.empty()) {

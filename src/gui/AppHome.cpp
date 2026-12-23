@@ -110,6 +110,15 @@ bool App::FnvAllowed(Sc a_which)
 	switch (a_which) {
 	// (they read only what every save has: the plugin list, the change forms' ids, types and sizes, the save files)
 	case Sc::kMods:
+	case Sc::kMissingMods:
+	case Sc::kQuests:
+	case Sc::kPlayer:
+	case Sc::kActors:
+	case Sc::kLookup:
+	case Sc::kLeftovers:
+	case Sc::kHavok:
+	case Sc::kPurify:
+	case Sc::kCosave:
 	case Sc::kReport:
 	case Sc::kHistory:
 	case Sc::kSavesMgr:

@@ -1,5 +1,6 @@
 // ReSaver++ - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
 #include "ChangeFormData.h"
+#include "FNVTools.h"
 #include "ChangeFormFO4.h"
 #include "miniz.h"
 #include <cmath>
@@ -3780,9 +3781,115 @@ namespace ess::cf
 	{
 		Decoded out;
 		out.root.label = a_save.cfTypeName(a_cf);
-		// Fallout New Vegas: none of its change form layouts are read yet; shown as bytes
+		// Fallout New Vegas: its own layouts (ChangeFormFNV.h); what the tools use is shown
 		if (a_save.isFNV()) {
-			out.error = "Fallout New Vegas change forms are not decoded";
+			const auto d = fnv::Decode(a_save, a_cf);
+			out.supported = true;
+			out.complete = d.ok;
+			out.error = d.error;
+			out.bodySize = a_cf.data.size();
+			out.consumed = d.ok ? a_cf.data.size() : 0;
+			out.hasHavok = d.hasHavok;
+			out.havokOffset = d.havokSpan.begin;
+			out.havokSize = d.havokSpan.end - d.havokSpan.begin;
+			out.hasFormFlags = d.hasFormFlags;
+			out.formFlags = d.formFlags;
+			auto add = [](Node& a_to, std::string a_label, std::string a_value) -> Node& {
+				Node n;
+				n.label = std::move(a_label);
+				n.value = std::move(a_value);
+				a_to.kids.push_back(std::move(n));
+				return a_to.kids.back();
+			};
+			auto ref = [&](Node& a_to, std::string a_label, std::uint32_t a_raw) {
+				Node n;
+				n.label = std::move(a_label);
+				n.isRef = true;
+				n.refRaw = a_raw;
+				n.formID = a_raw ? a_save.formIDOf(RefID{ a_raw }) : 0;
+				n.value = Fmt("%08X", n.formID);
+				a_to.kids.push_back(std::move(n));
+			};
+			auto& r = out.root;
+			if (d.hasFormFlags) {
+				add(r, "Form flags", Fmt("0x%08X", d.formFlags));
+			}
+			if (d.initialKind >= 4) {
+				const char* kinds[] = { "", "", "", "", "location", "created reference", "moved to another cell" };
+				auto& i = add(r, "Initial data", kinds[d.initialKind]);
+				ref(i, "Cell / worldspace", d.space);
+				add(i, "Position", Fmt("%.1f, %.1f, %.1f", d.pos[0], d.pos[1], d.pos[2]));
+				add(i, "Rotation", Fmt("%.3f, %.3f, %.3f", d.rot[0], d.rot[1], d.rot[2]));
+				if (d.initialKind == 5) {
+					ref(i, "Base object", d.createdBase);
+				}
+				if (d.initialKind == 6) {
+					ref(i, "Editor cell", d.editorCell);
+				}
+				out.baseObject = d.initialKind == 5 ? a_save.formIDOf(RefID{ d.createdBase }) : 0;
+			}
+			if (d.hasHavok) {
+				add(r, "Havok data", Fmt("%zu bytes", out.havokSize));
+			}
+			if (!d.extras.empty()) {
+				auto& e = add(r, "Extra data", Fmt("%zu", d.extras.size()));
+				for (const auto& x : d.extras) {
+					if (x.ref) {
+						ref(e, Fmt("type 0x%02X", x.type), x.ref);
+					} else {
+						add(e, Fmt("type 0x%02X", x.type), Fmt("%zu bytes", x.span.end - x.span.begin));
+					}
+					if (x.type == 0x2E) {
+						out.leveledBase = a_save.formIDOf(RefID{ x.ref });
+						out.leveledTemplate = a_save.formIDOf(RefID{ x.ref2 });
+					}
+				}
+			}
+			if (d.hasInventory) {
+				auto& inv = add(r, "Inventory", Fmt("%zu items", d.items.size()));
+				for (const auto& it : d.items) {
+					ref(inv, Fmt("x%d%s", it.count, it.worn ? " (worn)" : ""), it.itemRef);
+				}
+			}
+			if (d.processLevel >= 0) {
+				add(r, "AI process level", d.processLevel == 0xFF ? "none" : Fmt("%d", d.processLevel));
+			}
+			if (d.hasLifeState) {
+				const char* ls[] = { "alive", "dying", "dead", "unconscious", "reanimate", "restrained", "essential down" };
+				add(r, "Life state", d.lifeState < 7 ? ls[d.lifeState] : Fmt("%u", d.lifeState));
+			}
+			if (d.teammate) {
+				add(r, "Player teammate", "yes");
+			}
+			if (d.player) {
+				add(r, "Perks", Fmt("%zu", d.perks.size()));
+				ref(r, "Active quest", d.activeQuest);
+			}
+			if (d.hasQuestFlags) {
+				add(r, "Quest flags", Fmt("0x%02X%s%s%s", d.questFlags, (d.questFlags & 1) ? " running" : "", (d.questFlags & 2) ? " completed" : "",
+					(d.questFlags & 0x40) ? " failed" : ""));
+			}
+			if (!d.stages.empty()) {
+				auto& st = add(r, "Stages", Fmt("%zu", d.stages.size()));
+				for (const auto& [i, done] : d.stages) {
+					add(st, Fmt("stage %u", i), done ? "done" : "not done");
+				}
+			}
+			if (!d.objectives.empty()) {
+				auto& ob = add(r, "Objectives", Fmt("%zu", d.objectives.size()));
+				for (const auto& [i, stt] : d.objectives) {
+					add(ob, Fmt("objective %u", i), Fmt("state %u", stt));
+				}
+			}
+			if (!d.name.empty()) {
+				add(r, "Name", d.name);
+			}
+			if (!d.added.empty()) {
+				auto& ad = add(r, "Added in game", Fmt("%zu", d.added.size()));
+				for (auto a : d.added) {
+					ref(ad, "form", a);
+				}
+			}
 			return out;
 		}
 		// Fallout 4: only the layouts checked against Fallout4.exe's own load code are read (QUST: TESQuest::LoadGame,
@@ -4057,6 +4164,9 @@ namespace ess::cf
 
 	HavokResult ResetHavok(SaveFile& a_save, const TypeLookup& a_types, bool a_dryRun)
 	{
+		if (a_save.isFNV()) {
+			return fnv::ResetHavok(a_save, a_dryRun);
+		}
 		HavokResult r;
 		if (a_save.isSF()) {
 			for (auto& cf : a_save.changeForms) {
@@ -4135,6 +4245,9 @@ namespace ess::cf
 
 	PurifyResult PurifyFormLists(SaveFile& a_save, bool a_dryRun, std::uint32_t a_onlyRefID)
 	{
+		if (a_save.isFNV()) {
+			return fnv::PurifyFormLists(a_save, a_dryRun);
+		}
 		PurifyResult r;
 		if (a_save.isSF()) {
 			// Starfield FLST (code 41), version 153: TESForm::SaveGame (its own id; flag 0x1: 6 bytes), then flag 0x80000000:
@@ -5491,6 +5604,9 @@ namespace ess::cf
 
 	std::vector<InventoryEntry> ListInventories(const SaveFile& a_save)
 	{
+		if (a_save.isFNV()) {
+			return fnv::Inventories(a_save);
+		}
 		if (a_save.isFO4()) {
 			return ListInventoriesFO4(a_save);
 		}
@@ -5534,6 +5650,9 @@ namespace ess::cf
 
 	std::string RemoveInventoryItems(const SaveFile& a_save, ChangeForm& a_cf, const std::set<std::uint32_t>& a_items, std::size_t* a_removed)
 	{
+		if (a_save.isFNV()) {
+			return fnv::RemoveItems(a_save, a_cf, a_items, a_removed);
+		}
 		if (a_removed) {
 			*a_removed = 0;
 		}
@@ -5575,6 +5694,9 @@ namespace ess::cf
 
 	std::vector<LeveledActor> ListLeveledActors(const SaveFile& a_save)
 	{
+		if (a_save.isFNV()) {
+			return fnv::LeveledActors(a_save);
+		}
 		std::vector<LeveledActor> out;
 		for (const auto& c : a_save.changeForms) {
 			if (static_cast<ChangeFormType>(c.typeCode()) != ChangeFormType::ACHR) {
@@ -5592,6 +5714,9 @@ namespace ess::cf
 
 	std::vector<ActorPlace> ListActors(const SaveFile& a_save)
 	{
+		if (a_save.isFNV()) {
+			return fnv::Actors(a_save);
+		}
 		std::vector<ActorPlace> out;
 		if (a_save.isSF()) {
 			// Starfield: the reference part's initial data (DecodeReferenceSF); the position is read before anything that
@@ -5661,6 +5786,9 @@ namespace ess::cf
 
 	std::string MoveActorToPlayer(SaveFile& a_save, ChangeForm& a_cf)
 	{
+		if (a_save.isFNV()) {
+			return fnv::MoveActorToPlayer(a_save, a_cf);
+		}
 		if (a_save.isSF()) {
 			return "not for Starfield saves yet: moving an actor also needs its saved AI reset, and Starfield's AI data is not decoded yet";
 		}

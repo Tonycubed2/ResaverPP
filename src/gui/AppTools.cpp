@@ -572,6 +572,19 @@ void App::detailChangeFormDecoded(const ChangeForm& c)
 	if (_save->isFO4()) {
 		detailChangeFormFO4(c);
 	}
+	if (_save->isFNV()) {
+		// Fallout New Vegas: what is decoded is shown; the Skyrim fixes below (flag removal, AI reset...) are not for its layouts
+		ImGui::SeparatorText(tr("Decoded data"));
+		if (d.complete) {
+			TextColored(theme::Good(), Fmt(tr("Fully decoded (%zu bytes)."), d.bodySize));
+		} else {
+			TextColored(theme::Warn(), Fmt(tr("Could not be read: %s"), d.error.c_str()));
+		}
+		for (std::size_t i = 0; i < d.root.kids.size(); ++i) {
+			drawCfNode(d.root.kids[i], 0, static_cast<int>(i));
+		}
+		return;
+	}
 
 	ImGui::SeparatorText(tr("Change flags"));
 	const auto names = cf::FlagNames(c.typeCode(), c.changeFlags);

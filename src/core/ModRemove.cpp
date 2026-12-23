@@ -57,7 +57,10 @@ namespace ess::modremove
 			static const char* v[] = { "skyrim.esm", "update.esm", "dawnguard.esm", "hearthfires.esm", "dragonborn.esm", "skyrimvr.esm",
 				// Fallout 4 and its DLC
 				"fallout4.esm", "dlcrobot.esm", "dlcworkshop01.esm", "dlccoast.esm", "dlcworkshop02.esm", "dlcworkshop03.esm", "dlcnukaworld.esm",
-				"dlcultrahighresolution.esm" };
+				"dlcultrahighresolution.esm",
+				// Fallout New Vegas, its DLC and the pre-order / Courier's Stash packs
+				"falloutnv.esm", "deadmoney.esm", "honesthearts.esm", "oldworldblues.esm", "lonesomeroad.esm", "gunrunnersarsenal.esm",
+				"caravanpack.esm", "classicpack.esm", "mercenarypack.esm", "tribalpack.esm" };
 			for (const char* n : v) {
 				if (lower == n) {
 					return true;

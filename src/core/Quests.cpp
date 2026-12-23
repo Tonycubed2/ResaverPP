@@ -1,5 +1,6 @@
 // ReSaver++ - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
 #include "Quests.h"
+#include "FNVTools.h"
 
 #include "ByteIO.h"
 #include "ChangeFormData.h"
@@ -1080,7 +1081,7 @@ namespace ess::quests
 	{
 		std::vector<QuestState> out;
 		if (a_save.isFNV()) {
-			return out;  // Fallout New Vegas: its quest change forms (another type number, another layout) are not read yet
+			return fnv::QuestStates(a_save);  // Fallout New Vegas: its own QUST layout (ChangeFormFNV.h)
 		}
 		// (Fallout 4's QUST change forms have Skyrim's layout: checked against TESQuest::LoadGame in Fallout4.exe)
 		for (const auto& c : a_save.changeForms) {

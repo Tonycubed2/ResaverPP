@@ -416,6 +416,11 @@ void App::drawCosave()
 		ImGui::End();
 		return;
 	}
+	if (fnv()) {
+		drawCosaveNVSE();
+		ImGui::End();
+		return;
+	}
 	auto& c = cosaveView();
 	const auto coName = platform::ToUtf8(std::filesystem::path(_path).replace_extension(_save->cosaveExt()).filename());
 	if (_save->cosave.empty()) {

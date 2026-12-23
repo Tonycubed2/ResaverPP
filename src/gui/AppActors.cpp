@@ -76,7 +76,10 @@ void App::drawActors()
 	}
 
 	ImGui::NewLine();
-	ImGui::TextWrapped("%s", tr("Every NPC and creature the save has a record for, with the cell (inside) or worldspace (outside) the save has them "
+	ImGui::TextWrapped("%s", fnv() ? tr("Every NPC and creature the save has a record for, with the cell (inside) or worldspace (outside) the save has "
+					   "them in. \"Move to me\" puts one in front of you (New Vegas: its saved AI is kept as it is): use it for a lost "
+					   "follower. Changes are made in the loaded save; nothing is written until you use File > Save or Save As.")
+					   : tr("Every NPC and creature the save has a record for, with the cell (inside) or worldspace (outside) the save has them "
 					   "in. \"Move to me\" puts one in front of you and resets its AI: use it for a lost or stuck follower. Changes are made "
 					   "in the loaded save; nothing is written until you use File > Save or Save As."));
 	ImGui::Spacing();
@@ -205,7 +208,10 @@ void App::drawActors()
 						const auto raw = r.place.refRaw;
 						const auto name = r.name;
 						confirm(tr("Move to me"),
-							tr("Move ") + name + tr(" next to you?\n\nThe save puts it a few steps in front of you, in the cell or worldspace you are in, "
+							fnv() ? tr("Move ") + name + tr(" next to you?\n\nThe save puts it a few steps in front of you. New Vegas: its saved AI (the "
+							"package and path it was on) is kept as it is, so it may walk back to where it was going; a follower follows you again "
+							"once you move.\n\nKeep a copy of the original save.")
+							: tr("Move ") + name + tr(" next to you?\n\nThe save puts it a few steps in front of you, in the cell or worldspace you are in, "
 							"and resets its AI so it does not keep walking an old path. A follower then follows you again. Its own AI "
 							"package can still send it home later; that is the game, not the save.\n\nKeep a copy of the original save."),
 							[this, raw, name] {
