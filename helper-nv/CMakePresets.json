@@ -1,0 +1,29 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 21,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "vs2022-win32",
+            "displayName": "Visual Studio 2022, 32-bit",
+            "description": "ReSaverHelper for Fallout New Vegas 1.4.0.525 (xNVSE).",
+            "generator": "Visual Studio 17 2022",
+            "toolset": "v143",
+            "architecture": {
+                "value": "Win32",
+                "strategy": "set"
+            },
+            "binaryDir": "${sourceDir}/build"
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "release",
+            "configurePreset": "vs2022-win32",
+            "configuration": "Release"
+        }
+    ]
+}

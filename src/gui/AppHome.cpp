@@ -117,6 +117,7 @@ bool App::FnvAllowed(Sc a_which)
 	case Sc::kLookup:
 	case Sc::kLeftovers:
 	case Sc::kHavok:
+	case Sc::kTransplant:
 	case Sc::kPurify:
 	case Sc::kCosave:
 	case Sc::kReport:

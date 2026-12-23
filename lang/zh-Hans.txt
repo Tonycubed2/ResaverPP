@@ -209,7 +209,7 @@ en "Queued Unbinds"
 tr "排队的解绑"
 
 # App.cpp:49  case App::Cat::kQuests: return N_("Quests");
-# AppHome.cpp:403  { Sc::kQuests, tr("Quests"), tr("running, completed, the journal"),
+# AppHome.cpp:404  { Sc::kQuests, tr("Quests"), tr("running, completed, the journal"),
 # AppStarfield.cpp:1153  if (!ImGui::Begin(trId("Quests"), &_showQuestsSF, ImGuiWindowFlags_NoCollapse)) {
 en "Quests"
 tr "任务"
@@ -348,12 +348,12 @@ en "or drag a .ess file onto this window (a .pex script shows its code)"
 tr "或把 .ess 文件拖到此窗口（.pex 脚本会显示其代码）"
 
 # App.cpp:857  if (ImGui::Button(fo4Game() ? tr("Analyze Fallout 4 logs") : tr("Analyze Skyrim logs"), ImVec2(180, 0))) {
-# AppHome.cpp:463  { Sc::kSkyrimLogs, logsSf() ? tr("Analyze Starfield logs") : fo4Game() || fo4() ? tr("Analyze Fallout 4 logs") : tr("Analyze Skyrim logs"),
+# AppHome.cpp:464  { Sc::kSkyrimLogs, logsSf() ? tr("Analyze Starfield logs") : fo4Game() || fo4() ? tr("Analyze Fallout 4 logs") : tr("Analyze Skyrim logs"),
 en "Analyze Fallout 4 logs"
 tr "分析辐射4日志"
 
 # App.cpp:857  if (ImGui::Button(fo4Game() ? tr("Analyze Fallout 4 logs") : tr("Analyze Skyrim logs"), ImVec2(180, 0))) {
-# AppHome.cpp:463  { Sc::kSkyrimLogs, logsSf() ? tr("Analyze Starfield logs") : fo4Game() || fo4() ? tr("Analyze Fallout 4 logs") : tr("Analyze Skyrim logs"),
+# AppHome.cpp:464  { Sc::kSkyrimLogs, logsSf() ? tr("Analyze Starfield logs") : fo4Game() || fo4() ? tr("Analyze Fallout 4 logs") : tr("Analyze Skyrim logs"),
 en "Analyze Skyrim logs"
 tr "分析天际日志"
 
@@ -367,7 +367,7 @@ tr "读取 SKSE 日志、崩溃日志、Papyrus 日志和各模组自己的日�
 
 # App.cpp:865  if (ImGui::Button(tr("Ask the AI"), ImVec2(180, 0))) {
 # AppAi.cpp:2025  if (!ImGui::Begin(trId("Ask the AI"), &_showAi, ImGuiWindowFlags_NoCollapse)) {
-# AppHome.cpp:476  { Sc::kAskAi, tr("Ask the AI"), tr("plain English: it uses ReSaver Plus for you"),
+# AppHome.cpp:477  { Sc::kAskAi, tr("Ask the AI"), tr("plain English: it uses ReSaver Plus for you"),
 en "Ask the AI"
 tr "询问 AI"
 
@@ -380,7 +380,7 @@ en "No save needed: work on the game while it runs"
 tr "无需存档：在游戏运行时直接操作"
 
 # App.cpp:873  if (ImGui::Button(tr("Work on the running game"), ImVec2(220, 0))) {
-# AppHome.cpp:382  { Sc::kLiveGame, tr("Work on the running game"), tr("followers, controls, save: no save needed"),
+# AppHome.cpp:383  { Sc::kLiveGame, tr("Work on the running game"), tr("followers, controls, save: no save needed"),
 # AppLiveGame.cpp:155  if (!ImGui::Begin(trId("Work on the running game"), &_showLiveGame, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize)) {
 en "Work on the running game"
 tr "操控正在运行的游戏"
@@ -543,7 +543,7 @@ en "Close ReSaver++. You are asked first if there are unsaved edits."
 tr "关闭 ReSaver++。若有未保存的修改会先询问。"
 
 # App.cpp:1218  if (ImGui::BeginMenu(trId("Clean"), _save != nullptr)) {
-# AppHome.cpp:323  { tr("Clean"),
+# AppHome.cpp:324  { tr("Clean"),
 en "Clean"
 tr "清理"
 
@@ -564,17 +564,17 @@ en "Remove undefined elements"
 tr "移除未定义元素"
 
 # App.cpp:1226  tips::Tip(tr("Delete scripts whose .pex file is no longer installed (a removed mod), with their instances and references, and end threads running them
-# AppHome.cpp:326  tr("Delete scripts whose .pex file is no longer installed (a removed mod), with their instances and references, and end threads "
+# AppHome.cpp:327  tr("Delete scripts whose .pex file is no longer installed (a removed mod), with their instances and references, and end threads "
 en "Delete scripts whose .pex file is no longer installed (a removed mod), with their instances and references, and end threads running them. Back up your save first."
 tr "删除 .pex 文件已被移除的脚本（已移除模组）及其实例和引用，并结束正在运行它们的线程。请先备份存档。"
 
 # App.cpp:1227  if (ImGui::MenuItem(tr("Terminate undefined threads"), nullptr, false, sfOk(Sc::kTerminateUndefined))) {
-# AppHome.cpp:228  confirm(tr("Terminate undefined threads"), tr("Terminate every thread that runs a script that is no longer installed?"),
+# AppHome.cpp:229  confirm(tr("Terminate undefined threads"), tr("Terminate every thread that runs a script that is no longer installed?"),
 en "Terminate undefined threads"
 tr "终止未定义的线程"
 
 # App.cpp:1230  tips::Tip(tr("End running scripts whose .pex is no longer installed. They can never finish and keep the script engine busy."));
-# AppHome.cpp:333  tr("End running scripts whose .pex is no longer installed. They can never finish and keep the script engine busy."), HomeRisk::kSafe,
+# AppHome.cpp:334  tr("End running scripts whose .pex is no longer installed. They can never finish and keep the script engine busy."), HomeRisk::kSafe,
 en "End running scripts whose .pex is no longer installed. They can never finish and keep the script engine busy."
 tr "结束那些 .pex 已被移除的运行中脚本。它们永远不会结束，只会让脚本引擎一直繁忙。"
 
@@ -612,7 +612,7 @@ en "Fix SkyUI MCM registration jam..."
 tr "修复 SkyUI MCM 注册卡死……"
 
 # App.cpp:1253  tips::Tip(tr("Clear a stuck SkyUI mod-menu (MCM) registration, the usual cause of mod menus that never appear."));
-# AppHome.cpp:350  tr("Clear a stuck SkyUI mod-menu (MCM) registration, the usual cause of mod menus that never appear."), HomeRisk::kCaution, -1 },
+# AppHome.cpp:351  tr("Clear a stuck SkyUI mod-menu (MCM) registration, the usual cause of mod menus that never appear."), HomeRisk::kCaution, -1 },
 en "Clear a stuck SkyUI mod-menu (MCM) registration, the usual cause of mod menus that never appear."
 tr "清除卡住的 SkyUI 模组菜单（MCM）注册，这是模组菜单始终不出现的常见原因。"
 
@@ -630,7 +630,7 @@ en "Purify FormLists..."
 tr "净化表单列表……"
 
 # App.cpp:1261  tips::Tip(tr("Remove entries in form lists that point at things that no longer exist (left by removed mods)."));
-# AppHome.cpp:354  tr("Remove entries in form lists that point at things that no longer exist (left by removed mods)."), HomeRisk::kSafe, -1 },
+# AppHome.cpp:355  tr("Remove entries in form lists that point at things that no longer exist (left by removed mods)."), HomeRisk::kSafe, -1 },
 en "Remove entries in form lists that point at things that no longer exist (left by removed mods)."
 tr "移除表单列表中指向已不存在对象的条目（由已移除模组留下）。"
 
@@ -639,7 +639,7 @@ en "Batch Clean..."
 tr "批量清理……"
 
 # App.cpp:1266  tips::Tip(tr("Run several cleanup steps in one go, with a preview of what each will remove."));
-# AppHome.cpp:360  tr("Run several cleanup steps in one go, with a preview of what each will remove."), HomeRisk::kCaution, -1 },
+# AppHome.cpp:361  tr("Run several cleanup steps in one go, with a preview of what each will remove."), HomeRisk::kCaution, -1 },
 en "Run several cleanup steps in one go, with a preview of what each will remove."
 tr "一次执行多个清理步骤，并可预览每一步会移除什么。"
 
@@ -663,12 +663,12 @@ tr "存档检查……"
 en "Everything ReSaver++ noticed about this save, and what can safely be done about it."
 tr "ReSaver++ 对此存档注意到的一切，以及可以安全采取的措施。"
 
-# App.cpp:1278  ImGui::MenuItem(tr("Transplant progress from a bad save..."), nullptr, &_showTransplant, !sf() && !fnv());
+# App.cpp:1278  ImGui::MenuItem(tr("Transplant progress from a bad save..."), nullptr, &_showTransplant, !sf());
 en "Transplant progress from a bad save..."
 tr "从损坏的存档移植进度……"
 
 # App.cpp:1279  tips::Tip(tr("Carry your progress (quests, stats, inventory...) from a broken save into a healthy older one."));
-# AppHome.cpp:387  tr("Carry your progress (quests, stats, inventory...) from a broken save into a healthy older one."), HomeRisk::kCaution, -1 },
+# AppHome.cpp:388  tr("Carry your progress (quests, stats, inventory...) from a broken save into a healthy older one."), HomeRisk::kCaution, -1 },
 en "Carry your progress (quests, stats, inventory...) from a broken save into a healthy older one."
 tr "把你在损坏存档中的进度（任务、属性、物品栏……）转移到更早的健康存档里。"
 
@@ -682,12 +682,12 @@ tr "按地点和模组列出掉落在世界里或生成的物品并可移除；�
 
 # App.cpp:1285  ImGui::MenuItem(tr("Analysis"), nullptr, &_showAnalysis, sfOk(Sc::kAnalysis));
 # App.cpp:2572  if (!ImGui::Begin(trId("Analysis"), &_showAnalysis, ImGuiWindowFlags_NoCollapse)) {
-# AppHome.cpp:415  { Sc::kAnalysis, tr("Analysis"), tr("what takes the most space and runs the most"),
+# AppHome.cpp:416  { Sc::kAnalysis, tr("Analysis"), tr("what takes the most space and runs the most"),
 en "Analysis"
 tr "分析"
 
 # App.cpp:1286  tips::Tip(tr("A text report of the save: which mods and scripts take the most space and run the most."));
-# AppHome.cpp:416  tr("A text report of the save: which mods and scripts take the most space and run the most."), HomeRisk::kNone, -1 },
+# AppHome.cpp:417  tr("A text report of the save: which mods and scripts take the most space and run the most."), HomeRisk::kNone, -1 },
 en "A text report of the save: which mods and scripts take the most space and run the most."
 tr "存档的文本报告：哪些模组和脚本占用空间最多、运行最多。"
 
@@ -725,7 +725,7 @@ en "Outposts..."
 tr "前哨站..."
 
 # App.cpp:1311  tips::Tip(tr("Search the installed plugins for a form by its in-game name or editor ID, and see whether this save changed it."));
-# AppHome.cpp:484  tr("Search the installed plugins for a form by its in-game name or editor ID, and see whether this save changed it."), HomeRisk::kNone, -1 },
+# AppHome.cpp:485  tr("Search the installed plugins for a form by its in-game name or editor ID, and see whether this save changed it."), HomeRisk::kNone, -1 },
 en "Search the installed plugins for a form by its in-game name or editor ID, and see whether this save changed it."
 tr "在已安装插件中按游戏内名称或Editor ID 查找表单，并查看此存档是否修改过它。"
 
@@ -742,7 +742,7 @@ en "Edit player (gold, skills, bounty)..."
 tr "编辑玩家（金币、技能、赏金）……"
 
 # App.cpp:1316  tips::Tip(tr("Edit your character: gold, level, skills, perk points, stats, inventory, spells and bounties."));
-# AppHome.cpp:371  : tr("Edit your character: gold, level, skills, perk points, stats, inventory, spells and bounties."),
+# AppHome.cpp:372  : tr("Edit your character: gold, level, skills, perk points, stats, inventory, spells and bounties."),
 en "Edit your character: gold, level, skills, perk points, stats, inventory, spells and bounties."
 tr "编辑你的角色：金币、等级、技能、专长点数、属性、物品栏、法术和赏金。"
 
@@ -759,7 +759,7 @@ en "Every settlement with its build budget, population and happiness; reset the 
 tr "列出每个定居点的建造预算、人口和幸福度；可重置建造条已满的定居点的已用预算。"
 
 # App.cpp:1323  tips::Tip(tr("Every NPC and creature with where the save has them. Find a lost follower and bring them next to you."));
-# AppHome.cpp:378  tr("Every NPC and creature with where the save has them. Find a lost follower and bring them next to you."), HomeRisk::kCaution, -1 },
+# AppHome.cpp:379  tr("Every NPC and creature with where the save has them. Find a lost follower and bring them next to you."), HomeRisk::kCaution, -1 },
 en "Every NPC and creature with where the save has them. Find a lost follower and bring them next to you."
 tr "列出每个 NPC 和生物及其在存档中的位置。找到走失的同伴并把他带到你身边。"
 
@@ -784,7 +784,7 @@ en "Save history (growth over time)..."
 tr "存档历史（随时间增长）……"
 
 # App.cpp:1336  tips::Tip(tr("Script instances, spawned objects and size of each of this character's saves, and the mods whose numbers keep climbing."));
-# AppHome.cpp:396  tr("Script instances, spawned objects and size of each of this character's saves, and the mods whose numbers keep climbing."),
+# AppHome.cpp:397  tr("Script instances, spawned objects and size of each of this character's saves, and the mods whose numbers keep climbing."),
 en "Script instances, spawned objects and size of each of this character's saves, and the mods whose numbers keep climbing."
 tr "此角色各存档的脚本实例数、生成对象数和大小，以及数值持续攀升的模组。"
 
@@ -857,7 +857,7 @@ en "File conflicts (loose files and BSAs)..."
 tr "文件冲突（散装文件与 BSA）……"
 
 # App.cpp:1368  tips::Tip(tr("Which mods override which mods' files, loose and inside archives (BSAs), in the order the game uses them. "
-# AppHome.cpp:447  tr("Which mods override which mods' files, loose and inside archives (BSAs), in the order the game uses them. Scripts "
+# AppHome.cpp:448  tr("Which mods override which mods' files, loose and inside archives (BSAs), in the order the game uses them. Scripts "
 en "Which mods override which mods' files, loose and inside archives (BSAs), in the order the game uses them. Scripts overridden by another mod's copy are listed first."
 tr "按游戏的使用顺序列出哪些模组覆盖了哪些模组的文件，包括散装文件和归档（BSA）内的文件。被其他模组覆盖的脚本排在最前。"
 
@@ -939,7 +939,7 @@ en "Collect all logs (zip on the desktop)"
 tr "收集所有日志（打包到桌面）"
 
 # App.cpp:1408  tips::Tip(tr("Read your SFSE logs, the Papyrus log and the SFSE plugins' own logs, and list the problems found: plugins that did "
-# AppHome.cpp:465  logsSf() ? tr("Read your SFSE logs, the Papyrus log and the SFSE plugins' own logs, and list the problems found: plugins that did "
+# AppHome.cpp:466  logsSf() ? tr("Read your SFSE logs, the Papyrus log and the SFSE plugins' own logs, and list the problems found: plugins that did "
 en "Read your SFSE logs, the Papyrus log and the SFSE plugins' own logs, and list the problems found: plugins that did not load, and why."
 tr "读取 SFSE 日志、Papyrus 日志和 SFSE 插件自己的日志，列出发现的问题：哪些插件没有加载以及原因。"
 
@@ -1943,7 +1943,7 @@ tr ""
 
 # App.cpp:2720  ImGui::OpenPopup(trId("Purge a script"));
 # App.cpp:2724  if (ImGui::BeginPopupModal(trId("Purge a script"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-# AppHome.cpp:355  { Sc::kPurge, tr("Purge a script"), tr("remove one script completely"),
+# AppHome.cpp:356  { Sc::kPurge, tr("Purge a script"), tr("remove one script completely"),
 en "Purge a script"
 tr "清除指定脚本"
 
@@ -2990,7 +2990,7 @@ en "API key"
 tr "API 密钥"
 
 # AppAi.cpp:1947  ImGui::Checkbox(tr("Show"), &showKey);
-# AppQuests.cpp:553  ImGui::TextUnformatted(tr("Show"));
+# AppQuests.cpp:558  ImGui::TextUnformatted(tr("Show"));
 en "Show"
 tr "显示"
 
@@ -3446,7 +3446,7 @@ en "Open a BSA or BA2..."
 tr "打开 BSA 或 BA2……"
 
 # AppBsa.cpp:101  if (auto p = platform::OpenFileDialog(start, "bsa;ba2", tr("BSA and BA2 archives"))) {
-# AppHome.cpp:178  if (auto p = platform::OpenFileDialog(start, "bsa;ba2", tr("BSA and BA2 archives"))) {
+# AppHome.cpp:179  if (auto p = platform::OpenFileDialog(start, "bsa;ba2", tr("BSA and BA2 archives"))) {
 en "BSA and BA2 archives"
 tr "BSA 与 BA2 归档"
 
@@ -3504,7 +3504,7 @@ tr "解包所显示的 %zu 个（%.1f MB）"
 
 # AppBsa.cpp:202  Fmt(tr("%zu of %zu"), v.done.load(), v.total.load()).c_str());
 # AppTransplant.cpp:1223  Fmt(tr("%zu of %zu"), _tpPos, _tpRun.size()).c_str());
-# AppTransplantF4.cpp:601  Fmt(tr("%zu of %zu"), _tf4Pos, _tf4Run.size()).c_str());
+# AppTransplantF4.cpp:624  Fmt(tr("%zu of %zu"), _tf4Pos, _tf4Run.size()).c_str());
 en "%zu of %zu"
 tr "%zu / %zu"
 
@@ -3730,7 +3730,7 @@ tr "哔哔小子"
 
 # AppCharEffects.cpp:96  case chfx::Slot::kWeapons: return tr("Weapons");
 # AppTransplant.cpp:592  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Arrows and bolts") : t == "BOOK" ? tr("Books and spell
-# AppTransplantF4.cpp:141  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Ammunition") : t == "ALCH" ? tr("Aid: food, drink, che
+# AppTransplantF4.cpp:146  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Ammunition") : t == "ALCH" ? tr("Aid: food, drink, che
 en "Weapons"
 tr "武器"
 
@@ -4037,7 +4037,7 @@ en "Shows them with what you wear; nothing is removed until you press Remove the
 tr "结合你的穿戴显示这些效果；在你点击那里的「移除」之前不会移除任何东西。"
 
 # AppCharEffects.cpp:519  if (!ImGui::Begin(trId("Character effects"), &_showCharFx, ImGuiWindowFlags_NoCollapse)) {
-# AppHome.cpp:373  { Sc::kCharEffects, tr("Character effects"), tr("what you wear; effects stuck on you"),
+# AppHome.cpp:374  { Sc::kCharEffects, tr("Character effects"), tr("what you wear; effects stuck on you"),
 # AppStarfield.cpp:1931  if (!ImGui::Begin(trId("Character effects"), &_showCharFx, ImGuiWindowFlags_NoCollapse)) {
 en "Character effects"
 tr "角色效果"
@@ -4499,7 +4499,7 @@ en "%zu change form(s) could not be read: zlib data damaged"
 tr ""
 
 # AppCheck.cpp:260  list += Fmt(tr("\n  - and %zu more"), _report->damaged.size() - 12);
-# AppQuests.cpp:675  names += Fmt(tr("\n  - and %zu more"), b->list.size() - 25);
+# AppQuests.cpp:680  names += Fmt(tr("\n  - and %zu more"), b->list.size() - 25);
 # AppStarfield.cpp:971  list += Fmt(tr("\n  - and %zu more"), mm.size() - 10);
 en "\n  - and %zu more"
 tr ""
@@ -4838,7 +4838,7 @@ en "Delete scripts whose .pex is no longer installed, their instances and refere
 tr "删除 .pex 已被移除的脚本及其实例和引用，并终止运行它们的线程？\n\n只会更改内存中的存档：请用 文件 > 另存为 写出。"
 
 # AppCheck.cpp:623  markEdited(Fmt(tr("Removed/terminated %zu undefined elements"), r.removed) + keptNote(r.kept));
-# AppHome.cpp:224  markEdited(Fmt(tr("Removed/terminated %zu undefined elements"), r.removed) + keptNote(r.kept));
+# AppHome.cpp:225  markEdited(Fmt(tr("Removed/terminated %zu undefined elements"), r.removed) + keptNote(r.kept));
 en "Removed/terminated %zu undefined elements"
 tr "已移除/终止 %zu 个未定义元素"
 
@@ -4875,7 +4875,7 @@ en "Delete %zu script instances that are attached to nothing?\n\nOnly the save i
 tr "删除 %zu 个未附着到任何对象的脚本实例？\n\n只会更改内存中的存档：请用 文件 > 另存为 写出。"
 
 # AppCheck.cpp:662  markEdited(Fmt(tr("Removed %zu unattached instances"), r.removed) + keptNote(r.kept));
-# AppHome.cpp:215  markEdited(Fmt(tr("Removed %zu unattached instances"), r.removed) + keptNote(r.kept) +
+# AppHome.cpp:216  markEdited(Fmt(tr("Removed %zu unattached instances"), r.removed) + keptNote(r.kept) +
 en "Removed %zu unattached instances"
 tr "已移除 %zu 个未附着的实例"
 
@@ -4955,7 +4955,7 @@ tr "如此沉重的存档在游戏中载入也很慢，可能崩溃或卡顿。�
 
 # AppCheck.cpp:816  h.label = tr("Save history");
 # AppExtras.cpp:314  if (!ImGui::Begin(trId("Save history"), &_showHistory, ImGuiWindowFlags_NoCollapse)) {
-# AppHome.cpp:395  { Sc::kHistory, tr("Save history"), tr("which mods keep growing"),
+# AppHome.cpp:396  { Sc::kHistory, tr("Save history"), tr("which mods keep growing"),
 en "Save history"
 tr "存档历史"
 
@@ -5352,7 +5352,7 @@ tr "正在收集日志"
 
 # AppCollect.cpp:362  if (ImGui::Begin(trId("Collect all logs"), &_showCollect, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize)) {
 # AppCollect.cpp:380  if (!ImGui::Begin(trId("Collect all logs"), &_showCollect, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize)) {
-# AppHome.cpp:472  { Sc::kCollectLogs, tr("Collect all logs"), tr("one zip on the desktop, to share"),
+# AppHome.cpp:473  { Sc::kCollectLogs, tr("Collect all logs"), tr("one zip on the desktop, to share"),
 en "Collect all logs"
 tr "收集所有日志"
 
@@ -5755,7 +5755,7 @@ tr ""
 
 # AppExtras.cpp:112  if (!ImGui::Begin(trId("Leftover items"), &_showLeftovers, ImGuiWindowFlags_NoCollapse)) {
 # AppF4Bloat.cpp:341  case bloat::Tool::kLeftovers: links.push_back({ tr("Leftover items"), Sc::kLeftovers }); break;
-# AppHome.cpp:338  { Sc::kLeftovers, tr("Leftover items"), tr("items whose mod is gone"),
+# AppHome.cpp:339  { Sc::kLeftovers, tr("Leftover items"), tr("items whose mod is gone"),
 en "Leftover items"
 tr "残留物品"
 
@@ -5814,7 +5814,7 @@ tr "模组（插件）"
 
 # AppExtras.cpp:203  ImGui::TableSetupColumn(tr("Items"), ImGuiTableColumnFlags_WidthStretch, 1.0f);
 # AppTransplant.cpp:180  const auto kind = it.record.size() > 12 && !it.record[12].empty() ? it.record[12] : std::string(tr("Items"));
-# AppTransplantF4.cpp:84  case tf4::Kind::kItem: return tr("Items");
+# AppTransplantF4.cpp:89  case tf4::Kind::kItem: return tr("Items");
 en "Items"
 tr "物品"
 
@@ -5931,7 +5931,7 @@ tr "生成对象"
 
 # AppExtras.cpp:497  if (!ImGui::Begin(trId("Papyrus log"), &_showPapyrusLog, ImGuiWindowFlags_NoCollapse)) {
 # AppExtras.cpp:533  if (auto f = platform::OpenFileDialog(candidates().front().parent_path(), "log", tr("Papyrus log"))) {
-# AppHome.cpp:454  { Sc::kPapyrusLog, tr("Papyrus log"), tr("which mod is spamming errors"),
+# AppHome.cpp:455  { Sc::kPapyrusLog, tr("Papyrus log"), tr("which mod is spamming errors"),
 en "Papyrus log"
 tr "Papyrus 日志"
 
@@ -6111,7 +6111,7 @@ tr "此日志提到的表单都不在此存档中。该日志可能来自另一�
 
 # AppExtras.cpp:943  ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 6);
 # AppExtras.cpp:1216  ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 6);
-# AppQuests.cpp:711  ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthStretch, 1.0f, 1);
+# AppQuests.cpp:716  ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthStretch, 1.0f, 1);
 en "Form ID"
 tr "FormID"
 
@@ -6368,7 +6368,7 @@ en "(not in the save open)"
 tr "（不在打开的存档中）"
 
 # AppExtras.cpp:1326  if (!ImGui::Begin(trId("Manage saves folder"), &_showSavesMgr, ImGuiWindowFlags_NoCollapse)) {
-# AppHome.cpp:388  { Sc::kSavesMgr, tr("Manage saves folder"), tr("delete old saves in bulk"),
+# AppHome.cpp:389  { Sc::kSavesMgr, tr("Manage saves folder"), tr("delete old saves in bulk"),
 en "Manage saves folder"
 tr "管理存档文件夹"
 
@@ -6403,7 +6403,7 @@ tr "勾选除每个角色最新存档之外的所有存档。在你按下「删�
 
 # AppExtras.cpp:1362  if (ImGui::Button(tr("Untick all"))) {
 # AppF4Settlements.cpp:294  if (ImGui::Button(tr("Untick all"))) {
-# AppQuests.cpp:699  if (ImGui::Button(tr("Untick all"))) {
+# AppQuests.cpp:704  if (ImGui::Button(tr("Untick all"))) {
 en "Untick all"
 tr "全部取消勾选"
 
@@ -6476,7 +6476,7 @@ en "Checking the load order"
 tr "正在检查加载顺序"
 
 # AppF4Bloat.cpp:277  if (!ImGui::Begin(trId("Save bloat by mod"), &_showBloat, ImGuiWindowFlags_NoCollapse)) {
-# AppHome.cpp:410  { Sc::kBloat, tr("Save bloat by mod"), tr("what each mod takes in this save"),
+# AppHome.cpp:411  { Sc::kBloat, tr("Save bloat by mod"), tr("what each mod takes in this save"),
 en "Save bloat by mod"
 tr "按模组统计存档膨胀"
 
@@ -6501,7 +6501,7 @@ en "%zu object(s) could not be read; their inventories are counted with the obje
 tr "%zu 个对象无法读取；它们的物品栏计入对象本身。"
 
 # AppF4Bloat.cpp:335  case bloat::Tool::kModsView: links.push_back({ tr("Mods view"), Sc::kMods }); break;
-# AppHome.cpp:401  { Sc::kMods, tr("Mods view"), tr("every mod with its scripts and threads"),
+# AppHome.cpp:402  { Sc::kMods, tr("Mods view"), tr("every mod with its scripts and threads"),
 en "Mods view"
 tr "模组视图"
 
@@ -6511,7 +6511,7 @@ en "Purge this script..."
 tr "清除此脚本……"
 
 # AppF4Bloat.cpp:337  case bloat::Tool::kOrphans: links.push_back({ tr("Missing spawned objects"), Sc::kOrphans }); break;
-# AppHome.cpp:335  { Sc::kOrphans, tr("Missing spawned objects"), tr("scripts on objects that are gone"),
+# AppHome.cpp:336  { Sc::kOrphans, tr("Missing spawned objects"), tr("scripts on objects that are gone"),
 en "Missing spawned objects"
 tr "缺失的生成对象"
 
@@ -6630,7 +6630,7 @@ en "scripts"
 tr "个脚本"
 
 # AppF4Bloat.cpp:526  list(tr("running"), m.threadScripts);
-# AppQuests.cpp:890  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
+# AppQuests.cpp:895  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
 # AppSkyFollowers.cpp:237  ImGui::Text(tr("Vanilla follower quest: %s"), f.questRunning ? tr("running") : f.questInSave ? tr("not running") : tr("not in the save"));
 en "running"
 tr "运行中"
@@ -6720,7 +6720,7 @@ en "Show the backups in their folder"
 tr "在文件夹中显示备份"
 
 # AppF4Bloat.cpp:732  if (!ImGui::Begin(trId("Load order check"), &_showLoCheck, ImGuiWindowFlags_NoCollapse)) {
-# AppHome.cpp:450  { Sc::kLoadOrderCheck, tr("Load order check"), tr("plugin limits, light plugins, masters"),
+# AppHome.cpp:451  { Sc::kLoadOrderCheck, tr("Load order check"), tr("plugin limits, light plugins, masters"),
 en "Load order check"
 tr "加载顺序检查"
 
@@ -7248,7 +7248,7 @@ en "ReSaverHelper runs it in the game: the companion's own script sets the affin
 tr "ReSaverHelper 会在游戏中运行它：由同伴自身的脚本设置好感度（CompanionActorScript.SetAffinity），阈值场景和专长与正常游玩时一致。 "
 
 # AppF4Companions.cpp:499  if (ImGui::Button(tr("Copy console command##aff"))) {
-# AppQuests.cpp:1044  if (ImGui::Button(tr("Copy console command")) && def) {
+# AppQuests.cpp:1049  if (ImGui::Button(tr("Copy console command")) && def) {
 en "Copy console command"
 tr "复制控制台命令"
 
@@ -7736,7 +7736,7 @@ en "Unarmed"
 tr ""
 
 # AppFNV.cpp:40  if (!ImGui::Begin(trId("Edit player"), &_showPlayer, ImGuiWindowFlags_NoCollapse)) {
-# AppHome.cpp:368  { Sc::kPlayer, tr("Edit player"),
+# AppHome.cpp:369  { Sc::kPlayer, tr("Edit player"),
 # AppPlayerFO4.cpp:38  if (!ImGui::Begin(trId("Edit player"), &_showPlayer, ImGuiWindowFlags_NoCollapse)) {
 en "Edit player"
 tr "编辑玩家"
@@ -8012,475 +8012,475 @@ tr "存档 %u，%s"
 en "Save #"
 tr "存档 #"
 
-# AppHome.cpp:163  _status = std::string(tr("Not for Fallout 4 saves yet: ")) + tr(kSkyrimOnlyTip);
+# AppHome.cpp:164  _status = std::string(tr("Not for Fallout 4 saves yet: ")) + tr(kSkyrimOnlyTip);
 en "Not for Fallout 4 saves yet: "
 tr "尚不支持《辐射4》存档： "
 
-# AppHome.cpp:212  confirm(tr("Remove unattached instances"), Fmt(tr("Delete %zu script instances that are attached to nothing?"), _report ? _report->unattached : 0),
+# AppHome.cpp:213  confirm(tr("Remove unattached instances"), Fmt(tr("Delete %zu script instances that are attached to nothing?"), _report ? _report->unattached : 0),
 en "Delete %zu script instances that are attached to nothing?"
 tr "删除 %zu 个未附着到任何对象的脚本实例？"
 
-# AppHome.cpp:216  (r.keptNamed ? Fmt(tr(" (%zu kept: a script variable still names them)"), r.keptNamed) : std::string()));
+# AppHome.cpp:217  (r.keptNamed ? Fmt(tr(" (%zu kept: a script variable still names them)"), r.keptNamed) : std::string()));
 en " (%zu kept: a script variable still names them)"
 tr ""
 
-# AppHome.cpp:221  tr("Delete scripts whose .pex is no longer installed, their instances and references, and terminate threads running them?"),
+# AppHome.cpp:222  tr("Delete scripts whose .pex is no longer installed, their instances and references, and terminate threads running them?"),
 en "Delete scripts whose .pex is no longer installed, their instances and references, and terminate threads running them?"
 tr "删除 .pex 已被移除的脚本及其实例和引用，并终止运行它们的线程？"
 
-# AppHome.cpp:228  confirm(tr("Terminate undefined threads"), tr("Terminate every thread that runs a script that is no longer installed?"),
+# AppHome.cpp:229  confirm(tr("Terminate undefined threads"), tr("Terminate every thread that runs a script that is no longer installed?"),
 en "Terminate every thread that runs a script that is no longer installed?"
 tr "终止所有运行已被移除脚本的线程？"
 
-# AppHome.cpp:229  [this, p] { markEdited(Fmt(tr("Terminated %zu undefined threads"), ops::TerminateUndefinedThreads(*p))); });
+# AppHome.cpp:230  [this, p] { markEdited(Fmt(tr("Terminated %zu undefined threads"), ops::TerminateUndefinedThreads(*p))); });
 en "Terminated %zu undefined threads"
 tr "已终止 %zu 个未定义线程"
 
-# AppHome.cpp:297  tr("Open compiled Papyrus script"))) {
+# AppHome.cpp:298  tr("Open compiled Papyrus script"))) {
 en "Open compiled Papyrus script"
 tr "打开编译后的 Papyrus 脚本"
 
-# AppHome.cpp:325  { Sc::kRemoveUndefined, tr("Remove missing scripts"), tr("scripts of mods you removed"),
+# AppHome.cpp:326  { Sc::kRemoveUndefined, tr("Remove missing scripts"), tr("scripts of mods you removed"),
 en "Remove missing scripts"
 tr "移除缺失的脚本"
 
-# AppHome.cpp:325  { Sc::kRemoveUndefined, tr("Remove missing scripts"), tr("scripts of mods you removed"),
+# AppHome.cpp:326  { Sc::kRemoveUndefined, tr("Remove missing scripts"), tr("scripts of mods you removed"),
 en "scripts of mods you removed"
 tr "你已移除模组的脚本"
 
-# AppHome.cpp:329  { Sc::kRemoveUnattached, trc("home", "Remove unattached instances"), tr("scripts attached to nothing"),
+# AppHome.cpp:330  { Sc::kRemoveUnattached, trc("home", "Remove unattached instances"), tr("scripts attached to nothing"),
 en "home|Remove unattached instances"
 tr "home|移除未附着的实例"
 
-# AppHome.cpp:329  { Sc::kRemoveUnattached, trc("home", "Remove unattached instances"), tr("scripts attached to nothing"),
+# AppHome.cpp:330  { Sc::kRemoveUnattached, trc("home", "Remove unattached instances"), tr("scripts attached to nothing"),
 en "scripts attached to nothing"
 tr "未附着到任何对象的脚本"
 
-# AppHome.cpp:330  tr("Delete script instances that are attached to no object (their object is gone). They do nothing but take space. Usually safe."),
+# AppHome.cpp:331  tr("Delete script instances that are attached to no object (their object is gone). They do nothing but take space. Usually safe."),
 en "Delete script instances that are attached to no object (their object is gone). They do nothing but take space. Usually safe."
 tr "删除没有附着任何对象的脚本实例（其对象已不存在）。它们毫无作用，只占空间。通常安全。"
 
-# AppHome.cpp:332  { Sc::kTerminateUndefined, trc("home", "Stop threads of missing scripts"), tr("running scripts that can never finish"),
+# AppHome.cpp:333  { Sc::kTerminateUndefined, trc("home", "Stop threads of missing scripts"), tr("running scripts that can never finish"),
 en "home|Stop threads of missing scripts"
 tr "home|停止缺失脚本的线程"
 
-# AppHome.cpp:332  { Sc::kTerminateUndefined, trc("home", "Stop threads of missing scripts"), tr("running scripts that can never finish"),
+# AppHome.cpp:333  { Sc::kTerminateUndefined, trc("home", "Stop threads of missing scripts"), tr("running scripts that can never finish"),
 en "running scripts that can never finish"
 tr "永远无法结束的运行中脚本"
 
-# AppHome.cpp:335  { Sc::kOrphans, tr("Missing spawned objects"), tr("scripts on objects that are gone"),
+# AppHome.cpp:336  { Sc::kOrphans, tr("Missing spawned objects"), tr("scripts on objects that are gone"),
 en "scripts on objects that are gone"
 tr "已消失对象上的脚本"
 
-# AppHome.cpp:336  tr("Find script instances sitting on spawned (FF......) objects that no longer exist, grouped by mod, and remove them."),
+# AppHome.cpp:337  tr("Find script instances sitting on spawned (FF......) objects that no longer exist, grouped by mod, and remove them."),
 en "Find script instances sitting on spawned (FF......) objects that no longer exist, grouped by mod, and remove them."
 tr "查找挂在已不存在的生成对象（FF......）上的脚本实例，按模组分组并移除。"
 
-# AppHome.cpp:338  { Sc::kLeftovers, tr("Leftover items"), tr("items whose mod is gone"),
+# AppHome.cpp:339  { Sc::kLeftovers, tr("Leftover items"), tr("items whose mod is gone"),
 en "items whose mod is gone"
 tr "模组已消失的物品"
 
-# AppHome.cpp:339  tr("Items in the player's, NPCs' and containers' inventories whose mod is no longer installed: find them and remove them. "
+# AppHome.cpp:340  tr("Items in the player's, NPCs' and containers' inventories whose mod is no longer installed: find them and remove them. "
 en "Items in the player's, NPCs' and containers' inventories whose mod is no longer installed: find them and remove them. They can break inventory menus and cause crashes."
 tr "玩家、NPC 和容器物品栏中来自已被移除模组的物品：找到并移除它们。它们可能破坏物品栏菜单并导致崩溃。"
 
-# AppHome.cpp:342  { Sc::kMissingMods, tr("Mods no longer installed"), tr("what removed mods left behind"),
+# AppHome.cpp:343  { Sc::kMissingMods, tr("Mods no longer installed"), tr("what removed mods left behind"),
 en "what removed mods left behind"
 tr "已移除模组留下的内容"
 
-# AppHome.cpp:343  tr("Mods that are in this save but not in your load order: see what they left and clean it after you confirm. A renamed plugin "
+# AppHome.cpp:344  tr("Mods that are in this save but not in your load order: see what they left and clean it after you confirm. A renamed plugin "
 en "Mods that are in this save but not in your load order: see what they left and clean it after you confirm. A renamed plugin can be pointed at its new name instead."
 tr "此存档中存在但不在你加载顺序中的模组：查看它们留下了什么，并在你确认后清理。改名的插件可以改为指向它的新名称。"
 
-# AppHome.cpp:347  { tr("Fix"),
+# AppHome.cpp:348  { tr("Fix"),
 en "Fix"
 tr "修复"
 
-# AppHome.cpp:349  { Sc::kMcm, r && r->mcmJam ? tr("SkyUI MCM fix (stuck)") : tr("SkyUI MCM fix"), tr("mod menus that never appear"),
+# AppHome.cpp:350  { Sc::kMcm, r && r->mcmJam ? tr("SkyUI MCM fix (stuck)") : tr("SkyUI MCM fix"), tr("mod menus that never appear"),
 en "SkyUI MCM fix (stuck)"
 tr "SkyUI MCM 修复（卡住）"
 
-# AppHome.cpp:349  { Sc::kMcm, r && r->mcmJam ? tr("SkyUI MCM fix (stuck)") : tr("SkyUI MCM fix"), tr("mod menus that never appear"),
+# AppHome.cpp:350  { Sc::kMcm, r && r->mcmJam ? tr("SkyUI MCM fix (stuck)") : tr("SkyUI MCM fix"), tr("mod menus that never appear"),
 en "SkyUI MCM fix"
 tr "SkyUI MCM 修复"
 
-# AppHome.cpp:349  { Sc::kMcm, r && r->mcmJam ? tr("SkyUI MCM fix (stuck)") : tr("SkyUI MCM fix"), tr("mod menus that never appear"),
+# AppHome.cpp:350  { Sc::kMcm, r && r->mcmJam ? tr("SkyUI MCM fix (stuck)") : tr("SkyUI MCM fix"), tr("mod menus that never appear"),
 en "mod menus that never appear"
 tr "始终不出现的模组菜单"
 
-# AppHome.cpp:351  { Sc::kHavok, tr("Reset Havok"), tr("objects that fly around or jitter"),
+# AppHome.cpp:352  { Sc::kHavok, tr("Reset Havok"), tr("objects that fly around or jitter"),
 # AppTools.cpp:504  confirm(tr("Reset Havok"), tr("Clear the saved physics state of this object? It is placed at its saved position when the cell loads."),
 # AppTools.cpp:638  confirm(tr("Reset Havok"), tr("Zero the saved physics state of this object? It falls back to its resting position when loaded."),
 en "Reset Havok"
 tr "重置 Havok"
 
-# AppHome.cpp:351  { Sc::kHavok, tr("Reset Havok"), tr("objects that fly around or jitter"),
+# AppHome.cpp:352  { Sc::kHavok, tr("Reset Havok"), tr("objects that fly around or jitter"),
 en "objects that fly around or jitter"
 tr "四处乱飞或抖动的物品"
 
-# AppHome.cpp:352  tr("Clear the saved physics state of objects, so they settle again when loaded."), HomeRisk::kSafe, -1 },
+# AppHome.cpp:353  tr("Clear the saved physics state of objects, so they settle again when loaded."), HomeRisk::kSafe, -1 },
 en "Clear the saved physics state of objects, so they settle again when loaded."
 tr "清除对象保存的物理状态，使它们在载入时重新稳定下来。"
 
-# AppHome.cpp:353  { Sc::kPurify, tr("Purify FormLists"), tr("empty entries left by removed mods"),
+# AppHome.cpp:354  { Sc::kPurify, tr("Purify FormLists"), tr("empty entries left by removed mods"),
 # AppTools.cpp:821  confirm(tr("Purify FormLists"), Fmt(tr("Remove %zu null entries from %zu form list(s)?"), dry.entries, dry.forms), [this] {
 en "Purify FormLists"
 tr "净化表单列表"
 
-# AppHome.cpp:353  { Sc::kPurify, tr("Purify FormLists"), tr("empty entries left by removed mods"),
+# AppHome.cpp:354  { Sc::kPurify, tr("Purify FormLists"), tr("empty entries left by removed mods"),
 en "empty entries left by removed mods"
 tr "已移除模组留下的空条目"
 
-# AppHome.cpp:355  { Sc::kPurge, tr("Purge a script"), tr("remove one script completely"),
+# AppHome.cpp:356  { Sc::kPurge, tr("Purge a script"), tr("remove one script completely"),
 en "remove one script completely"
 tr "彻底移除单个脚本"
 
-# AppHome.cpp:356  tr("Remove everything of one script by name: its running threads, queued calls and instances. Use for a script that floods the "
+# AppHome.cpp:357  tr("Remove everything of one script by name: its running threads, queued calls and instances. Use for a script that floods the "
 en "Remove everything of one script by name: its running threads, queued calls and instances. Use for a script that floods the save. Back up your save first."
 tr "按名称移除某个脚本的全部内容：正在运行的线程、排队的调用和实例。适用于疯狂占用存档的脚本。请先备份存档。"
 
-# AppHome.cpp:359  { Sc::kBatch, tr("Batch Clean"), tr("several cleanups in one go"),
+# AppHome.cpp:360  { Sc::kBatch, tr("Batch Clean"), tr("several cleanups in one go"),
 # AppTools.cpp:830  ImGui::OpenPopup(trId("Batch Clean"));
 # AppTools.cpp:835  if (!ImGui::BeginPopupModal(trId("Batch Clean"))) {
 en "Batch Clean"
 tr "批量清理"
 
-# AppHome.cpp:359  { Sc::kBatch, tr("Batch Clean"), tr("several cleanups in one go"),
+# AppHome.cpp:360  { Sc::kBatch, tr("Batch Clean"), tr("several cleanups in one go"),
 en "several cleanups in one go"
 tr "一次执行多个清理"
 
-# AppHome.cpp:361  { Sc::kCrashLog, tr("Crash log"), tr("find the object a crash names"),
+# AppHome.cpp:362  { Sc::kCrashLog, tr("Crash log"), tr("find the object a crash names"),
 en "find the object a crash names"
 tr "查找崩溃日志提到的对象"
 
-# AppHome.cpp:362  tr("Read your newest crash log (Crash Logger, Trainwreck, .NET Script Framework) and find the objects it names in this save. "
+# AppHome.cpp:363  tr("Read your newest crash log (Crash Logger, Trainwreck, .NET Script Framework) and find the objects it names in this save. "
 en "Read your newest crash log (Crash Logger, Trainwreck, .NET Script Framework) and find the objects it names in this save. A spawned or leveled NPC that crashes the game while the save loads can be removed from the save here."
 tr "读取最新的崩溃日志（Crash Logger、Trainwreck、.NET Script Framework），并在本存档中定位它提到的对象。载入存档时导致游戏崩溃的生成或等级化 NPC 可在此从存档中移除。"
 
-# AppHome.cpp:366  { tr("Your game"),
+# AppHome.cpp:367  { tr("Your game"),
 en "Your game"
 tr "你的游戏"
 
-# AppHome.cpp:369  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : tr("gold, level, skills, stats, items, bounty"),
+# AppHome.cpp:370  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : tr("gold, level, skills, stats, items, bounty"),
 en "name, level and XP, face and body"
 tr "名字、等级和经验、脸部和身体"
 
-# AppHome.cpp:369  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : tr("gold, level, skills, stats, items, bounty"),
+# AppHome.cpp:370  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : tr("gold, level, skills, stats, items, bounty"),
 en "caps, level, S.P.E.C.I.A.L., perks"
 tr "瓶盖、等级、S.P.E.C.I.A.L.、专长"
 
-# AppHome.cpp:369  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : tr("gold, level, skills, stats, items, bounty"),
+# AppHome.cpp:370  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : tr("gold, level, skills, stats, items, bounty"),
 en "gold, level, skills, stats, items, bounty"
 tr "金币、等级、技能、属性、物品、赏金"
 
-# AppHome.cpp:370  sf() ? tr("Your character's saved record: the name, level and XP, face and body, all editable.")
+# AppHome.cpp:371  sf() ? tr("Your character's saved record: the name, level and XP, face and body, all editable.")
 en "Your character's saved record: the name, level and XP, face and body, all editable."
 tr "你的角色的存档记录：名字、等级和经验、脸部和身体，均可编辑。"
 
-# AppHome.cpp:373  { Sc::kCharEffects, tr("Character effects"), tr("what you wear; effects stuck on you"),
+# AppHome.cpp:374  { Sc::kCharEffects, tr("Character effects"), tr("what you wear; effects stuck on you"),
 en "what you wear; effects stuck on you"
 tr "你的穿戴；卡在你身上的效果"
 
-# AppHome.cpp:374  tr("A paper doll of what your character wears with the effects each item gives, every effect grouped by where it comes "
+# AppHome.cpp:375  tr("A paper doll of what your character wears with the effects each item gives, every effect grouped by where it comes "
 en "A paper doll of what your character wears with the effects each item gives, every effect grouped by where it comes from, and the effects stuck on you (an enchantment of an item you no longer wear), with a button that removes them."
 tr "以示意图显示角色穿戴的物品及其赋予的效果，按来源归类所有效果，以及卡在你身上的效果（来自已不再穿戴的物品的附魔），并提供移除按钮。"
 
-# AppHome.cpp:377  { Sc::kActors, tr("Find NPCs"), tr("where they are; bring a lost follower to you"),
+# AppHome.cpp:378  { Sc::kActors, tr("Find NPCs"), tr("where they are; bring a lost follower to you"),
 en "where they are; bring a lost follower to you"
 tr "他们在哪；把走失的同伴带到你身边"
 
-# AppHome.cpp:379  { Sc::kGather, tr("Gather followers (running game)"), tr("all followers next to you, now"),
+# AppHome.cpp:380  { Sc::kGather, tr("Gather followers (running game)"), tr("all followers next to you, now"),
 en "Gather followers (running game)"
 tr "召集同伴（运行中的游戏）"
 
-# AppHome.cpp:379  { Sc::kGather, tr("Gather followers (running game)"), tr("all followers next to you, now"),
+# AppHome.cpp:380  { Sc::kGather, tr("Gather followers (running game)"), tr("all followers next to you, now"),
 en "all followers next to you, now"
 tr "立即把所有同伴带到你身边"
 
-# AppHome.cpp:380  tr("In the running game (ReSaverHelper): every follower is brought next to you, wherever they are. No save editing."),
+# AppHome.cpp:381  tr("In the running game (ReSaverHelper): every follower is brought next to you, wherever they are. No save editing."),
 en "In the running game (ReSaverHelper): every follower is brought next to you, wherever they are. No save editing."
 tr "在运行中的游戏里（ReSaverHelper）：把所有同伴带到你身边，无论他们在哪。无需编辑存档。"
 
-# AppHome.cpp:382  { Sc::kLiveGame, tr("Work on the running game"), tr("followers, controls, save: no save needed"),
+# AppHome.cpp:383  { Sc::kLiveGame, tr("Work on the running game"), tr("followers, controls, save: no save needed"),
 en "followers, controls, save: no save needed"
 tr "同伴、操作控制、保存：无需存档"
 
-# AppHome.cpp:383  tr("Act in the game while it runs: gather your followers, get your controls back, save the game, and set up the "
+# AppHome.cpp:384  tr("Act in the game while it runs: gather your followers, get your controls back, save the game, and set up the "
 en "Act in the game while it runs: gather your followers, get your controls back, save the game, and set up the hold-Ctrl rescue."
 tr "在游戏运行时直接操作：召集同伴、恢复操作控制、保存游戏，并设置长按 Ctrl 的救援功能。"
 
-# AppHome.cpp:386  { Sc::kTransplant, tr("Transplant progress"), tr("from a broken save into a healthy one"),
+# AppHome.cpp:387  { Sc::kTransplant, tr("Transplant progress"), tr("from a broken save into a healthy one"),
 en "Transplant progress"
 tr "移植进度"
 
-# AppHome.cpp:386  { Sc::kTransplant, tr("Transplant progress"), tr("from a broken save into a healthy one"),
+# AppHome.cpp:387  { Sc::kTransplant, tr("Transplant progress"), tr("from a broken save into a healthy one"),
 en "from a broken save into a healthy one"
 tr "从损坏的存档到健康的存档"
 
-# AppHome.cpp:388  { Sc::kSavesMgr, tr("Manage saves folder"), tr("delete old saves in bulk"),
+# AppHome.cpp:389  { Sc::kSavesMgr, tr("Manage saves folder"), tr("delete old saves in bulk"),
 en "delete old saves in bulk"
 tr "批量删除旧存档"
 
-# AppHome.cpp:389  tr("All saves by character with size and date; delete old ones (with their .skse files) in bulk, keeping the newest."),
+# AppHome.cpp:390  tr("All saves by character with size and date; delete old ones (with their .skse files) in bulk, keeping the newest."),
 en "All saves by character with size and date; delete old ones (with their .skse files) in bulk, keeping the newest."
 tr "按角色列出所有存档及其大小和日期；批量删除旧存档（连同其 .skse 文件），保留最新的。"
 
-# AppHome.cpp:391  { Sc::kCosave, sf() ? tr("SFSE co-save") : fo4() ? tr("F4SE co-save") : tr("SKSE co-save"), tr("plugins' data; clean what is no longer installed"),
+# AppHome.cpp:392  { Sc::kCosave, sf() ? tr("SFSE co-save") : fo4() ? tr("F4SE co-save") : tr("SKSE co-save"), tr("plugins' data; clean what is no longer installed"),
 en "SFSE co-save"
 tr "SFSE 附属存档"
 
-# AppHome.cpp:391  { Sc::kCosave, sf() ? tr("SFSE co-save") : fo4() ? tr("F4SE co-save") : tr("SKSE co-save"), tr("plugins' data; clean what is no longer installed"),
+# AppHome.cpp:392  { Sc::kCosave, sf() ? tr("SFSE co-save") : fo4() ? tr("F4SE co-save") : tr("SKSE co-save"), tr("plugins' data; clean what is no longer installed"),
 en "F4SE co-save"
 tr "F4SE 协同存档"
 
-# AppHome.cpp:391  { Sc::kCosave, sf() ? tr("SFSE co-save") : fo4() ? tr("F4SE co-save") : tr("SKSE co-save"), tr("plugins' data; clean what is no longer installed"),
+# AppHome.cpp:392  { Sc::kCosave, sf() ? tr("SFSE co-save") : fo4() ? tr("F4SE co-save") : tr("SKSE co-save"), tr("plugins' data; clean what is no longer installed"),
 en "SKSE co-save"
 tr "SKSE 协同存档"
 
-# AppHome.cpp:391  { Sc::kCosave, sf() ? tr("SFSE co-save") : fo4() ? tr("F4SE co-save") : tr("SKSE co-save"), tr("plugins' data; clean what is no longer installed"),
+# AppHome.cpp:392  { Sc::kCosave, sf() ? tr("SFSE co-save") : fo4() ? tr("F4SE co-save") : tr("SKSE co-save"), tr("plugins' data; clean what is no longer installed"),
 en "plugins' data; clean what is no longer installed"
 tr "插件的数据；清理已被移除的"
 
-# AppHome.cpp:392  tr("What each script extender plugin keeps in the save's co-save (.skse / .f4se), which of them are no longer "
+# AppHome.cpp:393  tr("What each script extender plugin keeps in the save's co-save (.skse / .f4se), which of them are no longer "
 en "What each script extender plugin keeps in the save's co-save (.skse / .f4se), which of them are no longer installed, PapyrusUtil's data by mod and key, and removing the data of plugins that are gone."
 tr "每个脚本扩展插件在存档协同存档（.skse / .f4se）中保存了什么、哪些已被移除、PapyrusUtil 按模组和键保存的数据，以及移除已消失插件的数据。"
 
-# AppHome.cpp:395  { Sc::kHistory, tr("Save history"), tr("which mods keep growing"),
+# AppHome.cpp:396  { Sc::kHistory, tr("Save history"), tr("which mods keep growing"),
 en "which mods keep growing"
 tr "哪些模组持续增长"
 
-# AppHome.cpp:399  { tr("Look into it"),
+# AppHome.cpp:400  { tr("Look into it"),
 en "Look into it"
 tr "深入查看"
 
-# AppHome.cpp:401  { Sc::kMods, tr("Mods view"), tr("every mod with its scripts and threads"),
+# AppHome.cpp:402  { Sc::kMods, tr("Mods view"), tr("every mod with its scripts and threads"),
 en "every mod with its scripts and threads"
 tr "每个模组及其脚本和线程"
 
-# AppHome.cpp:402  tr("Every mod in the save with its scripts, instances and running threads, and what can be done about each."), HomeRisk::kNone, -1 },
+# AppHome.cpp:403  tr("Every mod in the save with its scripts, instances and running threads, and what can be done about each."), HomeRisk::kNone, -1 },
 en "Every mod in the save with its scripts, instances and running threads, and what can be done about each."
 tr "存档中的每个模组及其脚本、实例和运行中线程，以及各自可以采取的措施。"
 
-# AppHome.cpp:403  { Sc::kQuests, tr("Quests"), tr("running, completed, the journal"),
+# AppHome.cpp:404  { Sc::kQuests, tr("Quests"), tr("running, completed, the journal"),
 en "running, completed, the journal"
 tr "进行中、已完成、日志"
 
-# AppHome.cpp:404  tr("Every quest in the save with its stages, journal entries and objectives."), HomeRisk::kNone, -1 },
+# AppHome.cpp:405  tr("Every quest in the save with its stages, journal entries and objectives."), HomeRisk::kNone, -1 },
 en "Every quest in the save with its stages, journal entries and objectives."
 tr "存档中的每个任务及其阶段、日志条目和目标。"
 
-# AppHome.cpp:405  { Sc::kCompare, tr("Compare to another save"), tr("what changed between two saves"),
+# AppHome.cpp:406  { Sc::kCompare, tr("Compare to another save"), tr("what changed between two saves"),
 en "Compare to another save"
 tr "与另一个存档比较"
 
-# AppHome.cpp:405  { Sc::kCompare, tr("Compare to another save"), tr("what changed between two saves"),
+# AppHome.cpp:406  { Sc::kCompare, tr("Compare to another save"), tr("what changed between two saves"),
 en "what changed between two saves"
 tr "两个存档之间有什么变化"
 
-# AppHome.cpp:406  tr("Compare this save with another one (e.g. an older, healthy save) to see which scripts, threads and change forms grew."),
+# AppHome.cpp:407  tr("Compare this save with another one (e.g. an older, healthy save) to see which scripts, threads and change forms grew."),
 en "Compare this save with another one (e.g. an older, healthy save) to see which scripts, threads and change forms grew."
 tr "将此存档与另一个（例如更早、更健康的存档）比较，查看哪些脚本、线程和变更表单变多了。"
 
-# AppHome.cpp:408  { Sc::kReport, tr("Report"), tr("text or PDF, to share when asking for help"),
+# AppHome.cpp:409  { Sc::kReport, tr("Report"), tr("text or PDF, to share when asking for help"),
 # AppTools.cpp:960  ImGui::OpenPopup(trId("Report"));
 # AppTools.cpp:964  if (!ImGui::BeginPopupModal(trId("Report"), nullptr, ImGuiWindowFlags_NoResize)) {
 en "Report"
 tr "报告"
 
-# AppHome.cpp:408  { Sc::kReport, tr("Report"), tr("text or PDF, to share when asking for help"),
+# AppHome.cpp:409  { Sc::kReport, tr("Report"), tr("text or PDF, to share when asking for help"),
 en "text or PDF, to share when asking for help"
 tr "文本或 PDF，方便求助时分享"
 
-# AppHome.cpp:409  tr("Write a report of the save (mods, scripts, anomalies) as text or PDF."), HomeRisk::kNone, -1 },
+# AppHome.cpp:410  tr("Write a report of the save (mods, scripts, anomalies) as text or PDF."), HomeRisk::kNone, -1 },
 en "Write a report of the save (mods, scripts, anomalies) as text or PDF."
 tr "把存档报告（模组、脚本、异常）写成文本或 PDF。"
 
-# AppHome.cpp:410  { Sc::kBloat, tr("Save bloat by mod"), tr("what each mod takes in this save"),
+# AppHome.cpp:411  { Sc::kBloat, tr("Save bloat by mod"), tr("what each mod takes in this save"),
 en "what each mod takes in this save"
 tr "每个模组在此存档中的占用"
 
-# AppHome.cpp:411  tr("Bytes and counts each mod accounts for in this save: script instances, threads, arrays, changed forms, objects created "
+# AppHome.cpp:412  tr("Bytes and counts each mod accounts for in this save: script instances, threads, arrays, changed forms, objects created "
 en "Bytes and counts each mod accounts for in this save: script instances, threads, arrays, changed forms, objects created from its items or NPCs, inventory entries. The biggest causes in plain words, with the tool that cleans each, and the growth since an older save."
 tr "统计每个模组在此存档中占用的字节和数量：脚本实例、线程、数组、变更表单、由其物品或 NPC 创建的对象、物品栏条目。用通俗的话说明主要成因、可清理各自的工具，以及相对更早存档的增长。"
 
-# AppHome.cpp:415  { Sc::kAnalysis, tr("Analysis"), tr("what takes the most space and runs the most"),
+# AppHome.cpp:416  { Sc::kAnalysis, tr("Analysis"), tr("what takes the most space and runs the most"),
 en "what takes the most space and runs the most"
 tr "占用空间最多、运行最多的是什么"
 
-# AppHome.cpp:425  { { Sc::kInventorySF, tr("Your inventory"), tr("items and credits, actor values"),
+# AppHome.cpp:426  { { Sc::kInventorySF, tr("Your inventory"), tr("items and credits, actor values"),
 en "Your inventory"
 tr "你的物品栏"
 
-# AppHome.cpp:425  { { Sc::kInventorySF, tr("Your inventory"), tr("items and credits, actor values"),
+# AppHome.cpp:426  { { Sc::kInventorySF, tr("Your inventory"), tr("items and credits, actor values"),
 en "items and credits, actor values"
 tr "物品和信用点、角色数值"
 
-# AppHome.cpp:426  tr("Your character's items and credits as the save keeps them, with their counts (editable), and your saved actor values."),
+# AppHome.cpp:427  tr("Your character's items and credits as the save keeps them, with their counts (editable), and your saved actor values."),
 en "Your character's items and credits as the save keeps them, with their counts (editable), and your saved actor values."
 tr "存档中你角色的物品和信用点及其数量（可编辑），以及已保存的角色数值。"
 
-# AppHome.cpp:428  { Sc::kShipsSF, tr("Ships"), tr("your ships and their cargo"),
+# AppHome.cpp:429  { Sc::kShipsSF, tr("Ships"), tr("your ships and their cargo"),
 # AppStarfield.cpp:1274  if (!ImGui::Begin(trId("Ships"), &_showShipsSF, ImGuiWindowFlags_NoCollapse)) {
 en "Ships"
 tr "飞船"
 
-# AppHome.cpp:428  { Sc::kShipsSF, tr("Ships"), tr("your ships and their cargo"),
+# AppHome.cpp:429  { Sc::kShipsSF, tr("Ships"), tr("your ships and their cargo"),
 en "your ships and their cargo"
 tr "你的飞船及其货舱"
 
-# AppHome.cpp:429  tr("Every ship and station the save keeps, with its cargo: open one to change or add cargo."), HomeRisk::kCaution, -1 } });
+# AppHome.cpp:430  tr("Every ship and station the save keeps, with its cargo: open one to change or add cargo."), HomeRisk::kCaution, -1 } });
 en "Every ship and station the save keeps, with its cargo: open one to change or add cargo."
 tr "存档保存的每艘飞船和空间站及其货物：打开一个即可修改或添加货物。"
 
-# AppHome.cpp:437  { tr("Patch your load order"),
+# AppHome.cpp:438  { tr("Patch your load order"),
 en "Patch your load order"
 tr "为加载顺序打补丁"
 
-# AppHome.cpp:439  { Sc::kMerge, tr("Merged patch"), tr("one plugin with every mod's changes"),
+# AppHome.cpp:440  { Sc::kMerge, tr("Merged patch"), tr("one plugin with every mod's changes"),
 # AppMerge.cpp:46  if (!ImGui::Begin(trId("Merged patch"), &_showMerge, ImGuiWindowFlags_NoCollapse)) {
 # AppMerge.cpp:332  if (auto f = platform::SaveFileDialog(outFile.empty() ? std::filesystem::path(kPatchName) : outFile, sfm ? "esm" : "esp", tr("Merged patch"))) {
 en "Merged patch"
 tr "合并补丁"
 
-# AppHome.cpp:439  { Sc::kMerge, tr("Merged patch"), tr("one plugin with every mod's changes"),
+# AppHome.cpp:440  { Sc::kMerge, tr("Merged patch"), tr("one plugin with every mod's changes"),
 en "one plugin with every mod's changes"
 tr "把每个模组的修改合入一个插件"
 
-# AppHome.cpp:440  tr("Read every plugin of your load order and build one light plugin that keeps the changes of every mod that edits the "
+# AppHome.cpp:441  tr("Read every plugin of your load order and build one light plugin that keeps the changes of every mod that edits the "
 en "Read every plugin of your load order and build one light plugin that keeps the changes of every mod that edits the same leveled lists, containers, NPCs, keywords, items, spells and cells. You choose what is merged."
 tr "读取加载顺序中的每个插件，生成一个轻型插件，保留所有修改同一等级化列表、容器、NPC、关键词、物品、法术和单元的模组的修改。合并哪些由你决定。"
 
-# AppHome.cpp:444  { tr("Check your mods"),
+# AppHome.cpp:445  { tr("Check your mods"),
 en "Check your mods"
 tr "检查你的模组"
 
-# AppHome.cpp:446  { Sc::kFileConflicts, tr("File conflicts"), tr("which mod overrides which mod's files"),
+# AppHome.cpp:447  { Sc::kFileConflicts, tr("File conflicts"), tr("which mod overrides which mod's files"),
 # AppMerge.cpp:426  if (!ImGui::Begin(trId("File conflicts"), &_showAssets, ImGuiWindowFlags_NoCollapse)) {
 # AppMerge.cpp:499  if (auto f = platform::SaveFileDialog("ReSaverPP File Conflicts.txt", "txt", tr("File conflicts"))) {
 en "File conflicts"
 tr "文件冲突"
 
-# AppHome.cpp:446  { Sc::kFileConflicts, tr("File conflicts"), tr("which mod overrides which mod's files"),
+# AppHome.cpp:447  { Sc::kFileConflicts, tr("File conflicts"), tr("which mod overrides which mod's files"),
 en "which mod overrides which mod's files"
 tr "哪个模组覆盖了哪个模组的文件"
 
-# AppHome.cpp:450  { Sc::kLoadOrderCheck, tr("Load order check"), tr("plugin limits, light plugins, masters"),
+# AppHome.cpp:451  { Sc::kLoadOrderCheck, tr("Load order check"), tr("plugin limits, light plugins, masters"),
 en "plugin limits, light plugins, masters"
 tr "插件上限、轻型插件、主文件"
 
-# AppHome.cpp:451  tr("Count your full and light plugins against the game's limits, find light plugins whose forms are numbered out of range, "
+# AppHome.cpp:452  tr("Count your full and light plugins against the game's limits, find light plugins whose forms are numbered out of range, "
 en "Count your full and light plugins against the game's limits, find light plugins whose forms are numbered out of range, masters that are missing or load too late, and plugins made for a newer game version."
 tr "对照游戏上限统计完整和轻型插件，找出表单编号越界的轻型插件、缺失或排序过晚的主文件，以及为更新游戏版本制作的插件。"
 
-# AppHome.cpp:454  { Sc::kPapyrusLog, tr("Papyrus log"), tr("which mod is spamming errors"),
+# AppHome.cpp:455  { Sc::kPapyrusLog, tr("Papyrus log"), tr("which mod is spamming errors"),
 en "which mod is spamming errors"
 tr "哪个模组在刷错误"
 
-# AppHome.cpp:455  tr("Read Papyrus.0.log: errors grouped by script and mod, with how often each happens."), HomeRisk::kNone, -1 },
+# AppHome.cpp:456  tr("Read Papyrus.0.log: errors grouped by script and mod, with how often each happens."), HomeRisk::kNone, -1 },
 en "Read Papyrus.0.log: errors grouped by script and mod, with how often each happens."
 tr "读取 Papyrus.0.log：按脚本和模组归类错误，并显示各自出现次数。"
 
-# AppHome.cpp:456  { Sc::kBsa, tr("Unpack a BSA"), tr("see and unpack the files in an archive"),
+# AppHome.cpp:457  { Sc::kBsa, tr("Unpack a BSA"), tr("see and unpack the files in an archive"),
 en "Unpack a BSA"
 tr "解包 BSA"
 
-# AppHome.cpp:456  { Sc::kBsa, tr("Unpack a BSA"), tr("see and unpack the files in an archive"),
+# AppHome.cpp:457  { Sc::kBsa, tr("Unpack a BSA"), tr("see and unpack the files in an archive"),
 en "see and unpack the files in an archive"
 tr "查看并解包归档中的文件"
 
-# AppHome.cpp:457  tr("See the files inside a mod's or the game's BSA archive, unpack all or some of them into a folder, and read a "
+# AppHome.cpp:458  tr("See the files inside a mod's or the game's BSA archive, unpack all or some of them into a folder, and read a "
 en "See the files inside a mod's or the game's BSA archive, unpack all or some of them into a folder, and read a script packed inside without unpacking it."
 tr "查看模组或游戏 BSA 归档内的文件，把全部或部分解包到文件夹，并可直接读取归档内的脚本而无需解包。"
 
-# AppHome.cpp:461  { tr("Logs and AI"),
+# AppHome.cpp:462  { tr("Logs and AI"),
 en "Logs and AI"
 tr "日志与 AI"
 
-# AppHome.cpp:463  { Sc::kSkyrimLogs, logsSf() ? tr("Analyze Starfield logs") : fo4Game() || fo4() ? tr("Analyze Fallout 4 logs") : tr("Analyze Skyrim logs"),
+# AppHome.cpp:464  { Sc::kSkyrimLogs, logsSf() ? tr("Analyze Starfield logs") : fo4Game() || fo4() ? tr("Analyze Fallout 4 logs") : tr("Analyze Skyrim logs"),
 en "Analyze Starfield logs"
 tr "分析 Starfield 日志"
 
-# AppHome.cpp:464  logsSf() ? tr("SFSE, Papyrus and mod logs") : fo4Game() || fo4() ? tr("F4SE, Buffout 4, Papyrus and mod logs") : tr("SKSE, crash, Papyrus and mod logs
+# AppHome.cpp:465  logsSf() ? tr("SFSE, Papyrus and mod logs") : fo4Game() || fo4() ? tr("F4SE, Buffout 4, Papyrus and mod logs") : tr("SKSE, crash, Papyrus and mod logs
 en "SFSE, Papyrus and mod logs"
 tr "SFSE、Papyrus 和模组日志"
 
-# AppHome.cpp:464  logsSf() ? tr("SFSE, Papyrus and mod logs") : fo4Game() || fo4() ? tr("F4SE, Buffout 4, Papyrus and mod logs") : tr("SKSE, crash, Papyrus and mod logs
+# AppHome.cpp:465  logsSf() ? tr("SFSE, Papyrus and mod logs") : fo4Game() || fo4() ? tr("F4SE, Buffout 4, Papyrus and mod logs") : tr("SKSE, crash, Papyrus and mod logs
 en "F4SE, Buffout 4, Papyrus and mod logs"
 tr "F4SE、Buffout 4、Papyrus 和模组日志"
 
-# AppHome.cpp:464  logsSf() ? tr("SFSE, Papyrus and mod logs") : fo4Game() || fo4() ? tr("F4SE, Buffout 4, Papyrus and mod logs") : tr("SKSE, crash, Papyrus and mod logs
+# AppHome.cpp:465  logsSf() ? tr("SFSE, Papyrus and mod logs") : fo4Game() || fo4() ? tr("F4SE, Buffout 4, Papyrus and mod logs") : tr("SKSE, crash, Papyrus and mod logs
 en "SKSE, crash, Papyrus and mod logs"
 tr "SKSE、崩溃、Papyrus 和模组日志"
 
-# AppHome.cpp:467  : fo4Game() || fo4() ? tr("Read your F4SE logs, Buffout 4 crash logs, the Papyrus log and the mods' own logs, and list the problems "
+# AppHome.cpp:468  : fo4Game() || fo4() ? tr("Read your F4SE logs, Buffout 4 crash logs, the Papyrus log and the mods' own logs, and list the problems "
 en "Read your F4SE logs, Buffout 4 crash logs, the Papyrus log and the mods' own logs, and list the problems found: plugins that did not load, what crashed, scripts that are missing."
 tr "读取 F4SE 日志、Buffout 4 崩溃日志、Papyrus 日志和各模组自己的日志，列出发现的问题：未载入的插件、崩溃原因、缺失的脚本。"
 
-# AppHome.cpp:469  : tr("Read your SKSE logs, crash logs, the Papyrus log and the mods' own logs, and list the problems found: plugins that "
+# AppHome.cpp:470  : tr("Read your SKSE logs, crash logs, the Papyrus log and the mods' own logs, and list the problems found: plugins that "
 en "Read your SKSE logs, crash logs, the Papyrus log and the mods' own logs, and list the problems found: plugins that did not load, what crashed, scripts that are missing."
 tr "读取 SKSE 日志、崩溃日志、Papyrus 日志和各模组自己的日志，列出发现的问题：未载入的插件、崩溃原因、缺失的脚本。"
 
-# AppHome.cpp:472  { Sc::kCollectLogs, tr("Collect all logs"), tr("one zip on the desktop, to share"),
+# AppHome.cpp:473  { Sc::kCollectLogs, tr("Collect all logs"), tr("one zip on the desktop, to share"),
 en "one zip on the desktop, to share"
 tr "一个 zip 放在桌面，方便分享"
 
-# AppHome.cpp:473  tr("Put every Skyrim log (SKSE and all its folders, crash logs, Papyrus), your load order and INI files, and what PC "
+# AppHome.cpp:474  tr("Put every Skyrim log (SKSE and all its folders, crash logs, Papyrus), your load order and INI files, and what PC "
 en "Put every Skyrim log (SKSE and all its folders, crash logs, Papyrus), your load order and INI files, and what PC it is (Windows, memory, processor, video card) into one zip file on your desktop, ready to send with a report."
 tr "把所有天际日志（SKSE 及其全部文件夹、崩溃日志、Papyrus）、你的加载顺序和 INI 文件，以及这台电脑的配置（Windows、内存、处理器、显卡）打包成一个 zip 放到桌面，随时可随报告发送。"
 
-# AppHome.cpp:476  { Sc::kAskAi, tr("Ask the AI"), tr("plain English: it uses ReSaver Plus for you"),
+# AppHome.cpp:477  { Sc::kAskAi, tr("Ask the AI"), tr("plain English: it uses ReSaver Plus for you"),
 en "plain English: it uses ReSaver Plus for you"
 tr "用日常语言：它替你操作 ReSaver Plus"
 
-# AppHome.cpp:477  tr("Chat with an AI engine (Claude, ChatGPT, Gemini, or a free one on your PC) that can use everything ReSaver Plus "
+# AppHome.cpp:478  tr("Chat with an AI engine (Claude, ChatGPT, Gemini, or a free one on your PC) that can use everything ReSaver Plus "
 en "Chat with an AI engine (Claude, ChatGPT, Gemini, or a free one on your PC) that can use everything ReSaver Plus does: check the save, read the logs, fix quests, clean scripts, act in the running game."
 tr "与能使用 ReSaver Plus 全部功能的 AI 引擎（Claude、ChatGPT、Gemini，或你电脑上的免费引擎）对话：检查存档、读取日志、修复任务、清理脚本、在运行中的游戏里操作。"
 
-# AppHome.cpp:481  { tr("Look up"),
+# AppHome.cpp:482  { tr("Look up"),
 en "Look up"
 tr "查询"
 
-# AppHome.cpp:483  { Sc::kLookup, tr("Find a form"), tr("by name or editor ID"),
+# AppHome.cpp:484  { Sc::kLookup, tr("Find a form"), tr("by name or editor ID"),
 en "Find a form"
 tr "查找表单"
 
-# AppHome.cpp:483  { Sc::kLookup, tr("Find a form"), tr("by name or editor ID"),
+# AppHome.cpp:484  { Sc::kLookup, tr("Find a form"), tr("by name or editor ID"),
 en "by name or editor ID"
 tr "按名称或Editor ID"
 
-# AppHome.cpp:485  { Sc::kOpenPex, tr("Open script (.pex)"), tr("read a compiled script's code"),
+# AppHome.cpp:486  { Sc::kOpenPex, tr("Open script (.pex)"), tr("read a compiled script's code"),
 en "Open script (.pex)"
 tr "打开脚本（.pex）"
 
-# AppHome.cpp:485  { Sc::kOpenPex, tr("Open script (.pex)"), tr("read a compiled script's code"),
+# AppHome.cpp:486  { Sc::kOpenPex, tr("Open script (.pex)"), tr("read a compiled script's code"),
 en "read a compiled script's code"
 tr "读取已编译脚本的代码"
 
-# AppHome.cpp:486  tr("Open a compiled Papyrus script (.pex) and read its decompiled code."), HomeRisk::kNone, -1 },
+# AppHome.cpp:487  tr("Open a compiled Papyrus script (.pex) and read its decompiled code."), HomeRisk::kNone, -1 },
 en "Open a compiled Papyrus script (.pex) and read its decompiled code."
 tr "打开编译后的 Papyrus 脚本（.pex）并查看其反编译代码。"
 
-# AppHome.cpp:495  ImGui::TextWrapped("%s", tr("Shortcuts: the same as the Clean and Tools menus. Green is safe, yellow: read what it does first, red: risky. "
+# AppHome.cpp:496  ImGui::TextWrapped("%s", tr("Shortcuts: the same as the Clean and Tools menus. Green is safe, yellow: read what it does first, red: risky. "
 en "Shortcuts: the same as the Clean and Tools menus. Green is safe, yellow: read what it does first, red: risky. Every change is made in the loaded save and only written with File > Save or Save As."
 tr "快捷项：与「清理」和「工具」菜单相同。绿色为安全，黄色：请先阅读它的作用，红色：有风险。所有更改都在已载入的存档中进行，只有 文件 > 保存 或 另存为 才会写入。"
 
-# AppHome.cpp:512  label += Fmt(tr("  (%lld)"), b.count);
+# AppHome.cpp:513  label += Fmt(tr("  (%lld)"), b.count);
 en "  (%lld)"
 tr "  （%lld）"
 
-# AppHome.cpp:537  tips::Tip(tr("Nothing to do: this save has none."));
+# AppHome.cpp:538  tips::Tip(tr("Nothing to do: this save has none."));
 en "Nothing to do: this save has none."
 tr "无需处理：此存档中没有。"
 
-# AppHome.cpp:553  if (ImGui::BeginTabItem(trId("Your save"))) {
+# AppHome.cpp:554  if (ImGui::BeginTabItem(trId("Your save"))) {
 en "Your save"
 tr "你的存档"
 
-# AppHome.cpp:558  if (ImGui::BeginTabItem(trId("Your mods: Merged patch, File conflicts"), nullptr, modsFirst ? ImGuiTabItemFlags_SetSelected : 0)) {
+# AppHome.cpp:559  if (ImGui::BeginTabItem(trId("Your mods: Merged patch, File conflicts"), nullptr, modsFirst ? ImGuiTabItemFlags_SetSelected : 0)) {
 en "Your mods: Merged patch, File conflicts"
 tr "你的模组：合并补丁、文件冲突"
 
-# AppHome.cpp:566  ImGui::TextDisabled("%s", (tr("Names: ") + namesStatusSF()).c_str());
+# AppHome.cpp:567  ImGui::TextDisabled("%s", (tr("Names: ") + namesStatusSF()).c_str());
 en "Names: "
 tr ""
 
@@ -8539,7 +8539,7 @@ tr "已带到你身边："
 
 # AppLiveGame.cpp:133  : tr("Brought next to you: ") + _sfGatherNames + tr(". Save in the game to keep it.");
 # AppQuests.cpp:181  _status = f == "1" ? tr("Done in game: ") + a_what + tr(". Save in the game to keep it.") :
-# AppQuests.cpp:230  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
+# AppQuests.cpp:235  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
 en ". Save in the game to keep it."
 tr "。请在游戏中保存以保留。"
 
@@ -9813,7 +9813,7 @@ en "Copy the whole log to the clipboard (e.g. to paste in a bug report)."
 tr "把整个日志复制到剪贴板（例如粘贴到错误报告中）。"
 
 # AppMore.cpp:760  if (ImGui::Button(tr("Clear"))) {
-# AppQuests.cpp:567  if (ImGui::Button(tr("Clear"), ImVec2(-1, 0))) {
+# AppQuests.cpp:572  if (ImGui::Button(tr("Clear"), ImVec2(-1, 0))) {
 # AppTools.cpp:1519  if (ImGui::SmallButton(tr("Clear##p"))) {
 en "Clear"
 tr "清空"
@@ -10128,17 +10128,17 @@ en "Talk to ReSaverHelper.dll in the running game to complete quests, set stages
 tr "与运行中游戏里的 ReSaverHelper.dll 通信，以便从这里完成任务、设置阶段和刷新日志。"
 
 # AppMore.cpp:1078  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
-# AppQuests.cpp:403  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
+# AppQuests.cpp:408  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
 en "Top-left notification"
 tr "左上角通知"
 
 # AppMore.cpp:1078  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
-# AppQuests.cpp:403  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
+# AppQuests.cpp:408  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
 en "Message box"
 tr "消息框"
 
 # AppMore.cpp:1078  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
-# AppQuests.cpp:403  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
+# AppQuests.cpp:408  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
 en "No message"
 tr "不提示"
 
@@ -10739,14 +10739,14 @@ en "Could not read its stage script: "
 tr "无法读取其阶段脚本： "
 
 # AppQuests.cpp:157  _status = tr("Asking the game: ") + a_what + "...";
-# AppQuests.cpp:223  _status = tr("Asking the game: ") + what + "...";
-# AppQuests.cpp:240  _status = tr("Asking the game: ") + what + "...";
+# AppQuests.cpp:228  _status = tr("Asking the game: ") + what + "...";
+# AppQuests.cpp:245  _status = tr("Asking the game: ") + what + "...";
 en "Asking the game: "
 tr "正在询问游戏： "
 
 # AppQuests.cpp:161  _status = tr("The game could not do it: ") + LiveLink::Error(r);
-# AppQuests.cpp:226  _status = tr("The game could not do it: ") + LiveLink::Error(r);
-# AppQuests.cpp:243  _status = tr("The game could not do it: ") + LiveLink::Error(r);
+# AppQuests.cpp:231  _status = tr("The game could not do it: ") + LiveLink::Error(r);
+# AppQuests.cpp:248  _status = tr("The game could not do it: ") + LiveLink::Error(r);
 en "The game could not do it: "
 tr "游戏无法执行： "
 
@@ -10767,8 +10767,8 @@ en "; that stage's conditions were not met. \"Mark completed\" can still mark it
 tr "；该阶段的条件未满足。「标记为已完成」仍可把它标记为完成。"
 
 # AppQuests.cpp:181  _status = f == "1" ? tr("Done in game: ") + a_what + tr(". Save in the game to keep it.") :
-# AppQuests.cpp:230  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
-# AppQuests.cpp:247  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
+# AppQuests.cpp:235  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
+# AppQuests.cpp:252  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
 en "Done in game: "
 tr "已在游戏中完成： "
 
@@ -10780,649 +10780,649 @@ tr "游戏仍在运行该阶段的脚本： "
 en "The game refused that stage: "
 tr "游戏拒绝该阶段： "
 
-# AppQuests.cpp:222  const std::string what = Fmt(tr("marked \"%s\" completed"), a_name.c_str());
+# AppQuests.cpp:227  const std::string what = Fmt(tr("marked \"%s\" completed"), a_name.c_str());
 en "marked \"%s\" completed"
 tr "已标记「%s」为完成"
 
-# AppQuests.cpp:231  f == "?" ? tr("The game is busy; it does it as soon as it can: ") + what + "." :
+# AppQuests.cpp:236  f == "?" ? tr("The game is busy; it does it as soon as it can: ") + what + "." :
 # AppStarfield.cpp:1855  _outfitResult = tr("The game is busy; it does it as soon as it can: ") + what + ".";
 # AppStarfield.cpp:1882  _status = tr("The game is busy; it does it as soon as it can: ") + what + ".";
 en "The game is busy; it does it as soon as it can: "
 tr "游戏正忙；它会尽快执行： "
 
-# AppQuests.cpp:232  tr("The game did not mark it completed: ") + what + ".";
+# AppQuests.cpp:237  tr("The game did not mark it completed: ") + what + ".";
 en "The game did not mark it completed: "
 tr "游戏未将其标记为完成： "
 
-# AppQuests.cpp:239  const std::string what = Fmt(tr("stopped \"%s\""), a_name.c_str());
+# AppQuests.cpp:244  const std::string what = Fmt(tr("stopped \"%s\""), a_name.c_str());
 en "stopped \"%s\""
 tr "已停止「%s」"
 
-# AppQuests.cpp:248  f == "?" ? tr("The game is busy; it stops the quest as soon as it can: ") + what + "." :
+# AppQuests.cpp:253  f == "?" ? tr("The game is busy; it stops the quest as soon as it can: ") + what + "." :
 en "The game is busy; it stops the quest as soon as it can: "
 tr "游戏正忙；它会尽快停止该任务： "
 
-# AppQuests.cpp:249  tr("The game did not stop it: ") + what + tr(" (a quest with no script at all: use \"Copy stop command\" and the console).");
+# AppQuests.cpp:254  tr("The game did not stop it: ") + what + tr(" (a quest with no script at all: use \"Copy stop command\" and the console).");
 en "The game did not stop it: "
 tr "游戏未停止它： "
 
-# AppQuests.cpp:249  tr("The game did not stop it: ") + what + tr(" (a quest with no script at all: use \"Copy stop command\" and the console).");
+# AppQuests.cpp:254  tr("The game did not stop it: ") + what + tr(" (a quest with no script at all: use \"Copy stop command\" and the console).");
 en " (a quest with no script at all: use \"Copy stop command\" and the console)."
 tr " （完全没有脚本的任务：请使用「复制停止命令」和控制台）。"
 
-# AppQuests.cpp:258  std::string sum = Fmt(tr("Stopped %zu of %zu quest(s) in game."), a_b->stopped, a_b->list.size());
+# AppQuests.cpp:263  std::string sum = Fmt(tr("Stopped %zu of %zu quest(s) in game."), a_b->stopped, a_b->list.size());
 en "Stopped %zu of %zu quest(s) in game."
 tr ""
 
-# AppQuests.cpp:260  sum += " " + Fmt(tr("%zu more when the game is free."), a_b->busy);
+# AppQuests.cpp:265  sum += " " + Fmt(tr("%zu more when the game is free."), a_b->busy);
 en "%zu more when the game is free."
 tr ""
 
-# AppQuests.cpp:270  sum += " " + Fmt(tr("Not stopped (%zu): %s (a quest with no script at all: use \"Copy stop command\" and the console)."),
+# AppQuests.cpp:275  sum += " " + Fmt(tr("Not stopped (%zu): %s (a quest with no script at all: use \"Copy stop command\" and the console)."),
 en "Not stopped (%zu): %s (a quest with no script at all: use \"Copy stop command\" and the console)."
 tr ""
 
-# AppQuests.cpp:273  _status = sum + tr(" Save in the game to keep it.");
+# AppQuests.cpp:278  _status = sum + tr(" Save in the game to keep it.");
 en " Save in the game to keep it."
 tr ""
 
-# AppQuests.cpp:280  _status = Fmt(tr("Stopping quest %zu of %zu in game: %s..."), a_b->next + 1, a_b->list.size(), name.c_str());
+# AppQuests.cpp:285  _status = Fmt(tr("Stopping quest %zu of %zu in game: %s..."), a_b->next + 1, a_b->list.size(), name.c_str());
 en "Stopping quest %zu of %zu in game: %s..."
 tr ""
 
-# AppQuests.cpp:299  const std::string what = Fmt(tr("reset \"%s\""), a_name.c_str());
+# AppQuests.cpp:304  const std::string what = Fmt(tr("reset \"%s\""), a_name.c_str());
 en "reset \"%s\""
 tr "已重置「%s」"
 
-# AppQuests.cpp:308  f == "?" ? tr("The game is busy; it resets the quest as soon as it can: ") + what + "." :
+# AppQuests.cpp:313  f == "?" ? tr("The game is busy; it resets the quest as soon as it can: ") + what + "." :
 en "The game is busy; it resets the quest as soon as it can: "
 tr "游戏正忙；它会尽快重置该任务： "
 
-# AppQuests.cpp:309  tr("The game did not reset it: ") + what + tr(" (a quest with no script at all: use \"Copy reset command\" and the console).");
+# AppQuests.cpp:314  tr("The game did not reset it: ") + what + tr(" (a quest with no script at all: use \"Copy reset command\" and the console).");
 en "The game did not reset it: "
 tr "游戏未重置它： "
 
-# AppQuests.cpp:309  tr("The game did not reset it: ") + what + tr(" (a quest with no script at all: use \"Copy reset command\" and the console).");
+# AppQuests.cpp:314  tr("The game did not reset it: ") + what + tr(" (a quest with no script at all: use \"Copy reset command\" and the console).");
 en " (a quest with no script at all: use \"Copy reset command\" and the console)."
 tr " （完全没有脚本的任务：请使用「复制重置命令」和控制台）。"
 
-# AppQuests.cpp:381  _status = Fmt(tr("Quest line done in game (%zu quest(s)). Save in the game to keep it."), _chainRun.size());
+# AppQuests.cpp:386  _status = Fmt(tr("Quest line done in game (%zu quest(s)). Save in the game to keep it."), _chainRun.size());
 en "Quest line done in game (%zu quest(s)). Save in the game to keep it."
 tr "任务线已在游戏中完成（%zu 个任务）。请在游戏中保存以保留。"
 
-# AppQuests.cpp:387  liveSetStage(c.formID, c.stage, Fmt(tr("completed \"%s\" (stage %u, %zu of %zu)"), c.name.c_str(), c.stage, _chainPos + 1, _chainRun.size()),
+# AppQuests.cpp:392  liveSetStage(c.formID, c.stage, Fmt(tr("completed \"%s\" (stage %u, %zu of %zu)"), c.name.c_str(), c.stage, _chainPos + 1, _chainRun.size()),
 en "completed \"%s\" (stage %u, %zu of %zu)"
 tr "已完成「%s」（阶段 %u，%zu / %zu）"
 
-# AppQuests.cpp:390  _status += tr("  Stopped the quest line here.");
+# AppQuests.cpp:395  _status += tr("  Stopped the quest line here.");
 en "  Stopped the quest line here."
 tr "  任务线在此停止。"
 
-# AppQuests.cpp:408  tips::Tip(tr("How the game tells you what ReSaver++ did (also in Options > Settings > Live game)."));
+# AppQuests.cpp:413  tips::Tip(tr("How the game tells you what ReSaver++ did (also in Options > Settings > Live game)."));
 en "How the game tells you what ReSaver++ did (also in Options > Settings > Live game)."
 tr "游戏如何告知你 ReSaver++ 做了什么（也在 选项 > 设置 > 实时游戏 中）。"
 
-# AppQuests.cpp:418  ImGui::TextDisabled("%s", tr("Live game: not connected"));
+# AppQuests.cpp:423  ImGui::TextDisabled("%s", tr("Live game: not connected"));
 en "Live game: not connected"
 tr "实时游戏：未连接"
 
-# AppQuests.cpp:419  tips::Tip(tr("Start Skyrim with ReSaverHelper.dll installed to complete, stop or reset quests, set stages and refresh the journal from here "
+# AppQuests.cpp:424  tips::Tip(tr("Start Skyrim with ReSaverHelper.dll installed to complete, stop or reset quests, set stages and refresh the journal from here "
 en "Start Skyrim with ReSaverHelper.dll installed to complete, stop or reset quests, set stages and refresh the journal from here (Legendary Edition has its own ReSaverHelper)."
 tr "安装 ReSaverHelper.dll 后启动天际，即可从这里完成任务、停止或重置任务、设置阶段并刷新日志（传奇版有自己的 ReSaverHelper）。"
 
-# AppQuests.cpp:423  TextColored(theme::Good(), Fmt(tr("Live game: %s %s%s"), info.runtime.c_str(), info.gameVersion.c_str(), info.inGame ? "" : tr(" (main menu)")));
+# AppQuests.cpp:428  TextColored(theme::Good(), Fmt(tr("Live game: %s %s%s"), info.runtime.c_str(), info.gameVersion.c_str(), info.inGame ? "" : tr(" (main menu)")));
 en "Live game: %s %s%s"
 tr "实时游戏：%s %s%s"
 
-# AppQuests.cpp:423  TextColored(theme::Good(), Fmt(tr("Live game: %s %s%s"), info.runtime.c_str(), info.gameVersion.c_str(), info.inGame ? "" : tr(" (main menu)")));
+# AppQuests.cpp:428  TextColored(theme::Good(), Fmt(tr("Live game: %s %s%s"), info.runtime.c_str(), info.gameVersion.c_str(), info.inGame ? "" : tr(" (main menu)")));
 en " (main menu)"
 tr " （主菜单）"
 
-# AppQuests.cpp:432  _status = tr("The game could not refresh the journal: ") + LiveLink::Error(r);
+# AppQuests.cpp:437  _status = tr("The game could not refresh the journal: ") + LiveLink::Error(r);
 en "The game could not refresh the journal: "
 tr "游戏无法刷新日志： "
 
-# AppQuests.cpp:437  _status = tr("Nothing to refresh: the journal already lists every objective the running quests show.");
+# AppQuests.cpp:442  _status = tr("Nothing to refresh: the journal already lists every objective the running quests show.");
 en "Nothing to refresh: the journal already lists every objective the running quests show."
 tr "无需刷新：日志已列出运行中任务显示的所有目标。"
 
-# AppQuests.cpp:460  _status = Fmt(tr("Journal refreshed in game: %zu objective(s). Save in the game to keep it."), _liveRefresh.done);
+# AppQuests.cpp:465  _status = Fmt(tr("Journal refreshed in game: %zu objective(s). Save in the game to keep it."), _liveRefresh.done);
 en "Journal refreshed in game: %zu objective(s). Save in the game to keep it."
 tr "已在游戏中刷新日志：%zu 个目标。请在游戏中保存以保留。"
 
-# AppQuests.cpp:465  if (ImGui::Button(tr("Refresh journal in game"))) {
+# AppQuests.cpp:470  if (ImGui::Button(tr("Refresh journal in game"))) {
 en "Refresh journal in game"
 tr "在游戏中刷新日志"
 
-# AppQuests.cpp:471  } else tips::Tip(tr("Brings back quests and objectives the journal stopped showing: each objective a running quest shows that is\n"
+# AppQuests.cpp:476  } else tips::Tip(tr("Brings back quests and objectives the journal stopped showing: each objective a running quest shows that is\n"
 en "Brings back quests and objectives the journal stopped showing: each objective a running quest shows that is\nmissing from the journal's list is hidden and shown again (completed / failed put back), so the game lists it\nagain. Helper 15 leaves the objectives the journal already lists alone, so only those put back appear on screen;\nolder helpers redo every objective, and the screen then shows each one again for many minutes.\n\nMake a save in the game first and keep menus closed until it is done (helper 4 waits for them)."
 tr "恢复日志不再显示的任务和目标：运行中任务显示的每个目标，若\n不在日志列表中，就会被隐藏后再显示（已完成 / 已失败也会恢复），从而让游戏重新列出它。\n助手 15 不会动日志已列出的目标，因此屏幕上只会出现被恢复的那些；\n更早的助手会重做每个目标，屏幕上随后会连续数分钟逐个重新显示。\n\n请先在游戏中保存，并在完成前保持菜单关闭（助手 4 会等待菜单关闭）。"
 
-# AppQuests.cpp:479  ImGui::ProgressBar(frac, ImVec2(a_compact ? 160.0f : 240.0f, 0), Fmt(tr("%zu / %zu"), _liveRefresh.done, _liveRefresh.total).c_str());
+# AppQuests.cpp:484  ImGui::ProgressBar(frac, ImVec2(a_compact ? 160.0f : 240.0f, 0), Fmt(tr("%zu / %zu"), _liveRefresh.done, _liveRefresh.total).c_str());
 en "%zu / %zu"
 tr "%zu / %zu"
 
-# AppQuests.cpp:497  if (ImGui::Checkbox(tr("Refresh automatically after every save load"), &autoOn)) {
+# AppQuests.cpp:502  if (ImGui::Checkbox(tr("Refresh automatically after every save load"), &autoOn)) {
 en "Refresh automatically after every save load"
 tr "每次载入存档后自动刷新"
 
-# AppQuests.cpp:501  _status = autoOn ? tr("ReSaverHelper will refresh the journal after every save load (saved in ReSaverHelper.ini).")
+# AppQuests.cpp:506  _status = autoOn ? tr("ReSaverHelper will refresh the journal after every save load (saved in ReSaverHelper.ini).")
 en "ReSaverHelper will refresh the journal after every save load (saved in ReSaverHelper.ini)."
 tr "ReSaverHelper 会在每次载入存档后刷新日志（保存在 ReSaverHelper.ini 中）。"
 
-# AppQuests.cpp:502  : tr("ReSaverHelper will no longer refresh the journal on load.");
+# AppQuests.cpp:507  : tr("ReSaverHelper will no longer refresh the journal on load.");
 en "ReSaverHelper will no longer refresh the journal on load."
 tr "ReSaverHelper 不再在载入时刷新日志。"
 
-# AppQuests.cpp:504  _status = tr("Could not change the helper's setting: ") + LiveLink::Error(r);
+# AppQuests.cpp:509  _status = tr("Could not change the helper's setting: ") + LiveLink::Error(r);
 en "Could not change the helper's setting: "
 tr "无法更改助手的设置： "
 
-# AppQuests.cpp:509  tips::Tipf("%s", info.connected ? tr("Saved in ReSaverHelper.ini (bRefreshJournalOnLoad). The helper waits a few seconds after the load,\n"
+# AppQuests.cpp:514  tips::Tipf("%s", info.connected ? tr("Saved in ReSaverHelper.ini (bRefreshJournalOnLoad). The helper waits a few seconds after the load,\n"
 en "Saved in ReSaverHelper.ini (bRefreshJournalOnLoad). The helper waits a few seconds after the load,\nthen refreshes and tells you when it is done."
 tr "已保存在 ReSaverHelper.ini 中（bRefreshJournalOnLoad）。助手会在载入后等待几秒，\n然后刷新并在完成时告知你。"
 
-# AppQuests.cpp:511  : tr("Start the game with ReSaverHelper.dll to change this, or set bRefreshJournalOnLoad=1 in ReSaverHelper.ini."));
+# AppQuests.cpp:516  : tr("Start the game with ReSaverHelper.dll to change this, or set bRefreshJournalOnLoad=1 in ReSaverHelper.ini."));
 en "Start the game with ReSaverHelper.dll to change this, or set bRefreshJournalOnLoad=1 in ReSaverHelper.ini."
 tr "要更改此项，请带 ReSaverHelper.dll 启动游戏，或在 ReSaverHelper.ini 中设置 bRefreshJournalOnLoad=1。"
 
-# AppQuests.cpp:536  ImGui::TextUnformatted(Fmt(fo4() ? tr("Your Pip-Boy shows %zu objective(s).") : tr("Your journal shows %zu objective(s)."), shown).c_str());
+# AppQuests.cpp:541  ImGui::TextUnformatted(Fmt(fo4() ? tr("Your Pip-Boy shows %zu objective(s).") : tr("Your journal shows %zu objective(s)."), shown).c_str());
 en "Your Pip-Boy shows %zu objective(s)."
 tr "你的哔哔小子显示 %zu 个目标。"
 
-# AppQuests.cpp:536  ImGui::TextUnformatted(Fmt(fo4() ? tr("Your Pip-Boy shows %zu objective(s).") : tr("Your journal shows %zu objective(s)."), shown).c_str());
+# AppQuests.cpp:541  ImGui::TextUnformatted(Fmt(fo4() ? tr("Your Pip-Boy shows %zu objective(s).") : tr("Your journal shows %zu objective(s)."), shown).c_str());
 en "Your journal shows %zu objective(s)."
 tr "你的日志显示 %zu 个目标。"
 
-# AppQuests.cpp:539  TextColored(theme::Warn(), Fmt(tr("%zu of them belong to stopped quests it still shows as in progress."), leftover));
+# AppQuests.cpp:544  TextColored(theme::Warn(), Fmt(tr("%zu of them belong to stopped quests it still shows as in progress."), leftover));
 en "%zu of them belong to stopped quests it still shows as in progress."
 tr "其中 %zu 个属于已停止但仍显示为进行中的任务。"
 
-# AppQuests.cpp:540  tips::Tip(tr("Completed quests and earlier runs of a repeated quest are the journal's Completed list: normal, not counted. Quests "
+# AppQuests.cpp:545  tips::Tip(tr("Completed quests and earlier runs of a repeated quest are the journal's Completed list: normal, not counted. Quests "
 en "Completed quests and earlier runs of a repeated quest are the journal's Completed list: normal, not counted. Quests that repeat by design (radiant, started by the Story Manager) are not counted either."
 tr "已完成的任务以及重复任务的以往运行记录属于日志的「已完成」列表：属正常，不计入。设计上就会重复的任务（随机任务、由故事管理器启动的任务）也不计入。"
 
-# AppQuests.cpp:547  Dim(namesLoading() ? tr("Reading your plugins for quest names, stages and journal text...")
+# AppQuests.cpp:552  Dim(namesLoading() ? tr("Reading your plugins for quest names, stages and journal text...")
 en "Reading your plugins for quest names, stages and journal text..."
 tr "正在读取插件以获取任务名称、阶段和日志文本……"
 
-# AppQuests.cpp:548  : tr("Quest names, stages and journal text come from your plugins: set your mods folder in Options > Settings."));
+# AppQuests.cpp:553  : tr("Quest names, stages and journal text come from your plugins: set your mods folder in Options > Settings."));
 en "Quest names, stages and journal text come from your plugins: set your mods folder in Options > Settings."
 tr "任务名称、阶段和日志文本来自你的插件：请在 选项 > 设置 中设置模组文件夹。"
 
-# AppQuests.cpp:556  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
+# AppQuests.cpp:561  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
 en "In the Pip-Boy"
 tr "在哔哔小子中"
 
-# AppQuests.cpp:556  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
+# AppQuests.cpp:561  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
 en "In the journal"
 tr "在日志中"
 
-# AppQuests.cpp:556  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
+# AppQuests.cpp:561  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
 en "quests|Running"
 tr "quests|进行中"
 
-# AppQuests.cpp:556  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
+# AppQuests.cpp:561  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
 # AppStarfield.cpp:699  if (ImGui::Checkbox(tr("Completed"), &done)) {
 # AppStarfield.cpp:1202  ImGui::RadioButton(tr("Completed"), &show, 2);
 en "Completed"
 tr "已完成"
 
-# AppQuests.cpp:556  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
+# AppQuests.cpp:561  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
 en "All in this save"
 tr "此存档中的全部"
 
-# AppQuests.cpp:556  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
+# AppQuests.cpp:561  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
 en "Every quest in the game"
 tr "游戏中的每个任务"
 
-# AppQuests.cpp:558  tips::Tip(tr("Which quests to list: those your journal shows, running ones, completed ones, every quest in this save, or every quest in your plugins."
+# AppQuests.cpp:563  tips::Tip(tr("Which quests to list: those your journal shows, running ones, completed ones, every quest in this save, or every quest in your plugins."
 en "Which quests to list: those your journal shows, running ones, completed ones, every quest in this save, or every quest in your plugins."
 tr "要列出哪些任务：日志显示的、进行中的、已完成的、此存档中的全部，或你插件中的全部任务。"
 
-# AppQuests.cpp:560  ImGui::TextUnformatted(tr("Search"));
+# AppQuests.cpp:565  ImGui::TextUnformatted(tr("Search"));
 # AppTools.cpp:336  go |= ImGui::Button(tr("Search"), ImVec2(110, 0));
 en "Search"
 tr "搜索"
 
-# AppQuests.cpp:563  ImGui::InputTextWithHint("##qfilter", tr("any word of the quest name, its editor ID or form ID"), _questFilter, sizeof(_questFilter));
+# AppQuests.cpp:568  ImGui::InputTextWithHint("##qfilter", tr("any word of the quest name, its editor ID or form ID"), _questFilter, sizeof(_questFilter));
 en "any word of the quest name, its editor ID or form ID"
 tr "任务名中的任一单词、其Editor ID 或 FormID"
 
-# AppQuests.cpp:564  tips::Tip(tr("Type any word of a quest's name, its editor ID or its form ID to find it."));
+# AppQuests.cpp:569  tips::Tip(tr("Type any word of a quest's name, its editor ID or its form ID to find it."));
 en "Type any word of a quest's name, its editor ID or its form ID to find it."
 tr "输入任务名的任一单词、其Editor ID 或 FormID 即可找到它。"
 
-# AppQuests.cpp:570  tips::Tip(tr("Clear the search."));
+# AppQuests.cpp:575  tips::Tip(tr("Clear the search."));
 en "Clear the search."
 tr "清除搜索。"
 
-# AppQuests.cpp:573  Dim(tr("Every quest in the game comes from your plugins: they are not read yet."));
+# AppQuests.cpp:578  Dim(tr("Every quest in the game comes from your plugins: they are not read yet."));
 en "Every quest in the game comes from your plugins: they are not read yet."
 tr "游戏中的每个任务都来自你的插件：尚未读取。"
 
-# AppQuests.cpp:633  r.status = q ? q->statusText() : tr("not started (not in this save)");
+# AppQuests.cpp:638  r.status = q ? q->statusText() : tr("not started (not in this save)");
 en "not started (not in this save)"
 tr "未开始（不在此存档中）"
 
-# AppQuests.cpp:659  if (ImGui::Button(Fmt(tr("Stop selected (%zu) in game"), _questPicks.size()).c_str())) {
+# AppQuests.cpp:664  if (ImGui::Button(Fmt(tr("Stop selected (%zu) in game"), _questPicks.size()).c_str())) {
 en "Stop selected (%zu) in game"
 tr ""
 
-# AppQuests.cpp:677  std::string text = Fmt(tr("Stop these %zu quest(s) in the running game, one after another?"), b->list.size()) + names + "\n\n" +
+# AppQuests.cpp:682  std::string text = Fmt(tr("Stop these %zu quest(s) in the running game, one after another?"), b->list.size()) + names + "\n\n" +
 en "Stop these %zu quest(s) in the running game, one after another?"
 tr ""
 
-# AppQuests.cpp:678  tr("The game stops each the normal way (Quest.Stop): its scripts are told, the people and items it held are let "
+# AppQuests.cpp:683  tr("The game stops each the normal way (Quest.Stop): its scripts are told, the people and items it held are let "
 en "The game stops each the normal way (Quest.Stop): its scripts are told, the people and items it held are let go, and its objectives leave the journal. None is completed or gives rewards. Quests that start by themselves can start again later. Make a save in the game first."
 tr ""
 
-# AppQuests.cpp:682  text += "\n\n" + Fmt(tr("CAREFUL: %zu of them look like main quests (editor ID MQ...). Stopping the main quest can break the game."), mq);
+# AppQuests.cpp:687  text += "\n\n" + Fmt(tr("CAREFUL: %zu of them look like main quests (editor ID MQ...). Stopping the main quest can break the game."), mq);
 en "CAREFUL: %zu of them look like main quests (editor ID MQ...). Stopping the main quest can break the game."
 tr ""
 
-# AppQuests.cpp:684  confirm(tr("Stop selected quests"), text, [this, b] {
+# AppQuests.cpp:689  confirm(tr("Stop selected quests"), text, [this, b] {
 en "Stop selected quests"
 tr ""
 
-# AppQuests.cpp:693  ImGui::SetTooltip(tr("Needs ReSaverHelper version 11 (you have version %s)."), info.helperVersion.c_str());
-# AppQuests.cpp:981  ImGui::SetTooltip(tr("Needs ReSaverHelper version 11 (you have version %s)."), info.helperVersion.c_str());
-# AppQuests.cpp:1001  ImGui::SetTooltip(tr("Needs ReSaverHelper version 11 (you have version %s)."), info.helperVersion.c_str());
+# AppQuests.cpp:698  ImGui::SetTooltip(tr("Needs ReSaverHelper version 11 (you have version %s)."), info.helperVersion.c_str());
+# AppQuests.cpp:986  ImGui::SetTooltip(tr("Needs ReSaverHelper version 11 (you have version %s)."), info.helperVersion.c_str());
+# AppQuests.cpp:1006  ImGui::SetTooltip(tr("Needs ReSaverHelper version 11 (you have version %s)."), info.helperVersion.c_str());
 en "Needs ReSaverHelper version 11 (you have version %s)."
 tr "需要 ReSaverHelper 11 或更高版本（你的版本是 %s）。"
 
-# AppQuests.cpp:695  tips::Tip(tr("Tick quests in the list (the box in front of each), then stop them all in the running game, one after another."));
+# AppQuests.cpp:700  tips::Tip(tr("Tick quests in the list (the box in front of each), then stop them all in the running game, one after another."));
 en "Tick quests in the list (the box in front of each), then stop them all in the running game, one after another."
 tr ""
 
-# AppQuests.cpp:710  ImGui::TableSetupColumn(tr("Quest"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_DefaultSort, 4.0f, 0);
+# AppQuests.cpp:715  ImGui::TableSetupColumn(tr("Quest"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_DefaultSort, 4.0f, 0);
 # AppStarfield.cpp:694  if (q.ok && ImGui::CollapsingHeader(trId("Quest"), ImGuiTreeNodeFlags_DefaultOpen)) {
 # AppStarfield.cpp:1226  ImGui::TableSetupColumn(tr("Quest"), ImGuiTableColumnFlags_WidthStretch);
 en "Quest"
 tr "任务"
 
-# AppQuests.cpp:713  ImGui::TableSetupColumn(tr("Stage"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortDescending, 0.7f, 3);
-# AppQuests.cpp:1189  ImGui::TableSetupColumn(tr("Stage"), ImGuiTableColumnFlags_WidthStretch, 0.7f);
+# AppQuests.cpp:718  ImGui::TableSetupColumn(tr("Stage"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortDescending, 0.7f, 3);
+# AppQuests.cpp:1194  ImGui::TableSetupColumn(tr("Stage"), ImGuiTableColumnFlags_WidthStretch, 0.7f);
 en "Stage"
 tr "阶段"
 
-# AppQuests.cpp:714  ImGui::TableSetupColumn(tr("Shown"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortDescending, 0.7f, 4);
+# AppQuests.cpp:719  ImGui::TableSetupColumn(tr("Shown"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortDescending, 0.7f, 4);
 en "Shown"
 tr "已显示"
 
-# AppQuests.cpp:798  return Fmt(tr("started by the Story Manager (%s)"), a_why.substr(sm.size(), a_why.size() - sm.size() - 1).c_str());
+# AppQuests.cpp:803  return Fmt(tr("started by the Story Manager (%s)"), a_why.substr(sm.size(), a_why.size() - sm.size() - 1).c_str());
 en "started by the Story Manager (%s)"
 tr "由故事管理器启动（%s）"
 
-# AppQuests.cpp:801  return tr("allows repeated stages");
+# AppQuests.cpp:806  return tr("allows repeated stages");
 en "allows repeated stages"
 tr "允许阶段重复"
 
-# AppQuests.cpp:804  return tr("the journal lists an earlier run of it");
+# AppQuests.cpp:809  return tr("the journal lists an earlier run of it");
 en "the journal lists an earlier run of it"
 tr "日志列出了它的以往一次运行"
 
-# AppQuests.cpp:826  Dim(tr("Click a quest to see its stages, journal entries and objectives, and what completing it gives."));
+# AppQuests.cpp:831  Dim(tr("Click a quest to see its stages, journal entries and objectives, and what completing it gives."));
 en "Click a quest to see its stages, journal entries and objectives, and what completing it gives."
 tr "点击一个任务查看其阶段、日志条目和目标，以及完成它会带来什么。"
 
-# AppQuests.cpp:835  ImGui::Text(tr("In this save: %s, highest stage done %d, %zu objective(s) shown in the journal"), q->statusText(), q->highestDoneStage(), q->shownObje
+# AppQuests.cpp:840  ImGui::Text(tr("In this save: %s, highest stage done %d, %zu objective(s) shown in the journal"), q->statusText(), q->highestDoneStage(), q->shownObje
 en "In this save: %s, highest stage done %d, %zu objective(s) shown in the journal"
 tr "在此存档中：%s，已完成最高阶段 %d，日志中显示 %zu 个目标"
 
-# AppQuests.cpp:839  js += (js.empty() ? "" : ",  ") + Fmt(tr("objective %d %s"), o.index, quests::ObjectiveStateText(o.state)) +
+# AppQuests.cpp:844  js += (js.empty() ? "" : ",  ") + Fmt(tr("objective %d %s"), o.index, quests::ObjectiveStateText(o.state)) +
 en "objective %d %s"
 tr "目标 %d %s"
 
-# AppQuests.cpp:840  (o.instance != q->currentInstance ? tr(" (earlier run)") : "");
+# AppQuests.cpp:845  (o.instance != q->currentInstance ? tr(" (earlier run)") : "");
 en " (earlier run)"
 tr " （以往运行）"
 
-# AppQuests.cpp:842  Dim(js.empty() ? std::string(tr("The journal does not list it.")) : tr("The journal lists: ") + js);
+# AppQuests.cpp:847  Dim(js.empty() ? std::string(tr("The journal does not list it.")) : tr("The journal lists: ") + js);
 en "The journal does not list it."
 tr "日志未列出它。"
 
-# AppQuests.cpp:842  Dim(js.empty() ? std::string(tr("The journal does not list it.")) : tr("The journal lists: ") + js);
+# AppQuests.cpp:847  Dim(js.empty() ? std::string(tr("The journal does not list it.")) : tr("The journal lists: ") + js);
 en "The journal lists: "
 tr "日志列出："
 
-# AppQuests.cpp:848  TextColored(theme::Warn(), Fmt(tr("This quest repeats (%s): its mod or the game stops it and starts it again. Stopped with objectives in "
+# AppQuests.cpp:853  TextColored(theme::Warn(), Fmt(tr("This quest repeats (%s): its mod or the game stops it and starts it again. Stopped with objectives in "
 en "This quest repeats (%s): its mod or the game stops it and starts it again. Stopped with objectives in the journal is normal between runs; completing or stopping it yourself can keep it from starting again."
 tr "此任务会重复（%s）：其模组或游戏会停止它并再次启动。日志中留有目标而任务已停止，在两次运行之间属正常；你自己完成或停止它可能导致它不再重新启动。"
 
-# AppQuests.cpp:852  TextColored(theme::Warn(), Fmt(tr("Stopped without being completed, but the journal still shows %zu of its objectives as in progress."), n));
+# AppQuests.cpp:857  TextColored(theme::Warn(), Fmt(tr("Stopped without being completed, but the journal still shows %zu of its objectives as in progress."), n));
 en "Stopped without being completed, but the journal still shows %zu of its objectives as in progress."
 tr "未完成就停止了，但日志仍将其 %zu 个目标显示为进行中。"
 
-# AppQuests.cpp:854  const std::string repeatNote = repeats ? Fmt(tr("\n\nCAREFUL: this quest repeats (%s). Its mod or the game stops it and starts it again; "
+# AppQuests.cpp:859  const std::string repeatNote = repeats ? Fmt(tr("\n\nCAREFUL: this quest repeats (%s). Its mod or the game stops it and starts it again; "
 en "\n\nCAREFUL: this quest repeats (%s). Its mod or the game stops it and starts it again; closing it out yourself can keep it from ever starting again."
 tr "\n\n注意：此任务会重复（%s）。其模组或游戏会停止它并再次启动；你自己把它关闭可能导致它永远不再启动。"
 
-# AppQuests.cpp:867  if (count && ImGui::CollapsingHeader(Fmt(tr("Scripts on this quest and their properties (%zu)"), count).c_str())) {
+# AppQuests.cpp:872  if (count && ImGui::CollapsingHeader(Fmt(tr("Scripts on this quest and their properties (%zu)"), count).c_str())) {
 en "Scripts on this quest and their properties (%zu)"
 tr "此任务上的脚本及其属性（%zu）"
 
-# AppQuests.cpp:868  Dim(tr("Click edit to change a property's value in this save; an object property (a Spell, an Actor, a Quest...) can be pointed at "
+# AppQuests.cpp:873  Dim(tr("Click edit to change a property's value in this save; an object property (a Spell, an Actor, a Quest...) can be pointed at "
 en "Click edit to change a property's value in this save; an object property (a Spell, an Actor, a Quest...) can be pointed at any form. Then save (File > Save As)."
 tr "点击「编辑」可在此存档中更改属性的值；对象属性（法术、角色、任务……）可以指向任意表单。然后保存（文件 > 另存为）。"
 
-# AppQuests.cpp:876  if (ImGui::TreeNodeEx(Fmt(tr("%s  (%zu values)"), p.str(i.script).c_str(), i.data->vars.size()).c_str(), count == 1 ? ImGuiTreeNodeFlags_DefaultOpen :
+# AppQuests.cpp:881  if (ImGui::TreeNodeEx(Fmt(tr("%s  (%zu values)"), p.str(i.script).c_str(), i.data->vars.size()).c_str(), count == 1 ? ImGuiTreeNodeFlags_DefaultOpen :
 en "%s  (%zu values)"
 tr "%s  （%zu 个值）"
 
-# AppQuests.cpp:889  TextColored(theme::Good(), Fmt(tr("In the running game: stage %d, %s"), it->second.stage,
+# AppQuests.cpp:894  TextColored(theme::Good(), Fmt(tr("In the running game: stage %d, %s"), it->second.stage,
 en "In the running game: stage %d, %s"
 tr "在运行中的游戏里：阶段 %d，%s"
 
-# AppQuests.cpp:890  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
+# AppQuests.cpp:895  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
 # AppStarfield.cpp:208  LiveLink::Field(r, 4) == "1" ? tr("completed") : LiveLink::Field(r, 3) == "1" ? tr("running") : tr("not running"),
 # AppStarfield.cpp:215  LiveLink::Field(r, 2) == "1" ? tr("completed") : LiveLink::Field(r, 1) == "1" ? tr("running") : tr("not running"), LiveLink::Field(r, 3).c_str());
 en "completed"
 tr "已完成"
 
-# AppQuests.cpp:890  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
+# AppQuests.cpp:895  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
 # AppSkyFollowers.cpp:237  ImGui::Text(tr("Vanilla follower quest: %s"), f.questRunning ? tr("running") : f.questInSave ? tr("not running") : tr("not in the save"));
 # AppSkyFollowers.cpp:422  ImGui::Text(tr("%s: %s"), b.questEdid.c_str(), b.questRunning ? tr("running") : b.questInSave ? tr("not running") : tr("never started"));
 en "not running"
 tr "未运行"
 
-# AppQuests.cpp:892  Dim(tr("In the running game: ") + it->second.error);
+# AppQuests.cpp:897  Dim(tr("In the running game: ") + it->second.error);
 en "In the running game: "
 tr "在运行中的游戏里： "
 
-# AppQuests.cpp:895  if (ImGui::SmallButton(tr("Check in game"))) {
+# AppQuests.cpp:900  if (ImGui::SmallButton(tr("Check in game"))) {
 en "Check in game"
 tr "在游戏中检查"
 
-# AppQuests.cpp:898  tips::Tip(tr("Ask the running game for this quest's current stage and state."));
+# AppQuests.cpp:903  tips::Tip(tr("Ask the running game for this quest's current stage and state."));
 en "Ask the running game for this quest's current stage and state."
 tr "向运行中的游戏查询此任务的当前阶段和状态。"
 
-# AppQuests.cpp:906  if (ImGui::Button(tr("Complete quest in game"))) {
+# AppQuests.cpp:911  if (ImGui::Button(tr("Complete quest in game"))) {
 en "Complete quest in game"
 tr "在游戏中完成任务"
 
-# AppQuests.cpp:925  earlier = tr("\n\nEarlier quests of this quest line are not completed:") + earlier +
+# AppQuests.cpp:930  earlier = tr("\n\nEarlier quests of this quest line are not completed:") + earlier +
 en "\n\nEarlier quests of this quest line are not completed:"
 tr "\n\n此任务线中更早的任务尚未完成："
 
-# AppQuests.cpp:926  tr("\nThis button completes only this quest. To complete them too, use \"Complete ... earlier quest(s) and this one\" below.");
+# AppQuests.cpp:931  tr("\nThis button completes only this quest. To complete them too, use \"Complete ... earlier quest(s) and this one\" below.");
 en "\nThis button completes only this quest. To complete them too, use \"Complete ... earlier quest(s) and this one\" below."
 tr "\n此按钮只完成这一个任务。若要同时完成它们，请使用下方的「完成……更早的任务及此任务」。"
 
-# AppQuests.cpp:928  confirm(tr("Complete quest"),
+# AppQuests.cpp:933  confirm(tr("Complete quest"),
 en "Complete quest"
 tr "完成任务"
 
-# AppQuests.cpp:929  Fmt(tr("Set \"%s\" to its completion stage %u in the running game?\n\nThe game runs that stage's own script, so its rewards are given and "
+# AppQuests.cpp:934  Fmt(tr("Set \"%s\" to its completion stage %u in the running game?\n\nThe game runs that stage's own script, so its rewards are given and "
 en "Set \"%s\" to its completion stage %u in the running game?\n\nThe game runs that stage's own script, so its rewards are given and follow-up quests start the normal way.%s\n\nSkipping a quest's earlier stages can leave things unfinished (items not collected, people not met). Make a save in the game first.%s"
 tr "在运行中的游戏里把「%s」设为其完成阶段 %u？\n\n游戏会运行该阶段自身的脚本，因此奖励会发放，后续任务也会按正常方式启动。%s\n\n跳过任务的早期阶段可能留下未完成的事项（未收集的物品、未见过的人）。请先在游戏中保存。%s"
 
-# AppQuests.cpp:932  name.c_str(), st, effects.empty() ? "" : (tr("\n\nWhat the stage script does:") + effects).c_str(),
+# AppQuests.cpp:937  name.c_str(), st, effects.empty() ? "" : (tr("\n\nWhat the stage script does:") + effects).c_str(),
 en "\n\nWhat the stage script does:"
 tr "\n\n该阶段脚本的作用："
 
-# AppQuests.cpp:934  tr("\n\nThis quest has not started in this save: setting the stage starts it and completes it at once. Its people and "
+# AppQuests.cpp:939  tr("\n\nThis quest has not started in this save: setting the stage starts it and completes it at once. Its people and "
 en "\n\nThis quest has not started in this save: setting the stage starts it and completes it at once. Its people and places are not set up yet, so parts of its script may do nothing, and quests that come after it may still start."
 tr "\n\n此任务在此存档中尚未开始：设置阶段会同时启动并立即完成它。它的人和地点尚未设置，因此其脚本的部分内容可能不起作用，而它之后的任务仍可能启动。"
 
-# AppQuests.cpp:936  [this, fid = q->formID, st, name] { liveSetStage(fid, st, Fmt(tr("completed \"%s\" (stage %u)"), name.c_str(), st), {},
+# AppQuests.cpp:941  [this, fid = q->formID, st, name] { liveSetStage(fid, st, Fmt(tr("completed \"%s\" (stage %u)"), name.c_str(), st), {},
 en "completed \"%s\" (stage %u)"
 tr "已完成「%s」（阶段 %u）"
 
-# AppQuests.cpp:943  ImGui::SetTooltip("%s", tr("No stage of this quest is marked as completing it."));
+# AppQuests.cpp:948  ImGui::SetTooltip("%s", tr("No stage of this quest is marked as completing it."));
 en "No stage of this quest is marked as completing it."
 tr "此任务没有任何阶段被标记为完成它。"
 
-# AppQuests.cpp:945  tips::Tip(tr("Set the quest to its completion stage in the running game. The stage's own script runs, so rewards are given and "
+# AppQuests.cpp:950  tips::Tip(tr("Set the quest to its completion stage in the running game. The stage's own script runs, so rewards are given and "
 en "Set the quest to its completion stage in the running game. The stage's own script runs, so rewards are given and follow-up quests start the normal way. Make a save in the game first."
 tr "在运行中的游戏里把任务设为其完成阶段。该阶段自身的脚本会运行，因此奖励会发放、后续任务会按正常方式启动。请先在游戏中保存。"
 
-# AppQuests.cpp:950  if (ImGui::Button(tr("Mark completed"))) {
-# AppQuests.cpp:951  confirm(tr("Mark completed"),
+# AppQuests.cpp:955  if (ImGui::Button(tr("Mark completed"))) {
+# AppQuests.cpp:956  confirm(tr("Mark completed"),
 en "Mark completed"
 tr "标记为已完成"
 
-# AppQuests.cpp:952  Fmt(tr("Mark \"%s\" as completed in the running game, without running its stage script?\n\nIts objectives are completed and it moves to "
+# AppQuests.cpp:957  Fmt(tr("Mark \"%s\" as completed in the running game, without running its stage script?\n\nIts objectives are completed and it moves to "
 en "Mark \"%s\" as completed in the running game, without running its stage script?\n\nIts objectives are completed and it moves to the completed quests in the journal. Unlike \"Complete quest in game\", no rewards are given and quests that normally follow it are NOT started. Use it when the game refuses the completion stage. Make a save in the game first."
 tr "在运行中的游戏里把「%s」标记为已完成，而不运行其阶段脚本？\n\n它的目标会被标记完成，并移动到日志的已完成任务中。与「在游戏中完成任务」不同，不会发放奖励，正常应跟随它的任务也不会启动。当游戏拒绝完成阶段时使用。请先在游戏中保存。"
 
-# AppQuests.cpp:962  ImGui::SetTooltip(tr("Needs ReSaverHelper version 3 (you have version %s)."), info.helperVersion.c_str());
+# AppQuests.cpp:967  ImGui::SetTooltip(tr("Needs ReSaverHelper version 3 (you have version %s)."), info.helperVersion.c_str());
 en "Needs ReSaverHelper version 3 (you have version %s)."
 tr "需要 ReSaverHelper 3 或更高版本（你的版本是 %s）。"
 
-# AppQuests.cpp:964  tips::Tip(tr("Mark the quest completed in the running game without running its stage script: no rewards, and follow-up quests do "
+# AppQuests.cpp:969  tips::Tip(tr("Mark the quest completed in the running game without running its stage script: no rewards, and follow-up quests do "
 en "Mark the quest completed in the running game without running its stage script: no rewards, and follow-up quests do not start. Use it when the game refuses the completion stage."
 tr "在运行中的游戏里把任务标记为已完成，而不运行其阶段脚本：无奖励，后续任务也不会启动。当游戏拒绝完成阶段时使用。"
 
-# AppQuests.cpp:969  if (ImGui::Button(tr("Stop quest in game"))) {
+# AppQuests.cpp:974  if (ImGui::Button(tr("Stop quest in game"))) {
 en "Stop quest in game"
 tr "在游戏中停止任务"
 
-# AppQuests.cpp:970  confirm(tr("Stop quest"),
+# AppQuests.cpp:975  confirm(tr("Stop quest"),
 en "Stop quest"
 tr "停止任务"
 
-# AppQuests.cpp:971  Fmt(tr("Stop \"%s\" in the running game?\n\nThe game stops it the normal way (Quest.Stop): its scripts are told, the people and "
+# AppQuests.cpp:976  Fmt(tr("Stop \"%s\" in the running game?\n\nThe game stops it the normal way (Quest.Stop): its scripts are told, the people and "
 en "Stop \"%s\" in the running game?\n\nThe game stops it the normal way (Quest.Stop): its scripts are told, the people and items it held are let go, and its objectives leave the journal. It is not completed and gives no rewards. A quest that starts by itself can start again later. Make a save in the game first."
 tr "在运行中的游戏里停止「%s」？\n\n游戏会按正常方式停止它（Quest.Stop）：通知其脚本，释放它持有的人和物品，其目标离开日志。任务不会完成，也不给奖励。自行启动的任务之后可以再次启动。请先在游戏中保存。"
 
-# AppQuests.cpp:983  tips::Tip(tr("Stop the quest in the running game, the way the game itself stops a quest: no rewards, its objectives leave the journal."));
+# AppQuests.cpp:988  tips::Tip(tr("Stop the quest in the running game, the way the game itself stops a quest: no rewards, its objectives leave the journal."));
 en "Stop the quest in the running game, the way the game itself stops a quest: no rewards, its objectives leave the journal."
 tr "在运行中的游戏里按游戏自身的方式停止任务：无奖励，其目标离开日志。"
 
-# AppQuests.cpp:987  if (ImGui::Button(tr("Reset quest in game"))) {
+# AppQuests.cpp:992  if (ImGui::Button(tr("Reset quest in game"))) {
 en "Reset quest in game"
 tr "在游戏中重置任务"
 
-# AppQuests.cpp:988  confirm(tr("Reset quest"),
+# AppQuests.cpp:993  confirm(tr("Reset quest"),
 en "Reset quest"
 tr "重置任务"
 
-# AppQuests.cpp:989  Fmt(tr("Reset \"%s\" in the running game, as if it was never done?\n\nThe game's own reset (Quest.Reset): its stages, objectives "
+# AppQuests.cpp:994  Fmt(tr("Reset \"%s\" in the running game, as if it was never done?\n\nThe game's own reset (Quest.Reset): its stages, objectives "
 en "Reset \"%s\" in the running game, as if it was never done?\n\nThe game's own reset (Quest.Reset): its stages, objectives and the people and items it held are cleared, and it leaves the journal. A quest that normally starts with the game starts again from its beginning; others can be started again the normal way (talking to the quest giver, reading the note...).\n\nNot undone: rewards and items you already got, and anything other quests or mods did because of it. Values the quest's own scripts keep are not cleared either, so a few mods' quests may still remember parts. Make a save in the game first."
 tr "在运行中的游戏里重置「%s」，就像从未做过？\n\n游戏自身的重置（Quest.Reset）：其阶段、目标及其持有的人和物品都会被清除，任务离开日志。通常随游戏启动的任务会从头再次启动；其他任务可以按正常方式再次启动（与该任务的给予者对话、阅读便条……）。\n\n不会被撤销：你已经获得的奖励和物品，以及其他任务或模组因此做过的事。任务自身脚本保存的值也不会被清除，因此少数模组的任务可能仍有部分记忆。请先在游戏中保存。"
 
-# AppQuests.cpp:1003  tips::Tip(tr("Reset the quest in the running game so it acts as if it was never done: stages and objectives cleared, out of the journal."));
+# AppQuests.cpp:1008  tips::Tip(tr("Reset the quest in the running game so it acts as if it was never done: stages and objectives cleared, out of the journal."));
 en "Reset the quest in the running game so it acts as if it was never done: stages and objectives cleared, out of the journal."
 tr "在运行中的游戏里重置任务，使其表现得像从未做过：阶段和目标已清除，并离开日志。"
 
-# AppQuests.cpp:1016  const bool tipOpen722 = ImGui::BeginCombo("##stage", stageList.empty() ? tr("stage") : Fmt(tr("stage %u"), stageList[_setStageIdx]).c_str());
+# AppQuests.cpp:1021  const bool tipOpen722 = ImGui::BeginCombo("##stage", stageList.empty() ? tr("stage") : Fmt(tr("stage %u"), stageList[_setStageIdx]).c_str());
 # AppStarfield.cpp:769  ImGui::InputInt(tr("stage"), &_liveQuestSFStage, 0, 0);
 en "stage"
 tr "阶段"
 
-# AppQuests.cpp:1016  const bool tipOpen722 = ImGui::BeginCombo("##stage", stageList.empty() ? tr("stage") : Fmt(tr("stage %u"), stageList[_setStageIdx]).c_str());
-# AppQuests.cpp:1020  if (ImGui::Selectable(Fmt(tr("stage %u"), stageList[i]).c_str(), i == _setStageIdx)) {
+# AppQuests.cpp:1021  const bool tipOpen722 = ImGui::BeginCombo("##stage", stageList.empty() ? tr("stage") : Fmt(tr("stage %u"), stageList[_setStageIdx]).c_str());
+# AppQuests.cpp:1025  if (ImGui::Selectable(Fmt(tr("stage %u"), stageList[i]).c_str(), i == _setStageIdx)) {
 en "stage %u"
 tr "阶段 %u"
 
-# AppQuests.cpp:1017  tips::Tip(tr("The stage \"Set stage in game\" and \"Copy console command\" use. Stages come from the quest's plugin."));
+# AppQuests.cpp:1022  tips::Tip(tr("The stage \"Set stage in game\" and \"Copy console command\" use. Stages come from the quest's plugin."));
 en "The stage \"Set stage in game\" and \"Copy console command\" use. Stages come from the quest's plugin."
 tr "「在游戏中设置阶段」和「复制控制台命令」所使用的阶段。阶段来自任务的插件。"
 
-# AppQuests.cpp:1029  if (ImGui::Button(tr("Set stage in game")) && !stageList.empty()) {
+# AppQuests.cpp:1034  if (ImGui::Button(tr("Set stage in game")) && !stageList.empty()) {
 en "Set stage in game"
 tr "在游戏中设置阶段"
 
-# AppQuests.cpp:1031  confirm(tr("Set stage"), Fmt(tr("Set \"%s\" to stage %u in the running game? The stage's script runs. Make a save in the game first."), name.c_str(), 
+# AppQuests.cpp:1036  confirm(tr("Set stage"), Fmt(tr("Set \"%s\" to stage %u in the running game? The stage's script runs. Make a save in the game first."), name.c_str(), 
 en "Set stage"
 tr "设置阶段"
 
-# AppQuests.cpp:1031  confirm(tr("Set stage"), Fmt(tr("Set \"%s\" to stage %u in the running game? The stage's script runs. Make a save in the game first."), name.c_str(), 
+# AppQuests.cpp:1036  confirm(tr("Set stage"), Fmt(tr("Set \"%s\" to stage %u in the running game? The stage's script runs. Make a save in the game first."), name.c_str(), 
 en "Set \"%s\" to stage %u in the running game? The stage's script runs. Make a save in the game first."
 tr "在运行中的游戏里把「%s」设为阶段 %u？该阶段的脚本会运行。请先在游戏中保存。"
 
-# AppQuests.cpp:1032  [this, fid = q->formID, st, name] { liveSetStage(fid, st, Fmt(tr("\"%s\" set to stage %u"), name.c_str(), st), {},
+# AppQuests.cpp:1037  [this, fid = q->formID, st, name] { liveSetStage(fid, st, Fmt(tr("\"%s\" set to stage %u"), name.c_str(), st), {},
 en "\"%s\" set to stage %u"
 tr "「%s」已设为阶段 %u"
 
-# AppQuests.cpp:1039  tips::Tip(tr("Set the quest to the stage picked on the left in the running game. That stage's script runs. Skipping stages can "
+# AppQuests.cpp:1044  tips::Tip(tr("Set the quest to the stage picked on the left in the running game. That stage's script runs. Skipping stages can "
 en "Set the quest to the stage picked on the left in the running game. That stage's script runs. Skipping stages can leave things unfinished; make a save in the game first."
 tr "在运行中的游戏里把任务设为左侧选定的阶段。该阶段的脚本会运行。跳过阶段可能留下未完成的事项；请先在游戏中保存。"
 
-# AppQuests.cpp:1047  _status = Fmt(tr("Copied: setstage %s %u  (paste it into the game's console with Ctrl+V)"), def->edid.c_str(), st);
+# AppQuests.cpp:1052  _status = Fmt(tr("Copied: setstage %s %u  (paste it into the game's console with Ctrl+V)"), def->edid.c_str(), st);
 en "Copied: setstage %s %u  (paste it into the game's console with Ctrl+V)"
 tr "已复制：setstage %s %u  （用 Ctrl+V 粘贴到游戏控制台）"
 
-# AppQuests.cpp:1050  tips::Tip(tr("Copies the console command that completes the quest (its completion stage), or sets the stage picked on the left."));
+# AppQuests.cpp:1055  tips::Tip(tr("Copies the console command that completes the quest (its completion stage), or sets the stage picked on the left."));
 en "Copies the console command that completes the quest (its completion stage), or sets the stage picked on the left."
 tr "复制完成任务的控制台命令（其完成阶段），或设置左侧选定的阶段。"
 
-# AppQuests.cpp:1053  if (ImGui::Button(tr("Copy stop command")) && def) {
+# AppQuests.cpp:1058  if (ImGui::Button(tr("Copy stop command")) && def) {
 en "Copy stop command"
 tr "复制停止命令"
 
-# AppQuests.cpp:1055  _status = Fmt(tr("Copied: stopquest %s  (paste it into the game's console with Ctrl+V)"), def->edid.c_str());
+# AppQuests.cpp:1060  _status = Fmt(tr("Copied: stopquest %s  (paste it into the game's console with Ctrl+V)"), def->edid.c_str());
 en "Copied: stopquest %s  (paste it into the game's console with Ctrl+V)"
 tr "已复制：stopquest %s  （用 Ctrl+V 粘贴到游戏控制台）"
 
-# AppQuests.cpp:1058  tips::Tip(tr("Copies the console command that stops the quest (no helper needed): open the console in the game and paste it with Ctrl+V."));
+# AppQuests.cpp:1063  tips::Tip(tr("Copies the console command that stops the quest (no helper needed): open the console in the game and paste it with Ctrl+V."));
 en "Copies the console command that stops the quest (no helper needed): open the console in the game and paste it with Ctrl+V."
 tr "复制停止任务的控制台命令（无需助手）：在游戏中打开控制台并用 Ctrl+V 粘贴。"
 
-# AppQuests.cpp:1061  if (ImGui::Button(tr("Copy reset command")) && def) {
+# AppQuests.cpp:1066  if (ImGui::Button(tr("Copy reset command")) && def) {
 en "Copy reset command"
 tr "复制重置命令"
 
-# AppQuests.cpp:1063  _status = Fmt(tr("Copied: resetquest %s  (paste it into the game's console with Ctrl+V)"), def->edid.c_str());
+# AppQuests.cpp:1068  _status = Fmt(tr("Copied: resetquest %s  (paste it into the game's console with Ctrl+V)"), def->edid.c_str());
 en "Copied: resetquest %s  (paste it into the game's console with Ctrl+V)"
 tr "已复制：resetquest %s  （用 Ctrl+V 粘贴到游戏控制台）"
 
-# AppQuests.cpp:1066  tips::Tip(tr("Copies the console command that resets the quest as if never done (no helper needed): paste it into the game's console."));
+# AppQuests.cpp:1071  tips::Tip(tr("Copies the console command that resets the quest as if never done (no helper needed): paste it into the game's console."));
 en "Copies the console command that resets the quest as if never done (no helper needed): paste it into the game's console."
 tr "复制把任务重置为从未做过的控制台命令（无需助手）：粘贴到游戏控制台即可。"
 
-# AppQuests.cpp:1067  ImGui::TextDisabled("%s", tr("The game confirms with:"));
+# AppQuests.cpp:1072  ImGui::TextDisabled("%s", tr("The game confirms with:"));
 en "The game confirms with:"
 tr "游戏以下列方式确认："
 
-# AppQuests.cpp:1073  Dim(tr("Stages, journal entries and objectives are read from your plugins once your mods folder is set."));
+# AppQuests.cpp:1078  Dim(tr("Stages, journal entries and objectives are read from your plugins once your mods folder is set."));
 en "Stages, journal entries and objectives are read from your plugins once your mods folder is set."
 tr "设置模组文件夹后，阶段、日志条目和目标会从你的插件中读取。"
 
-# AppQuests.cpp:1085  ImGui::SeparatorText(Fmt(tr("Earlier quests in this quest line (%zu not completed)"), open).c_str());
+# AppQuests.cpp:1090  ImGui::SeparatorText(Fmt(tr("Earlier quests in this quest line (%zu not completed)"), open).c_str());
 en "Earlier quests in this quest line (%zu not completed)"
 tr "此任务线中更早的任务（%zu 个未完成）"
 
-# AppQuests.cpp:1086  Dim(tr("These quests lead to this one: their journal names it as the next quest, or their last stage starts it. Ticked ones are "
+# AppQuests.cpp:1091  Dim(tr("These quests lead to this one: their journal names it as the next quest, or their last stage starts it. Ticked ones are "
 en "These quests lead to this one: their journal names it as the next quest, or their last stage starts it. Ticked ones are completed first, oldest first, then this quest. Quests that are one of several ways to get here (two factions, two endings) are not ticked: tick the one you want."
 tr "这些任务通向此任务：它们的日志把它列为下一个任务，或其最后阶段会启动它。已勾选的任务会先完成，最旧的优先，然后是此任务。若某个任务是通向这里的若干途径之一（两个阵营、两个结局），则不会被勾选：请勾选你需要的那个。"
 
-# AppQuests.cpp:1095  tips::Tip(tr("Ticked quests are completed first, oldest first, before this one."));
+# AppQuests.cpp:1100  tips::Tip(tr("Ticked quests are completed first, oldest first, before this one."));
 en "Ticked quests are completed first, oldest first, before this one."
 tr "已勾选的任务会在此任务之前完成，最旧的优先。"
 
-# AppQuests.cpp:1097  ImGui::TextDisabled(tr("stage %u%s"), c.stage, c.alternative ? tr("   (one of several ways here)") : "");
+# AppQuests.cpp:1102  ImGui::TextDisabled(tr("stage %u%s"), c.stage, c.alternative ? tr("   (one of several ways here)") : "");
 en "stage %u%s"
 tr "阶段 %u%s"
 
-# AppQuests.cpp:1097  ImGui::TextDisabled(tr("stage %u%s"), c.stage, c.alternative ? tr("   (one of several ways here)") : "");
+# AppQuests.cpp:1102  ImGui::TextDisabled(tr("stage %u%s"), c.stage, c.alternative ? tr("   (one of several ways here)") : "");
 en "   (one of several ways here)"
 tr "   （若干途径之一）"
 
-# AppQuests.cpp:1112  if (ImGui::Button(Fmt(tr("Complete %zu earlier quest(s) and this one in game"), run.size() - 1).c_str())) {
+# AppQuests.cpp:1117  if (ImGui::Button(Fmt(tr("Complete %zu earlier quest(s) and this one in game"), run.size() - 1).c_str())) {
 en "Complete %zu earlier quest(s) and this one in game"
 tr "在游戏中完成 %zu 个更早的任务及此任务"
 
-# AppQuests.cpp:1115  list += Fmt(tr("\n    %s (stage %u)"), c.name.c_str(), c.stage);
+# AppQuests.cpp:1120  list += Fmt(tr("\n    %s (stage %u)"), c.name.c_str(), c.stage);
 en "\n    %s (stage %u)"
 tr "\n    %s（阶段 %u）"
 
-# AppQuests.cpp:1117  confirm(tr("Complete quest line"),
+# AppQuests.cpp:1122  confirm(tr("Complete quest line"),
 en "Complete quest line"
 tr "完成任务线"
 
-# AppQuests.cpp:1118  tr("Complete these quests in the running game, one after the other, in this order?") + list +
+# AppQuests.cpp:1123  tr("Complete these quests in the running game, one after the other, in this order?") + list +
 en "Complete these quests in the running game, one after the other, in this order?"
 tr "在运行中的游戏里按此顺序依次完成这些任务？"
 
-# AppQuests.cpp:1119  tr("\n\nEach stage's own script runs (rewards, follow-up quests). If the game refuses a stage, it stops there. "
+# AppQuests.cpp:1124  tr("\n\nEach stage's own script runs (rewards, follow-up quests). If the game refuses a stage, it stops there. "
 en "\n\nEach stage's own script runs (rewards, follow-up quests). If the game refuses a stage, it stops there. Skipping quests can leave things unfinished. Make a save in the game first."
 tr "\n\n每个阶段自身的脚本都会运行（奖励、后续任务）。如果游戏拒绝某个阶段，就会在那里停止。跳过任务可能留下未完成的事项。请先在游戏中保存。"
 
-# AppQuests.cpp:1127  tips::Tip(tr("Complete the ticked earlier quests of this quest line one after the other, then this one, each through its own completion stage. Stops i
+# AppQuests.cpp:1132  tips::Tip(tr("Complete the ticked earlier quests of this quest line one after the other, then this one, each through its own completion stage. Stops i
 en "Complete the ticked earlier quests of this quest line one after the other, then this one, each through its own completion stage. Stops if the game refuses a stage."
 tr "依次完成此任务线中已勾选的更早任务，然后是此任务，每个都通过其自身的完成阶段。若游戏拒绝某个阶段则停止。"
 
-# AppQuests.cpp:1134  ImGui::TextDisabled(tr("working: %zu of %zu"), _chainPos + 1, _chainRun.size());
+# AppQuests.cpp:1139  ImGui::TextDisabled(tr("working: %zu of %zu"), _chainPos + 1, _chainRun.size());
 en "working: %zu of %zu"
 tr "处理中：%zu / %zu"
 
-# AppQuests.cpp:1137  Dim(tr("Looking for earlier quests of this quest line (your mods' scripts are still being read)..."));
+# AppQuests.cpp:1142  Dim(tr("Looking for earlier quests of this quest line (your mods' scripts are still being read)..."));
 en "Looking for earlier quests of this quest line (your mods' scripts are still being read)..."
 tr "正在查找此任务线中更早的任务（你模组的脚本仍在读取中）……"
 
-# AppQuests.cpp:1143  ImGui::SeparatorText(tr("What completing it does"));
+# AppQuests.cpp:1148  ImGui::SeparatorText(tr("What completing it does"));
 en "What completing it does"
 tr "完成它的效果"
 
-# AppQuests.cpp:1149  ImGui::Text(tr("Stage %u completes the quest."), st);
+# AppQuests.cpp:1154  ImGui::Text(tr("Stage %u completes the quest."), st);
 en "Stage %u completes the quest."
 tr "阶段 %u 完成该任务。"
 
-# AppQuests.cpp:1152  Dim(tr("  Its stage has no script."));
+# AppQuests.cpp:1157  Dim(tr("  Its stage has no script."));
 en "  Its stage has no script."
 tr "  其阶段没有脚本。"
 
-# AppQuests.cpp:1154  Dim(tr("  Its script gives nothing directly (rewards, if any, come from other scripts or dialogue)."));
+# AppQuests.cpp:1159  Dim(tr("  Its script gives nothing directly (rewards, if any, come from other scripts or dialogue)."));
 en "  Its script gives nothing directly (rewards, if any, come from other scripts or dialogue)."
 tr "  其脚本不直接给予任何东西（奖励若存在，来自其他脚本或对话）。"
 
-# AppQuests.cpp:1158  TextColored(col, (e.kind == quests::Effect::Kind::kReward ? tr("  gives / changes:  ") : e.kind == quests::Effect::Kind::kQuest ? tr("  quests:  ") : 
+# AppQuests.cpp:1163  TextColored(col, (e.kind == quests::Effect::Kind::kReward ? tr("  gives / changes:  ") : e.kind == quests::Effect::Kind::kQuest ? tr("  quests:  ") : 
 en "  gives / changes:  "
 tr "  给予 / 更改：  "
 
-# AppQuests.cpp:1158  TextColored(col, (e.kind == quests::Effect::Kind::kReward ? tr("  gives / changes:  ") : e.kind == quests::Effect::Kind::kQuest ? tr("  quests:  ") : 
+# AppQuests.cpp:1163  TextColored(col, (e.kind == quests::Effect::Kind::kReward ? tr("  gives / changes:  ") : e.kind == quests::Effect::Kind::kQuest ? tr("  quests:  ") : 
 en "  quests:  "
 tr "  任务：  "
 
-# AppQuests.cpp:1158  TextColored(col, (e.kind == quests::Effect::Kind::kReward ? tr("  gives / changes:  ") : e.kind == quests::Effect::Kind::kQuest ? tr("  quests:  ") : 
+# AppQuests.cpp:1163  TextColored(col, (e.kind == quests::Effect::Kind::kReward ? tr("  gives / changes:  ") : e.kind == quests::Effect::Kind::kQuest ? tr("  quests:  ") : 
 en "  calls:  "
 tr "  调用：  "
 
-# AppQuests.cpp:1160  if (!body.empty() && ImGui::TreeNode(Fmt("##body%u", st).c_str(), tr("Its full script (%zu lines)"), body.size())) {
+# AppQuests.cpp:1165  if (!body.empty() && ImGui::TreeNode(Fmt("##body%u", st).c_str(), tr("Its full script (%zu lines)"), body.size())) {
 en "Its full script (%zu lines)"
 tr "其完整脚本（%zu 行）"
 
-# AppQuests.cpp:1174  if (!def->properties.empty() && ImGui::TreeNode("props", tr("Properties of its stage script (%zu)"), def->properties.size())) {
+# AppQuests.cpp:1179  if (!def->properties.empty() && ImGui::TreeNode("props", tr("Properties of its stage script (%zu)"), def->properties.size())) {
 en "Properties of its stage script (%zu)"
 tr "其阶段脚本的属性（%zu）"
 
-# AppQuests.cpp:1178  v = Fmt(tr("alias %d of this quest"), p.alias);
+# AppQuests.cpp:1183  v = Fmt(tr("alias %d of this quest"), p.alias);
 en "alias %d of this quest"
 tr "此任务的别名 %d"
 
-# AppQuests.cpp:1187  ImGui::SeparatorText(Fmt(tr("Stages (%zu)"), def->stages.size()).c_str());
+# AppQuests.cpp:1192  ImGui::SeparatorText(Fmt(tr("Stages (%zu)"), def->stages.size()).c_str());
 en "Stages (%zu)"
 tr "阶段（%zu）"
 
-# AppQuests.cpp:1190  ImGui::TableSetupColumn(tr("Done"), ImGuiTableColumnFlags_WidthStretch, 0.5f);
+# AppQuests.cpp:1195  ImGui::TableSetupColumn(tr("Done"), ImGuiTableColumnFlags_WidthStretch, 0.5f);
 en "Done"
 tr "已完成"
 
-# AppQuests.cpp:1191  ImGui::TableSetupColumn(tr("Journal entry"), ImGuiTableColumnFlags_WidthStretch, 6.0f);
+# AppQuests.cpp:1196  ImGui::TableSetupColumn(tr("Journal entry"), ImGuiTableColumnFlags_WidthStretch, 6.0f);
 en "Journal entry"
 tr "日志条目"
 
-# AppQuests.cpp:1203  TextColored(theme::Good(), tr("done"));
+# AppQuests.cpp:1208  TextColored(theme::Good(), tr("done"));
 # AppTransplant.cpp:963  it->second->ok ? (it->second->why.empty() ? tr("done") : tr("done: ") + it->second->why) : tr("not done: ") + it->second->why);
 en "done"
 tr "已完成"
 
-# AppQuests.cpp:1213  TextColored(theme::Good(), tr("[completes the quest]"));
+# AppQuests.cpp:1218  TextColored(theme::Good(), tr("[completes the quest]"));
 en "[completes the quest]"
 tr "[完成任务]"
 
-# AppQuests.cpp:1216  TextColored(theme::Bad(), tr("[fails the quest]"));
+# AppQuests.cpp:1221  TextColored(theme::Bad(), tr("[fails the quest]"));
 en "[fails the quest]"
 tr "[使任务失败]"
 
-# AppQuests.cpp:1226  ImGui::SeparatorText(Fmt(tr("Objectives (%zu)"), def->objectives.size()).c_str());
+# AppQuests.cpp:1231  ImGui::SeparatorText(Fmt(tr("Objectives (%zu)"), def->objectives.size()).c_str());
 en "Objectives (%zu)"
 tr "目标（%zu）"
 
-# AppQuests.cpp:1230  ImGui::TableSetupColumn(tr("Objective"), ImGuiTableColumnFlags_WidthStretch, 5.0f);
+# AppQuests.cpp:1235  ImGui::TableSetupColumn(tr("Objective"), ImGuiTableColumnFlags_WidthStretch, 5.0f);
 en "Objective"
 tr "目标"
 
@@ -14523,7 +14523,7 @@ en "No bounties or crimes recorded."
 tr "没有记录任何赏金或犯罪。"
 
 # AppTransplant.cpp:73  return s.error.empty() ? tr("not chosen yet") : s.error;
-# AppTransplantF4.cpp:67  return s.error.empty() ? tr("not chosen yet") : s.error;
+# AppTransplantF4.cpp:72  return s.error.empty() ? tr("not chosen yet") : s.error;
 # AppTransplantSF.cpp:70  return s.error.empty() ? tr("not chosen yet") : s.error;
 en "not chosen yet"
 tr "尚未选择"
@@ -14561,7 +14561,7 @@ en ",  look saved (RaceMenu)"
 tr "，  外观已保存（RaceMenu）"
 
 # AppTransplant.cpp:159  list(tr("Perks"), names(s.perks));
-# AppTransplantF4.cpp:83  case tf4::Kind::kPerk: return tr("Perks");
+# AppTransplantF4.cpp:88  case tf4::Kind::kPerk: return tr("Perks");
 en "Perks"
 tr "专长"
 
@@ -14639,7 +14639,7 @@ en ", %zu could not be (see the Transplant page)"
 tr "，%zu 个无法带过来（见「移植」页）"
 
 # AppTransplant.cpp:339  _status = Fmt(tr("Transplanting %zu of %zu: %s"), _tpPos + 1, _tpRun.size(), ch.label.c_str());
-# AppTransplantF4.cpp:250  _status = Fmt(tr("Transplanting %zu of %zu: %s"), _tf4Pos + 1, _tf4Run.size(), ch.label.c_str());
+# AppTransplantF4.cpp:255  _status = Fmt(tr("Transplanting %zu of %zu: %s"), _tf4Pos + 1, _tf4Run.size(), ch.label.c_str());
 # AppTransplantSF.cpp:295  _status = Fmt(tr("Transplanting %zu of %zu: %s"), _tsfPos + 1, _tsfRun.size(), ch.label.c_str());
 en "Transplanting %zu of %zu: %s"
 tr "正在移植 %zu / %zu：%s"
@@ -14736,7 +14736,7 @@ en "%zu quest(s) of the bad save's journal are not in the game's journal: see th
 tr "坏存档日志中有 %zu 个任务不在游戏日志中：见列表。"
 
 # AppTransplant.cpp:592  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Arrows and bolts") : t == "BOOK" ? tr("Books and spell
-# AppTransplantF4.cpp:141  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Ammunition") : t == "ALCH" ? tr("Aid: food, drink, che
+# AppTransplantF4.cpp:146  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Ammunition") : t == "ALCH" ? tr("Aid: food, drink, che
 en "Armor and clothing"
 tr "护甲与衣物"
 
@@ -14814,7 +14814,7 @@ tr "填满整个 ReSaver++ 窗口"
 
 # AppTransplant.cpp:691  if (!ImGui::Begin(trId("Transplant"), &_showTransplant, ImGuiWindowFlags_NoCollapse)) {
 # AppTransplant.cpp:1201  confirm(tr("Transplant"),
-# AppTransplantF4.cpp:298  if (!ImGui::Begin(trId("Transplant"), &_showTransplant, ImGuiWindowFlags_NoCollapse)) {
+# AppTransplantF4.cpp:303  if (!ImGui::Begin(trId("Transplant"), &_showTransplant, ImGuiWindowFlags_NoCollapse)) {
 en "Transplant"
 tr "移植"
 
@@ -14935,7 +14935,7 @@ en "Is the GOOD save loaded in the game right now? (Load it from the game's menu
 tr "现在游戏中载入的是好存档吗？（请先从游戏菜单载入它，并做一次备份保存。）\n\n点击「确定」后，请切到游戏一会儿：它不在前台时会暂停。"
 
 # AppTransplant.cpp:799  Wrapped(theme::Bad(), tr("These are two different characters (") + _tpBad.player + " / " + _tpGood.player + ").");
-# AppTransplantF4.cpp:407  Wrapped(theme::Bad(), tr("These are two different characters (") + _tf4Old.player + " / " + _tf4Good.player + ").");
+# AppTransplantF4.cpp:419  Wrapped(theme::Bad(), tr("These are two different characters (") + _tf4Old.player + " / " + _tf4Good.player + ").");
 # AppTransplantSF.cpp:421  Wrapped(theme::Bad(), tr("These are two different characters (") + _tsfOld.player + " / " + _tsfGood.player + ").");
 en "These are two different characters ("
 tr "这是两个不同的角色（"
@@ -14949,7 +14949,7 @@ en "3. What to bring over (%zu)"
 tr "3. 要带过来的内容（%zu）"
 
 # AppTransplant.cpp:888  ImGui::TextUnformatted(tr("Caution (hover to read why)"));
-# AppTransplantF4.cpp:439  ImGui::TextUnformatted(tr("Caution (hover to read why)"));
+# AppTransplantF4.cpp:451  ImGui::TextUnformatted(tr("Caution (hover to read why)"));
 # AppTransplantSF.cpp:453  ImGui::TextUnformatted(tr("Caution (hover to read why)"));
 en "Caution (hover to read why)"
 tr "注意（悬停查看原因）"
@@ -14975,7 +14975,7 @@ en "Fold every group below."
 tr "折叠下方所有分组。"
 
 # AppTransplant.cpp:905  if (ImGui::SmallButton(tr("Tick everything"))) {
-# AppTransplantF4.cpp:453  if (ImGui::SmallButton(tr("Tick everything"))) {
+# AppTransplantF4.cpp:465  if (ImGui::SmallButton(tr("Tick everything"))) {
 # AppTransplantSF.cpp:467  if (ImGui::SmallButton(tr("Tick everything"))) {
 en "Tick everything"
 tr "全部勾选"
@@ -14985,7 +14985,7 @@ en "Tick everything that can be brought over (things whose mod is not in the gam
 tr ""
 
 # AppTransplant.cpp:913  if (ImGui::SmallButton(tr("Untick everything"))) {
-# AppTransplantF4.cpp:459  if (ImGui::SmallButton(tr("Untick everything"))) {
+# AppTransplantF4.cpp:471  if (ImGui::SmallButton(tr("Untick everything"))) {
 # AppTransplantSF.cpp:473  if (ImGui::SmallButton(tr("Untick everything"))) {
 en "Untick everything"
 tr "全部不勾选"
@@ -15024,7 +15024,7 @@ tr "已完成："
 
 # AppTransplant.cpp:963  it->second->ok ? (it->second->why.empty() ? tr("done") : tr("done: ") + it->second->why) : tr("not done: ") + it->second->why);
 # AppTransplant.cpp:1040  set(tr("not done: ") + LiveLink::Error(r));
-# AppTransplantF4.cpp:490  TextColored(it->second.first ? theme::Good() : theme::Bad(), it->second.first ? it->second.second : tr("not done: ") + it->second.second);
+# AppTransplantF4.cpp:502  TextColored(it->second.first ? theme::Good() : theme::Bad(), it->second.first ? it->second.second : tr("not done: ") + it->second.second);
 en "not done: "
 tr "未完成："
 
@@ -15049,7 +15049,7 @@ en "Untick everything in this group."
 tr "取消勾选此分组中的全部内容。"
 
 # AppTransplant.cpp:1001  return Fmt(tr("%zu of %zu ticked"), t, a_in.size());
-# AppTransplantF4.cpp:499  return Fmt(tr("%zu of %zu ticked"), t, a_in.size());
+# AppTransplantF4.cpp:511  return Fmt(tr("%zu of %zu ticked"), t, a_in.size());
 # AppTransplantSF.cpp:513  return Fmt(tr("%zu of %zu ticked"), t, a_in.size());
 en "%zu of %zu ticked"
 tr "已勾选 %zu / %zu"
@@ -15163,304 +15163,332 @@ tr "完成：已带过来 %zu 项，%zu 项未带（见列表）。任务可能�
 en "Nothing is taken away from the good save: things are only added, and levels and skills only raised."
 tr "不会从好存档中拿走任何东西：只会新增内容，等级和技能只会提高。"
 
-# AppTransplantF4.cpp:76  return Fmt(tr("%s  level %d, %s caps, %zu perks, %zu items, %zu quests completed"), s.player.c_str(), s.level,
+# AppTransplantF4.cpp:81  return Fmt(tr("%s  level %d, %s caps, %zu perks, %zu items, %zu quests completed"), s.player.c_str(), s.level,
 en "%s  level %d, %s caps, %zu perks, %zu items, %zu quests completed"
 tr "%s  等级 %d，%s 瓶盖，%zu 个专长，%zu 个物品，已完成 %zu 个任务"
 
-# AppTransplantF4.cpp:87  default: return tr("Character: level, experience, S.P.E.C.I.A.L., caps");
+# AppTransplantF4.cpp:92  default: return tr("Character: level, experience, S.P.E.C.I.A.L., caps");
 en "Character: level, experience, S.P.E.C.I.A.L., caps"
 tr "角色：等级、经验、S.P.E.C.I.A.L.、瓶盖"
 
-# AppTransplantF4.cpp:101  _status = _tf4Old.valid ? tr("Read the old save ") + platform::ToUtf8(a_path.filename()) : _tf4Old.error;
+# AppTransplantF4.cpp:106  _status = _tf4Old.valid ? tr("Read the old save ") + platform::ToUtf8(a_path.filename()) : _tf4Old.error;
 # AppTransplantSF.cpp:134  _status = _tsfOldError.empty() ? tr("Read the old save ") + platform::ToUtf8(a_path.filename()) : _tsfOldError;
 en "Read the old save "
 tr "已读取旧存档 "
 
-# AppTransplantF4.cpp:141  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Ammunition") : t == "ALCH" ? tr("Aid: food, drink, che
+# AppTransplantF4.cpp:146  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Ammunition") : t == "ALCH" ? tr("Aid: food, drink, che
 en "Ammunition"
 tr "弹药"
 
-# AppTransplantF4.cpp:141  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Ammunition") : t == "ALCH" ? tr("Aid: food, drink, che
+# AppTransplantF4.cpp:146  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Ammunition") : t == "ALCH" ? tr("Aid: food, drink, che
 en "Aid: food, drink, chems"
 tr "辅助品：食物、饮料、药品"
 
-# AppTransplantF4.cpp:142  : t == "BOOK" ? tr("Books and magazines") : t == "MISC" ? tr("Junk and miscellaneous") : t == "KEYM" ? tr("Keys") : t == "NOTE" ? tr("Holotapes and no
+# AppTransplantF4.cpp:147  : t == "BOOK" ? tr("Books and magazines") : t == "MISC" ? tr("Junk and miscellaneous") : t == "KEYM" ? tr("Keys") : t == "NOTE" ? tr("Holotapes and no
 en "Books and magazines"
 tr "书籍与杂志"
 
-# AppTransplantF4.cpp:142  : t == "BOOK" ? tr("Books and magazines") : t == "MISC" ? tr("Junk and miscellaneous") : t == "KEYM" ? tr("Keys") : t == "NOTE" ? tr("Holotapes and no
+# AppTransplantF4.cpp:147  : t == "BOOK" ? tr("Books and magazines") : t == "MISC" ? tr("Junk and miscellaneous") : t == "KEYM" ? tr("Keys") : t == "NOTE" ? tr("Holotapes and no
 en "Junk and miscellaneous"
 tr "垃圾与杂项"
 
-# AppTransplantF4.cpp:142  : t == "BOOK" ? tr("Books and magazines") : t == "MISC" ? tr("Junk and miscellaneous") : t == "KEYM" ? tr("Keys") : t == "NOTE" ? tr("Holotapes and no
+# AppTransplantF4.cpp:147  : t == "BOOK" ? tr("Books and magazines") : t == "MISC" ? tr("Junk and miscellaneous") : t == "KEYM" ? tr("Keys") : t == "NOTE" ? tr("Holotapes and no
 en "Holotapes and notes"
 tr "全息卡带与笔记"
 
-# AppTransplantF4.cpp:143  : t == "CMPO" ? tr("Components") : tr("Other");
+# AppTransplantF4.cpp:148  : t == "CMPO" ? tr("Components") : tr("Other");
 en "Components"
 tr "组件"
 
-# AppTransplantF4.cpp:148  return tr("Quest objectives (after the stages)");
+# AppTransplantF4.cpp:153  return tr("Quest objectives (after the stages)");
 en "Quest objectives (after the stages)"
 tr "任务目标（在阶段之后）"
 
-# AppTransplantF4.cpp:151  return tr("~ Background quests (not in the Pip-Boy): normally leave these unticked");
+# AppTransplantF4.cpp:156  return tr("~ Background quests (not in the Pip-Boy): normally leave these unticked");
 en "~ Background quests (not in the Pip-Boy): normally leave these unticked"
 tr "~ 后台任务（不在哔哔小子中）：通常不要勾选这些"
 
-# AppTransplantF4.cpp:168  _status = tr("Transplant: the game saves first (a save to go back to; its load order gives the form ids)...");
+# AppTransplantF4.cpp:173  _status = tr("Transplant: the game saves first (a save to go back to; its load order gives the form ids)...");
 # AppTransplantSF.cpp:201  _status = tr("Transplant: the game saves first (a save to go back to; its load order gives the form ids)...");
 en "Transplant: the game saves first (a save to go back to; its load order gives the form ids)..."
 tr "移植：游戏会先保存一次（一个可回退的存档；其加载顺序提供 FormID）……"
 
-# AppTransplantF4.cpp:172  _status = tr("The game could not save: ") + LiveLink::Error(r);
+# AppTransplantF4.cpp:177  _status = tr("The game could not save: ") + LiveLink::Error(r);
 # AppTransplantSF.cpp:205  _status = tr("The game could not save: ") + LiveLink::Error(r);
 en "The game could not save: "
 tr "游戏无法保存： "
 
-# AppTransplantF4.cpp:208  ? tr("The game's load order is the good save's.")
+# AppTransplantF4.cpp:213  ? tr("The game's load order is the good save's.")
 # AppTransplantSF.cpp:253  _tsfGameNote = same ? tr("The game's load order is the good save's.")
 en "The game's load order is the good save's."
 tr "游戏的加载顺序与好存档一致。"
 
-# AppTransplantF4.cpp:209  : tr("The game's load order is not the good save's: the form ids are worked out from the game's.");
+# AppTransplantF4.cpp:214  : tr("The game's load order is not the good save's: the form ids are worked out from the game's.");
 # AppTransplantSF.cpp:254  : tr("The game's load order is not the good save's: the form ids are worked out from the game's.");
 en "The game's load order is not the good save's: the form ids are worked out from the game's."
 tr "游戏的加载顺序与好存档不一致：FormID 将按游戏的加载顺序换算。"
 
-# AppTransplantF4.cpp:210  _tf4GameNote += tr(" The game saved as ") + platform::ToUtf8(p.filename()) + tr(" first (load it to go back).");
+# AppTransplantF4.cpp:215  _tf4GameNote += tr(" The game saved as ") + platform::ToUtf8(p.filename()) + tr(" first (load it to go back).");
 # AppTransplantSF.cpp:255  _tsfGameNote += tr(" The game saved as ") + platform::ToUtf8(p.filename()) + tr(" first (load it to go back).");
 en " The game saved as "
 tr " 游戏已保存为 "
 
-# AppTransplantF4.cpp:210  _tf4GameNote += tr(" The game saved as ") + platform::ToUtf8(p.filename()) + tr(" first (load it to go back).");
+# AppTransplantF4.cpp:215  _tf4GameNote += tr(" The game saved as ") + platform::ToUtf8(p.filename()) + tr(" first (load it to go back).");
 # AppTransplantSF.cpp:255  _tsfGameNote += tr(" The game saved as ") + platform::ToUtf8(p.filename()) + tr(" first (load it to go back).");
 en " first (load it to go back)."
 tr " （载入它即可回退）。"
 
-# AppTransplantF4.cpp:221  _status = tr("The save the game made was not found in the saves folders ReSaver Plus knows, so the game's load order could not be "
+# AppTransplantF4.cpp:226  _status = tr("The save the game made was not found in the saves folders ReSaver Plus knows, so the game's load order could not be "
 # AppTransplantSF.cpp:266  _status = tr("The save the game made was not found in the saves folders ReSaver Plus knows, so the game's load order could not be "
 en "The save the game made was not found in the saves folders ReSaver Plus knows, so the game's load order could not be checked. Choose the saves folder in Settings, or put them in with the good save's load order."
 tr "未在 ReSaver Plus 已知的存档文件夹中找到游戏生成的存档，因此无法检查游戏的加载顺序。请在「设置」中选择存档文件夹，或按好存档的加载顺序放入。"
 
-# AppTransplantF4.cpp:236  _status = Fmt(tr("Transplant: %zu of %zu sent to the game%s. Quests may keep running their scripts for a while; then save in the game, open "
+# AppTransplantF4.cpp:241  _status = Fmt(tr("Transplant: %zu of %zu sent to the game%s. Quests may keep running their scripts for a while; then save in the game, open "
 # AppTransplantSF.cpp:281  _status = Fmt(tr("Transplant: %zu of %zu sent to the game%s. Quests may keep running their scripts for a while; then save in the game, open "
 en "Transplant: %zu of %zu sent to the game%s. Quests may keep running their scripts for a while; then save in the game, open that save here and compare again: anything still listed did not take."
 tr "移植：已向游戏发送 %zu / %zu%s。任务可能还会继续运行脚本一段时间；之后在游戏中保存，在此打开那个存档并再次比较：仍列出的内容就是未生效的。"
 
-# AppTransplantF4.cpp:238  _tf4Run.size() - failed, _tf4Run.size(), failed ? Fmt(tr(", %zu could not be (see the list)"), failed).c_str() : "");
+# AppTransplantF4.cpp:243  _tf4Run.size() - failed, _tf4Run.size(), failed ? Fmt(tr(", %zu could not be (see the list)"), failed).c_str() : "");
 # AppTransplantSF.cpp:283  _tsfRun.size() - failed, _tsfRun.size(), failed ? Fmt(tr(", %zu could not be (see the list)"), failed).c_str() : "");
 en ", %zu could not be (see the list)"
 tr "，%zu 项无法发送（见列表）"
 
-# AppTransplantF4.cpp:252  _tf4Results[idx] = { false, Fmt(tr("needs ReSaverHelper %d"), kObjectiveHelper) };
+# AppTransplantF4.cpp:257  _tf4Results[idx] = { false, Fmt(tr("needs ReSaverHelper %d"), kObjectiveHelper) };
 en "needs ReSaverHelper %d"
 tr "需要 ReSaverHelper %d"
 
-# AppTransplantF4.cpp:261  _tf4Results[idx] = { false, !id ? ch.plugin + tr(" is not in the game's load order") : tr("nothing to do") };
+# AppTransplantF4.cpp:266  _tf4Results[idx] = { false, !id ? ch.plugin + tr(" is not in the game's load order") : tr("nothing to do") };
 # AppTransplantSF.cpp:300  _tsfResults[idx] = { false, !id ? ch.plugin + tr(" is not in the game's load order") : tr("nothing to do") };
 en " is not in the game's load order"
 tr " 不在游戏的加载顺序中"
 
-# AppTransplantF4.cpp:261  _tf4Results[idx] = { false, !id ? ch.plugin + tr(" is not in the game's load order") : tr("nothing to do") };
+# AppTransplantF4.cpp:266  _tf4Results[idx] = { false, !id ? ch.plugin + tr(" is not in the game's load order") : tr("nothing to do") };
 # AppTransplantSF.cpp:300  _tsfResults[idx] = { false, !id ? ch.plugin + tr(" is not in the game's load order") : tr("nothing to do") };
 en "nothing to do"
 tr "无需处理"
 
-# AppTransplantF4.cpp:273  _tf4Results[a_idx] = { true, tr("sent: ") + a_said };
+# AppTransplantF4.cpp:278  _tf4Results[a_idx] = { true, tr("sent: ") + a_said };
 # AppTransplantSF.cpp:312  _tsfResults[a_idx] = { true, tr("sent: ") + a_said };
 en "sent: "
 tr "已发送："
 
-# AppTransplantF4.cpp:310  ImGui::TextWrapped(tr("Bring your character's progress from an old save (one that crashes or will not load) into a good one: the save open in "
+# AppTransplantF4.cpp:316  ImGui::TextWrapped("%s", tr("Bring your character's progress from an old save (one that crashes or will not load) into a good one: the save "
+en "Bring your character's progress from an old save (one that crashes or will not load) into a good one: the save open in ReSaver Plus. Both are read from their files, so the old save never has to load. Level, experience, S.P.E.C.I.A.L. and caps are written into the open save; perks, items, quest stages and objectives are put into the running game by ReSaverHelper for New Vegas (the xNVSE plugin) once the good save is loaded. Not brought over: skills, karma, reputation, challenges, and weapon mods or condition of items (they come as the game makes them)."
+tr ""
+
+# AppTransplantF4.cpp:322  ImGui::TextWrapped(tr("Bring your character's progress from an old save (one that crashes or will not load) into a good one: the save open in "
 en "Bring your character's progress from an old save (one that crashes or will not load) into a good one: the save open in ReSaver Plus. Both are read from their files, so the old save never has to load. What a save can hold (level, experience, S.P.E.C.I.A.L., caps, perk ranks, items with their mods, names and condition) is written into the open save; new perks, quest stages and objectives are put into the running game by ReSaverHelper %d or newer (the F4SE plugin) once the good save is loaded."
 tr "把角色的进度从旧存档（会崩溃或无法载入的那个）带到好存档：即 ReSaver Plus 中打开的存档。两者都从其文件读取，因此旧存档无需载入。存档能容纳的内容（等级、经验、S.P.E.C.I.A.L.、瓶盖、专长等级、物品及其模组、名称和状况）会写入打开的存档；新的专长、任务阶段和目标会由 ReSaverHelper %d 或更高版本（F4SE 插件）在好存档载入后放入运行中的游戏。"
 
-# AppTransplantF4.cpp:345  c.label = (c.kind == tf4::Kind::kPerk ? tr("Perk ") : c.kind == tf4::Kind::kItem ? tr("Item ") : c.kind == tf4::Kind::kQuest || c.kind == tf4::Kind::k
+# AppTransplantF4.cpp:357  c.label = (c.kind == tf4::Kind::kPerk ? tr("Perk ") : c.kind == tf4::Kind::kItem ? tr("Item ") : c.kind == tf4::Kind::kQuest || c.kind == tf4::Kind::k
 # AppTransplantSF.cpp:184  c.label = (c.kind == tsf::Kind::kPerk ? tr("Perk ") : c.kind == tsf::Kind::kItem ? tr("Item ") : tr("Quest ")) + c.label;
 en "Perk "
 tr "专长 "
 
-# AppTransplantF4.cpp:345  c.label = (c.kind == tf4::Kind::kPerk ? tr("Perk ") : c.kind == tf4::Kind::kItem ? tr("Item ") : c.kind == tf4::Kind::kQuest || c.kind == tf4::Kind::k
+# AppTransplantF4.cpp:357  c.label = (c.kind == tf4::Kind::kPerk ? tr("Perk ") : c.kind == tf4::Kind::kItem ? tr("Item ") : c.kind == tf4::Kind::kQuest || c.kind == tf4::Kind::k
 # AppTransplantSF.cpp:184  c.label = (c.kind == tsf::Kind::kPerk ? tr("Perk ") : c.kind == tsf::Kind::kItem ? tr("Item ") : tr("Quest ")) + c.label;
 en "Item "
 tr "物品 "
 
-# AppTransplantF4.cpp:345  c.label = (c.kind == tf4::Kind::kPerk ? tr("Perk ") : c.kind == tf4::Kind::kItem ? tr("Item ") : c.kind == tf4::Kind::kQuest || c.kind == tf4::Kind::k
+# AppTransplantF4.cpp:357  c.label = (c.kind == tf4::Kind::kPerk ? tr("Perk ") : c.kind == tf4::Kind::kItem ? tr("Item ") : c.kind == tf4::Kind::kQuest || c.kind == tf4::Kind::k
 # AppTransplantSF.cpp:184  c.label = (c.kind == tsf::Kind::kPerk ? tr("Perk ") : c.kind == tsf::Kind::kItem ? tr("Item ") : tr("Quest ")) + c.label;
 en "Quest "
 tr "任务 "
 
-# AppTransplantF4.cpp:355  ImGui::SeparatorText(tr("1. The old save: where the progress is"));
+# AppTransplantF4.cpp:367  ImGui::SeparatorText(tr("1. The old save: where the progress is"));
 # AppTransplantSF.cpp:370  ImGui::SeparatorText(tr("1. The old save: where the progress is"));
 en "1. The old save: where the progress is"
 tr "1. 旧存档：进度所在"
 
-# AppTransplantF4.cpp:361  if (ImGui::Button(tr("Choose the old save...")) && platform::HasNativeDialogs()) {
+# AppTransplantF4.cpp:373  if (ImGui::Button(tr("Choose the old save...")) && platform::HasNativeDialogs()) {
 # AppTransplantSF.cpp:376  if (ImGui::Button(tr("Choose the old save...")) && platform::HasNativeDialogs()) {
 en "Choose the old save..."
 tr "选择旧存档……"
 
-# AppTransplantF4.cpp:366  tips::Tip(tr("The save with the progress you want back: it may crash or not load at all, it is only read from its file."));
+# AppTransplantF4.cpp:378  tips::Tip(tr("The save with the progress you want back: it may crash or not load at all, it is only read from its file."));
 # AppTransplantSF.cpp:381  tips::Tip(tr("The save with the progress you want back: it may crash or not load at all, it is only read from its file."));
 en "The save with the progress you want back: it may crash or not load at all, it is only read from its file."
 tr "包含你想找回的进度的存档：它可以崩溃或完全无法载入，这里只从其文件读取。"
 
-# AppTransplantF4.cpp:371  if (ImGui::BeginCombo("##tf4saves", tr("or pick one from this folder"))) {
+# AppTransplantF4.cpp:383  if (ImGui::BeginCombo("##tf4saves", tr("or pick one from this folder"))) {
 # AppTransplantSF.cpp:385  if (ImGui::BeginCombo("##tsfsaves", tr("or pick one from this folder"))) {
 en "or pick one from this folder"
 tr "或从此文件夹中选择一个"
 
-# AppTransplantF4.cpp:394  Wrapped(theme::Caution(), tr("Could not be read from this save: ") + parts + ".");
-# AppTransplantF4.cpp:414  Wrapped(theme::Caution(), tr("Could not be read from this save: ") + parts + ".");
+# AppTransplantF4.cpp:406  Wrapped(theme::Caution(), tr("Could not be read from this save: ") + parts + ".");
+# AppTransplantF4.cpp:426  Wrapped(theme::Caution(), tr("Could not be read from this save: ") + parts + ".");
 # AppTransplantSF.cpp:408  Wrapped(theme::Caution(), tr("Could not be read from this save: ") + parts + ".");
 en "Could not be read from this save: "
 tr "无法从此存档读取： "
 
-# AppTransplantF4.cpp:397  ImGui::TextDisabled(tr("%zu item stack(s) made in the game (no plugin) are left out."), _tf4Old.skippedItems);
+# AppTransplantF4.cpp:409  ImGui::TextDisabled(tr("%zu item stack(s) made in the game (no plugin) are left out."), _tf4Old.skippedItems);
 # AppTransplantSF.cpp:411  ImGui::TextDisabled(tr("%zu item stack(s) made in the game (no plugin) are left out."), _tsfOld.skippedItems);
 en "%zu item stack(s) made in the game (no plugin) are left out."
 tr "%zu 个在游戏内创建（无插件）的物品堆叠被排除。"
 
-# AppTransplantF4.cpp:401  ImGui::SeparatorText(tr("2. The good save: the one open in ReSaver Plus"));
+# AppTransplantF4.cpp:413  ImGui::SeparatorText(tr("2. The good save: the one open in ReSaver Plus"));
 # AppTransplantSF.cpp:415  ImGui::SeparatorText(tr("2. The good save: the one open in ReSaver Plus"));
 en "2. The good save: the one open in ReSaver Plus"
 tr "2. 好存档：ReSaver Plus 中打开的那个"
 
-# AppTransplantF4.cpp:402  ImGui::TextWrapped("%s", _save ? Summary(_tf4Good).c_str() : tr("Open the good save first (File > Open)."));
+# AppTransplantF4.cpp:414  ImGui::TextWrapped("%s", _save ? Summary(_tf4Good).c_str() : tr("Open the good save first (File > Open)."));
 # AppTransplantSF.cpp:416  ImGui::TextWrapped("%s", _save ? Summary(_tsfGood).c_str() : tr("Open the good save first (File > Open)."));
 en "Open the good save first (File > Open)."
 tr "请先打开好存档（文件 > 打开）。"
 
-# AppTransplantF4.cpp:417  if (ImGui::SmallButton(tr("Compare again"))) {
+# AppTransplantF4.cpp:429  if (ImGui::SmallButton(tr("Compare again"))) {
 # AppTransplantSF.cpp:431  if (ImGui::SmallButton(tr("Compare again"))) {
 en "Compare again"
 tr "再次比较"
 
-# AppTransplantF4.cpp:424  tips::Tip(tr("Read both saves again and list the differences (e.g. after a Transplant: open the save the game made afterwards and compare)."));
+# AppTransplantF4.cpp:436  tips::Tip(tr("Read both saves again and list the differences (e.g. after a Transplant: open the save the game made afterwards and compare)."));
 # AppTransplantSF.cpp:438  tips::Tip(tr("Read both saves again and list the differences (e.g. after a Transplant: open the save the game made afterwards and compare)."));
 en "Read both saves again and list the differences (e.g. after a Transplant: open the save the game made afterwards and compare)."
 tr "重新读取两个存档并列出差异（例如移植之后：打开游戏随后生成的存档并比较）。"
 
-# AppTransplantF4.cpp:434  ImGui::SeparatorText(Fmt(tr("3. What the old save has on top (%zu)"), _tf4Changes.size()).c_str());
+# AppTransplantF4.cpp:446  ImGui::SeparatorText(Fmt(tr("3. What the old save has on top (%zu)"), _tf4Changes.size()).c_str());
 # AppTransplantSF.cpp:448  ImGui::SeparatorText(Fmt(tr("3. What the old save has on top (%zu)"), _tsfChanges.size()).c_str());
 en "3. What the old save has on top (%zu)"
 tr "3. 旧存档多出来的内容（%zu）"
 
-# AppTransplantF4.cpp:442  ImGui::TextUnformatted(tr("Risky or cannot"));
+# AppTransplantF4.cpp:454  ImGui::TextUnformatted(tr("Risky or cannot"));
 # AppTransplantSF.cpp:456  ImGui::TextUnformatted(tr("Risky or cannot"));
 en "Risky or cannot"
 tr "有风险或无法处理"
 
-# AppTransplantF4.cpp:444  TextColored(theme::Good(), tr("[save file]"));
-# AppTransplantF4.cpp:478  TextColored(c.via == tf4::Via::kFile ? theme::Good() : theme::Caution(), c.via == tf4::Via::kFile ? tr("[save file]") : tr("[game]"));
+# AppTransplantF4.cpp:456  TextColored(theme::Good(), tr("[save file]"));
+# AppTransplantF4.cpp:490  TextColored(c.via == tf4::Via::kFile ? theme::Good() : theme::Caution(), c.via == tf4::Via::kFile ? tr("[save file]") : tr("[game]"));
 # AppTransplantSF.cpp:458  TextColored(theme::Good(), tr("[save file]"));
 en "[save file]"
 tr "[存档文件]"
 
-# AppTransplantF4.cpp:446  ImGui::TextDisabled("%s", tr("written into the open save"));
+# AppTransplantF4.cpp:458  ImGui::TextDisabled("%s", tr("written into the open save"));
 # AppTransplantSF.cpp:460  ImGui::TextDisabled("%s", tr("written into the open save"));
 en "written into the open save"
 tr "写入打开的存档"
 
-# AppTransplantF4.cpp:448  TextColored(theme::Caution(), tr("[game]"));
-# AppTransplantF4.cpp:478  TextColored(c.via == tf4::Via::kFile ? theme::Good() : theme::Caution(), c.via == tf4::Via::kFile ? tr("[save file]") : tr("[game]"));
+# AppTransplantF4.cpp:460  TextColored(theme::Caution(), tr("[game]"));
+# AppTransplantF4.cpp:490  TextColored(c.via == tf4::Via::kFile ? theme::Good() : theme::Caution(), c.via == tf4::Via::kFile ? tr("[save file]") : tr("[game]"));
 # AppTransplantSF.cpp:462  TextColored(theme::Caution(), tr("[game]"));
 en "[game]"
 tr "[游戏]"
 
-# AppTransplantF4.cpp:450  ImGui::TextDisabled("%s", tr("put into the running game"));
+# AppTransplantF4.cpp:462  ImGui::TextDisabled("%s", tr("put into the running game"));
 # AppTransplantSF.cpp:464  ImGui::TextDisabled("%s", tr("put into the running game"));
 en "put into the running game"
 tr "放入运行中的游戏"
 
-# AppTransplantF4.cpp:467  ImGui::InputTextWithHint("##tf4filter", tr("search"), _tf4Filter, sizeof(_tf4Filter));
+# AppTransplantF4.cpp:479  ImGui::InputTextWithHint("##tf4filter", tr("search"), _tf4Filter, sizeof(_tf4Filter));
 # AppTransplantSF.cpp:481  ImGui::InputTextWithHint("##tsffilter", tr("search"), _tsfFilter, sizeof(_tsfFilter));
 en "search"
 tr "搜索"
 
-# AppTransplantF4.cpp:550  Wrapped(theme::Good(), tr("The good save already has everything the old one has (of what can be read from the files)."));
+# AppTransplantF4.cpp:562  Wrapped(theme::Good(), tr("The good save already has everything the old one has (of what can be read from the files)."));
 # AppTransplantSF.cpp:543  Wrapped(theme::Good(), tr("The good save already has everything the old one has (of what can be read from the files)."));
 en "The good save already has everything the old one has (of what can be read from the files)."
 tr "好存档已经拥有旧存档的全部内容（在可从文件读取的范围内）。"
 
-# AppTransplantF4.cpp:563  if (ImGui::Button(Fmt(tr("A. Write %zu ticked thing(s) into the open save"), fileRun.size()).c_str())) {
+# AppTransplantF4.cpp:575  if (ImGui::Button(Fmt(tr("A. Write %zu ticked thing(s) into the open save"), fileRun.size()).c_str())) {
 # AppTransplantSF.cpp:556  if (ImGui::Button(Fmt(tr("A. Write %zu ticked thing(s) into the open save"), fileRun.size()).c_str())) {
 en "A. Write %zu ticked thing(s) into the open save"
 tr "A. 把已勾选的 %zu 项写入打开的存档"
 
-# AppTransplantF4.cpp:567  _tf4Results[i] = { why.empty(), why.empty() ? tr("written into the save") : why };
+# AppTransplantF4.cpp:579  _tf4Results[i] = { why.empty(), why.empty() ? tr("written into the save") : why };
 # AppTransplantSF.cpp:562  _tsfResults[i] = { why.empty(), why.empty() ? tr("written into the save") : why };
 en "written into the save"
 tr "已写入存档"
 
-# AppTransplantF4.cpp:571  markChanged(Fmt(tr("Transplant: %zu thing(s) written into the save"), done));
+# AppTransplantF4.cpp:583  markChanged(Fmt(tr("Transplant: %zu thing(s) written into the save"), done));
 # AppTransplantSF.cpp:568  markChanged(Fmt(tr("Transplant: %zu thing(s) written into the save"), done));
 en "Transplant: %zu thing(s) written into the save"
 tr "移植：已把 %zu 项写入存档"
 
-# AppTransplantF4.cpp:573  _status = Fmt(tr("Transplant: %zu of %zu written into the open save. Save it (File > Save), load it in Fallout 4, then use B for the rest."), done,
+# AppTransplantF4.cpp:585  _status = Fmt(fnv() ? tr("Transplant: %zu of %zu written into the open save. Save it (File > Save), load it in New Vegas, then use B for the rest.")
+en "Transplant: %zu of %zu written into the open save. Save it (File > Save), load it in New Vegas, then use B for the rest."
+tr ""
+
+# AppTransplantF4.cpp:586  : tr("Transplant: %zu of %zu written into the open save. Save it (File > Save), load it in Fallout 4, then use B for the rest."), done,
 en "Transplant: %zu of %zu written into the open save. Save it (File > Save), load it in Fallout 4, then use B for the rest."
 tr "移植：已把 %zu / %zu 写入打开的存档。保存它（文件 > 保存），在《辐射4》中载入，然后用 B 处理其余部分。"
 
-# AppTransplantF4.cpp:577  tips::Tip(tr("Level, experience, S.P.E.C.I.A.L., caps, perk ranks and items (with their mods, names and condition) are written into the\n"
+# AppTransplantF4.cpp:590  tips::Tip(fnv() ? tr("Level, experience, S.P.E.C.I.A.L. and caps are written into the save open here. Nothing is on disk until you use\n"
+en "Level, experience, S.P.E.C.I.A.L. and caps are written into the save open here. Nothing is on disk until you use\nFile > Save (a backup of the file is kept). Then load that save in the game for step B."
+tr ""
+
+# AppTransplantF4.cpp:592  : tr("Level, experience, S.P.E.C.I.A.L., caps, perk ranks and items (with their mods, names and condition) are written into the\n"
 en "Level, experience, S.P.E.C.I.A.L., caps, perk ranks and items (with their mods, names and condition) are written into the\nsave open here. Nothing is on disk until you use File > Save (a backup of the file is kept). Then load that save in the game for step B."
 tr "等级、经验、S.P.E.C.I.A.L.、瓶盖、专长等级和物品（及其模组、名称和状况）会写入\n此处打开的存档。在你使用 文件 > 保存 之前不会写入磁盘（会保留该文件的备份）。然后在游戏中载入该存档，进行第 B 步。"
 
-# AppTransplantF4.cpp:581  const bool goBtn = ImGui::Button(Fmt(tr("B. Put %zu ticked thing(s) into the running game"), gameRun.size()).c_str());
+# AppTransplantF4.cpp:596  const bool goBtn = ImGui::Button(Fmt(tr("B. Put %zu ticked thing(s) into the running game"), gameRun.size()).c_str());
 # AppTransplantSF.cpp:580  const bool goBtn = ImGui::Button(Fmt(tr("B. Put %zu ticked thing(s) into the running game"), gameRun.size()).c_str());
 en "B. Put %zu ticked thing(s) into the running game"
 tr "B. 把已勾选的 %zu 项放入运行中的游戏"
 
-# AppTransplantF4.cpp:583  tips::Tip(tr("ReSaverHelper puts the perks, quest stages and objectives into the game loaded now (the good save, after step A).\n"
+# AppTransplantF4.cpp:598  tips::Tip(fnv() ? tr("ReSaverHelper puts the perks, items, quest stages and objectives into the game loaded now (the good save, after step A).\n"
+en "ReSaverHelper puts the perks, items, quest stages and objectives into the game loaded now (the good save, after step A).\nThe game saves first (a save to go back to); its load order gives the form ids."
+tr ""
+
+# AppTransplantF4.cpp:600  : tr("ReSaverHelper puts the perks, quest stages and objectives into the game loaded now (the good save, after step A).\n"
 en "ReSaverHelper puts the perks, quest stages and objectives into the game loaded now (the good save, after step A).\nThe game saves first (a save to go back to); its load order gives the form ids."
 tr "ReSaverHelper 会把专长、任务阶段和目标放入当前载入的游戏（第 A 步之后的好存档）。\n游戏会先保存一次（一个可回退的存档）；其加载顺序提供 FormID。"
 
-# AppTransplantF4.cpp:586  confirm(tr("Transplant into the game"),
+# AppTransplantF4.cpp:603  confirm(tr("Transplant into the game"),
 # AppTransplantSF.cpp:585  confirm(tr("Transplant into the game"),
 en "Transplant into the game"
 tr "移植到游戏中"
 
-# AppTransplantF4.cpp:587  Fmt(tr("Put %zu ticked thing(s) into the game now?\n\n"
+# AppTransplantF4.cpp:604  Fmt(fnv() ? tr("Put %zu ticked thing(s) into the game now?\n\n"
+en "Put %zu ticked thing(s) into the game now?\n\n- The GOOD save (after step A, saved and loaded) must be the one loaded in New Vegas.\n- The game makes a new save first, so you can go back.\n- After OK, switch to New Vegas and stay there, unpaused with menus closed, until it is done.\n- Quest stages run their scripts: give them a minute, then save in the game."
+tr ""
+
+# AppTransplantF4.cpp:609  : tr("Put %zu ticked thing(s) into the game now?\n\n"
 en "Put %zu ticked thing(s) into the game now?\n\n- The GOOD save (after step A, saved and loaded) must be the one loaded in Fallout 4.\n- The game makes a new save first, so you can go back.\n- After OK, switch to Fallout 4 and stay there, unpaused with menus closed, until it is done.\n- Quest stages run their scripts: give them a minute, then save in the game."
 tr "现在把已勾选的 %zu 项放入游戏？\n\n- 《辐射4》中载入的必须是好存档（第 A 步之后已保存并载入的那个）。\n- 游戏会先新建一个存档，以便你回退。\n- 点击「确定」后请切到《辐射4》并留在那里，不要暂停、不要打开菜单，直到完成。\n- 任务阶段会运行其脚本：给它一分钟，然后在游戏中保存。"
 
-# AppTransplantF4.cpp:598  TextColored(theme::Caution(), Fmt(tr("Waiting for the game's save (%.0f s): switch to Fallout 4 for a moment..."), ImGui::GetTime() - _tf4WaitStart));
+# AppTransplantF4.cpp:620  TextColored(theme::Caution(), Fmt(fnv() ? tr("Waiting for the game's save (%.0f s): switch to New Vegas for a moment...")
+en "Waiting for the game's save (%.0f s): switch to New Vegas for a moment..."
+tr ""
+
+# AppTransplantF4.cpp:621  : tr("Waiting for the game's save (%.0f s): switch to Fallout 4 for a moment..."), ImGui::GetTime() - _tf4WaitStart));
 en "Waiting for the game's save (%.0f s): switch to Fallout 4 for a moment..."
 tr "正在等待游戏保存（%.0f 秒）：请切到《辐射4》一会儿……"
 
-# AppTransplantF4.cpp:606  if (ImGui::SmallButton(tr("Put them in with the good save's load order"))) {
+# AppTransplantF4.cpp:629  if (ImGui::SmallButton(tr("Put them in with the good save's load order"))) {
 # AppTransplantSF.cpp:605  if (ImGui::SmallButton(tr("Put them in with the good save's load order"))) {
 en "Put them in with the good save's load order"
 tr "按好存档的加载顺序放入"
 
-# AppTransplantF4.cpp:609  _tf4GameNote = tr("The game's load order was not checked: the form ids are the good save's.");
+# AppTransplantF4.cpp:632  _tf4GameNote = tr("The game's load order was not checked: the form ids are the good save's.");
 # AppTransplantSF.cpp:608  _tsfGameNote = tr("The game's load order was not checked: the form ids are the good save's.");
 en "The game's load order was not checked: the form ids are the good save's."
 tr "未检查游戏的加载顺序：FormID 按好存档的加载顺序处理。"
 
-# AppTransplantF4.cpp:615  tips::Tip(tr("Only when the game runs with the same mods, in the same order, as when the good save was made."));
+# AppTransplantF4.cpp:638  tips::Tip(tr("Only when the game runs with the same mods, in the same order, as when the good save was made."));
 # AppTransplantSF.cpp:614  tips::Tip(tr("Only when the game runs with the same mods, in the same order, as when the good save was made."));
 en "Only when the game runs with the same mods, in the same order, as when the good save was made."
 tr "仅当游戏运行的模组及其顺序与生成好存档时相同时使用。"
 
-# AppTransplantF4.cpp:617  ImGui::Checkbox(tr("Mark quests completed in the old save as completed"), &_tf4MarkCompleted);
+# AppTransplantF4.cpp:640  ImGui::Checkbox(tr("Mark quests completed in the old save as completed"), &_tf4MarkCompleted);
 en "Mark quests completed in the old save as completed"
 tr "把旧存档中已完成的任务标记为完成"
 
-# AppTransplantF4.cpp:618  tips::Tip(tr("After setting a quest's last stage, CompleteQuest marks it completed, as it was in the old save (also when the game\n"
+# AppTransplantF4.cpp:641  tips::Tip(tr("After setting a quest's last stage, CompleteQuest marks it completed, as it was in the old save (also when the game\n"
 en "After setting a quest's last stage, CompleteQuest marks it completed, as it was in the old save (also when the game\nrefuses the stage). Untick to only set the stage."
 tr "设置任务的最后阶段后，CompleteQuest 会把它标记为完成，与它在旧存档中的状态一致（游戏\n拒绝该阶段时也如此）。取消勾选则只设置阶段。"
 
-# AppTransplantF4.cpp:622  ImGui::TextDisabled(tr("B needs Fallout 4 running with ReSaverHelper %d+ and a save loaded."), kTransplantHelper);
+# AppTransplantF4.cpp:645  ImGui::TextDisabled("%s", tr("B needs New Vegas running with ReSaverHelper for New Vegas (xNVSE plugin) and a save loaded."));
+en "B needs New Vegas running with ReSaverHelper for New Vegas (xNVSE plugin) and a save loaded."
+tr ""
+
+# AppTransplantF4.cpp:647  ImGui::TextDisabled(tr("B needs Fallout 4 running with ReSaverHelper %d+ and a save loaded."), kTransplantHelper);
 en "B needs Fallout 4 running with ReSaverHelper %d+ and a save loaded."
 tr "B 需要《辐射4》正在运行、装有 ReSaverHelper %d+ 并已载入存档。"
 
-# AppTransplantF4.cpp:624  Wrapped(theme::Caution(), Fmt(tr("ReSaverHelper %s is running: B needs version %d (Optional files on the mod page)."), info.helperVersion.c_str(), kTr
+# AppTransplantF4.cpp:649  Wrapped(theme::Caution(), Fmt(tr("ReSaverHelper %s is running: B needs version %d (Optional files on the mod page)."), info.helperVersion.c_str(), kTr
 en "ReSaverHelper %s is running: B needs version %d (Optional files on the mod page)."
 tr "正在运行的 ReSaverHelper 是 %s：B 需要 %d 或更高版本（模组页面上的可选文件）。"
 
-# AppTransplantF4.cpp:628  ImGui::TextDisabled("%s", tr("Nothing is taken from the good save: things are only added, and values only raised."));
+# AppTransplantF4.cpp:653  ImGui::TextDisabled("%s", tr("Nothing is taken from the good save: things are only added, and values only raised."));
 # AppTransplantSF.cpp:621  ImGui::TextDisabled("%s", tr("Nothing is taken from the good save: things are only added, and values only raised."));
 en "Nothing is taken from the good save: things are only added, and values only raised."
 tr "不会从好存档中拿走任何东西：只会新增内容，数值只会提高。"

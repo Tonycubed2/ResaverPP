@@ -598,7 +598,7 @@ void App::shareAiSettings()
 		_aiSharedSig.clear();
 		return;
 	}
-	if (li.runtime == "LE" || ess::aigame::HelperIsFo4(li.runtime) || ess::aigame::HelperIsSf(li.runtime) ||
+	if (li.runtime == "LE" || li.runtime == "NV" || ess::aigame::HelperIsFo4(li.runtime) || ess::aigame::HelperIsSf(li.runtime) ||
 		std::atoi(li.helperVersion.c_str()) < 23) {
 		return;
 	}

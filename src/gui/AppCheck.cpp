@@ -1155,7 +1155,7 @@ bool App::ghostHelperReady(std::string& a_why) const
 		a_why = tr("Needs the game running with ReSaverHelper and \"Connect to the running game\" on (Settings). Not connected now.");
 		return false;
 	}
-	if (info.runtime == "LE" || info.runtime.rfind("F4", 0) == 0) {
+	if (info.runtime == "LE" || info.runtime == "NV" || info.runtime.rfind("F4", 0) == 0) {
 		a_why = tr("Needs the Skyrim SE / AE helper (ReSaverHelper 15 or later). The connected helper cannot do it.");
 		return false;
 	}

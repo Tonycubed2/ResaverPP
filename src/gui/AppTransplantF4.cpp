@@ -13,6 +13,8 @@
 
 #include "imgui.h"
 
+#include "core/TransplantFNV.h"
+
 #include <algorithm>
 #include <cctype>
 #include <cmath>
@@ -21,11 +23,14 @@
 
 using namespace ess;
 namespace tf4 = ess::transplant::fo4;
+namespace tnv = ess::transplant::fnv;
 
 namespace
 {
 	constexpr int kTransplantHelper = 13;  // the Fallout 4 helper with APPLY
 	constexpr int kObjectiveHelper = 14;   // ... and the objective record
+	// (New Vegas: its own helper, versions from 1, with APPLY and the objective record from 1; App::helperAtLeast maps
+	// 13 and 14 to it)
 
 	std::string Fmt(const char* f, auto... args)
 	{
@@ -95,7 +100,7 @@ void App::transplantF4Load(const std::filesystem::path& a_path)
 {
 	try {
 		auto s = SaveFile::load(a_path);
-		_tf4Old = tf4::FromSave(*s, platform::ToUtf8(a_path.filename()));
+		_tf4Old = fnv() ? tnv::FromSave(*s, platform::ToUtf8(a_path.filename())) : tf4::FromSave(*s, platform::ToUtf8(a_path.filename()));
 		_tf4OldPath = a_path;
 		_tf4Dirty = true;
 		_status = _tf4Old.valid ? tr("Read the old save ") + platform::ToUtf8(a_path.filename()) : _tf4Old.error;
@@ -302,11 +307,18 @@ void App::drawTransplantF4()
 	maximizeControl("Transplant");
 	transplantF4PollSave();
 	const auto info = _live.info();
-	const bool live = info.connected && info.inGame && liveFO4();
+	const bool live = info.connected && info.inGame && (fnv() ? info.runtime == "NV" : liveFO4());
 	const bool helperOk = live && helperAtLeast(kTransplantHelper);
 	const bool busy = _tf4Running || !_tf4WaitSave.empty();
 
 	ImGui::PushTextWrapPos(ImGui::GetContentRegionMax().x - 140);
+	if (fnv()) {
+		ImGui::TextWrapped("%s", tr("Bring your character's progress from an old save (one that crashes or will not load) into a good one: the save "
+								 "open in ReSaver Plus. Both are read from their files, so the old save never has to load. Level, experience, "
+								 "S.P.E.C.I.A.L. and caps are written into the open save; perks, items, quest stages and objectives are put into "
+								 "the running game by ReSaverHelper for New Vegas (the xNVSE plugin) once the good save is loaded. Not brought "
+								 "over: skills, karma, reputation, challenges, and weapon mods or condition of items (they come as the game makes them)."));
+	} else
 	ImGui::TextWrapped(tr("Bring your character's progress from an old save (one that crashes or will not load) into a good one: the save open in "
 					   "ReSaver Plus. Both are read from their files, so the old save never has to load. What a save can hold (level, "
 					   "experience, S.P.E.C.I.A.L., caps, perk ranks, items with their mods, names and condition) is written into the open "
@@ -316,13 +328,13 @@ void App::drawTransplantF4()
 	ImGui::PopTextWrapPos();
 
 	if (_save && (_save.get() != _tf4GoodOf || _tf4GoodChanged)) {
-		_tf4Good = tf4::FromSave(*_save, platform::ToUtf8(_path.filename()));
+		_tf4Good = fnv() ? tnv::FromSave(*_save, platform::ToUtf8(_path.filename())) : tf4::FromSave(*_save, platform::ToUtf8(_path.filename()));
 		_tf4GoodOf = _save.get();
 		_tf4GoodChanged = false;
 		_tf4Dirty = true;
 	}
 	if (_tf4Dirty && _save && _tf4Old.valid && _tf4Good.valid) {
-		_tf4Changes = tf4::Diff(_tf4Good, _tf4Old, *_save);
+		_tf4Changes = fnv() ? tnv::Diff(_tf4Good, _tf4Old, *_save) : tf4::Diff(_tf4Good, _tf4Old, *_save);
 		std::stable_sort(_tf4Changes.begin(), _tf4Changes.end(), [](const tf4::Change& a, const tf4::Change& b) {
 			// quests in the old save's order, then the objectives (sent after every stage: a stage script sets objectives too)
 			if (CategoryIndex(a.kind) != CategoryIndex(b.kind)) {
@@ -563,28 +575,38 @@ void App::drawTransplantF4()
 	if (ImGui::Button(Fmt(tr("A. Write %zu ticked thing(s) into the open save"), fileRun.size()).c_str())) {
 		std::size_t done = 0;
 		for (auto i : fileRun) {
-			const auto why = tf4::ApplyToFile(*_save, _tf4Changes[i]);
+			const auto why = fnv() ? tnv::ApplyToFile(*_save, _tf4Changes[i]) : tf4::ApplyToFile(*_save, _tf4Changes[i]);
 			_tf4Results[i] = { why.empty(), why.empty() ? tr("written into the save") : why };
 			done += why.empty() ? 1 : 0;
 		}
 		if (done) {
 			markChanged(Fmt(tr("Transplant: %zu thing(s) written into the save"), done));
 		}
-		_status = Fmt(tr("Transplant: %zu of %zu written into the open save. Save it (File > Save), load it in Fallout 4, then use B for the rest."), done,
+		_status = Fmt(fnv() ? tr("Transplant: %zu of %zu written into the open save. Save it (File > Save), load it in New Vegas, then use B for the rest.")
+		                    : tr("Transplant: %zu of %zu written into the open save. Save it (File > Save), load it in Fallout 4, then use B for the rest."), done,
 			fileRun.size());
 	}
 	ImGui::EndDisabled();
-	tips::Tip(tr("Level, experience, S.P.E.C.I.A.L., caps, perk ranks and items (with their mods, names and condition) are written into the\n"
+	tips::Tip(fnv() ? tr("Level, experience, S.P.E.C.I.A.L. and caps are written into the save open here. Nothing is on disk until you use\n"
+						 "File > Save (a backup of the file is kept). Then load that save in the game for step B.")
+	                : tr("Level, experience, S.P.E.C.I.A.L., caps, perk ranks and items (with their mods, names and condition) are written into the\n"
 			  "save open here. Nothing is on disk until you use File > Save (a backup of the file is kept). Then load that save in the game for step B."));
 	ImGui::SameLine(0, 20);
 	ImGui::BeginDisabled(busy || gameRun.empty() || !helperOk);
 	const bool goBtn = ImGui::Button(Fmt(tr("B. Put %zu ticked thing(s) into the running game"), gameRun.size()).c_str());
 	ImGui::EndDisabled();
-	tips::Tip(tr("ReSaverHelper puts the perks, quest stages and objectives into the game loaded now (the good save, after step A).\n"
+	tips::Tip(fnv() ? tr("ReSaverHelper puts the perks, items, quest stages and objectives into the game loaded now (the good save, after step A).\n"
+						 "The game saves first (a save to go back to); its load order gives the form ids.")
+	                : tr("ReSaverHelper puts the perks, quest stages and objectives into the game loaded now (the good save, after step A).\n"
 			  "The game saves first (a save to go back to); its load order gives the form ids."));
 	if (goBtn) {
 		confirm(tr("Transplant into the game"),
-			Fmt(tr("Put %zu ticked thing(s) into the game now?\n\n"
+			Fmt(fnv() ? tr("Put %zu ticked thing(s) into the game now?\n\n"
+						   "- The GOOD save (after step A, saved and loaded) must be the one loaded in New Vegas.\n"
+						   "- The game makes a new save first, so you can go back.\n"
+						   "- After OK, switch to New Vegas and stay there, unpaused with menus closed, until it is done.\n"
+						   "- Quest stages run their scripts: give them a minute, then save in the game.")
+			          : tr("Put %zu ticked thing(s) into the game now?\n\n"
 				"- The GOOD save (after step A, saved and loaded) must be the one loaded in Fallout 4.\n"
 				"- The game makes a new save first, so you can go back.\n"
 				"- After OK, switch to Fallout 4 and stay there, unpaused with menus closed, until it is done.\n"
@@ -595,7 +617,8 @@ void App::drawTransplantF4()
 	if (busy) {
 		ImGui::SameLine();
 		if (!_tf4WaitSave.empty()) {
-			TextColored(theme::Caution(), Fmt(tr("Waiting for the game's save (%.0f s): switch to Fallout 4 for a moment..."), ImGui::GetTime() - _tf4WaitStart));
+			TextColored(theme::Caution(), Fmt(fnv() ? tr("Waiting for the game's save (%.0f s): switch to New Vegas for a moment...")
+			                                        : tr("Waiting for the game's save (%.0f s): switch to Fallout 4 for a moment..."), ImGui::GetTime() - _tf4WaitStart));
 		} else {
 			ImGui::ProgressBar(_tf4Run.empty() ? 0.0f : static_cast<float>(_tf4Pos) / static_cast<float>(_tf4Run.size()), ImVec2(260, 0),
 				Fmt(tr("%zu of %zu"), _tf4Pos, _tf4Run.size()).c_str());
@@ -618,7 +641,9 @@ void App::drawTransplantF4()
 	tips::Tip(tr("After setting a quest's last stage, CompleteQuest marks it completed, as it was in the old save (also when the game\n"
 			  "refuses the stage). Untick to only set the stage."));
 	ImGui::SameLine(0, 30);
-	if (!live) {
+	if (!live && fnv()) {
+		ImGui::TextDisabled("%s", tr("B needs New Vegas running with ReSaverHelper for New Vegas (xNVSE plugin) and a save loaded."));
+	} else if (!live) {
 		ImGui::TextDisabled(tr("B needs Fallout 4 running with ReSaverHelper %d+ and a save loaded."), kTransplantHelper);
 	} else if (!helperOk) {
 		Wrapped(theme::Caution(), Fmt(tr("ReSaverHelper %s is running: B needs version %d (Optional files on the mod page)."), info.helperVersion.c_str(), kTransplantHelper));

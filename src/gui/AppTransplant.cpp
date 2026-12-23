@@ -679,8 +679,8 @@ void App::prepareWindow(const char* a_id, ImVec2 a_defaultFraction)
 
 void App::drawTransplant()
 {
-	if (fo4()) {
-		drawTransplantF4();  // (AppTransplantF4.cpp: both saves read from their files)
+	if (fo4() || fnv()) {
+		drawTransplantF4();  // (New Vegas uses the same page: core/TransplantFNV.h)  // (AppTransplantF4.cpp: both saves read from their files)
 		return;
 	}
 	if (sf()) {

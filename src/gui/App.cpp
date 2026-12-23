@@ -1275,7 +1275,7 @@ void App::drawMenu()
 			_showCheck = true;
 		}
 		tips::Tip(tr("Everything ReSaver++ noticed about this save, and what can safely be done about it."));
-		ImGui::MenuItem(tr("Transplant progress from a bad save..."), nullptr, &_showTransplant, !sf() && !fnv());
+		ImGui::MenuItem(tr("Transplant progress from a bad save..."), nullptr, &_showTransplant, !sf());
 		tips::Tip(tr("Carry your progress (quests, stats, inventory...) from a broken save into a healthy older one."));
 		if (fo4()) {
 			ImGui::MenuItem(tr("World items and areas..."), nullptr, &_showF4World);

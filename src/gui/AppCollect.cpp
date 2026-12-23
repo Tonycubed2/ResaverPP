@@ -88,7 +88,7 @@ void App::startCollectLogs()
 	std::string why;
 	if (!info.connected) {
 		why = tr("Game state report: not included (the game was not running with ReSaverHelper and \"Connect to the running game\" on).");
-	} else if (info.runtime == "LE" || info.runtime == "SF" || info.runtime.rfind("F4", 0) == 0) {
+	} else if (info.runtime == "LE" || info.runtime == "SF" || info.runtime == "NV" || info.runtime.rfind("F4", 0) == 0) {
 		why = tr("Game state report: not included (only the Skyrim SE / AE / VR helper writes it).");
 	} else if (!helperAtLeast(19)) {
 		why = Fmt(tr("Game state report: not included (it needs ReSaverHelper 19 or later; the game has version %s)."), info.helperVersion.c_str());
