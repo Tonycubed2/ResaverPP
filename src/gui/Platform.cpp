@@ -322,7 +322,7 @@ namespace platform
 		OPENFILENAMEW ofn{};
 		ofn.lStructSize = sizeof(ofn);
 		ofn.hwndOwner = GetActiveWindow();
-		ofn.lpstrFilter = L"Skyrim, Fallout 4 and Starfield saves (*.ess, *.fos, *.sfs)\0*.ess;*.fos;*.sfs\0Skyrim saves (*.ess)\0*.ess\0Fallout 4 saves (*.fos)\0*.fos\0Starfield saves (*.sfs)\0*.sfs\0All files (*.*)\0*.*\0";
+		ofn.lpstrFilter = L"Skyrim, Fallout and Starfield saves (*.ess, *.fos, *.sfs)\0*.ess;*.fos;*.sfs\0Skyrim saves (*.ess)\0*.ess\0Fallout 4 and New Vegas saves (*.fos)\0*.fos\0Starfield saves (*.sfs)\0*.sfs\0All files (*.*)\0*.*\0";
 		ofn.lpstrFile = file;
 		ofn.nMaxFile = static_cast<DWORD>(std::size(file));
 		ofn.lpstrInitialDir = dir.empty() ? nullptr : dir.c_str();
@@ -372,7 +372,7 @@ namespace platform
 		// the same kind of save as the one suggested (Skyrim .ess or Fallout 4 .fos)
 		const bool fos = _wcsicmp(a_suggested.extension().wstring().c_str(), L".fos") == 0;
 		const bool sfs = _wcsicmp(a_suggested.extension().wstring().c_str(), L".sfs") == 0;
-		ofn.lpstrFilter = sfs ? L"Starfield saves (*.sfs)\0*.sfs\0" : fos ? L"Fallout 4 saves (*.fos)\0*.fos\0" : L"Skyrim saves (*.ess)\0*.ess\0";
+		ofn.lpstrFilter = sfs ? L"Starfield saves (*.sfs)\0*.sfs\0" : fos ? L"Fallout 4 and New Vegas saves (*.fos)\0*.fos\0" : L"Skyrim saves (*.ess)\0*.ess\0";
 		ofn.lpstrDefExt = sfs ? L"sfs" : fos ? L"fos" : L"ess";
 		ofn.lpstrFile = file;
 		ofn.nMaxFile = static_cast<DWORD>(std::size(file));

@@ -216,9 +216,20 @@ std::vector<App::CheckItem> App::computeCheckItemsFNV()
 		it.title = Fmt(tr("%zu mod(s) in this save are not in your load order"), _missing.size());
 		it.what = (_installKnown ? Fmt(tr("Not in %s: %zu no longer installed, %zu installed but not enabled."), _missingSource.c_str(), gone, disabled)
 								 : Fmt(tr("Not in %s."), _missingSource.c_str())) +
-				  list +
-				  tr("\nRemoving their saved data from a New Vegas save is not offered yet: put the mods back, or load a save made "
-					 "before they were added.");
+				  list;
+		CheckOption o;
+		o.label = tr("Review and remove their leftovers...");
+		o.risk = Risk::kCaution;
+		o.why = tr("Writes a NEW save without them; the original is not touched. Safe for mods you removed for good. A mod you only "
+				   "disabled (for a test, or in another profile) would lose its progress and settings: those are not ticked.");
+		o.act = [this] {
+			_missingDismissed = false;
+			for (auto& m : _missing) {
+				m.planned = false;
+			}
+			_missingOpen = true;
+		};
+		it.options.push_back(std::move(o));
 		v.push_back(std::move(it));
 	}
 	return v;

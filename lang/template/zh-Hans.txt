@@ -549,8 +549,8 @@ en "Clean"
 tr ""
 
 # App.cpp:1227  if (ImGui::MenuItem(tr("Remove unattached instances"), nullptr, false, sfOk(Sc::kRemoveUnattached))) {
-# AppCheck.cpp:686  o.label = tr("Remove unattached instances");
-# AppCheck.cpp:690  confirm(tr("Remove unattached instances"),
+# AppCheck.cpp:697  o.label = tr("Remove unattached instances");
+# AppCheck.cpp:701  confirm(tr("Remove unattached instances"),
 en "Remove unattached instances"
 tr ""
 
@@ -559,8 +559,8 @@ en "Delete script instances that are attached to no object (their object is gone
 tr ""
 
 # App.cpp:1231  if (ImGui::MenuItem(tr("Remove undefined elements"), nullptr, false, sfOk(Sc::kRemoveUndefined))) {
-# AppCheck.cpp:645  o.label = tr("Remove undefined elements");
-# AppCheck.cpp:651  confirm(tr("Remove undefined elements"),
+# AppCheck.cpp:656  o.label = tr("Remove undefined elements");
+# AppCheck.cpp:662  confirm(tr("Remove undefined elements"),
 en "Remove undefined elements"
 tr ""
 
@@ -608,7 +608,7 @@ en "Items in the player's, NPCs' and containers' inventories whose mod is gone: 
 tr ""
 
 # App.cpp:1258  if (ImGui::MenuItem(tr("Fix SkyUI MCM registration jam..."), nullptr, false, !fo4() && !sf() && !fnv())) {
-# AppCheck.cpp:629  o.label = tr("Fix SkyUI MCM registration jam...");
+# AppCheck.cpp:640  o.label = tr("Fix SkyUI MCM registration jam...");
 en "Fix SkyUI MCM registration jam..."
 tr ""
 
@@ -2042,7 +2042,7 @@ en "Uses Dear ImGui (MIT), GLFW (zlib), LZ4 (BSD-2), miniz (MIT), ImGuiColorText
 tr ""
 
 # App.cpp:2811  if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
-# AppCheck.cpp:1199  if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
+# AppCheck.cpp:1210  if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
 # AppCollect.cpp:422  if (ImGui::Button(tr("Close"))) {
 en "Close"
 tr ""
@@ -2665,8 +2665,8 @@ en "Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto th
 tr ""
 
 # AppActors.cpp:38  if (!ImGui::Begin(trId("Find NPCs"), &_showActors, ImGuiWindowFlags_NoCollapse)) {
-# AppCheck.cpp:776  o.label = tr("Find NPCs");
-# AppCheck.cpp:840  o.label = tr("Find NPCs");
+# AppCheck.cpp:787  o.label = tr("Find NPCs");
+# AppCheck.cpp:851  o.label = tr("Find NPCs");
 en "Find NPCs"
 tr ""
 
@@ -3808,7 +3808,7 @@ en "Show only equipped items whose name, plugin or form ID contains this text."
 tr ""
 
 # AppCharEffects.cpp:215  _error = tr("Could not change the player: ") + a_why;
-# AppCheck.cpp:515  _error = tr("Could not change the player: ") + why;
+# AppCheck.cpp:526  _error = tr("Could not change the player: ") + why;
 # AppFNV.cpp:68  _error = tr("Could not change the player: ") + a_why;
 en "Could not change the player: "
 tr ""
@@ -4439,13 +4439,13 @@ en "a magic effect on actor %s"
 tr ""
 
 # AppCheck.cpp:178  it.title = tr("This save is damaged: opened read-only");
-# AppCheck.cpp:247  it.title = tr("This save is damaged: opened read-only");
+# AppCheck.cpp:258  it.title = tr("This save is damaged: opened read-only");
 # AppStarfield.cpp:878  it.title = tr("This save is damaged: opened read-only");
 en "This save is damaged: opened read-only"
 tr ""
 
 # AppCheck.cpp:183  it.what = tr("Its structure does not add up, or it uses a layout ReSaver++ does not fully understand:") + list;
-# AppCheck.cpp:252  it.what = tr("Its structure does not add up, or it uses a layout ReSaver++ does not fully understand:") + list +
+# AppCheck.cpp:263  it.what = tr("Its structure does not add up, or it uses a layout ReSaver++ does not fully understand:") + list +
 # AppStarfield.cpp:883  it.what = tr("Its structure does not add up, or it uses a layout ReSaver++ does not fully understand:") + list;
 en "Its structure does not add up, or it uses a layout ReSaver++ does not fully understand:"
 tr ""
@@ -4459,7 +4459,7 @@ en "Everything: the header, the screenshot, the %zu plugins and all %zu change f
 tr ""
 
 # AppCheck.cpp:216  it.title = Fmt(tr("%zu mod(s) in this save are not in your load order"), _missing.size());
-# AppCheck.cpp:457  it.title = !_missing.empty() ? Fmt(tr("%zu mod(s) in this save are not in your load order"), _missing.size())
+# AppCheck.cpp:468  it.title = !_missing.empty() ? Fmt(tr("%zu mod(s) in this save are not in your load order"), _missing.size())
 en "%zu mod(s) in this save are not in your load order"
 tr ""
 
@@ -4471,867 +4471,865 @@ tr ""
 en "Not in %s."
 tr ""
 
-# AppCheck.cpp:220  tr("\nRemoving their saved data from a New Vegas save is not offered yet: put the mods back, or load a save made "
-en "\nRemoving their saved data from a New Vegas save is not offered yet: put the mods back, or load a save made before they were added."
+# AppCheck.cpp:221  o.label = tr("Review and remove their leftovers...");
+# AppCheck.cpp:491  o.label = tr("Review and remove their leftovers...");
+# AppMissing.cpp:545  if (ImGui::Button(tr("Review and remove their leftovers..."))) {
+en "Review and remove their leftovers..."
 tr ""
 
-# AppCheck.cpp:253  tr("\nYou can look at everything, but ReSaver++ will not write it back (that could lose or invent data). "
+# AppCheck.cpp:223  o.why = tr("Writes a NEW save without them; the original is not touched. Safe for mods you removed for good. A mod you only "
+# AppCheck.cpp:494  : tr("Writes a NEW save without them; the original is not touched. Safe for mods you removed for good. A mod you only "
+en "Writes a NEW save without them; the original is not touched. Safe for mods you removed for good. A mod you only disabled (for a test, or in another profile) would lose its progress and settings: those are not ticked."
+tr ""
+
+# AppCheck.cpp:264  tr("\nYou can look at everything, but ReSaver++ will not write it back (that could lose or invent data). "
 en "\nYou can look at everything, but ReSaver++ will not write it back (that could lose or invent data). Load an earlier save in the game, or report this with the file."
 tr ""
 
-# AppCheck.cpp:262  it.title = tr("The game saved this file WITHOUT its script data: Starfield will not load it");
+# AppCheck.cpp:273  it.title = tr("The game saved this file WITHOUT its script data: Starfield will not load it");
 en "The game saved this file WITHOUT its script data: Starfield will not load it"
 tr ""
 
-# AppCheck.cpp:263  it.what = tr("The script data of this save is only a marker that says it is invalid (the game could not pause its script engine "
+# AppCheck.cpp:274  it.what = tr("The script data of this save is only a marker that says it is invalid (the game could not pause its script engine "
 en "The script data of this save is only a marker that says it is invalid (the game could not pause its script engine when it saved). Starfield's loader then reports \"The save game is corrupt and cannot be loaded.\" (Starfield.exe 1.16.244). ReSaver Plus cannot make up the missing script data. Load an earlier save in the game."
 tr ""
 
-# AppCheck.cpp:270  it.title = tr("The game saved this file WITHOUT its script data");
+# AppCheck.cpp:281  it.title = tr("The game saved this file WITHOUT its script data");
 en "The game saved this file WITHOUT its script data"
 tr ""
 
-# AppCheck.cpp:271  it.what = tr("When it made this save, the game could not pause its script engine (it gives up after 30 seconds), so it marked "
+# AppCheck.cpp:282  it.what = tr("When it made this save, the game could not pause its script engine (it gives up after 30 seconds), so it marked "
 en "When it made this save, the game could not pause its script engine (it gives up after 30 seconds), so it marked the script data as invalid and wrote none of it. Loading this save, the game ignores scripts' saved state entirely: quests and mods lose what their scripts were doing and holding.\nThe usual cause is a script thread that nothing will ever resume, often left by deleting a suspended stack or a queued call without its thread (older ReSaver Plus versions and the old ReSaver did that). Every save made in that game session is affected.\nDo not play on from this save. Open the save you loaded before it in ReSaver Plus: the Save check offers to remove such threads. Then load that one in the game and save again."
 tr ""
 
-# AppCheck.cpp:286  it.title = Fmt(tr("%zu change form(s) could not be read: zlib data damaged"), _report->damaged.size());
+# AppCheck.cpp:297  it.title = Fmt(tr("%zu change form(s) could not be read: zlib data damaged"), _report->damaged.size());
 en "%zu change form(s) could not be read: zlib data damaged"
 tr ""
 
-# AppCheck.cpp:293  list += Fmt(tr("\n  - and %zu more"), _report->damaged.size() - 12);
+# AppCheck.cpp:304  list += Fmt(tr("\n  - and %zu more"), _report->damaged.size() - 12);
 # AppQuests.cpp:680  names += Fmt(tr("\n  - and %zu more"), b->list.size() - 25);
 # AppStarfield.cpp:971  list += Fmt(tr("\n  - and %zu more"), mm.size() - 10);
 en "\n  - and %zu more"
 tr ""
 
-# AppCheck.cpp:295  it.what = tr("The compressed data of these change forms does not unpack to the size the save gives:") + list +
+# AppCheck.cpp:306  it.what = tr("The compressed data of these change forms does not unpack to the size the save gives:") + list +
 en "The compressed data of these change forms does not unpack to the size the save gives:"
 tr ""
 
-# AppCheck.cpp:296  tr("\nReSaver++ shows them as unreadable and every check and tool skips them; everything else works as usual. Saving "
+# AppCheck.cpp:307  tr("\nReSaver++ shows them as unreadable and every check and tool skips them; everything else works as usual. Saving "
 en "\nReSaver++ shows them as unreadable and every check and tool skips them; everything else works as usual. Saving writes them back exactly as they were. If the game misbehaves with one of these forms, load an earlier save."
 tr ""
 
-# AppCheck.cpp:300  o.label = tr("Show it in Change forms");
+# AppCheck.cpp:311  o.label = tr("Show it in Change forms");
 # AppStarfield.cpp:977  o.label = tr("Show it in Change forms");
 en "Show it in Change forms"
 tr ""
 
-# AppCheck.cpp:302  o.why = tr("Only shows information.");
-# AppCheck.cpp:725  o.why = tr("Only shows information.");
-# AppCheck.cpp:778  o.why = tr("Only shows information.");
+# AppCheck.cpp:313  o.why = tr("Only shows information.");
+# AppCheck.cpp:736  o.why = tr("Only shows information.");
+# AppCheck.cpp:789  o.why = tr("Only shows information.");
 en "Only shows information."
 tr ""
 
-# AppCheck.cpp:328  r.label = Fmt(tr("Reset %zu damaged form(s)"), reset.size());
+# AppCheck.cpp:339  r.label = Fmt(tr("Reset %zu damaged form(s)"), reset.size());
 en "Reset %zu damaged form(s)"
 tr ""
 
-# AppCheck.cpp:330  std::string why = tr("Deletes their saved changes, so the game builds each one again from its plugin, as if it had never been "
+# AppCheck.cpp:341  std::string why = tr("Deletes their saved changes, so the game builds each one again from its plugin, as if it had never been "
 en "Deletes their saved changes, so the game builds each one again from its plugin, as if it had never been touched in play: an NPC's position, inventory and whether it is alive, a door's lock, a container's contents go back to how the mod sets them up. The damaged data is gone with it."
 tr ""
 
-# AppCheck.cpp:334  why += " " + Fmt(tr("%zu of them are quests: their progress starts over."), quests);
+# AppCheck.cpp:345  why += " " + Fmt(tr("%zu of them are quests: their progress starts over."), quests);
 en "%zu of them are quests: their progress starts over."
 tr ""
 
-# AppCheck.cpp:337  why += " " + std::string(tr("Your own character is damaged too: that one is left alone (resetting it would reset you)."));
+# AppCheck.cpp:348  why += " " + std::string(tr("Your own character is damaged too: that one is left alone (resetting it would reset you)."));
 en "Your own character is damaged too: that one is left alone (resetting it would reset you)."
 tr ""
 
-# AppCheck.cpp:340  why += " " + Fmt(tr("%zu were made during play (FF forms): left alone, since deleting one removes the object itself."), created);
+# AppCheck.cpp:351  why += " " + Fmt(tr("%zu were made during play (FF forms): left alone, since deleting one removes the object itself."), created);
 en "%zu were made during play (FF forms): left alone, since deleting one removes the object itself."
 tr ""
 
-# AppCheck.cpp:342  why += " " + std::string(tr("Keep the original save."));
+# AppCheck.cpp:353  why += " " + std::string(tr("Keep the original save."));
 en "Keep the original save."
 tr ""
 
-# AppCheck.cpp:345  confirm(tr("Reset damaged forms"),
+# AppCheck.cpp:356  confirm(tr("Reset damaged forms"),
 en "Reset damaged forms"
 tr ""
 
-# AppCheck.cpp:346  Fmt(tr("Delete the saved changes of %zu damaged form(s)? The game builds them again from their mods on the next load.\n\n"
+# AppCheck.cpp:357  Fmt(tr("Delete the saved changes of %zu damaged form(s)? The game builds them again from their mods on the next load.\n\n"
 en "Delete the saved changes of %zu damaged form(s)? The game builds them again from their mods on the next load.\n\nOnly the save in memory changes: write it with File > Save As under a new name."
 tr ""
 
-# AppCheck.cpp:350  markEdited(Fmt(tr("Reset %zu damaged form(s) to how their mods define them"), ops::DeleteChangeForms(*_save, reset)));
+# AppCheck.cpp:361  markEdited(Fmt(tr("Reset %zu damaged form(s) to how their mods define them"), ops::DeleteChangeForms(*_save, reset)));
 en "Reset %zu damaged form(s) to how their mods define them"
 tr ""
 
-# AppCheck.cpp:366  it.title = Fmt(tr("%zu script thread(s) are waiting for nothing"), stranded.size());
+# AppCheck.cpp:377  it.title = Fmt(tr("%zu script thread(s) are waiting for nothing"), stranded.size());
 en "%zu script thread(s) are waiting for nothing"
 tr ""
 
-# AppCheck.cpp:367  it.what = sf() ? tr("These threads are not suspended, have no queued call, are not waiting for a latent function or a guard and have no "
+# AppCheck.cpp:378  it.what = sf() ? tr("These threads are not suspended, have no queued call, are not waiting for a latent function or a guard and have no "
 en "These threads are not suspended, have no queued call, are not waiting for a latent function or a guard and have no latent result waiting, so nothing will ever run or end them. None of the 24 Starfield saves we have has one; they are left by deleting a queued call or a suspended stack without its thread. In Skyrim such a thread keeps the game from pausing its scripts to save, and later saves lose their script data; in Starfield that part was not checked in the game's code."
 tr ""
 
-# AppCheck.cpp:372  : tr("These threads are not suspended, have no queued call and are not waiting on a timer, so the game will never run "
+# AppCheck.cpp:383  : tr("These threads are not suspended, have no queued call and are not waiting on a timer, so the game will never run "
 en "These threads are not suspended, have no queued call and are not waiting on a timer, so the game will never run or end them. Worse, while one is there the game cannot pause its scripts when you save: each save takes 30 seconds longer and is written WITHOUT any script data. A save the game made has none of these; they are left by deleting a suspended stack or a queued call without its thread."
 tr ""
 
-# AppCheck.cpp:377  o.label = tr("Remove the stranded threads");
-# AppCheck.cpp:383  confirm(tr("Remove the stranded threads"),
+# AppCheck.cpp:388  o.label = tr("Remove the stranded threads");
+# AppCheck.cpp:394  confirm(tr("Remove the stranded threads"),
 en "Remove the stranded threads"
 tr ""
 
-# AppCheck.cpp:379  o.why = sf() ? tr("Nothing holds them, so the game cannot run them again. What a waiting thread is was read in Starfield.exe (its "
+# AppCheck.cpp:390  o.why = sf() ? tr("Nothing holds them, so the game cannot run them again. What a waiting thread is was read in Starfield.exe (its "
 en "Nothing holds them, so the game cannot run them again. What a waiting thread is was read in Starfield.exe (its waiting list); that removing one changes nothing else was checked in Skyrim only: keep the original save."
 tr ""
 
-# AppCheck.cpp:381  : tr("They can never run again, so removing them changes nothing the game would do, and it can pause its scripts to save again.");
+# AppCheck.cpp:392  : tr("They can never run again, so removing them changes nothing the game would do, and it can pause its scripts to save again.");
 en "They can never run again, so removing them changes nothing the game would do, and it can pause its scripts to save again."
 tr ""
 
-# AppCheck.cpp:384  Fmt(tr("Delete %zu script thread(s) that nothing will ever resume?\n\nOnly the save in memory changes: write it with "
+# AppCheck.cpp:395  Fmt(tr("Delete %zu script thread(s) that nothing will ever resume?\n\nOnly the save in memory changes: write it with "
 en "Delete %zu script thread(s) that nothing will ever resume?\n\nOnly the save in memory changes: write it with File > Save As."
 tr ""
 
-# AppCheck.cpp:389  markEdited(Fmt(tr("Removed %zu stranded threads"), r.threads));
+# AppCheck.cpp:400  markEdited(Fmt(tr("Removed %zu stranded threads"), r.threads));
 en "Removed %zu stranded threads"
 tr ""
 
-# AppCheck.cpp:409  it.title = Fmt(tr("Your newest crash log names %s from this save"), cc.suspects.size() == 1 ? (tr("spawned NPC ") + ids).c_str()
+# AppCheck.cpp:420  it.title = Fmt(tr("Your newest crash log names %s from this save"), cc.suspects.size() == 1 ? (tr("spawned NPC ") + ids).c_str()
 en "Your newest crash log names %s from this save"
 tr ""
 
-# AppCheck.cpp:409  it.title = Fmt(tr("Your newest crash log names %s from this save"), cc.suspects.size() == 1 ? (tr("spawned NPC ") + ids).c_str()
+# AppCheck.cpp:420  it.title = Fmt(tr("Your newest crash log names %s from this save"), cc.suspects.size() == 1 ? (tr("spawned NPC ") + ids).c_str()
 en "spawned NPC "
 tr ""
 
-# AppCheck.cpp:410  : Fmt(tr("%zu spawned NPCs"), cc.suspects.size()).c_str());
+# AppCheck.cpp:421  : Fmt(tr("%zu spawned NPCs"), cc.suspects.size()).c_str());
 en "%zu spawned NPCs"
 tr ""
 
-# AppCheck.cpp:411  it.what = Fmt(tr("The game crashed%s%s while working on %s, a spawned or leveled NPC this save has (%s). A crash while loading a "
+# AppCheck.cpp:422  it.what = Fmt(tr("The game crashed%s%s while working on %s, a spawned or leveled NPC this save has (%s). A crash while loading a "
 en "The game crashed%s%s while working on %s, a spawned or leveled NPC this save has (%s). A crash while loading a save is often one such NPC whose saved data no longer fits your mods. The log may name its base NPC first (an NPC FF......); the game rebuilds that at every load, so it is not in the save: the NPC itself is."
 tr ""
 
-# AppCheck.cpp:417  o.label = Fmt(tr("Remove NPC %08X from the save"), f.target);
+# AppCheck.cpp:428  o.label = Fmt(tr("Remove NPC %08X from the save"), f.target);
 en "Remove NPC %08X from the save"
 tr ""
 
-# AppCheck.cpp:419  o.why = tr("Deletes only this NPC's saved data; the game drops it when the save loads, and a mod that spawns it can make a new one. "
+# AppCheck.cpp:430  o.why = tr("Deletes only this NPC's saved data; the game drops it when the save loads, and a mod that spawns it can make a new one. "
 en "Deletes only this NPC's saved data; the game drops it when the save loads, and a mod that spawns it can make a new one. Write the save with File > Save As and load that."
 tr ""
 
-# AppCheck.cpp:424  confirm(Fmt(tr("Remove NPC %08X"), id),
+# AppCheck.cpp:435  confirm(Fmt(tr("Remove NPC %08X"), id),
 en "Remove NPC %08X"
 tr ""
 
-# AppCheck.cpp:425  Fmt(tr("Delete the saved data of spawned/leveled NPC %08X, which your newest crash log names?\n\nOnly the save in memory "
+# AppCheck.cpp:436  Fmt(tr("Delete the saved data of spawned/leveled NPC %08X, which your newest crash log names?\n\nOnly the save in memory "
 en "Delete the saved data of spawned/leveled NPC %08X, which your newest crash log names?\n\nOnly the save in memory changes: write it with File > Save As (under a new name) and load that."
 tr ""
 
-# AppCheck.cpp:430  markEdited(Fmt(tr("Removed NPC %08X (named in the crash log)"), id));
+# AppCheck.cpp:441  markEdited(Fmt(tr("Removed NPC %08X (named in the crash log)"), id));
 en "Removed NPC %08X (named in the crash log)"
 tr ""
 
-# AppCheck.cpp:436  o.label = tr("Open the crash log...");
+# AppCheck.cpp:447  o.label = tr("Open the crash log...");
 en "Open the crash log..."
 tr ""
 
-# AppCheck.cpp:438  o.why = tr("Only shows information: every form the log names and what this save has of each.");
+# AppCheck.cpp:449  o.why = tr("Only shows information: every form the log names and what this save has of each.");
 en "Only shows information: every form the log names and what this save has of each."
 tr ""
 
-# AppCheck.cpp:458  : Fmt(tr("%zu script(s) in this save are no longer installed"), _missingScripts.size() + _unfoundScripts.size());
+# AppCheck.cpp:469  : Fmt(tr("%zu script(s) in this save are no longer installed"), _missingScripts.size() + _unfoundScripts.size());
 en "%zu script(s) in this save are no longer installed"
 tr ""
 
-# AppCheck.cpp:461  w = _installKnown ? Fmt(tr("Not in %s: %zu no longer installed, %zu installed but not enabled. "), _missingSource.c_str(), gone, disabled)
+# AppCheck.cpp:472  w = _installKnown ? Fmt(tr("Not in %s: %zu no longer installed, %zu installed but not enabled. "), _missingSource.c_str(), gone, disabled)
 en "Not in %s: %zu no longer installed, %zu installed but not enabled. "
 tr ""
 
-# AppCheck.cpp:462  : Fmt(tr("Not in %s. "), _missingSource.c_str());
+# AppCheck.cpp:473  : Fmt(tr("Not in %s. "), _missingSource.c_str());
 en "Not in %s. "
 tr ""
 
-# AppCheck.cpp:465  w += Fmt(tr("%zu script(s) the game could not load because their files are gone. "), _missingScripts.size());
+# AppCheck.cpp:476  w += Fmt(tr("%zu script(s) the game could not load because their files are gone. "), _missingScripts.size());
 en "%zu script(s) the game could not load because their files are gone. "
 tr ""
 
-# AppCheck.cpp:468  w += Fmt(tr("%zu script(s) were not found in your mods, but the game still had them when it saved (probably fine). "), _unfoundScripts.size());
+# AppCheck.cpp:479  w += Fmt(tr("%zu script(s) were not found in your mods, but the game still had them when it saved (probably fine). "), _unfoundScripts.size());
 en "%zu script(s) were not found in your mods, but the game still had them when it saved (probably fine). "
 tr ""
 
-# AppCheck.cpp:470  w += tr("Their scripts and saved data are leftovers the game no longer uses.");
+# AppCheck.cpp:481  w += tr("Their scripts and saved data are leftovers the game no longer uses.");
 en "Their scripts and saved data are leftovers the game no longer uses."
 tr ""
 
-# AppCheck.cpp:472  w += tr("\nStill scanning your mods: until it is done, uninstalled mods cannot be told from disabled ones.");
+# AppCheck.cpp:483  w += tr("\nStill scanning your mods: until it is done, uninstalled mods cannot be told from disabled ones.");
 en "\nStill scanning your mods: until it is done, uninstalled mods cannot be told from disabled ones."
 tr ""
 
-# AppCheck.cpp:475  w += tr("\nBUT the load order or the mods folder ReSaver++ read does not match this save (wrong MO2 profile, old plugins.txt, "
+# AppCheck.cpp:486  w += tr("\nBUT the load order or the mods folder ReSaver++ read does not match this save (wrong MO2 profile, old plugins.txt, "
 en "\nBUT the load order or the mods folder ReSaver++ read does not match this save (wrong MO2 profile, old plugins.txt, or archives that could not be read). Cleaning now could remove mods you still use. Check Options > Settings first."
 tr ""
 
-# AppCheck.cpp:480  o.label = tr("Review and remove their leftovers...");
-# AppMissing.cpp:545  if (ImGui::Button(tr("Review and remove their leftovers..."))) {
-en "Review and remove their leftovers..."
-tr ""
-
-# AppCheck.cpp:482  o.why = suspect ? tr("The mod list looks wrong, so nothing is ticked. Removing a mod you still use deletes its progress and settings.")
+# AppCheck.cpp:493  o.why = suspect ? tr("The mod list looks wrong, so nothing is ticked. Removing a mod you still use deletes its progress and settings.")
 en "The mod list looks wrong, so nothing is ticked. Removing a mod you still use deletes its progress and settings."
 tr ""
 
-# AppCheck.cpp:483  : tr("Writes a NEW save without them; the original is not touched. Safe for mods you removed for good. A mod you only "
-en "Writes a NEW save without them; the original is not touched. Safe for mods you removed for good. A mod you only disabled (for a test, or in another profile) would lose its progress and settings: those are not ticked."
-tr ""
-
-# AppCheck.cpp:501  it.title = tr("The player cannot use furniture: chairs, beds and crafting stations do nothing");
+# AppCheck.cpp:512  it.title = tr("The player cannot use furniture: chairs, beds and crafting stations do nothing");
 en "The player cannot use furniture: chairs, beds and crafting stations do nothing"
 tr ""
 
-# AppCheck.cpp:504  o.label = tr("Fix: player can use furniture again");
+# AppCheck.cpp:515  o.label = tr("Fix: player can use furniture again");
 # AppTools.cpp:1331  if (ImGui::Button(tr("Fix: player can use furniture again"))) {
 en "Fix: player can use furniture again"
 tr ""
 
-# AppCheck.cpp:507  o.why = checked ? tr("Switches the player's AI back on and sets the \"walk to\" part of the player's movement back to idle, as a new "
+# AppCheck.cpp:518  o.why = checked ? tr("Switches the player's AI back on and sets the \"walk to\" part of the player's movement back to idle, as a new "
 en "Switches the player's AI back on and sets the \"walk to\" part of the player's movement back to idle, as a new character has them. Nothing else in the save changes. Checked in game: chairs and beds worked again."
 tr ""
 
-# AppCheck.cpp:509  : tr("Switches the player's AI back on and sets the \"walk to\" part of the player's movement back to idle, as a new "
+# AppCheck.cpp:520  : tr("Switches the player's AI back on and sets the \"walk to\" part of the player's movement back to idle, as a new "
 en "Switches the player's AI back on and sets the \"walk to\" part of the player's movement back to idle, as a new character has them. Nothing else in the save changes. Checked in game in Skyrim Special Edition only, not in this game: keep the original save."
 tr ""
 
-# AppCheck.cpp:519  markEdited(tr("The player can use furniture again"));
+# AppCheck.cpp:530  markEdited(tr("The player can use furniture again"));
 # AppTools.cpp:1332  done(cf::ClearStuckPlayerMovement(*_save), tr("The player can use furniture again"));
 en "The player can use furniture again"
 tr ""
 
-# AppCheck.cpp:532  it.title = tr("Script '") + s + tr("' is running in many copies at once");
+# AppCheck.cpp:543  it.title = tr("Script '") + s + tr("' is running in many copies at once");
 en "Script '"
 tr ""
 
-# AppCheck.cpp:532  it.title = tr("Script '") + s + tr("' is running in many copies at once");
+# AppCheck.cpp:543  it.title = tr("Script '") + s + tr("' is running in many copies at once");
 en "' is running in many copies at once"
 tr ""
 
-# AppCheck.cpp:533  it.what = tr("Dozens of its threads sit in wait loops. A script that never stops (like the Firefly bug) slows the whole script "
+# AppCheck.cpp:544  it.what = tr("Dozens of its threads sit in wait loops. A script that never stops (like the Firefly bug) slows the whole script "
 en "Dozens of its threads sit in wait loops. A script that never stops (like the Firefly bug) slows the whole script engine, and it gets worse with every save."
 tr ""
 
-# AppCheck.cpp:536  o.label = tr("Purge ") + s;
-# AppCheck.cpp:542  confirm(tr("Purge ") + name,
+# AppCheck.cpp:547  o.label = tr("Purge ") + s;
+# AppCheck.cpp:553  confirm(tr("Purge ") + name,
 # AppMore.cpp:183  confirm(tr("Purge ") + label,
 en "Purge "
 tr ""
 
-# AppCheck.cpp:538  o.why = tr("Removes all of its threads and its data, plus the spawned objects they sit on. Right for a runaway script. If it belongs "
+# AppCheck.cpp:549  o.why = tr("Removes all of its threads and its data, plus the spawned objects they sit on. Right for a runaway script. If it belongs "
 en "Removes all of its threads and its data, plus the spawned objects they sit on. Right for a runaway script. If it belongs to a mod you use, that mod's feature restarts or stops until the mod starts it again."
 tr ""
 
-# AppCheck.cpp:543  tr("Remove every thread, suspended stack, function message and instance of '") + name +
+# AppCheck.cpp:554  tr("Remove every thread, suspended stack, function message and instance of '") + name +
 en "Remove every thread, suspended stack, function message and instance of '"
 tr ""
 
-# AppCheck.cpp:544  tr("', plus the spawned objects they sit on?\n\nOnly the save in memory changes: write it with File > Save As."),
+# AppCheck.cpp:555  tr("', plus the spawned objects they sit on?\n\nOnly the save in memory changes: write it with File > Save As."),
 en "', plus the spawned objects they sit on?\n\nOnly the save in memory changes: write it with File > Save As."
 tr ""
 
-# AppCheck.cpp:547  markEdited(Fmt(tr("Purged %s: %zu threads, %zu instances, %zu spawned objects"), name.c_str(), x.threads, x.instances, x.forms) +
+# AppCheck.cpp:558  markEdited(Fmt(tr("Purged %s: %zu threads, %zu instances, %zu spawned objects"), name.c_str(), x.threads, x.instances, x.forms) +
 en "Purged %s: %zu threads, %zu instances, %zu spawned objects"
 tr ""
 
-# AppCheck.cpp:559  it.title = Fmt(tr("Script lag: %zu calls of %s are waiting in the queue"), f.total(), f.key().c_str());
+# AppCheck.cpp:570  it.title = Fmt(tr("Script lag: %zu calls of %s are waiting in the queue"), f.total(), f.key().c_str());
 en "Script lag: %zu calls of %s are waiting in the queue"
 tr ""
 
-# AppCheck.cpp:564  on += Fmt(tr(" (%zu of them; %zu objects in all)"), f.targets.front().calls, f.objects);
+# AppCheck.cpp:575  on += Fmt(tr(" (%zu of them; %zu objects in all)"), f.targets.front().calls, f.objects);
 en " (%zu of them; %zu objects in all)"
 tr ""
 
-# AppCheck.cpp:567  it.what = Fmt(tr("Events are queued faster than the game can run them: script lag. The event %s of the script %s was "
+# AppCheck.cpp:578  it.what = Fmt(tr("Events are queued faster than the game can run them: script lag. The event %s of the script %s was "
 en "Events are queued faster than the game can run them: script lag. The event %s of the script %s was queued %zu times%s%s."
 tr ""
 
-# AppCheck.cpp:569  f.event.c_str(), f.script.c_str(), f.total(), on.empty() ? "" : tr(", made on "), on.c_str());
+# AppCheck.cpp:580  f.event.c_str(), f.script.c_str(), f.total(), on.empty() ? "" : tr(", made on "), on.c_str());
 en ", made on "
 tr ""
 
-# AppCheck.cpp:571  it.what += Fmt(tr(" The script comes from %s."), prov->front().mod.c_str());
+# AppCheck.cpp:582  it.what += Fmt(tr(" The script comes from %s."), prov->front().mod.c_str());
 en " The script comes from %s."
 tr ""
 
-# AppCheck.cpp:573  it.what += Fmt(tr(" The object it runs on comes from %s."), f.targets.front().plugin.c_str());
+# AppCheck.cpp:584  it.what += Fmt(tr(" The object it runs on comes from %s."), f.targets.front().plugin.c_str());
 en " The object it runs on comes from %s."
 tr ""
 
-# AppCheck.cpp:575  it.what += "\n" + Fmt(tr("%zu of these calls have not started: not one line of the event has run."), f.notStarted);
+# AppCheck.cpp:586  it.what += "\n" + Fmt(tr("%zu of these calls have not started: not one line of the event has run."), f.notStarted);
 en "%zu of these calls have not started: not one line of the event has run."
 tr ""
 
-# AppCheck.cpp:577  it.what += Fmt(tr(" Right now %zu thread(s) are running this event; they are left alone."), f.runningNow);
+# AppCheck.cpp:588  it.what += Fmt(tr(" Right now %zu thread(s) are running this event; they are left alone."), f.runningNow);
 en " Right now %zu thread(s) are running this event; they are left alone."
 tr ""
 
-# AppCheck.cpp:579  it.what += "\n" + std::string(tr("Clearing drops only the events that never ran, which is usually harmless: the game behaves as if they "
+# AppCheck.cpp:590  it.what += "\n" + std::string(tr("Clearing drops only the events that never ran, which is usually harmless: the game behaves as if they "
 en "Clearing drops only the events that never ran, which is usually harmless: the game behaves as if they had not fired. It comes back unless the cause is fixed."
 tr ""
 
-# AppCheck.cpp:582  it.what += " " + std::string(tr("The usual cause of an OnMagicEffectApply flood is a cloak or aura spell, or a mod applying effects "
+# AppCheck.cpp:593  it.what += " " + std::string(tr("The usual cause of an OnMagicEffectApply flood is a cloak or aura spell, or a mod applying effects "
 en "The usual cause of an OnMagicEffectApply flood is a cloak or aura spell, or a mod applying effects in a loop, on that actor: each effect applied fires the event once more."
 tr ""
 
-# AppCheck.cpp:585  it.what += " " + std::string(tr("OnHit fires for every hit, also from spells, cloaks and auras that hit again and again."));
+# AppCheck.cpp:596  it.what += " " + std::string(tr("OnHit fires for every hit, also from spells, cloaks and auras that hit again and again."));
 en "OnHit fires for every hit, also from spells, cloaks and auras that hit again and again."
 tr ""
 
-# AppCheck.cpp:587  it.what += " " + std::string(tr("Look for a mod that makes this event happen over and over."));
+# AppCheck.cpp:598  it.what += " " + std::string(tr("Look for a mod that makes this event happen over and over."));
 en "Look for a mod that makes this event happen over and over."
 tr ""
 
-# AppCheck.cpp:590  it.what += "\n" + Fmt(tr("Left alone: %zu call(s) whose thread already runs, %zu that something else in the save still names, "
+# AppCheck.cpp:601  it.what += "\n" + Fmt(tr("Left alone: %zu call(s) whose thread already runs, %zu that something else in the save still names, "
 en "Left alone: %zu call(s) whose thread already runs, %zu that something else in the save still names, %zu queued message(s)."
 tr ""
 
-# AppCheck.cpp:596  o.label = Fmt(tr("Clear %zu queued calls"), f.notStarted);
+# AppCheck.cpp:607  o.label = Fmt(tr("Clear %zu queued calls"), f.notStarted);
 en "Clear %zu queued calls"
 tr ""
 
-# AppCheck.cpp:598  o.why = verified ? tr("Removes only calls that never started, each with its thread (nothing else names them). Checked in SkyrimSE.exe: "
+# AppCheck.cpp:609  o.why = verified ? tr("Removes only calls that never started, each with its thread (nothing else names them). Checked in SkyrimSE.exe: "
 en "Removes only calls that never started, each with its thread (nothing else names them). Checked in SkyrimSE.exe: a call that has not started has run nothing, so the game is left as if the event had not fired."
 tr ""
 
-# AppCheck.cpp:600  : tr("Removes only calls that never started, each with its thread. What the game does with such calls was checked "
+# AppCheck.cpp:611  : tr("Removes only calls that never started, each with its thread. What the game does with such calls was checked "
 en "Removes only calls that never started, each with its thread. What the game does with such calls was checked in Skyrim Special Edition only, not in this game."
 tr ""
 
-# AppCheck.cpp:612  a.label = Fmt(tr("Clear all floods (%zu queued calls)"), all);
+# AppCheck.cpp:623  a.label = Fmt(tr("Clear all floods (%zu queued calls)"), all);
 en "Clear all floods (%zu queued calls)"
 tr ""
 
-# AppCheck.cpp:614  a.why = tr("The same for every flood in this list.");
+# AppCheck.cpp:625  a.why = tr("The same for every flood in this list.");
 en "The same for every flood in this list."
 tr ""
 
-# AppCheck.cpp:626  it.title = tr("SkyUI was still registering MCM menus when this save was made");
+# AppCheck.cpp:637  it.title = tr("SkyUI was still registering MCM menus when this save was made");
 en "SkyUI was still registering MCM menus when this save was made"
 tr ""
 
-# AppCheck.cpp:627  it.what = tr("Loading replays all of that work, which can make menus missing or the game sluggish after loading.");
+# AppCheck.cpp:638  it.what = tr("Loading replays all of that work, which can make menus missing or the game sluggish after loading.");
 en "Loading replays all of that work, which can make menus missing or the game sluggish after loading."
 tr ""
 
-# AppCheck.cpp:631  o.why = tr("Removes only the stuck registration work. Menus already registered keep their settings; SkyUI registers the rest "
+# AppCheck.cpp:642  o.why = tr("Removes only the stuck registration work. Menus already registered keep their settings; SkyUI registers the rest "
 en "Removes only the stuck registration work. Menus already registered keep their settings; SkyUI registers the rest again on the next load."
 tr ""
 
-# AppCheck.cpp:642  it.title = Fmt(tr("%zu script instance(s) and %zu thread(s) belong to scripts the game could not load"), r.undefinedInstances, r.undefinedThreads);
+# AppCheck.cpp:653  it.title = Fmt(tr("%zu script instance(s) and %zu thread(s) belong to scripts the game could not load"), r.undefinedInstances, r.undefinedThreads);
 en "%zu script instance(s) and %zu thread(s) belong to scripts the game could not load"
 tr ""
 
-# AppCheck.cpp:643  it.what = tr("Their script files were not found when this save was made, so the game cannot run them: dead data.");
+# AppCheck.cpp:654  it.what = tr("Their script files were not found when this save was made, so the game cannot run them: dead data.");
 en "Their script files were not found when this save was made, so the game cannot run them: dead data."
 tr ""
 
-# AppCheck.cpp:647  o.why = tr("The game cannot use these scripts any more, but stopping their threads also ends the scripts that called them, which "
+# AppCheck.cpp:658  o.why = tr("The game cannot use these scripts any more, but stopping their threads also ends the scripts that called them, which "
 en "The game cannot use these scripts any more, but stopping their threads also ends the scripts that called them, which can leave a quest or mod waiting forever. If that mod is installed again, or a script it extends is only missing for now, its data still matters. Back up the save and check it in game."
 tr ""
 
-# AppCheck.cpp:652  tr("Delete scripts whose .pex is no longer installed, their instances and references, and terminate threads running them?"
+# AppCheck.cpp:663  tr("Delete scripts whose .pex is no longer installed, their instances and references, and terminate threads running them?"
 en "Delete scripts whose .pex is no longer installed, their instances and references, and terminate threads running them?\n\nOnly the save in memory changes: write it with File > Save As."
 tr ""
 
-# AppCheck.cpp:656  markEdited(Fmt(tr("Removed/terminated %zu undefined elements"), r.removed) + keptNote(r.kept));
+# AppCheck.cpp:667  markEdited(Fmt(tr("Removed/terminated %zu undefined elements"), r.removed) + keptNote(r.kept));
 # AppHome.cpp:225  markEdited(Fmt(tr("Removed/terminated %zu undefined elements"), r.removed) + keptNote(r.kept));
 en "Removed/terminated %zu undefined elements"
 tr ""
 
-# AppCheck.cpp:667  it.title = Fmt(tr("%zu script instance(s) sit on spawned objects that no longer exist"), r.createdWithoutForm);
+# AppCheck.cpp:678  it.title = Fmt(tr("%zu script instance(s) sit on spawned objects that no longer exist"), r.createdWithoutForm);
 en "%zu script instance(s) sit on spawned objects that no longer exist"
 tr ""
 
-# AppCheck.cpp:668  it.what = tr("Objects a mod created during play were deleted, but their scripts stayed in the save.");
+# AppCheck.cpp:679  it.what = tr("Objects a mod created during play were deleted, but their scripts stayed in the save.");
 en "Objects a mod created during play were deleted, but their scripts stayed in the save."
 tr ""
 
-# AppCheck.cpp:670  o.label = tr("Review missing spawned objects...");
+# AppCheck.cpp:681  o.label = tr("Review missing spawned objects...");
 en "Review missing spawned objects..."
 tr ""
 
-# AppCheck.cpp:672  o.why = tr("Shows them grouped by mod first. Ticked are those of mods that are not installed; the ones another script still points "
+# AppCheck.cpp:683  o.why = tr("Shows them grouped by mod first. Ticked are those of mods that are not installed; the ones another script still points "
 en "Shows them grouped by mod first. Ticked are those of mods that are not installed; the ones another script still points to are kept unless you choose otherwise."
 tr ""
 
-# AppCheck.cpp:683  it.title = Fmt(tr("%zu script instance(s) are attached to nothing"), r.unattached);
+# AppCheck.cpp:694  it.title = Fmt(tr("%zu script instance(s) are attached to nothing"), r.unattached);
 en "%zu script instance(s) are attached to nothing"
 tr ""
 
-# AppCheck.cpp:684  it.what = tr("Script data whose object is gone. A few are normal; many slow down loading.");
+# AppCheck.cpp:695  it.what = tr("Script data whose object is gone. A few are normal; many slow down loading.");
 en "Script data whose object is gone. A few are normal; many slow down loading."
 tr ""
 
-# AppCheck.cpp:688  o.why = tr("Nothing in the game can reach these any more.");
+# AppCheck.cpp:699  o.why = tr("Nothing in the game can reach these any more.");
 en "Nothing in the game can reach these any more."
 tr ""
 
-# AppCheck.cpp:691  Fmt(tr("Delete %zu script instances that are attached to nothing?\n\nOnly the save in memory changes: write it with File > Save As."),
+# AppCheck.cpp:702  Fmt(tr("Delete %zu script instances that are attached to nothing?\n\nOnly the save in memory changes: write it with File > Save As."),
 en "Delete %zu script instances that are attached to nothing?\n\nOnly the save in memory changes: write it with File > Save As."
 tr ""
 
-# AppCheck.cpp:695  markEdited(Fmt(tr("Removed %zu unattached instances"), r.removed) + keptNote(r.kept));
+# AppCheck.cpp:706  markEdited(Fmt(tr("Removed %zu unattached instances"), r.removed) + keptNote(r.kept));
 # AppHome.cpp:216  markEdited(Fmt(tr("Removed %zu unattached instances"), r.removed) + keptNote(r.kept) +
 en "Removed %zu unattached instances"
 tr ""
 
-# AppCheck.cpp:705  heavy.push_back(Fmt(tr("%zu running script threads (a healthy save usually has under ~150)"), r.threads));
+# AppCheck.cpp:716  heavy.push_back(Fmt(tr("%zu running script threads (a healthy save usually has under ~150)"), r.threads));
 en "%zu running script threads (a healthy save usually has under ~150)"
 tr ""
 
-# AppCheck.cpp:708  heavy.push_back(Fmt(tr("%zu suspended stacks (normal is a handful)"), r.suspended));
+# AppCheck.cpp:719  heavy.push_back(Fmt(tr("%zu suspended stacks (normal is a handful)"), r.suspended));
 en "%zu suspended stacks (normal is a handful)"
 tr ""
 
-# AppCheck.cpp:711  heavy.push_back(Fmt(tr("%zu script instances (very high: every load rebuilds them)"), r.instances));
+# AppCheck.cpp:722  heavy.push_back(Fmt(tr("%zu script instances (very high: every load rebuilds them)"), r.instances));
 en "%zu script instances (very high: every load rebuilds them)"
 tr ""
 
-# AppCheck.cpp:716  it.title = tr("The script engine is very busy in this save");
+# AppCheck.cpp:727  it.title = tr("The script engine is very busy in this save");
 en "The script engine is very busy in this save"
 tr ""
 
-# AppCheck.cpp:720  it.what += r.floods.empty() ? tr("No single cause was found. The Mods page shows which mod runs the most scripts.")
+# AppCheck.cpp:731  it.what += r.floods.empty() ? tr("No single cause was found. The Mods page shows which mod runs the most scripts.")
 en "No single cause was found. The Mods page shows which mod runs the most scripts."
 tr ""
 
-# AppCheck.cpp:721  : tr("Most of it is the script lag above. The Mods page shows which mod runs the most scripts.");
+# AppCheck.cpp:732  : tr("Most of it is the script lag above. The Mods page shows which mod runs the most scripts.");
 en "Most of it is the script lag above. The Mods page shows which mod runs the most scripts."
 tr ""
 
-# AppCheck.cpp:723  o.label = tr("Show the Mods page");
+# AppCheck.cpp:734  o.label = tr("Show the Mods page");
 en "Show the Mods page"
 tr ""
 
-# AppCheck.cpp:753  it.title = Fmt(tr("%zu spawned character(s) name a base the save does not have"), g.size());
+# AppCheck.cpp:764  it.title = Fmt(tr("%zu spawned character(s) name a base the save does not have"), g.size());
 en "%zu spawned character(s) name a base the save does not have"
 tr ""
 
-# AppCheck.cpp:754  it.what = tr("A script made each of them as a copy of another character's temporary leveled base (PlaceAtMe of "
+# AppCheck.cpp:765  it.what = tr("A script made each of them as a copy of another character's temporary leveled base (PlaceAtMe of "
 en "A script made each of them as a copy of another character's temporary leveled base (PlaceAtMe of GetLeveledActorBase). The game never saves that temporary base and deletes it with the character it belongs to, so this save names a base it does not contain. When it loads, the game gives that id to whatever has it then: nothing (the character has no base) or another character's base (it loads as that one, and can delete that one's base). The result differs from load to load: some loads crash (in Actor::LoadGame, in SPID, or when a script error names the character) and some do not.\nThe fix is in the mod that spawns them: it must use GetActorBase. ReSaver Plus does not take them out of the save file (the player's record and scripts still name them); it can remove them in the running game, below.\nCharacters:"
 tr ""
 
-# AppCheck.cpp:772  it.what += Fmt(tr(" and %zu more"), g.size() - 8);
-# AppCheck.cpp:809  it.what += Fmt(tr(" and %zu more"), stuck.size() - 8);
+# AppCheck.cpp:783  it.what += Fmt(tr(" and %zu more"), g.size() - 8);
+# AppCheck.cpp:820  it.what += Fmt(tr(" and %zu more"), stuck.size() - 8);
 # AppExtras.cpp:239  who += Fmt(tr(" and %zu more"), seen.size() - 4);
 en " and %zu more"
 tr ""
 
-# AppCheck.cpp:795  it.title = Fmt(tr("%zu character(s) will crash the game when this save loads"), stuck.size());
+# AppCheck.cpp:806  it.title = Fmt(tr("%zu character(s) will crash the game when this save loads"), stuck.size());
 en "%zu character(s) will crash the game when this save loads"
 tr ""
 
-# AppCheck.cpp:796  it.what = tr("They were saved just as they were about to play a short start, stop or turn animation while walking or "
+# AppCheck.cpp:807  it.what = tr("They were saved just as they were about to play a short start, stop or turn animation while walking or "
 en "They were saved just as they were about to play a short start, stop or turn animation while walking or fighting. The game keeps that waiting state in the save but not the animation, so right after the load it tries to play the missing animation and crashes (Crash Logger: SkyrimSE.exe+0CEC680 on 1.6.1170, MovementMessagePlayIdle, PathFollowerStatePlayIdle).\nCharacters:"
 tr ""
 
-# AppCheck.cpp:812  o.label = tr("Let them follow their path again");
+# AppCheck.cpp:823  o.label = tr("Let them follow their path again");
 en "Let them follow their path again"
 tr ""
 
-# AppCheck.cpp:814  o.why = tr("Sets their path back to \"follow the path\", the way the game itself does when a character gets a new path "
+# AppCheck.cpp:825  o.why = tr("Sets their path back to \"follow the path\", the way the game itself does when a character gets a new path "
 en "Sets their path back to \"follow the path\", the way the game itself does when a character gets a new path (the PathIdleCrashFix plugin does the same in game). They skip that one short animation; nothing else changes."
 tr ""
 
-# AppCheck.cpp:822  markEdited(Fmt(tr("Fixed the path of %zu character(s) that would crash the load"), n));
+# AppCheck.cpp:833  markEdited(Fmt(tr("Fixed the path of %zu character(s) that would crash the load"), n));
 en "Fixed the path of %zu character(s) that would crash the load"
 tr ""
 
-# AppCheck.cpp:833  it.title = Fmt(tr("This save is very heavy: reading its %zu characters took %.0f seconds"), _stuckPathActors, _stuckPathMs / 1000);
+# AppCheck.cpp:844  it.title = Fmt(tr("This save is very heavy: reading its %zu characters took %.0f seconds"), _stuckPathActors, _stuckPathMs / 1000);
 en "This save is very heavy: reading its %zu characters took %.0f seconds"
 tr ""
 
-# AppCheck.cpp:834  it.what = Fmt(tr("%zu of them were made while playing (spawned or leveled actors, form IDs starting with FF). "), _stuckPathSpawned);
+# AppCheck.cpp:845  it.what = Fmt(tr("%zu of them were made while playing (spawned or leveled actors, form IDs starting with FF). "), _stuckPathSpawned);
 en "%zu of them were made while playing (spawned or leveled actors, form IDs starting with FF). "
 tr ""
 
-# AppCheck.cpp:835  it.what += tr("A save this heavy loads slowly in the game too, and can crash or stutter. The usual causes are a mod that keeps "
+# AppCheck.cpp:846  it.what += tr("A save this heavy loads slowly in the game too, and can crash or stutter. The usual causes are a mod that keeps "
 en "A save this heavy loads slowly in the game too, and can crash or stutter. The usual causes are a mod that keeps spawning NPCs or creatures that are never cleaned up, or a very long playthrough in many places.\nFind NPCs lists every character with where it is: look for many copies of the same one. Save history shows whether the count keeps growing from save to save. Ask the AI can look into it for you."
 tr ""
 
-# AppCheck.cpp:849  h.label = tr("Save history");
+# AppCheck.cpp:860  h.label = tr("Save history");
 # AppExtras.cpp:314  if (!ImGui::Begin(trId("Save history"), &_showHistory, ImGuiWindowFlags_NoCollapse)) {
 # AppHome.cpp:396  { Sc::kHistory, tr("Save history"), tr("which mods keep growing"),
 en "Save history"
 tr ""
 
-# AppCheck.cpp:876  it.title = Fmt(tr("%zu enchanted item(s) cannot be recharged"), broken);
+# AppCheck.cpp:887  it.title = Fmt(tr("%zu enchanted item(s) cannot be recharged"), broken);
 en "%zu enchanted item(s) cannot be recharged"
 tr ""
 
-# AppCheck.cpp:877  it.what = tr("They have an enchantment but a max charge of 0 (or more charge than their max), so soul gems do nothing.");
+# AppCheck.cpp:888  it.what = tr("They have an enchantment but a max charge of 0 (or more charge than their max), so soul gems do nothing.");
 en "They have an enchantment but a max charge of 0 (or more charge than their max), so soul gems do nothing."
 tr ""
 
-# AppCheck.cpp:879  o.label = tr("Give them a max charge of 3000");
+# AppCheck.cpp:890  o.label = tr("Give them a max charge of 3000");
 en "Give them a max charge of 3000"
 tr ""
 
-# AppCheck.cpp:881  o.why = tr("Only adds the missing max charge to those items; nothing else changes. (Per mod, with your own value: Mods page.)");
+# AppCheck.cpp:892  o.why = tr("Only adds the missing max charge to those items; nothing else changes. (Per mod, with your own value: Mods page.)");
 en "Only adds the missing max charge to those items; nothing else changes. (Per mod, with your own value: Mods page.)"
 tr ""
 
-# AppCheck.cpp:890  markEdited(Fmt(tr("Gave %zu item(s) a max charge of 3000"), n));
+# AppCheck.cpp:901  markEdited(Fmt(tr("Gave %zu item(s) a max charge of 3000"), n));
 en "Gave %zu item(s) a max charge of 3000"
 tr ""
 
-# AppCheck.cpp:903  it.title = Fmt(tr("%zu dropped or spawned items lie in the world"), n);
+# AppCheck.cpp:914  it.title = Fmt(tr("%zu dropped or spawned items lie in the world"), n);
 en "%zu dropped or spawned items lie in the world"
 tr ""
 
-# AppCheck.cpp:904  it.what = tr("Each one is kept in the save. Thousands of them make the save bigger and areas slower to load.");
+# AppCheck.cpp:915  it.what = tr("Each one is kept in the save. Thousands of them make the save bigger and areas slower to load.");
 en "Each one is kept in the save. Thousands of them make the save bigger and areas slower to load."
 tr ""
 
-# AppCheck.cpp:906  o.label = tr("Show World items and areas");
+# AppCheck.cpp:917  o.label = tr("Show World items and areas");
 en "Show World items and areas"
 tr ""
 
-# AppCheck.cpp:908  o.why = tr("Only shows them; you choose what to remove there.");
+# AppCheck.cpp:919  o.why = tr("Only shows them; you choose what to remove there.");
 en "Only shows them; you choose what to remove there."
 tr ""
 
-# AppCheck.cpp:939  list += "\n- " + formText(l.quest) + Fmt(tr(": %zu objective(s)"), l.objectives);
+# AppCheck.cpp:950  list += "\n- " + formText(l.quest) + Fmt(tr(": %zu objective(s)"), l.objectives);
 en ": %zu objective(s)"
 tr ""
 
-# AppCheck.cpp:943  list += Fmt(tr("\n- and %zu more"), real - 15);
-# AppCheck.cpp:946  repeatList += Fmt(tr("\n- and %zu more"), repeat - 8);
+# AppCheck.cpp:954  list += Fmt(tr("\n- and %zu more"), real - 15);
+# AppCheck.cpp:957  repeatList += Fmt(tr("\n- and %zu more"), repeat - 8);
 en "\n- and %zu more"
 tr ""
 
-# AppCheck.cpp:951  it.title = Fmt(tr("Your journal shows %zu stopped quest(s) as still in progress"), real);
+# AppCheck.cpp:962  it.title = Fmt(tr("Your journal shows %zu stopped quest(s) as still in progress"), real);
 en "Your journal shows %zu stopped quest(s) as still in progress"
 tr ""
 
-# AppCheck.cpp:952  it.what = Fmt(tr("They stopped without being completed, but %zu of their objectives are still listed as in progress. Look at each "
+# AppCheck.cpp:963  it.what = Fmt(tr("They stopped without being completed, but %zu of their objectives are still listed as in progress. Look at each "
 en "They stopped without being completed, but %zu of their objectives are still listed as in progress. Look at each one on the Quests page before you change it: a quest a mod stops and starts again by itself is normal."
 tr ""
 
-# AppCheck.cpp:957  it.what += Fmt(tr("\n\nNot counted: %zu stopped quest(s) that repeat by design, so their entries are normal (the next run "
+# AppCheck.cpp:968  it.what += Fmt(tr("\n\nNot counted: %zu stopped quest(s) that repeat by design, so their entries are normal (the next run "
 en "\n\nNot counted: %zu stopped quest(s) that repeat by design, so their entries are normal (the next run moves them to Completed). Do not close these out:"
 tr ""
 
-# AppCheck.cpp:962  it.what += tr("\n\nCompleted quests and earlier runs of repeated quests are your journal's Completed list and are not counted.");
+# AppCheck.cpp:973  it.what += tr("\n\nCompleted quests and earlier runs of repeated quests are your journal's Completed list and are not counted.");
 en "\n\nCompleted quests and earlier runs of repeated quests are your journal's Completed list and are not counted."
 tr ""
 
-# AppCheck.cpp:964  q.label = tr("Show the Quests page");
-# AppCheck.cpp:1048  q.label = tr("Show the Quests page");
+# AppCheck.cpp:975  q.label = tr("Show the Quests page");
+# AppCheck.cpp:1059  q.label = tr("Show the Quests page");
 # AppF4Companions.cpp:240  s.label = tr("Show the Quests page");
 en "Show the Quests page"
 tr ""
 
-# AppCheck.cpp:966  q.why = tr("Only shows information. Each quest's page says whether it repeats before you complete or stop it there.");
+# AppCheck.cpp:977  q.why = tr("Only shows information. Each quest's page says whether it repeats before you complete or stop it there.");
 en "Only shows information. Each quest's page says whether it repeats before you complete or stop it there."
 tr ""
 
-# AppCheck.cpp:1017  it.title = entries >= fullAt ? Fmt(tr("Your journal's list is full: %zu of %u entries"), entries, limit)
+# AppCheck.cpp:1028  it.title = entries >= fullAt ? Fmt(tr("Your journal's list is full: %zu of %u entries"), entries, limit)
 en "Your journal's list is full: %zu of %u entries"
 tr ""
 
-# AppCheck.cpp:1018  : Fmt(tr("Your journal's list has %zu entries"), entries);
+# AppCheck.cpp:1029  : Fmt(tr("Your journal's list has %zu entries"), entries);
 en "Your journal's list has %zu entries"
 tr ""
 
-# AppCheck.cpp:1020  it.what = Fmt(tr("Bigger Quest Journal is installed: the journal now keeps up to %u objectives (its log from the last time the "
+# AppCheck.cpp:1031  it.what = Fmt(tr("Bigger Quest Journal is installed: the journal now keeps up to %u objectives (its log from the last time the "
 en "Bigger Quest Journal is installed: the journal now keeps up to %u objectives (its log from the last time the game ran). Entries the game removed before it was installed stay removed until you put them back here."
 tr ""
 
-# AppCheck.cpp:1024  it.what = tr("The game keeps at most 3000 objectives in the journal (iMaxQuestObjectives, unless a mod changes it). When a new "
+# AppCheck.cpp:1035  it.what = tr("The game keeps at most 3000 objectives in the journal (iMaxQuestObjectives, unless a mod changes it). When a new "
 en "The game keeps at most 3000 objectives in the journal (iMaxQuestObjectives, unless a mod changes it). When a new objective is shown, it removes the oldest quest's entries to make room: old quests, mostly completed ones, leave the journal. Quests themselves are not changed."
 tr ""
 
-# AppCheck.cpp:1030  it.what += Fmt(tr("%zu quest(s) lost %zu journal entries this way. Their own saved data still has those objectives, so "
+# AppCheck.cpp:1041  it.what += Fmt(tr("%zu quest(s) lost %zu journal entries this way. Their own saved data still has those objectives, so "
 en "%zu quest(s) lost %zu journal entries this way. Their own saved data still has those objectives, so they can be put back. Entries of earlier runs of repeating quests (radiant quests) cannot: the save no longer has them."
 tr ""
 
-# AppCheck.cpp:1035  r.label = Fmt(tr("Put back %zu lost journal entries (%zu quests)"), lost.size(), lostQuests);
+# AppCheck.cpp:1046  r.label = Fmt(tr("Put back %zu lost journal entries (%zu quests)"), lost.size(), lostQuests);
 en "Put back %zu lost journal entries (%zu quests)"
 tr ""
 
-# AppCheck.cpp:1037  r.why = bigger ? Fmt(tr("Adds them at the old end of the journal's list, as the game keeps them. Bigger Quest Journal (limit "
+# AppCheck.cpp:1048  r.why = bigger ? Fmt(tr("Adds them at the old end of the journal's list, as the game keeps them. Bigger Quest Journal (limit "
 en "Adds them at the old end of the journal's list, as the game keeps them. Bigger Quest Journal (limit %u) keeps them there."
 tr ""
 
-# AppCheck.cpp:1039  : tr("Adds them at the old end of the journal's list, as the game keeps them. Install the Bigger Quest Journal "
+# AppCheck.cpp:1050  : tr("Adds them at the old end of the journal's list, as the game keeps them. Install the Bigger Quest Journal "
 en "Adds them at the old end of the journal's list, as the game keeps them. Install the Bigger Quest Journal mod first: it raises the game's limit. Without it the game removes them again, one quest at each new objective."
 tr ""
 
-# AppCheck.cpp:1043  markEdited(Fmt(tr("Put back %zu lost journal entries"), n));
+# AppCheck.cpp:1054  markEdited(Fmt(tr("Put back %zu lost journal entries"), n));
 en "Put back %zu lost journal entries"
 tr ""
 
-# AppCheck.cpp:1098  confirm(tr("Clear queued calls"),
+# AppCheck.cpp:1109  confirm(tr("Clear queued calls"),
 en "Clear queued calls"
 tr ""
 
-# AppCheck.cpp:1099  Fmt(tr("Remove %zu queued event call(s) that never started, each with its thread?\n\nThreads that already run are left alone. %s"
+# AppCheck.cpp:1110  Fmt(tr("Remove %zu queued event call(s) that never started, each with its thread?\n\nThreads that already run are left alone. %s"
 en "Remove %zu queued event call(s) that never started, each with its thread?\n\nThreads that already run are left alone. %s\n\nOnly the save in memory changes: write it with File > Save As."
 tr ""
 
-# AppCheck.cpp:1102  verified ? "" : tr("What the game does with such calls was checked in Skyrim Special Edition only.")),
+# AppCheck.cpp:1113  verified ? "" : tr("What the game does with such calls was checked in Skyrim Special Edition only.")),
 en "What the game does with such calls was checked in Skyrim Special Edition only."
 tr ""
 
-# AppCheck.cpp:1108  check = Fmt(tr("; reading it back FAILED: %s"), back.error.c_str());
+# AppCheck.cpp:1119  check = Fmt(tr("; reading it back FAILED: %s"), back.error.c_str());
 en "; reading it back FAILED: %s"
 tr ""
 
-# AppCheck.cpp:1110  check = Fmt(tr("; read back: %zu threads, %zu suspended stacks, %zu stranded threads"), back.threads, back.suspended, back.stranded);
+# AppCheck.cpp:1121  check = Fmt(tr("; read back: %zu threads, %zu suspended stacks, %zu stranded threads"), back.threads, back.suspended, back.stranded);
 en "; read back: %zu threads, %zu suspended stacks, %zu stranded threads"
 tr ""
 
-# AppCheck.cpp:1112  check = Fmt(tr("; read back: %zu threads, %zu suspended stacks"), back.threads, back.suspended);
+# AppCheck.cpp:1123  check = Fmt(tr("; read back: %zu threads, %zu suspended stacks"), back.threads, back.suspended);
 en "; read back: %zu threads, %zu suspended stacks"
 tr ""
 
-# AppCheck.cpp:1114  markEdited(Fmt(tr("Cleared %zu queued calls that never started (%zu threads); left alone %zu"), r.calls, r.threads,
+# AppCheck.cpp:1125  markEdited(Fmt(tr("Cleared %zu queued calls that never started (%zu threads); left alone %zu"), r.calls, r.threads,
 en "Cleared %zu queued calls that never started (%zu threads); left alone %zu"
 tr ""
 
-# AppCheck.cpp:1129  if (!ImGui::Begin(trId("Save check"), &_showCheck, ImGuiWindowFlags_NoCollapse)) {
+# AppCheck.cpp:1140  if (!ImGui::Begin(trId("Save check"), &_showCheck, ImGuiWindowFlags_NoCollapse)) {
 en "Save check"
 tr ""
 
-# AppCheck.cpp:1134  ImGui::TextUnformatted((tr("Save check:  ") + platform::ToUtf8(_path.filename())).c_str());
+# AppCheck.cpp:1145  ImGui::TextUnformatted((tr("Save check:  ") + platform::ToUtf8(_path.filename())).c_str());
 en "Save check:  "
 tr ""
 
-# AppCheck.cpp:1137  ImGui::TextUnformatted(tr("Safe"));
+# AppCheck.cpp:1148  ImGui::TextUnformatted(tr("Safe"));
 # AppMore.cpp:421  edit(tr("Safe"), rc.good);
 # AppMore.cpp:439  TextColored(theme::Good(), tr("Safe"));
 en "Safe"
 tr ""
 
-# AppCheck.cpp:1140  ImGui::TextUnformatted(tr("Caution: read why first"));
+# AppCheck.cpp:1151  ImGui::TextUnformatted(tr("Caution: read why first"));
 en "Caution: read why first"
 tr ""
 
-# AppCheck.cpp:1143  ImGui::TextUnformatted(tr("Risky: can break a mod or quest"));
+# AppCheck.cpp:1154  ImGui::TextUnformatted(tr("Risky: can break a mod or quest"));
 en "Risky: can break a mod or quest"
 tr ""
 
-# AppCheck.cpp:1144  ImGui::TextDisabled("%s", tr("Nothing here changes your save file until you use File > Save or Save As (the previous file is kept as .bak).\n"
+# AppCheck.cpp:1155  ImGui::TextDisabled("%s", tr("Nothing here changes your save file until you use File > Save or Save As (the previous file is kept as .bak).\n"
 en "Nothing here changes your save file until you use File > Save or Save As (the previous file is kept as .bak).\nRemoving mods writes a NEW save next to the old one. Make a backup of saves you care about anyway."
 tr ""
 
-# AppCheck.cpp:1147  ImGui::TextDisabled("%s", tr("Reading your mods in the background: this list updates when it is done."));
+# AppCheck.cpp:1158  ImGui::TextDisabled("%s", tr("Reading your mods in the background: this list updates when it is done."));
 en "Reading your mods in the background: this list updates when it is done."
 tr ""
 
-# AppCheck.cpp:1152  ImGui::TextDisabled("%s", tr("The check for characters that crash a save on load starts when your mods have been read."));
+# AppCheck.cpp:1163  ImGui::TextDisabled("%s", tr("The check for characters that crash a save on load starts when your mods have been read."));
 en "The check for characters that crash a save on load starts when your mods have been read."
 tr ""
 
-# AppCheck.cpp:1154  ImGui::TextDisabled(tr("Still checking the characters for the crash-on-load problem: %zu of %zu"), _stuckPathNext, _stuckPathTotal);
+# AppCheck.cpp:1165  ImGui::TextDisabled(tr("Still checking the characters for the crash-on-load problem: %zu of %zu"), _stuckPathNext, _stuckPathTotal);
 en "Still checking the characters for the crash-on-load problem: %zu of %zu"
 tr ""
 
-# AppCheck.cpp:1162  Wrapped(theme::Good(), tr("No problems found in this save."));
+# AppCheck.cpp:1173  Wrapped(theme::Good(), tr("No problems found in this save."));
 en "No problems found in this save."
 tr ""
 
-# AppCheck.cpp:1163  ImGui::TextDisabled("%s", tr("Everything else (scripts, threads, quests, plugins) is on the pages on the left."));
+# AppCheck.cpp:1174  ImGui::TextDisabled("%s", tr("Everything else (scripts, threads, quests, plugins) is on the pages on the left."));
 en "Everything else (scripts, threads, quests, plugins) is on the pages on the left."
 tr ""
 
-# AppCheck.cpp:1182  tips::Tip(o.risk == Risk::kRisky ? tr("Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save.") : o.risk == R
+# AppCheck.cpp:1193  tips::Tip(o.risk == Risk::kRisky ? tr("Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save.") : o.risk == R
 en "Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save."
 tr ""
 
-# AppCheck.cpp:1182  tips::Tip(o.risk == Risk::kRisky ? tr("Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save.") : o.risk == R
+# AppCheck.cpp:1193  tips::Tip(o.risk == Risk::kRisky ? tr("Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save.") : o.risk == R
 en "Look first: usually fine, but read the note beside it before using it."
 tr ""
 
-# AppCheck.cpp:1182  tips::Tip(o.risk == Risk::kRisky ? tr("Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save.") : o.risk == R
+# AppCheck.cpp:1193  tips::Tip(o.risk == Risk::kRisky ? tr("Risky: this can break a mod or a quest. Read the note beside it, and keep a backup of the save.") : o.risk == R
 en "Safe: does not harm the game. Nothing is written until you save (File > Save or Save As)."
 tr ""
 
-# AppCheck.cpp:1193  if (ImGui::Checkbox(tr("Show this when a save opens"), &_checkOnOpen)) {
+# AppCheck.cpp:1204  if (ImGui::Checkbox(tr("Show this when a save opens"), &_checkOnOpen)) {
 en "Show this when a save opens"
 tr ""
 
-# AppCheck.cpp:1196  tips::Tip(tr("Open this save check window by itself every time you open a save."));
+# AppCheck.cpp:1207  tips::Tip(tr("Open this save check window by itself every time you open a save."));
 en "Open this save check window by itself every time you open a save."
 tr ""
 
-# AppCheck.cpp:1202  tips::Tip(tr("Close the save check. Open it again with Tools > Save check (F2) or the button on the Overview page."));
+# AppCheck.cpp:1213  tips::Tip(tr("Close the save check. Open it again with Tools > Save check (F2) or the button on the Overview page."));
 en "Close the save check. Open it again with Tools > Save check (F2) or the button on the Overview page."
 tr ""
 
-# AppCheck.cpp:1212  a_why = tr("Needs the game running with ReSaverHelper and \"Connect to the running game\" on (Settings). Not connected now.");
+# AppCheck.cpp:1223  a_why = tr("Needs the game running with ReSaverHelper and \"Connect to the running game\" on (Settings). Not connected now.");
 en "Needs the game running with ReSaverHelper and \"Connect to the running game\" on (Settings). Not connected now."
 tr ""
 
-# AppCheck.cpp:1216  a_why = tr("Needs the Skyrim SE / AE helper (ReSaverHelper 15 or later). The connected helper cannot do it.");
+# AppCheck.cpp:1227  a_why = tr("Needs the Skyrim SE / AE helper (ReSaverHelper 15 or later). The connected helper cannot do it.");
 en "Needs the Skyrim SE / AE helper (ReSaverHelper 15 or later). The connected helper cannot do it."
 tr ""
 
-# AppCheck.cpp:1220  a_why = Fmt(tr("Needs ReSaverHelper 15 or later (the game has version %s): update the helper."), info.helperVersion.c_str());
+# AppCheck.cpp:1231  a_why = Fmt(tr("Needs ReSaverHelper 15 or later (the game has version %s): update the helper."), info.helperVersion.c_str());
 en "Needs ReSaverHelper 15 or later (the game has version %s): update the helper."
 tr ""
 
-# AppCheck.cpp:1224  a_why = tr("Load the save in the game first (the helper is connected, but no save is loaded).");
+# AppCheck.cpp:1235  a_why = tr("Load the save in the game first (the helper is connected, but no save is loaded).");
 en "Load the save in the game first (the helper is connected, but no save is loaded)."
 tr ""
 
-# AppCheck.cpp:1269  ImGui::SeparatorText(tr("Remove them in the running game"));
+# AppCheck.cpp:1280  ImGui::SeparatorText(tr("Remove them in the running game"));
 en "Remove them in the running game"
 tr ""
 
-# AppCheck.cpp:1270  if (ImGui::SmallButton(tr("Select all"))) {
+# AppCheck.cpp:1281  if (ImGui::SmallButton(tr("Select all"))) {
 en "Select all"
 tr ""
 
-# AppCheck.cpp:1274  if (ImGui::SmallButton(tr("Select none"))) {
+# AppCheck.cpp:1285  if (ImGui::SmallButton(tr("Select none"))) {
 en "Select none"
 tr ""
 
-# AppCheck.cpp:1301  ImGui::TextUnformatted(r.done()                       ? tr("removed")
+# AppCheck.cpp:1312  ImGui::TextUnformatted(r.done()                       ? tr("removed")
 en "removed"
 tr ""
 
-# AppCheck.cpp:1302  : r.word == "not found"           ? tr("not in the running game")
+# AppCheck.cpp:1313  : r.word == "not found"           ? tr("not in the running game")
 en "not in the running game"
 tr ""
 
-# AppCheck.cpp:1303  : r.word == "not a created actor" ? tr("not a spawned character in the running game: left alone")
+# AppCheck.cpp:1314  : r.word == "not a created actor" ? tr("not a spawned character in the running game: left alone")
 en "not a spawned character in the running game: left alone"
 tr ""
 
-# AppCheck.cpp:1304  : r.word == "not marked"          ? tr("the game did not mark it for delete")
+# AppCheck.cpp:1315  : r.word == "not marked"          ? tr("the game did not mark it for delete")
 en "the game did not mark it for delete"
 tr ""
 
-# AppCheck.cpp:1316  Wrapped(theme::Bad(), tr("Risk: touching a broken character can crash the game. Removing it is the console's disable and "
+# AppCheck.cpp:1327  Wrapped(theme::Bad(), tr("Risk: touching a broken character can crash the game. Removing it is the console's disable and "
 en "Risk: touching a broken character can crash the game. Removing it is the console's disable and markfordelete on it, nothing more, but the character itself may already be damaged."
 tr ""
 
-# AppCheck.cpp:1318  ImGui::TextWrapped("%s", tr("Before you start: make a save in the game (a new save, not over an old one).\n"
+# AppCheck.cpp:1329  ImGui::TextWrapped("%s", tr("Before you start: make a save in the game (a new save, not over an old one).\n"
 en "Before you start: make a save in the game (a new save, not over an old one).\nIf the game crashes: load that save again, open ReSaverHelper.log in the SKSE log folder (its last lines name the character it was working on), untick that one here and try again with the others. Or use the console commands below one character at a time."
 tr ""
 
-# AppCheck.cpp:1322  ImGui::Checkbox(tr("I understand the risk"), &u.risk);
+# AppCheck.cpp:1333  ImGui::Checkbox(tr("I understand the risk"), &u.risk);
 en "I understand the risk"
 tr ""
 
-# AppCheck.cpp:1329  if (ImGui::Button(Fmt(tr("Remove the selected in the running game (%zu)"), picked.size()).c_str())) {
+# AppCheck.cpp:1340  if (ImGui::Button(Fmt(tr("Remove the selected in the running game (%zu)"), picked.size()).c_str())) {
 en "Remove the selected in the running game (%zu)"
 tr ""
 
-# AppCheck.cpp:1333  _status = tr("Asking the game to remove the selected characters...");
+# AppCheck.cpp:1344  _status = tr("Asking the game to remove the selected characters...");
 en "Asking the game to remove the selected characters..."
 tr ""
 
-# AppCheck.cpp:1338  v.error = tr("The game said: ") + LiveLink::Error(r);
-# AppCheck.cpp:1385  _ghostUi.error = tr("The game said: ") + LiveLink::Error(r);
+# AppCheck.cpp:1349  v.error = tr("The game said: ") + LiveLink::Error(r);
+# AppCheck.cpp:1396  _ghostUi.error = tr("The game said: ") + LiveLink::Error(r);
 # AppLiveGame.cpp:121  _liveGameResult = tr("The game said: ") + LiveLink::Error(r);
 en "The game said: "
 tr ""
 
-# AppCheck.cpp:1344  v.error = tr("The helper's answer could not be read. Look in ReSaverHelper.log.");
+# AppCheck.cpp:1355  v.error = tr("The helper's answer could not be read. Look in ReSaverHelper.log.");
 en "The helper's answer could not be read. Look in ReSaverHelper.log."
 tr ""
 
-# AppCheck.cpp:1356  _status = Fmt(tr("%d of %zu character(s) removed in the game. Now save the game."), static_cast<int>(done), res.size());
+# AppCheck.cpp:1367  _status = Fmt(tr("%d of %zu character(s) removed in the game. Now save the game."), static_cast<int>(done), res.size());
 en "%d of %zu character(s) removed in the game. Now save the game."
 tr ""
 
-# AppCheck.cpp:1360  tips::Tip(tr("For each ticked character, in the running game: the console's disable, then markfordelete (as prid <id>, disable, "
+# AppCheck.cpp:1371  tips::Tip(tr("For each ticked character, in the running game: the console's disable, then markfordelete (as prid <id>, disable, "
 en "For each ticked character, in the running game: the console's disable, then markfordelete (as prid <id>, disable, markfordelete), one at a time. ReSaverHelper writes each step to its log first. Needs ReSaverHelper 15 or later."
 tr ""
 
-# AppCheck.cpp:1364  ImGui::TextDisabled("%s", tr("working..."));
+# AppCheck.cpp:1375  ImGui::TextDisabled("%s", tr("working..."));
 en "working..."
 tr ""
 
-# AppCheck.cpp:1373  Wrapped(theme::Good(), Fmt(tr("%d character(s) removed in the running game. Now save the game as a NEW save (the removal "
+# AppCheck.cpp:1384  Wrapped(theme::Good(), Fmt(tr("%d character(s) removed in the running game. Now save the game as a NEW save (the removal "
 en "%d character(s) removed in the running game. Now save the game as a NEW save (the removal is only kept in a save made after it), then open that save here to check it."
 tr ""
 
-# AppCheck.cpp:1377  if (ImGui::Button(tr("Save the game now (a new save)"))) {
+# AppCheck.cpp:1388  if (ImGui::Button(tr("Save the game now (a new save)"))) {
 en "Save the game now (a new save)"
 tr ""
 
-# AppCheck.cpp:1383  _status = tr("The game was saved as ") + _ghostUi.savedAs + tr(" (a new save: nothing was overwritten).");
+# AppCheck.cpp:1394  _status = tr("The game was saved as ") + _ghostUi.savedAs + tr(" (a new save: nothing was overwritten).");
 # AppLiveGame.cpp:141  _liveGameResult = tr("The game was saved as ") + LiveLink::Field(r, 0) + tr(" (a new save: nothing was overwritten).");
 en "The game was saved as "
 tr ""
 
-# AppCheck.cpp:1383  _status = tr("The game was saved as ") + _ghostUi.savedAs + tr(" (a new save: nothing was overwritten).");
+# AppCheck.cpp:1394  _status = tr("The game was saved as ") + _ghostUi.savedAs + tr(" (a new save: nothing was overwritten).");
 # AppLiveGame.cpp:141  _liveGameResult = tr("The game was saved as ") + LiveLink::Field(r, 0) + tr(" (a new save: nothing was overwritten).");
 en " (a new save: nothing was overwritten)."
 tr ""
 
-# AppCheck.cpp:1390  tips::Tip(tr("The helper saves the game as ReSaverPP_Rescue_<date>_<time>. Or save in the game yourself."));
+# AppCheck.cpp:1401  tips::Tip(tr("The helper saves the game as ReSaverPP_Rescue_<date>_<time>. Or save in the game yourself."));
 en "The helper saves the game as ReSaverPP_Rescue_<date>_<time>. Or save in the game yourself."
 tr ""
 
-# AppCheck.cpp:1392  if (ImGui::Button(u.savedAs.empty() ? tr("Check the newest save") : tr("Check the new save"))) {
+# AppCheck.cpp:1403  if (ImGui::Button(u.savedAs.empty() ? tr("Check the newest save") : tr("Check the new save"))) {
 en "Check the newest save"
 tr ""
 
-# AppCheck.cpp:1392  if (ImGui::Button(u.savedAs.empty() ? tr("Check the newest save") : tr("Check the new save"))) {
+# AppCheck.cpp:1403  if (ImGui::Button(u.savedAs.empty() ? tr("Check the newest save") : tr("Check the new save"))) {
 en "Check the new save"
 tr ""
 
-# AppCheck.cpp:1398  _status = tr("No save found in the saves folder.");
+# AppCheck.cpp:1409  _status = tr("No save found in the saves folder.");
 en "No save found in the saves folder."
 tr ""
 
-# AppCheck.cpp:1403  tips::Tip(tr("Opens that save here: its Save check should no longer list the removed characters. (Give the game a few "
+# AppCheck.cpp:1414  tips::Tip(tr("Opens that save here: its Save check should no longer list the removed characters. (Give the game a few "
 en "Opens that save here: its Save check should no longer list the removed characters. (Give the game a few seconds to finish writing the save first.)"
 tr ""
 
-# AppCheck.cpp:1408  if (ImGui::TreeNode(tr("Without the helper: the console commands"))) {
+# AppCheck.cpp:1419  if (ImGui::TreeNode(tr("Without the helper: the console commands"))) {
 en "Without the helper: the console commands"
 tr ""
 
-# AppCheck.cpp:1409  ImGui::TextWrapped("%s", tr("Make a save first. In the game, right after loading, open the console (~) and type these lines, "
+# AppCheck.cpp:1420  ImGui::TextWrapped("%s", tr("Make a save first. In the game, right after loading, open the console (~) and type these lines, "
 en "Make a save first. In the game, right after loading, open the console (~) and type these lines, one at a time (prid selects the character, disable hides it, markfordelete lets the game delete it). Then save as a new save and open it here to check."
 tr ""
 
-# AppCheck.cpp:1413  ImGui::TextUnformatted(text.empty() ? tr("(tick the characters above)") : text.c_str());
+# AppCheck.cpp:1424  ImGui::TextUnformatted(text.empty() ? tr("(tick the characters above)") : text.c_str());
 en "(tick the characters above)"
 tr ""
 
-# AppCheck.cpp:1415  if (ImGui::Button(tr("Copy the console commands"))) {
+# AppCheck.cpp:1426  if (ImGui::Button(tr("Copy the console commands"))) {
 # AppF4Companions.cpp:166  o.label = tr("Copy the console commands");
 # AppF4Companions.cpp:340  if (ImGui::Button(tr("Copy the console commands"))) {
 en "Copy the console commands"
 tr ""
 
-# AppCheck.cpp:1417  _status = tr("Copied: the console commands for the ticked characters.");
+# AppCheck.cpp:1428  _status = tr("Copied: the console commands for the ticked characters.");
 en "Copied: the console commands for the ticked characters."
 tr ""
 
-# AppCheck.cpp:1450  Wrapped(theme::Good(), tr("Save check: no problems found."));
+# AppCheck.cpp:1461  Wrapped(theme::Good(), tr("Save check: no problems found."));
 en "Save check: no problems found."
 tr ""
 
-# AppCheck.cpp:1453  ImGui::TextUnformatted(Fmt(tr("Save check: %zu thing(s) to look at%s"), items.size(),
+# AppCheck.cpp:1464  ImGui::TextUnformatted(Fmt(tr("Save check: %zu thing(s) to look at%s"), items.size(),
 en "Save check: %zu thing(s) to look at%s"
 tr ""
 
-# AppCheck.cpp:1454  red ? Fmt(tr(" (%zu risky)"), red).c_str() : yellow ? Fmt(tr(" (%zu to read first)"), yellow).c_str() : "")
+# AppCheck.cpp:1465  red ? Fmt(tr(" (%zu risky)"), red).c_str() : yellow ? Fmt(tr(" (%zu to read first)"), yellow).c_str() : "")
 en " (%zu risky)"
 tr ""
 
-# AppCheck.cpp:1454  red ? Fmt(tr(" (%zu risky)"), red).c_str() : yellow ? Fmt(tr(" (%zu to read first)"), yellow).c_str() : "")
+# AppCheck.cpp:1465  red ? Fmt(tr(" (%zu risky)"), red).c_str() : yellow ? Fmt(tr(" (%zu to read first)"), yellow).c_str() : "")
 en " (%zu to read first)"
 tr ""
 
-# AppCheck.cpp:1459  if (ImGui::Button(tr("Open save check"))) {
+# AppCheck.cpp:1470  if (ImGui::Button(tr("Open save check"))) {
 en "Open save check"
 tr ""
 
-# AppCheck.cpp:1463  tips::Tip(tr("Open the list of everything ReSaver++ noticed about this save, with what can safely be done about each (F2)."));
+# AppCheck.cpp:1474  tips::Tip(tr("Open the list of everything ReSaver++ noticed about this save, with what can safely be done about each (F2)."));
 en "Open the list of everything ReSaver++ noticed about this save, with what can safely be done about each (F2)."
 tr ""
 
@@ -8170,15 +8168,19 @@ tr ""
 en "Your game"
 tr ""
 
-# AppHome.cpp:370  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : tr("gold, level, skills, stats, items, bounty"),
+# AppHome.cpp:370  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : fnv() ? tr("caps, level, S.P.E.C.I.A.L., actor val
 en "name, level and XP, face and body"
 tr ""
 
-# AppHome.cpp:370  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : tr("gold, level, skills, stats, items, bounty"),
+# AppHome.cpp:370  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : fnv() ? tr("caps, level, S.P.E.C.I.A.L., actor val
 en "caps, level, S.P.E.C.I.A.L., perks"
 tr ""
 
-# AppHome.cpp:370  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : tr("gold, level, skills, stats, items, bounty"),
+# AppHome.cpp:370  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : fnv() ? tr("caps, level, S.P.E.C.I.A.L., actor val
+en "caps, level, S.P.E.C.I.A.L., actor values"
+tr ""
+
+# AppHome.cpp:370  sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : fnv() ? tr("caps, level, S.P.E.C.I.A.L., actor val
 en "gold, level, skills, stats, items, bounty"
 tr ""
 
@@ -16374,6 +16376,9 @@ en "Did any of my SKSE plugins fail to load?"
 tr ""
 
 # ---- no longer used by the code (kept for reference; safe to delete) ----
+
+en "\nRemoving their saved data from a New Vegas save is not offered yet: put the mods back, or load a save made before they were added."
+tr ""
 
 en "  (no Papyrus scripts in these saves; the tools that read Skyrim's or Fallout 4's data are greyed out)"
 tr ""

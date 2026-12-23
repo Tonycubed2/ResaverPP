@@ -367,7 +367,7 @@ void App::drawHome()
 		{ tr("Your game"),
 			{
 				{ Sc::kPlayer, tr("Edit player"),
-					sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : tr("gold, level, skills, stats, items, bounty"),
+					sf() ? tr("name, level and XP, face and body") : fo4() ? tr("caps, level, S.P.E.C.I.A.L., perks") : fnv() ? tr("caps, level, S.P.E.C.I.A.L., actor values") : tr("gold, level, skills, stats, items, bounty"),
 					sf() ? tr("Your character's saved record: the name, level and XP, face and body, all editable.")
 						 : tr("Edit your character: gold, level, skills, perk points, stats, inventory, spells and bounties."),
 					HomeRisk::kCaution, -1 },
