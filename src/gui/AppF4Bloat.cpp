@@ -710,6 +710,22 @@ void App::drawLoadOrderFix()
 	ImGui::EndPopup();
 }
 
+bool App::loadOrderIsLE() const
+{
+	if (_game != 0) {
+		return false;  // Skyrim VR, Fallout 4, Starfield
+	}
+	if (_mo2 && !_mo2->gameName.empty()) {
+		std::string g = _mo2->gameName;
+		std::transform(g.begin(), g.end(), g.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+		return g == "skyrim" || g == "enderal";
+	}
+	if (!(_save && _save->isLE())) {
+		return false;
+	}
+	return platform::ToUtf8(loadorder::GamePluginsTxt(_game, true).parent_path().filename()) == "Skyrim";
+}
+
 void App::drawLoadOrderCheck()
 {
 	prepareWindow("Load order check", ImVec2(0.8f, 0.8f));
@@ -719,7 +735,7 @@ void App::drawLoadOrderCheck()
 	}
 	maximizeControl("Load order check");
 	auto&      st = bloatState();
-	const bool le = _save && _save->isLE();
+	const bool le = loadOrderIsLE();
 	const std::filesystem::path pluginsTxt =
 		_mo2 && !_profile.empty() ? _mo2->profilesDir / platform::FromUtf8(_profile) / "plugins.txt" : loadorder::GamePluginsTxt(sf() ? 3 : _game, le);
 	const auto game = sf() ? locheck::Game::kStarfield : GameOf(_game, le);
@@ -1183,7 +1199,7 @@ void App::bloatCheckItems(std::vector<CheckItem>& a_items)
 	// the load order: checked once in the background when the mods are known (again when plugins.txt changes)
 	// (Starfield: not checked; its plugins not loaded are the mods no longer installed)
 	if (!sf()) {
-		const bool le = _save->isLE();
+		const bool le = loadOrderIsLE();
 		// which plugins.txt and when it was written: looked up again every 3 seconds only (each file call is slow under
 		// Wine, and the Save check is worked out twice a second)
 		const double now = ImGui::GetTime();

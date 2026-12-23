@@ -1486,6 +1486,11 @@ private:
 	std::string&       lastOpenDir() { return _lastDir[_game]; }
 	const std::string& lastOpenDir() const { return _lastDir[_game]; }
 	std::vector<std::filesystem::path> iniSaveFolders() const;  // sLocalSavePath of the game's Skyrim.ini / SkyrimCustom.ini (Fallout4.ini)
+	// The load order to check is Skyrim Legendary Edition's: by the mod manager's game (Mod Organizer names LE "Skyrim" and
+	// Enderal "Enderal"), else by the open save, but only when LE's own plugins.txt is there (GamePluginsTxt falls back to
+	// Special Edition's). (117 went by the open save alone: an LE save opened with a Special Edition load order showed
+	// 1981 plugins "of 255" with no light plugins.)
+	bool loadOrderIsLE() const;
 	const char* gameName() const { return _game == 3 ? "Starfield" : _game == 2 ? "Fallout 4" : _vr ? "Skyrim VR" : "Skyrim Special Edition"; }
 	std::string _compilerSetting, _compileOutDir, _compileFlags = "TESV_Papyrus_Flags.flg", _compileImports;
 	int         _compileOutMode = 0;  // 0 the script's mod, 1 MO2 overwrite, 2 custom folder
