@@ -572,7 +572,7 @@ void App::rebuildRows()
 				std::string name = _db ? _db->describe(fid) : std::string();
 				const auto  nulls = fact ? fact->nulls : 0;
 				add(c.refID.data,
-					Fmt("%s  %08X  %-28s  flags %08X  %u bytes", ChangeFormTypeName(c.typeCode(), _save->isFO4()), fid, _save->pluginOf(fid).c_str(), c.changeFlags,
+					Fmt("%s  %08X  %-28s  flags %08X  %u bytes", _save->cfTypeName(c), fid, _save->pluginOf(fid).c_str(), c.changeFlags,
 						static_cast<unsigned>(c.data.size())) +
 						(name.empty() ? "" : "  " + name) + (nulls ? Fmt("  [%zu NULL ENTRIES]", nulls) : std::string()),
 					nulls ? theme::Warn() : 0, true, c.data.size(), c.length2 ? c.length2 : c.data.size());
@@ -989,7 +989,7 @@ void App::draw()
 		watchdog::Section("drawOutfitSF");
 		drawOutfitSF();
 	}
-	if (_showSkyFollowers && _save && !fo4()) {
+	if (_showSkyFollowers && _save && !fo4() && !fnv()) {
 		watchdog::Section("drawSkyFollowers");
 		drawSkyFollowers();
 	}
@@ -1245,7 +1245,7 @@ void App::drawMenu()
 		}
 		tips::Tip(tr("Items in the player's, NPCs' and containers' inventories whose mod is gone: find them and remove them."));
 		ImGui::Separator();
-		if (ImGui::MenuItem(tr("Fix SkyUI MCM registration jam..."), nullptr, false, !fo4() && !sf())) {
+		if (ImGui::MenuItem(tr("Fix SkyUI MCM registration jam..."), nullptr, false, !fo4() && !sf() && !fnv())) {
 			shortcut(Sc::kMcm);
 		}
 		tips::Tip(tr("Clear a stuck SkyUI mod-menu (MCM) registration, the usual cause of mod menus that never appear."));
@@ -1273,7 +1273,7 @@ void App::drawMenu()
 			_showCheck = true;
 		}
 		tips::Tip(tr("Everything ReSaver++ noticed about this save, and what can safely be done about it."));
-		ImGui::MenuItem(tr("Transplant progress from a bad save..."), nullptr, &_showTransplant, !sf());
+		ImGui::MenuItem(tr("Transplant progress from a bad save..."), nullptr, &_showTransplant, !sf() && !fnv());
 		tips::Tip(tr("Carry your progress (quests, stats, inventory...) from a broken save into a healthy older one."));
 		if (fo4()) {
 			ImGui::MenuItem(tr("World items and areas..."), nullptr, &_showF4World);
@@ -1287,7 +1287,7 @@ void App::drawMenu()
 		}
 		tips::Tip(tr("Write a report of the save (mods, scripts, anomalies) as text or PDF, e.g. to share when asking for help."));
 		ImGui::Separator();
-		ImGui::MenuItem(tr("Find form by name / editor ID..."), nullptr, &_showLookup);
+		ImGui::MenuItem(tr("Find form by name / editor ID..."), nullptr, &_showLookup, !fnv());
 		if (sf()) {
 			// Starfield's own: the character, inventory, quests, ships
 			if (ImGui::MenuItem(tr("Your character (name, level and XP, face and body)..."))) {
@@ -1307,19 +1307,19 @@ void App::drawMenu()
 			}
 		}
 		tips::Tip(tr("Search the installed plugins for a form by its in-game name or editor ID, and see whether this save changed it."));
-		if (!sf() && ImGui::MenuItem(fo4() ? tr("Edit player (level, caps, S.P.E.C.I.A.L., perks)...") : tr("Edit player (gold, skills, bounty)..."), nullptr, &_showPlayer)) {
+		if (!sf() && !fnv() && ImGui::MenuItem(fo4() ? tr("Edit player (level, caps, S.P.E.C.I.A.L., perks)...") : tr("Edit player (gold, skills, bounty)..."), nullptr, &_showPlayer)) {
 			_pvLoaded = false;
 			_homePanel = false;
 		}
 		tips::Tip(tr("Edit your character: gold, level, skills, perk points, stats, inventory, spells and bounties."));
-		ImGui::MenuItem(tr("Find NPCs (where they are, bring one to you)..."), nullptr, &_showActors, !fo4());
+		ImGui::MenuItem(tr("Find NPCs (where they are, bring one to you)..."), nullptr, &_showActors, !fo4() && !fnv());
 		if (fo4()) {
 			ImGui::MenuItem(tr("Settlements (build budget)..."), nullptr, &_showSettlements);
 			tips::Tip(tr("Every settlement with its build budget, population and happiness; reset the used budget of a settlement whose "
 			          "build meter is full."));
 		}
 		tips::Tip(tr("Every NPC and creature with where the save has them. Find a lost follower and bring them next to you."));
-		ImGui::MenuItem(tr("Followers and beast form..."), nullptr, &_showSkyFollowers, !fo4() && !sf());
+		ImGui::MenuItem(tr("Followers and beast form..."), nullptr, &_showSkyFollowers, !fo4() && !sf() && !fnv());
 		tips::Tip(tr("Your followers (dismissed, lost, \"you already have a follower\"), a werewolf or Vampire Lord form you are stuck in, "
 					 "and quests that were between stages, with the fixes."));
 		if (fo4()) {
@@ -1350,12 +1350,12 @@ void App::drawMenu()
 		}
 		tips::Tip(tr("A paper doll of what your character wears, every magic effect grouped by where it comes from, and the effects stuck "
 				  "on you (an enchantment of an item you no longer wear), with a button to remove them."));
-		if (ImGui::MenuItem(sf() ? tr("SFSE co-save (.sfse)...") : fo4() ? tr("F4SE co-save (.f4se)...") : tr("SKSE co-save (.skse)..."))) {
+		if (ImGui::MenuItem(sf() ? tr("SFSE co-save (.sfse)...") : fo4() ? tr("F4SE co-save (.f4se)...") : tr("SKSE co-save (.skse)..."), nullptr, false, !fnv())) {
 			shortcut(Sc::kCosave);
 		}
 		tips::Tip(tr("What each script extender plugin keeps in the save's co-save, which of them are no longer installed, PapyrusUtil's "
 				  "data by mod and key, and removing the data of plugins that are gone."));
-		if (ImGui::MenuItem(tr("Merged patch (combine mod conflicts)..."), nullptr, &_showMerge, !sf())) {
+		if (ImGui::MenuItem(tr("Merged patch (combine mod conflicts)..."), nullptr, &_showMerge, !sf() && !fnv())) {
 			_homePanel = false;
 		}
 		tips::Tip(tr("Read every plugin in your load order and build one patch that combines the changes of mods that edit the same "
@@ -1567,7 +1567,7 @@ void App::drawCategories()
 		}
 		item(Cat::kMods, withScripts);
 	}
-	{
+	if (!fnv()) {  // (Fallout New Vegas: quests not read yet)
 		std::size_t inJournal = 0, stale = 0;
 		for (const auto& q : questStates()) {
 			if (q.shownObjectives()) {
@@ -1580,6 +1580,10 @@ void App::drawCategories()
 	ImGui::SeparatorText(trc("sidebar", "Save"));
 	item(Cat::kPlugins, _save->plugins.full.size() + _save->plugins.lite.size());
 	item(Cat::kChangeForms, _save->changeForms.size());
+	if (fnv()) {
+		ImGui::EndChild();  // (Fallout New Vegas saves have no Papyrus section)
+		return;
+	}
 	ImGui::SeparatorText(tr("Papyrus"));
 	item(Cat::kStrings, p.strings.size());
 	item(Cat::kScripts, p.scripts.size(), _report && _report->undefinedScripts > 0);
@@ -2015,7 +2019,7 @@ void App::detailChangeForm(std::uint64_t k)
 		return;
 	}
 	const auto fid = _save->formIDOf(c->refID);
-	ImGui::Text("%s  %08X", ChangeFormTypeName(c->typeCode(), _save->isFO4()), fid);
+	ImGui::Text("%s  %08X", _save->cfTypeName(*c), fid);
 	if (BeginKV("cf")) {
 		KV(tr("Plugin"), _save->pluginOf(fid));
 		KV(tr("RefID"), Fmt("%06X (%s)", c->refID.data,
@@ -2513,7 +2517,11 @@ void App::drawOverview()
 	ImGui::BeginGroup();
 	ImGui::Text(tr("%s, level %u"), text::ToUtf8(h.playerName).c_str(), h.playerLevel);
 	ImGui::TextUnformatted(text::ToUtf8(h.location).c_str());
-	ImGui::TextDisabled("%s  |  %s", text::ToUtf8(h.race).c_str(), text::ToUtf8(h.gameDate).c_str());
+	if (_save->isFNV()) {
+		ImGui::TextDisabled("%s  |  %s", text::ToUtf8(h.fnvKarma).c_str(), text::ToUtf8(h.gameDate).c_str());
+	} else {
+		ImGui::TextDisabled("%s  |  %s", text::ToUtf8(h.race).c_str(), text::ToUtf8(h.gameDate).c_str());
+	}
 	ImGui::Spacing();
 	if (BeginKV("hdr")) {
 		KV(tr("File"), platform::ToUtf8(_path.filename()));
@@ -2521,6 +2529,11 @@ void App::drawOverview()
 		if (_save->isFO4()) {
 			KV(tr("Game"), "Fallout 4" + (_save->gameVersion.empty() ? std::string() : " " + _save->gameVersion) +
 						   tr("  (the Skyrim-only tools, Find NPCs and the MCM fix, are greyed out)"));
+		}
+		if (_save->isFNV()) {
+			KV(tr("Game"), std::string("Fallout New Vegas") + tr("  (no Papyrus scripts in these saves; the tools that read Skyrim's or Fallout 4's data are greyed out)"));
+			KV(tr("Karma"), text::ToUtf8(h.fnvKarma));
+			KV(tr("Play time"), text::ToUtf8(h.gameDate));
 		}
 		KV(tr("Format"), Fmt(tr("%ssave version %u, form version %u, %s"), h.isLE() ? "Skyrim Legendary Edition, " : "", h.version, _save->formVersion,
 						 h.compression == Compression::kLZ4 ? "LZ4" : h.compression == Compression::kZlib ? "zlib" : tr("uncompressed")));
@@ -3067,7 +3080,7 @@ void App::editPopup()
 
 void App::loadSettings()
 {
-	GameSetup se, vr, f4, sf;
+	GameSetup se, vr, f4, sf, nv;
 	_settingsLoaded = true;
 	int active = -1;  // (older ini files only have vr=)
 	i18n::SetLangFolder(platform::ToUtf8(platform::ExeFolder() / "lang"));  // lang/<code>.txt next to the exe override the built-in ones
@@ -3095,7 +3108,7 @@ void App::loadSettings()
 		} else if (line.rfind("hide_game_scripts=", 0) == 0) {
 			_hideGameScripts = line.substr(18) == "1";
 		} else if (line.rfind("active_game=", 0) == 0) {
-			active = std::clamp(std::atoi(line.c_str() + 12), 0, 3);
+			active = std::clamp(std::atoi(line.c_str() + 12), 0, 4);
 		} else if (line.rfind("sources_f4=", 0) == 0) {
 			f4.sourcesPath = line.substr(11);
 		} else if (line.rfind("profile_f4=", 0) == 0) {
@@ -3104,6 +3117,18 @@ void App::loadSettings()
 			f4.gamePath = line.substr(8);
 		} else if (line.rfind("mo2_ini_f4=", 0) == 0) {
 			f4.mo2Ini = line.substr(11);
+		} else if (line.rfind("game_nv=", 0) == 0) {
+			nv.gamePath = line.substr(8);
+		} else if (line.rfind("sources_nv=", 0) == 0) {
+			nv.sourcesPath = line.substr(11);
+		} else if (line.rfind("profile_nv=", 0) == 0) {
+			nv.profile = line.substr(11);
+		} else if (line.rfind("mo2_ini_nv=", 0) == 0) {
+			nv.mo2Ini = line.substr(11);
+		} else if (line.rfind("saves_dir_nv=", 0) == 0) {
+			_savesDir[4] = line.substr(13);
+		} else if (line.rfind("last_dir_nv=", 0) == 0) {
+			_lastDir[4] = line.substr(12);
 		} else if (line.rfind("game_sf=", 0) == 0) {
 			sf.gamePath = line.substr(8);
 		} else if (line.rfind("sources_sf=", 0) == 0) {
@@ -3223,6 +3248,7 @@ void App::loadSettings()
 	_setups[1] = vr;
 	_setups[2] = f4;
 	_setups[3] = sf;
+	_setups[4] = nv;
 	const auto& act = _setups[_game];
 	_sourcesPath = act.sourcesPath;
 	_profile = act.profile;
@@ -3240,7 +3266,7 @@ void App::loadSettings()
 void App::saveSettings()
 {
 	std::ofstream f(platform::SettingsFile(), std::ios::trunc);
-	GameSetup all[4] = { _setups[0], _setups[1], _setups[2], _setups[3] };
+	GameSetup all[5] = { _setups[0], _setups[1], _setups[2], _setups[3], _setups[4] };
 	all[_game] = GameSetup{ _sourcesPath, _gamePath, _profile, _mo2Ini };
 	const auto& se = all[0];
 	const auto& vr = all[1];
@@ -3259,6 +3285,12 @@ void App::saveSettings()
 	f << "mo2_ini_sf=" << all[3].mo2Ini << "\n";
 	f << "saves_dir_sf=" << _savesDir[3] << "\n";
 	f << "last_dir_sf=" << _lastDir[3] << "\n";
+	f << "game_nv=" << all[4].gamePath << "\n";
+	f << "sources_nv=" << all[4].sourcesPath << "\n";
+	f << "profile_nv=" << all[4].profile << "\n";
+	f << "mo2_ini_nv=" << all[4].mo2Ini << "\n";
+	f << "saves_dir_nv=" << _savesDir[4] << "\n";
+	f << "last_dir_nv=" << _lastDir[4] << "\n";
 	f << "last_dir_f4=" << _lastDir[2] << "\n";
 	f << "sources=" << se.sourcesPath << "\n";
 	f << "profile=" << se.profile << "\n";

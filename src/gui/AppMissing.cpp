@@ -542,14 +542,16 @@ void App::drawMissingBanner()
 	if (scanning()) {
 		drawBackgroundProgress(0);
 	}
-	if (ImGui::Button(tr("Review and remove their leftovers..."))) {
-		for (auto& m : _missing) {
-			m.planned = false;
+	if (!fnv()) {  // (Fallout New Vegas: removing a mod's saved data is not offered yet; the Save check lists them)
+		if (ImGui::Button(tr("Review and remove their leftovers..."))) {
+			for (auto& m : _missing) {
+				m.planned = false;
+			}
+			_missingOpen = true;
 		}
-		_missingOpen = true;
+		tips::Tip(tr("List the mods this save used that are no longer installed, with what each left behind, and remove their leftovers into a new save file. Nothing changes until you confirm."));
+		ImGui::SameLine();
 	}
-	tips::Tip(tr("List the mods this save used that are no longer installed, with what each left behind, and remove their leftovers into a new save file. Nothing changes until you confirm."));
-	ImGui::SameLine();
 	if (ImGui::Button(tr("Hide"))) {
 		_missingDismissed = true;
 	}

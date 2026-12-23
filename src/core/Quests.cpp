@@ -1079,6 +1079,9 @@ namespace ess::quests
 	std::vector<QuestState> ReadStates(const SaveFile& a_save)
 	{
 		std::vector<QuestState> out;
+		if (a_save.isFNV()) {
+			return out;  // Fallout New Vegas: its quest change forms (another type number, another layout) are not read yet
+		}
 		// (Fallout 4's QUST change forms have Skyrim's layout: checked against TESQuest::LoadGame in Fallout4.exe)
 		for (const auto& c : a_save.changeForms) {
 			if (static_cast<ChangeFormType>(c.typeCode()) != ChangeFormType::QUST) {

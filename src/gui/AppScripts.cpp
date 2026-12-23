@@ -1824,7 +1824,9 @@ void App::autoDetectPaths(bool a_force)
 	for (auto& m : FindMo2Instances({ platform::ExeFolder() })) {
 		const auto g = Lower(m.gameName);
 		const auto gp = Lower(platform::ToUtf8(m.gamePath));
-		const bool match = _game == 3 ? (g.empty() ? gp.find("starfield") != std::string::npos : g == "starfield")
+		const bool match = _game == 4 ? (g.empty() ? gp.find("fallout new vegas") != std::string::npos
+		                                           : (g == "new vegas" || g == "falloutnv" || g == "fallout new vegas" || g == "ttw"))
+		                   : _game == 3 ? (g.empty() ? gp.find("starfield") != std::string::npos : g == "starfield")
 		                   : _game == 2 ? (g.empty() ? gp.find("fallout 4") != std::string::npos : (g == "fallout 4" || g == "fallout4"))
 						   : _vr ? (g.empty() ? gp.find("skyrimvr") != std::string::npos || gp.find("skyrim vr") != std::string::npos
 											 : (g.find("skyrim vr") != std::string::npos || g == "skyrimvr"))
@@ -1869,7 +1871,7 @@ void App::autoDetectPaths(bool a_force)
 					   }
 				   }
 				   if (const auto ad = text::EnvPath("APPDATA"); !ad.empty()) {
-					   return FindVortexDeployment(ad / "Vortex" / (_game == 3 ? "starfield" : _game == 2 ? "fallout4" : _vr ? "skyrimvr" : "skyrimse") / "mods");
+					   return FindVortexDeployment(ad / "Vortex" / (_game == 4 ? "falloutnv" : _game == 3 ? "starfield" : _game == 2 ? "fallout4" : _vr ? "skyrimvr" : "skyrimse") / "mods");
 				   }
 				   return std::nullopt;
 			   }()) {
@@ -1943,7 +1945,7 @@ bool App::IsSaveFile(const std::filesystem::path& a_file)
 
 void App::setGame(int a_game)
 {
-	a_game = std::clamp(a_game, 0, 3);
+	a_game = std::clamp(a_game, 0, 4);
 	if (a_game == _game) {
 		return;
 	}

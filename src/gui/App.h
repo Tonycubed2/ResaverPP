@@ -840,6 +840,7 @@ private:
 	std::string namesStatusSF() const;  // Starfield: what the plugin names reading has done (AppStarfield.cpp)
 	void        openMissingSF();        // Starfield: Mods no longer installed
 	bool        sf() const { return _save && _save->isSF(); }
+	bool        fnv() const { return _save && _save->isFNV(); }  // a Fallout New Vegas save is open (no Papyrus; its change forms are not decoded)
 	bool        logsSf() const { return _save ? _save->isSF() : sfGame(); }  // the logs read are Starfield's  // a Starfield save: its own views (AppStarfield.cpp), the rest hidden
 	bool        sfPapyrus() const;                             // ... and its script data is read
 	std::string sfBaseName(std::uint32_t a_formID, const ess::ChangeForm& a_cf) const;  // (AppStarfield.cpp)
@@ -851,7 +852,9 @@ private:
 	void        drawActorValuesSF(const ess::RefID& a_ref);  // (AppStarfield.cpp)
 	static bool SfAllowed(Sc a_which, bool a_papyrus);         // the shortcuts that work on a Starfield save
 	static const char* SfNotYet(Sc a_which);                   // why one does not (yet): the tip of its greyed-out button
-	bool        sfOk(Sc a_which) const { return !sf() || SfAllowed(a_which, sfPapyrus()); }  // a menu entry / button is on
+	bool        sfOk(Sc a_which) const { return fnv() ? FnvAllowed(a_which) : (!sf() || SfAllowed(a_which, sfPapyrus())); }  // a menu entry / button is on
+	static bool FnvAllowed(Sc a_which);  // the shortcuts that work on a Fallout New Vegas save (AppHome.cpp)
+	static constexpr const char* kFnvNotYet = N_("Not for Fallout New Vegas saves yet: this tool reads Skyrim's or Fallout 4's own data.");
 	void        drawCategoriesSF();
 	void        drawOverviewSF();
 	void        rebuildRowsSF(const std::function<void(std::uint64_t, std::string, std::uint32_t, bool, std::uint64_t, std::uint64_t)>& a_add);
@@ -859,6 +862,7 @@ private:
 	void        detailChangeFormSF(std::uint64_t k);
 	void        detailGlobalSF(std::uint64_t k);
 	std::vector<CheckItem> computeCheckItemsSF();  // before its script data is read
+	std::vector<CheckItem> computeCheckItemsFNV(); // Fallout New Vegas (AppCheck.cpp)
 	void                   checkItemsSF(std::vector<CheckItem>& a_items);  // Starfield-only items (AppStarfield.cpp)
 	const std::vector<ess::ops::SfTypeMismatch>& sfTypeMismatches();  // cached per save, edit and names
 	std::vector<ess::ops::SfTypeMismatch> _sfMismatch;
@@ -1467,20 +1471,21 @@ private:
 	std::string _gamePath, _detectNote;
 	// Skyrim SE/AE, Skyrim VR or Fallout 4: each has its own mods folder, game folder and profile. The game of
 	// the opened save decides which set is active; the others are kept in _setups.
-	int  _game = 0;     // 0 Skyrim SE/AE (and LE), 1 Skyrim VR, 2 Fallout 4, 3 Starfield (the numbers platform:: and loadorder:: use)
+	int  _game = 0;     // 0 Skyrim SE/AE (and LE), 1 Skyrim VR, 2 Fallout 4, 3 Starfield, 4 Fallout New Vegas (the numbers platform:: and loadorder:: use)
 	bool _vr = false;   // _game == 1
 	struct GameSetup
 	{
 		std::string sourcesPath, gamePath, profile, mo2Ini;
 	};
-	GameSetup _setups[4];  // the games not in use (the one in use is in _sourcesPath, _gamePath, _profile, _mo2Ini)
+	GameSetup _setups[5];  // the games not in use (the one in use is in _sourcesPath, _gamePath, _profile, _mo2Ini)
 	void      setGame(int a_game);
 	bool      fo4Game() const { return _game == 2; }
 	bool      sfGame() const { return _game == 3; }
-	const char* saveExtension() const { return _game == 3 ? ".sfs" : _game == 2 ? ".fos" : ".ess"; }  // this game's saves
+	bool      fnvGame() const { return _game == 4; }
+	const char* saveExtension() const { return _game == 3 ? ".sfs" : (_game == 2 || _game == 4) ? ".fos" : ".ess"; }  // this game's saves
 	static bool IsSaveFile(const std::filesystem::path& a_file);                 // .ess, .fos or .sfs
 	// saves folder chosen in Settings (empty: found by itself) and the folder a save was last opened from, per game
-	std::string        _savesDir[4], _lastDir[4];
+	std::string        _savesDir[5], _lastDir[5];
 	std::string&       savesDirSetting() { return _savesDir[_game]; }
 	const std::string& savesDirSetting() const { return _savesDir[_game]; }
 	std::string&       lastOpenDir() { return _lastDir[_game]; }
@@ -1491,7 +1496,7 @@ private:
 	// Special Edition's). (117 went by the open save alone: an LE save opened with a Special Edition load order showed
 	// 1981 plugins "of 255" with no light plugins.)
 	bool loadOrderIsLE() const;
-	const char* gameName() const { return _game == 3 ? "Starfield" : _game == 2 ? "Fallout 4" : _vr ? "Skyrim VR" : "Skyrim Special Edition"; }
+	const char* gameName() const { return _game == 4 ? "Fallout New Vegas" : _game == 3 ? "Starfield" : _game == 2 ? "Fallout 4" : _vr ? "Skyrim VR" : "Skyrim Special Edition"; }
 	std::string _compilerSetting, _compileOutDir, _compileFlags = "TESV_Papyrus_Flags.flg", _compileImports;
 	int         _compileOutMode = 0;  // 0 the script's mod, 1 MO2 overwrite, 2 custom folder
 	bool        _compileOptimize = false, _compileAnonymize = false, _compileBackup = true;

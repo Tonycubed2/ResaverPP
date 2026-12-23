@@ -62,6 +62,9 @@ namespace ess::loadorder
 		if (a_game == 3) {
 			return base / "Starfield" / "plugins.txt";
 		}
+		if (a_game == 4) {
+			return base / "FalloutNV" / "plugins.txt";
+		}
 		const bool a_vr = a_game == 1;
 		if (a_le) {
 			// a Legendary Edition save: its own plugins.txt, even when Special Edition is installed too
@@ -133,6 +136,11 @@ namespace ess::loadorder
 			for (const auto& p : StarfieldBaseFiles()) {
 				a.plugins.insert(p);
 			}
+			return a;
+		}
+		if (a_game == 4) {
+			// Fallout New Vegas: the game's master is always loaded (plugins.txt lists the DLC and mods)
+			a.plugins.insert("falloutnv.esm");
 			return a;
 		}
 		if (fo4) {

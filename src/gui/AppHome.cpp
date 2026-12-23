@@ -105,8 +105,27 @@ bool App::SkyrimOnly(Sc a_which)
 	}
 }
 
+bool App::FnvAllowed(Sc a_which)
+{
+	switch (a_which) {
+	// (they read only what every save has: the plugin list, the change forms' ids, types and sizes, the save files)
+	case Sc::kMods:
+	case Sc::kReport:
+	case Sc::kHistory:
+	case Sc::kSavesMgr:
+	case Sc::kCompare:
+		return true;
+	default:
+		return false;
+	}
+}
+
 void App::shortcut(Sc a_which)
 {
+	if (fnv() && !FnvAllowed(a_which)) {
+		_status = tr(kFnvNotYet);
+		return;
+	}
 	if (sf() && !SfAllowed(a_which, sfPapyrus())) {
 		_status = tr(SfNotYet(a_which));
 		return;
@@ -504,7 +523,7 @@ void App::drawHome()
 			}
 			ImGui::EndDisabled();
 			if (notHere) {
-				tips::Tip(sf() ? tr(SfNotYet(b.which)) : tr(kSkyrimOnlyTip));
+				tips::Tip(fnv() ? tr(kFnvNotYet) : sf() ? tr(SfNotYet(b.which)) : tr(kSkyrimOnlyTip));
 			} else if (nothing) {
 				tips::Tip(tr("Nothing to do: this save has none."));
 			} else {

@@ -3779,7 +3779,12 @@ namespace ess::cf
 	Decoded Decode(const SaveFile& a_save, const ChangeForm& a_cf, const TypeLookup& a_types, bool a_inventoryOnly)
 	{
 		Decoded out;
-		out.root.label = ChangeFormTypeName(a_cf.typeCode(), a_save.isFO4());
+		out.root.label = a_save.cfTypeName(a_cf);
+		// Fallout New Vegas: none of its change form layouts are read yet; shown as bytes
+		if (a_save.isFNV()) {
+			out.error = "Fallout New Vegas change forms are not decoded";
+			return out;
+		}
 		// Fallout 4: only the layouts checked against Fallout4.exe's own load code are read (QUST: TESQuest::LoadGame,
 		// 1.11.240 RVA 0x66CA40); the others are shown as bytes
 		if (a_save.isFO4() && static_cast<ChangeFormType>(a_cf.typeCode()) != ChangeFormType::QUST) {

@@ -153,7 +153,7 @@ void App::loadGallery(const std::filesystem::path& a_folder)
 			const bool       ok = ReadSaveHeader(p, h);
 			std::vector<std::uint8_t> rgba;
 			if (ok && h.shotWidth && h.shotHeight) {
-				const std::size_t n = std::size_t(h.shotWidth) * h.shotHeight, bpp = h.isLE() ? 3 : 4;
+				const std::size_t n = std::size_t(h.shotWidth) * h.shotHeight, bpp = (h.isLE() || h.isFNV()) ? 3 : 4;
 				if (h.screenshot.size() >= n * bpp) {
 					rgba.assign(n * 4, 255);
 					for (std::size_t k = 0; k < n; ++k) {
@@ -171,7 +171,7 @@ void App::loadGallery(const std::filesystem::path& a_folder)
 				e.level = h.playerLevel;
 				e.location = h.location;
 				e.gameDate = h.gameDate;
-				e.race = h.race;
+				e.race = h.isFNV() ? h.fnvKarma : h.race;
 				e.number = h.saveNumber;
 				e.le = h.isLE();
 				e.rgba = std::move(rgba);
@@ -278,15 +278,15 @@ void App::drawGallery()
 	{
 		// whose saves: the folder of each game is found by itself (Settings: Saves folder)
 		int         gi = _game;
-		const char* names[] = { "Skyrim", "Skyrim VR", "Fallout 4", "Starfield" };
+		const char* names[] = { "Skyrim", "Skyrim VR", "Fallout 4", "Starfield", "New Vegas" };
 		ImGui::SetNextItemWidth(130);
-		if (ImGui::Combo("##gallerygame", &gi, names, 4) && gi != _game) {
+		if (ImGui::Combo("##gallerygame", &gi, names, 5) && gi != _game) {
 			setGame(gi);
 			loadGallery(savesFolder());
 			ImGui::End();
 			return;
 		}
-		tips::Tip(tr("Show this game's saves folder (Skyrim Special Edition / Anniversary Edition, Skyrim VR, Fallout 4 or Starfield)."));
+		tips::Tip(tr("Show this game's saves folder (Skyrim Special Edition / Anniversary Edition, Skyrim VR, Fallout 4, Starfield or Fallout New Vegas)."));
 		ImGui::SameLine();
 	}
 	if (ImGui::Button(tr("Other folder..."))) {

@@ -126,10 +126,10 @@ namespace ess::compare
 		r.threadsByScript = Diff(ThreadsByScript(A), ThreadsByScript(B), a_top);
 		std::map<std::string, long long> ca, cb;
 		for (const auto& c : a_a.changeForms) {
-			ca[ChangeFormTypeName(c.typeCode(), a_a.isFO4())]++;
+			ca[a_a.cfTypeName(c)]++;
 		}
 		for (const auto& c : a_b.changeForms) {
-			cb[ChangeFormTypeName(c.typeCode(), a_b.isFO4())]++;
+			cb[a_b.cfTypeName(c)]++;
 		}
 		r.changeFormsByType = Diff(ca, cb, a_top);
 
@@ -149,7 +149,7 @@ namespace ess::compare
 			++r.editedCount;
 			Result::Edited e;
 			e.formID = a_a.formIDOf(c.refID);
-			e.type = ChangeFormTypeName(c.typeCode(), a_a.isFO4());
+			e.type = a_a.cfTypeName(c);
 			e.flagsA = c.changeFlags;
 			e.flagsB = d.changeFlags;
 			e.sizeA = c.length2 ? c.length2 : c.data.size();

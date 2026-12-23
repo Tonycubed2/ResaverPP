@@ -26,6 +26,7 @@
 namespace ess
 {
 	std::vector<std::uint8_t> BuildBodySF(const SaveFile& a_save);  // SaveSF.cpp
+	std::vector<std::uint8_t> BuildFNV(const SaveFile& a_save);     // SaveFNV.cpp
 
 	const char* ChangeFormTypeName(std::uint8_t a_code, bool a_fo4)
 	{
@@ -158,6 +159,9 @@ namespace ess
 
 	std::uint32_t Header::partialSize() const
 	{
+		if (isFNV()) {
+			return static_cast<std::uint32_t>(fnvRaw.size());
+		}
 		if (isSF()) {
 			return static_cast<std::uint32_t>(4 + 1 + 4 + (2 + playerName.size()) + 4 + (2 + location.size()) + (2 + gameDate.size()) + (2 + race.size()) +
 											  2 + 4 + 4 + 8 + sfRest.size());
@@ -175,6 +179,11 @@ namespace ess
 	{
 		w.raw(magic.data(), magic.size());
 		w.u32(partialSize());
+		if (isFNV()) {
+			w.bytes(fnvRaw);
+			w.bytes(screenshot);
+			return;
+		}
 		w.u32(version);
 		if (isSF()) {
 			w.u8(sfSaveVersion);
@@ -399,6 +408,9 @@ namespace ess
 		const auto file = ReadFile(a_path);
 		if (file.size() >= 12 && (std::memcmp(file.data(), "BCPS", 4) == 0 || std::memcmp(file.data(), "SFS_SAVEGAME", 12) == 0)) {
 			return loadSF(a_path, file, a_stage);  // Starfield (SaveSF.cpp)
+		}
+		if (file.size() >= 11 && std::memcmp(file.data(), "FO3SAVEGAME", 11) == 0) {
+			return loadFNV(a_path, file, a_stage);  // Fallout New Vegas (SaveFNV.cpp)
 		}
 		Reader     hr(file.data(), file.size());
 		a_stage = "the header";
@@ -801,6 +813,9 @@ namespace ess
 		if (isSF()) {
 			return BuildBodySF(*this);  // Starfield: the whole SFS_SAVEGAME data (header included), offsets recomputed
 		}
+		if (isFNV()) {
+			return BuildFNV(*this);  // Fallout New Vegas: the whole file (never compressed), offsets recomputed
+		}
 		const std::size_t base = header.totalSize();
 
 		const auto widths = WidthsOf(*this);
@@ -874,6 +889,9 @@ namespace ess
 	{
 		if (isSF()) {
 			return serializeSF();
+		}
+		if (isFNV()) {
+			return buildBody();
 		}
 		const auto body = buildBody();
 		Writer     out;
@@ -1073,7 +1091,12 @@ namespace ess
 		add("format: %s, save version %u, form version %u, %s, header %u bytes, screenshot %ux%u", h.magic.c_str(), h.version,
 			static_cast<unsigned>(a_save.formVersion), a_save.isSF() ? "zlib chunks (BCPS)" : h.compression == Compression::kLZ4 ? "LZ4" : h.compression == Compression::kZlib ? "zlib" : "uncompressed",
 			h.partialSize(), h.shotWidth, h.shotHeight);
-		add("character: %s, level %u, %s, %s, save number %u", h.playerName.c_str(), h.playerLevel, h.location.c_str(), h.race.c_str(), h.saveNumber);
+		if (a_save.isFNV()) {
+			add("character: %s, level %u, %s, karma: %s, play time %s, save number %u, language %s", h.playerName.c_str(), h.playerLevel, h.location.c_str(),
+				h.fnvKarma.c_str(), h.gameDate.c_str(), h.saveNumber, h.fnvLanguage.c_str());
+		} else {
+			add("character: %s, level %u, %s, %s, save number %u", h.playerName.c_str(), h.playerLevel, h.location.c_str(), h.race.c_str(), h.saveNumber);
+		}
 		add("body: %zu bytes; co-save (%s): %zu bytes", a_save.originalBodySize, a_save.cosaveExt(), a_save.cosave.size());
 		if (a_save.isSF()) {
 			const auto& c = a_save.sfContainer;
@@ -1109,7 +1132,11 @@ namespace ess
 		};
 		tables("global data 1 (type:bytes)", a_save.table1);
 		tables("global data 2", a_save.table2);
-		tables("global data 3", a_save.table3);
+		if (!a_save.isFNV()) {
+			tables("global data 3", a_save.table3);
+		} else {
+			add("no Papyrus section: Fallout New Vegas saves have none (the game's scripts are not Papyrus)");
+		}
 		if (a_save.isSF()) {
 			add("form IDs: %zu; strings: %zu; unknown table 3: %zu bytes; created-ID section: %zu bytes", a_save.formIDs.size(), a_save.sfStrings.size(),
 				a_save.sfUnknownTable3.size(), a_save.sfCreated.size());
@@ -1213,6 +1240,37 @@ namespace ess
 				Reader r(out.data(), out.size());
 				a_header.read(r);
 				return a_header.isSF();
+			} catch (...) {
+				return false;
+			}
+		}
+		if (std::memcmp(head, "FO3SAVEGAME", 11) == 0) {
+			// Fallout New Vegas: header size, the header, then the RGB screenshot
+			try {
+				std::uint32_t hs = 0;
+				std::memcpy(&hs, head + 11, 4);
+				if (hs < 30 || hs > 65536) {
+					return false;
+				}
+				std::vector<std::uint8_t> buf(15 + hs);
+				std::memcpy(buf.data(), head, 17);
+				if (!f.read(reinterpret_cast<char*>(buf.data() + 17), static_cast<std::streamsize>(buf.size() - 17))) {
+					return false;
+				}
+				std::uint32_t w = 0, h = 0;
+				std::memcpy(&w, buf.data() + 15 + 4 + 1 + 64 + 1, 4);
+				std::memcpy(&h, buf.data() + 15 + 4 + 1 + 64 + 1 + 5, 4);
+				if (w > 4096 || h > 4096) {
+					return false;
+				}
+				const auto shot = static_cast<std::size_t>(w) * h * 3;
+				buf.resize(15 + hs + shot);
+				if (shot && !f.read(reinterpret_cast<char*>(buf.data() + 15 + hs), static_cast<std::streamsize>(shot))) {
+					return false;
+				}
+				Reader r(buf.data(), buf.size());
+				ReadHeaderFNV(r, a_header);
+				return true;
 			} catch (...) {
 				return false;
 			}

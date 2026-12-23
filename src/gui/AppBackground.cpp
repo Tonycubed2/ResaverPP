@@ -53,6 +53,9 @@ namespace
 		if (a_save.isSF()) {
 			return 3;
 		}
+		if (a_save.isFNV()) {
+			return 4;
+		}
 		if (a_save.isFO4()) {
 			return 2;
 		}
@@ -243,7 +246,7 @@ void App::RunOpenJob(OpenJob& a_job)
 		a_job.stat = extras::ComputeStat(*s, a_job.abs);
 		// the picture, as RGBA for the texture
 		const auto&       h = s->header;
-		const std::size_t bpp = h.isLE() ? 3 : 4;
+		const std::size_t bpp = (h.isLE() || h.isFNV()) ? 3 : 4;
 		if (h.shotWidth && h.shotHeight && h.screenshot.size() >= std::size_t(h.shotWidth) * h.shotHeight * bpp) {
 			a_job.rgba.assign(std::size_t(h.shotWidth) * h.shotHeight * 4, 255);
 			for (std::size_t i = 0, n = std::size_t(h.shotWidth) * h.shotHeight; i < n; ++i) {
@@ -342,6 +345,12 @@ void App::finishOpen(OpenJob& a_job)
 			_showAi = _showSkyrimLogs = _showCollect = _showBsa = false;
 			_filters = Filters{};  // (the change form and memberless filters do not apply to it)
 		}
+		if (_save->isFNV()) {
+			// Fallout New Vegas: only the tools that read what every save has (App::FnvAllowed)
+			_showPlayer = _showActors = _showTransplant = _showMerge = _showSkyFollowers = false;
+			_showSettlements = _showCompanionsF4 = _showF4World = _showLookup = false;
+			_filters = Filters{};
+		}
 		if (_save->isFO4()) {
 			// Fallout 4: its own setup (mods folder, game folder, profile, load order); the tools that need the
 			// save's change forms decoded (Skyrim only so far) close
@@ -387,7 +396,7 @@ void App::finishOpen(OpenJob& a_job)
 		(void)sameSetup;
 		if (_save->isSF()) {
 			// Starfield: no mods, missing plugins, quests or followers (Skyrim's and Fallout 4's data)
-		} else if (startAnalysis(kAnMods | kAnMissing | kAnFirst | kAnFx | (_save->isFO4() ? 0u : kAnSkyf))) {
+		} else if (_save->isFNV() ? startAnalysis(kAnMods | kAnMissing) : startAnalysis(kAnMods | kAnMissing | kAnFirst | kAnFx | (_save->isFO4() ? 0u : kAnSkyf))) {
 			setMods(std::make_unique<mods::Table>());  // (empty until then: never the save shown before)
 			_modsDirty = true;
 		}
@@ -428,7 +437,7 @@ void App::finishOpen(OpenJob& a_job)
 			watchdog::Step st("checkMissingPlugins");
 			checkMissingPlugins();  // (Starfield: against the game's Data folders and plugins.txt)
 		}
-		_status = tr("Loaded ") + platform::ToUtf8(a_path.filename()) + (_save->isFO4() ? tr("  (Fallout 4 save)") : _save->isSF() ? tr("  (Starfield save)") : "");
+		_status = tr("Loaded ") + platform::ToUtf8(a_path.filename()) + (_save->isFO4() ? tr("  (Fallout 4 save)") : _save->isSF() ? tr("  (Starfield save)") : _save->isFNV() ? tr("  (Fallout New Vegas save)") : "");
 		if (profileSwitched) {
 			_status += "  " + _detectNote;
 		}

@@ -43,10 +43,15 @@ namespace ess
 		std::uint8_t              sfSaveVersion = 0;
 		std::vector<std::uint8_t> sfRest;
 
+		// Fallout New Vegas (SaveFNV.cpp): the header fields are '|'-delimited; kept as read (fnvRaw) and shown parsed
+		std::vector<std::uint8_t> fnvRaw;  // the header after the size field, up to the screenshot
+		std::string               fnvLanguage, fnvKarma;
+
+		bool          isFNV() const { return magic == "FO3SAVEGAME"; }       // Fallout New Vegas
 		bool          isFO4() const { return magic == "FO4_SAVEGAME"; }      // Fallout 4 (and Fallout 4 VR)
 		bool          isSF() const { return magic == "SFS_SAVEGAME"; }       // Starfield
-		bool          isLE() const { return !isFO4() && !isSF() && version < 12; }  // Skyrim Legendary Edition (save version 9)
-		bool          hasCompressionField() const { return !isFO4() && !isLE() && !isSF(); }  // Skyrim SE/AE/VR
+		bool          isLE() const { return !isFO4() && !isSF() && !isFNV() && version < 12; }  // Skyrim Legendary Edition (save version 9)
+		bool          hasCompressionField() const { return !isFO4() && !isLE() && !isSF() && !isFNV(); }  // Skyrim SE/AE/VR
 		void          read(Reader& r);
 		void          write(Writer& w) const;
 		std::uint32_t partialSize() const;  // the value stored in the header-size field
@@ -112,7 +117,9 @@ namespace ess
 		REFR = 0, ACHR, PMIS, PGRE, PBEA, PFLA, CELL, INFO, QUST, NPC_, ACTI, TACT, ARMO, BOOK, CONT, DOOR, INGR, LIGH, MISC, APPA, STAT, MSTT, FURN, WEAP, AMMO, KEYM, ALCH, IDLM, NOTE, ECZN, CLAS, FACT, PACK, NAVM, WOOP, MGEF, SMQN, SCEN, LCTN, RELA, PHZD, PBAR, PCON, FLST, LVLN, LVLI, LVSP, PARW, ENCH
 	};
 	const char* ChangeFormTypeName(std::uint8_t a_code, bool a_fo4 = false);  // Fallout 4 numbers its types differently from 28 on
-	const char* ChangeFormTypeNameSF(std::uint8_t a_code);  // Starfield 1.16.244 (its own numbering: no APPA, TERM 47...)
+	const char* ChangeFormTypeNameSF(std::uint8_t a_code);
+	// Fallout New Vegas 1.4.0.525: the exe's change form type table (0xda0028 in the file: change type -> form type)
+	const char* ChangeFormTypeNameFNV(std::uint8_t a_code);  // Starfield 1.16.244 (its own numbering: no APPA, TERM 47...)
 	// Starfield: the game's "base game file" test (exe 1.16.244 0x140425850), which decides at save versions 120..139
 	// whether a plugin entry carries the Creations details
 	bool IsBaseGameFileSF(std::string_view a_name);
@@ -456,13 +463,20 @@ namespace ess
 		// Papyrus string indices are 16-bit: Skyrim LE, and Fallout 4 saves of form version 61 and older
 		bool                      str16() const { return isLE() || (isFO4() && formVersion <= 61); }
 		bool                      isSF() const { return header.isSF(); }
+		bool                      isFNV() const { return header.isFNV(); }
 		// Starfield: the header's save version, which the loader goes by for the plugin entries, the change form version
 		// default and the change form type list (its stream byte +0x110, set from the header: 0x141830755)
 		std::uint8_t              sfVersion() const { return header.sfSaveVersion ? header.sfSaveVersion : formVersion; }
-		const char*               cosaveExt() const { return isSF() ? ".sfse" : isFO4() ? ".f4se" : ".skse"; }
-		const char*               saveExt() const { return isSF() ? ".sfs" : isFO4() ? ".fos" : ".ess"; }
-		const char*               gameTitle() const { return isSF() ? "Starfield" : isFO4() ? "Fallout 4" : isLE() ? "Skyrim Legendary Edition" : "Skyrim Special Edition"; }
-		const char*               cfTypeName(const ChangeForm& a_cf) const { return isSF() ? ChangeFormTypeNameSF(a_cf.typeCode()) : ChangeFormTypeName(a_cf.typeCode(), isFO4()); }
+		const char*               cosaveExt() const { return isSF() ? ".sfse" : isFNV() ? ".nvse" : isFO4() ? ".f4se" : ".skse"; }
+		const char*               saveExt() const { return isSF() ? ".sfs" : (isFO4() || isFNV()) ? ".fos" : ".ess"; }
+		const char*               gameTitle() const { return isSF() ? "Starfield" : isFNV() ? "Fallout New Vegas" : isFO4() ? "Fallout 4" : isLE() ? "Skyrim Legendary Edition" : "Skyrim Special Edition"; }
+		const char*               cfTypeName(const ChangeForm& a_cf) const { return isSF() ? ChangeFormTypeNameSF(a_cf.typeCode()) : isFNV() ? ChangeFormTypeNameFNV(a_cf.typeCode()) : ChangeFormTypeName(a_cf.typeCode(), isFO4()); }
+		// Fallout New Vegas: bytes between the parts, kept as read (the padding after the file location table, and any
+		// gaps after global data 1, the change forms, global data 2 and the visited worldspaces)
+		struct FnvGaps
+		{
+			std::vector<std::uint8_t> afterFLT, afterTable1, afterChangeForms, afterTable2, afterWorldspaces;
+		} fnv;
 		// Starfield
 		std::string                sfCreatedVersion;  // the game version the playthrough started on
 		SfContainer                sfContainer;
@@ -498,6 +512,7 @@ namespace ess
 		static std::unique_ptr<SaveFile> loadInner(const std::filesystem::path& a_path, const char*& a_stage);
 		static std::unique_ptr<SaveFile> loadSF(const std::filesystem::path& a_path, const std::vector<std::uint8_t>& a_file, const char*& a_stage);
 		std::vector<std::uint8_t>         serializeSF() const;
+		static std::unique_ptr<SaveFile> loadFNV(const std::filesystem::path& a_path, const std::vector<std::uint8_t>& a_file, const char*& a_stage);
 		std::unordered_map<std::uint32_t, std::size_t> _cfIdx;
 	};
 
@@ -523,6 +538,8 @@ namespace ess
 	// Only the header and screenshot of a save (the first few hundred KB of the file): for the save gallery.
 	// False if the file is not a Skyrim save.
 	bool ReadSaveHeader(const std::filesystem::path& a_save, Header& a_header);
+	// Fallout New Vegas: the header and screenshot from r (at the magic); SaveFNV.cpp
+	void ReadHeaderFNV(Reader& r, Header& a_header, std::vector<std::string>* a_problems = nullptr);
 
 	// Starfield's BCPS container (SaveSF.cpp): unpack (throws on anything the game would reject) and pack again
 	// with the container's settings (zlib at its level, its chunk size and alignment; raw chunks where zlib does

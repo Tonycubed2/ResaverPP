@@ -228,7 +228,7 @@ void App::pluginContents(const std::set<std::string>& a_plugins)
 			}
 			const auto  fid = _save->formIDOf(c.refID);
 			std::string name = _db ? _db->describe(fid) : std::string();
-			forms[ChangeFormTypeName(c.typeCode(), _save->isFO4())].push_back({ fid, { c.refID.data, Fmt("%08X", fid), Fmt(tr("%u bytes"), static_cast<unsigned>(c.data.size())), std::move(name) } });
+			forms[_save->cfTypeName(c)].push_back({ fid, { c.refID.data, Fmt("%08X", fid), Fmt(tr("%u bytes"), static_cast<unsigned>(c.data.size())), std::move(name) } });
 		}
 		for (auto& [type, rows] : forms) {
 			std::sort(rows.begin(), rows.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
@@ -867,9 +867,9 @@ void App::drawSettings()
 	ImGui::SeparatorText(tr("Game"));
 	{
 		int g = _game;
-		const char* games[] = { "Skyrim Special Edition / Anniversary Edition", "Skyrim VR", "Fallout 4", "Starfield" };
+		const char* games[] = { "Skyrim Special Edition / Anniversary Edition", "Skyrim VR", "Fallout 4", "Starfield", "Fallout New Vegas" };
 		ImGui::SetNextItemWidth(380);
-		if (ImGui::Combo("##game", &g, games, 4)) {
+		if (ImGui::Combo("##game", &g, games, 5)) {
 			setGame(g);
 		}
 		tips::Tip(tr("Which game the folders below are for. Switches by itself to the game of the save you open."));

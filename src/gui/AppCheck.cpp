@@ -136,6 +136,54 @@ std::vector<App::CheckItem> App::checkItems()
 	return v;
 }
 
+std::vector<App::CheckItem> App::computeCheckItemsFNV()
+{
+	std::vector<CheckItem> v;
+	if (_readOnly) {
+		CheckItem it;
+		it.level = Risk::kRisky;
+		it.title = tr("This save is damaged: opened read-only");
+		std::string list;
+		for (const auto& pr : _save->problems) {
+			list += "\n  - " + pr;
+		}
+		it.what = tr("Its structure does not add up, or it uses a layout ReSaver++ does not fully understand:") + list;
+		v.push_back(std::move(it));
+	}
+	{
+		CheckItem it;
+		it.level = Risk::kInfo;
+		it.title = tr("Fallout New Vegas: what ReSaver Plus reads in this save");
+		it.what = Fmt(tr("The header, the screenshot, the %zu plugins, the %zu change forms (their ids, types, plugins and sizes) and the "
+						 "rest of the file, and it writes the save back byte for byte. New Vegas saves have no Papyrus script data, so "
+						 "there are no scripts, threads or script floods to check. What is inside each change form (inventories, "
+						 "positions, quest stages) is not decoded yet, so the tools that need that are greyed out."),
+			_save->plugins.full.size(), _save->changeForms.size());
+		v.push_back(std::move(it));
+	}
+	if (!_missing.empty()) {
+		std::size_t gone = 0, disabled = 0;
+		std::string list;
+		for (std::size_t i = 0; i < _missing.size(); ++i) {
+			const auto& m = _missing[i];
+			(m.installed ? disabled : gone) += 1;
+			if (i < 20) {
+				list += "\n  - " + m.plugin;
+			}
+		}
+		CheckItem it;
+		it.level = Risk::kCaution;
+		it.title = Fmt(tr("%zu mod(s) in this save are not in your load order"), _missing.size());
+		it.what = (_installKnown ? Fmt(tr("Not in %s: %zu no longer installed, %zu installed but not enabled."), _missingSource.c_str(), gone, disabled)
+								 : Fmt(tr("Not in %s."), _missingSource.c_str())) +
+				  list +
+				  tr("\nRemoving their saved data from a New Vegas save is not offered yet: put the mods back, or load a save made "
+					 "before they were added.");
+		v.push_back(std::move(it));
+	}
+	return v;
+}
+
 std::vector<App::CheckItem> App::computeCheckItems()
 {
 	std::vector<CheckItem> v;
@@ -145,6 +193,9 @@ std::vector<App::CheckItem> App::computeCheckItems()
 	watchdog::Step checkStep("Save check items");
 	if (sf() && !sfPapyrus()) {
 		return computeCheckItemsSF();  // Starfield, its script data not read (AppStarfield.cpp)
+	}
+	if (fnv()) {
+		return computeCheckItemsFNV();  // Fallout New Vegas: no Papyrus, change forms not decoded
 	}
 	auto* p = _save->papyrus();
 	const auto info = _live.info();
@@ -196,7 +247,7 @@ std::vector<App::CheckItem> App::computeCheckItems()
 		std::string list;
 		for (std::size_t i = 0; i < _report->damaged.size() && i < 12; ++i) {
 			const auto& d = _report->damaged[i];
-			list += Fmt("\n  - %08X (%s): %s", d.formID, ChangeFormTypeName(_save->changeForms[d.index].typeCode(), fo4()), d.why.c_str());
+			list += Fmt("\n  - %08X (%s): %s", d.formID, _save->cfTypeName(_save->changeForms[d.index]), d.why.c_str());
 		}
 		if (_report->damaged.size() > 12) {
 			list += Fmt(tr("\n  - and %zu more"), _report->damaged.size() - 12);
@@ -227,7 +278,7 @@ std::vector<App::CheckItem> App::computeCheckItems()
 				++created;
 			} else {
 				reset.insert(_save->changeForms[d.index].refID.data);
-				if (std::string_view(ChangeFormTypeName(_save->changeForms[d.index].typeCode(), fo4())) == "QUST") {
+				if (std::string_view(_save->cfTypeName(_save->changeForms[d.index])) == "QUST") {
 					++quests;
 				}
 			}

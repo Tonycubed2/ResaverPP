@@ -34,14 +34,14 @@ namespace platform
 	// environment variable from getenv) is read in the Windows code page instead
 	std::filesystem::path FromUtf8(const std::string& a_utf8) { return ess::text::PathFrom(a_utf8); }
 
-	const char* MyGamesName(int a_game) { return a_game == 3 ? "Starfield" : a_game == 2 ? "Fallout4" : a_game == 1 ? "Skyrim VR" : "Skyrim Special Edition"; }
+	const char* MyGamesName(int a_game) { return a_game == 4 ? "FalloutNV" : a_game == 3 ? "Starfield" : a_game == 2 ? "Fallout4" : a_game == 1 ? "Skyrim VR" : "Skyrim Special Edition"; }
 
 	namespace
 	{
 		int g_game = 0;  // which game AddUnique / AddSteamLibraries look for: 0 Skyrim SE, 1 Skyrim VR, 2 Fallout 4, 3 Starfield
 
-		const char* GameExe() { return g_game == 3 ? "Starfield.exe" : g_game == 2 ? "Fallout4.exe" : g_game == 1 ? "SkyrimVR.exe" : "SkyrimSE.exe"; }
-		const char* SteamDir() { return g_game == 3 ? "Starfield" : g_game == 2 ? "Fallout 4" : g_game == 1 ? "SkyrimVR" : "Skyrim Special Edition"; }
+		const char* GameExe() { return g_game == 4 ? "FalloutNV.exe" : g_game == 3 ? "Starfield.exe" : g_game == 2 ? "Fallout4.exe" : g_game == 1 ? "SkyrimVR.exe" : "SkyrimSE.exe"; }
+		const char* SteamDir() { return g_game == 4 ? "Fallout New Vegas" : g_game == 3 ? "Starfield" : g_game == 2 ? "Fallout 4" : g_game == 1 ? "SkyrimVR" : "Skyrim Special Edition"; }
 
 		bool IsGame(const std::filesystem::path& p)
 		{
@@ -188,11 +188,11 @@ namespace platform
 		// The game's own Proton prefix user folder when ReSaver++ runs in another prefix (see text::GameUserFolder)
 		std::filesystem::path WineGameUserFolder(int a_game)
 		{
-			if (!UnderWine() || a_game < 0 || a_game > 3) {
+			if (!UnderWine() || a_game < 0 || a_game > 4) {
 				return {};
 			}
-			static std::filesystem::path found[4];
-			static bool                  looked[4] = {};
+			static std::filesystem::path found[5];
+			static bool                  looked[5] = {};
 			if (looked[a_game]) {
 				return found[a_game];
 			}
@@ -207,7 +207,7 @@ namespace platform
 					return {};
 				}
 			}
-			static const char* const kAppId[4] = { "489830", "611670", "377160", "1716740" };
+			static const char* const kAppId[5] = { "489830", "611670", "377160", "1716740", "22380" };
 			for (const auto& lib : LinuxSteamLibraries()) {
 				const auto users = lib / "steamapps" / "compatdata" / kAppId[a_game] / "pfx" / "drive_c" / "users";
 				for (const auto& u : std::filesystem::directory_iterator(users, ec)) {
@@ -234,6 +234,17 @@ namespace platform
 		}
 		if (a_game == 3) {
 			// Starfield: Steam (Steam ...\steamapps\common\Starfield, in any Steam library)
+			if (auto steam = RegString(HKEY_CURRENT_USER, L"Software\\Valve\\Steam", L"SteamPath"); !steam.empty()) {
+				AddSteamLibraries(v, steam);
+			}
+			AddSteamLibraries(v, "C:\\Program Files (x86)\\Steam");
+			return v;
+		}
+		if (a_game == 4) {
+			// Fallout New Vegas: the Bethesda key (Steam and the old discs), GOG, then any Steam library
+			AddUnique(v, RegString(HKEY_LOCAL_MACHINE, L"SOFTWARE\\WOW6432Node\\Bethesda Softworks\\FalloutNV", L"installed path"));
+			AddUnique(v, RegString(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Bethesda Softworks\\FalloutNV", L"installed path"));
+			AddUnique(v, RegString(HKEY_LOCAL_MACHINE, L"SOFTWARE\\WOW6432Node\\GOG.com\\Games\\1454587428", L"path"));
 			if (auto steam = RegString(HKEY_CURRENT_USER, L"Software\\Valve\\Steam", L"SteamPath"); !steam.empty()) {
 				AddSteamLibraries(v, steam);
 			}
