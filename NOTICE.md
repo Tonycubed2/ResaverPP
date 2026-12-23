@@ -37,3 +37,5 @@ ReSaver++ program, which stays under the Apache License 2.0. Licenses of the hel
   SKSE's own terms in `extern/skse/skse_license.txt`); no CommonLib. Apache License 2.0 like ReSaver++.
 - `helper-f4/` (Fallout 4): links no CommonLibF4, F4SE source or other library (only Windows): it declares the few
   F4SE plugin API structures it uses itself and uses Address Library ids. Apache License 2.0 like ReSaver++.
+- `helper-nv/` (Fallout New Vegas): an xNVSE plugin that links no xNVSE source, CommonLib or other library (only
+  Windows): it declares the few xNVSE plugin API structures it uses itself. Apache License 2.0 like ReSaver++.
