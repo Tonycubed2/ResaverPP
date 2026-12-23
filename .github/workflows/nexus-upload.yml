@@ -7,6 +7,7 @@ name: Upload to Nexus Mods
 # Needs, in the "nexus" environment (Settings -> Environments -> nexus):
 #   secret   NEXUSMODS_API_KEY  - personal API key from nexusmods.com/settings/api-keys
 # File ID 8208150 and Unique Mod ID 7318624468677 are the defaults below (Files tab -> Advanced -> API).
+# New Vegas page (newvegas mod 101241): mod_id 558345849721, file_id 8683599 (main file ReSaverPP).
 
 on:
   workflow_dispatch:
