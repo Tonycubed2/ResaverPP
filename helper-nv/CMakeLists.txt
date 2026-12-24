@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 
 # ReSaverHelper.dll for Fallout New Vegas 1.4.0.525: a 32-bit xNVSE plugin. It needs no xNVSE sources: build with
 # Visual Studio 2022 (Win32).
-project(ReSaverHelperNV VERSION 1.0.0 LANGUAGES CXX)
+project(ReSaverHelperNV VERSION 2.0.0 LANGUAGES CXX)
 
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
 	message(FATAL_ERROR "The New Vegas helper is 32-bit: configure with -A Win32 (cmake --preset vs2022-win32)")
@@ -16,7 +16,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 set(HELPER_SOURCES
 	src/PCH.h src/NVSE.h src/Log.h src/Log.cpp src/Game.h src/Game.cpp src/Settings.h src/Settings.cpp
-	src/Server.h src/Server.cpp src/Rescue.h src/Rescue.cpp src/Transplant.h src/Transplant.cpp src/Protocol.h src/main.cpp)
+	src/Server.h src/Server.cpp src/Rescue.h src/Rescue.cpp src/Transplant.h src/Transplant.cpp src/Quests.h src/Quests.cpp src/Protocol.h src/main.cpp)
 add_library(ReSaverHelper SHARED ${HELPER_SOURCES})
 target_include_directories(ReSaverHelper PRIVATE src)
 target_precompile_headers(ReSaverHelper PRIVATE src/PCH.h)

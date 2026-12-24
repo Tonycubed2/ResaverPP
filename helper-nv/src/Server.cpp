@@ -5,6 +5,7 @@
 #include "Rescue.h"
 #include "Settings.h"
 #include "Transplant.h"
+#include "Quests.h"
 
 namespace Server
 {
@@ -43,6 +44,12 @@ namespace Server
 			}
 			if (!Game::InGame()) {
 				return err("no game loaded yet (load a save first)");
+			}
+			if (auto q = Quests::Handle(cmd, std::vector<std::string>(f.begin() + std::min<std::size_t>(2, f.size()), f.end())); !q.empty()) {
+				if (q[0] == "ERR") {
+					return err(q.size() > 1 ? q[1] : "failed");
+				}
+				return q;
 			}
 			if (cmd == "APPLY") {
 				// one Transplant record: checked and turned into its fixed console command(s)

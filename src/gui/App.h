@@ -830,7 +830,9 @@ private:
 	int         _fnvAddPerkRank = 1, _fnvAddItemCount = 1;
 	std::set<std::size_t> _fnvEffectPick;
 	bool        _fnvFocusEffects = false;
-	void        drawBatchFNV();  // (124) Batch Clean for New Vegas (AppTools.cpp)  // Character effects opened the Edit player window
+	void        drawBatchFNV();  // (124) Batch Clean for New Vegas (AppTools.cpp)
+	void        drawQuestActionsFNV(const ess::quests::QuestState& a_q);  // (125) New Vegas quests in the running game (AppQuests.cpp)
+	int         _nvStageEdit = 0;  // Character effects opened the Edit player window
 	std::vector<char> _nvseRemove;
 	const void* _nvseFor = nullptr;
 	// Fallout 4 settlements: build budget, its reset, the Save check's settlement findings (AppF4Settlements.cpp)

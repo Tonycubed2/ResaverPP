@@ -15,6 +15,8 @@
 //                                setobjectivedisplayed <quest> <index> 1  for 1 and 3 (SetObjectiveDisplayed 0x11a3), then
 //                                setobjectivecompleted <quest> <index> 1  for 2 and 3 (SetObjectiveCompleted 0x11a2)
 //                                (New Vegas has no SetObjectiveFailed: states 4 and 5 are refused)
+//   objectiveset <quest> <index> <shown 0|1> <completed 0|1>   (2, the Quests page)
+//                                setobjectivedisplayed <quest> <index> <shown>, setobjectivecompleted <quest> <index> <completed>
 namespace Transplant
 {
 	// one APPLY record (the fields after APPLY) -> the console command(s); false and a_why if it is not valid

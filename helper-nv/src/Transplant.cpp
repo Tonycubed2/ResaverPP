@@ -46,10 +46,10 @@ namespace Transplant
 		a_out.clear();
 		const auto& kind = a_record.empty() ? std::string() : a_record[0];
 		auto        at = [&](std::size_t i) { return i < a_record.size() ? a_record[i] : std::string(); };
-		const std::size_t fields = kind == "completequest" ? 2 : kind == "objective" ? 4 : 3;
+		const std::size_t fields = kind == "completequest" ? 2 : kind == "objective" ? 4 : kind == "objectiveset" ? 5 : 3;
 		std::string id;
 		long long   n = 0;
-		if (kind != "additem" && kind != "addperk" && kind != "setstage" && kind != "completequest" && kind != "objective") {
+		if (kind != "additem" && kind != "addperk" && kind != "setstage" && kind != "completequest" && kind != "objective" && kind != "objectiveset") {
 			a_why = "unknown record: " + kind;
 			return false;
 		}
@@ -97,6 +97,15 @@ namespace Transplant
 			if (state & 2) {
 				a_out.push_back(std::format("setobjectivecompleted {} {} 1", id, n));
 			}
+		} else if (kind == "objectiveset") {
+			// (2) the Quests page: an objective shown or not, completed or not (both set as asked)
+			long long shown = 0, done = 0;
+			if (!Number(at(2), 0, 65535, n) || !Number(at(3), 0, 1, shown) || !Number(at(4), 0, 1, done)) {
+				a_why = "objectiveset needs <quest> <index 0-65535> <shown 0|1> <completed 0|1>";
+				return false;
+			}
+			a_out.push_back(std::format("setobjectivedisplayed {} {} {}", id, n, shown));
+			a_out.push_back(std::format("setobjectivecompleted {} {} {}", id, n, done));
 		} else {
 			a_out.push_back(std::format("completequest {}", id));
 		}

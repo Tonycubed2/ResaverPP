@@ -10,6 +10,7 @@
 //   APPLY <record fields...>   -> OK 1 <the console command(s) run> | OK 0 <why not> | OK ? (still waiting for the game)
 //                                 the Transplant records (Transplant.h): additem, addperk, setstage, completequest,
 //                                 objective. 1 means the game ran the command, not that it did something.
+//   QUEST, SETSTAGE, COMPLETE, STOP, RESET, START (version 2): Quests.h
 //   SAVEGAME <notify>          -> OK  <save name>          (a new save ReSaverPP_Rescue_<date>)
 //   CONTROLS <notify>          -> OK                       (EnablePlayerControls)
 //   RESCUE <notify>            -> OK  <one line: what was done>   (SAVEGAME and CONTROLS; the same as holding Ctrl)
@@ -24,7 +25,7 @@
 namespace proto
 {
 	inline constexpr const wchar_t* kPipeName = L"\\\\.\\pipe\\ReSaverHelper";
-	inline constexpr int            kHelperVersion = 1;
+	inline constexpr int            kHelperVersion = 2;
 
 	inline std::string Escape(const std::string& a_in)
 	{

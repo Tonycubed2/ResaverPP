@@ -200,7 +200,9 @@ bool App::helperAtLeast(int a_version) const
 	if (info.connected && info.runtime == "NV") {
 		// the New Vegas helper (its own versions from 1): version 12's SAVEGAME / CONTROLS / RESCUE (no GATHER), and the
 		// Transplant APPLY records with objectives (13, 14)
-		return a_version >= 12 && a_version <= 14 && std::atoi(info.helperVersion.c_str()) >= 1;
+		// version 2: Skyrim's quest commands (QUEST, SETSTAGE, COMPLETE, STOP, RESET: 3 and 11) and START
+		const int v = std::atoi(info.helperVersion.c_str());
+		return (a_version >= 12 && a_version <= 14 && v >= 1) || ((a_version == 3 || a_version == 11) && v >= 2);
 	}
 	if (info.connected && info.runtime.rfind("F4", 0) == 0) {
 		// the Fallout 4 helper speaks version 12's rescue set (no quests or journal: the Skyrim features below 12), then its
@@ -904,6 +906,10 @@ void App::drawQuestDetail()
 	}
 
 	// ---- actions
+	if (fnv()) {
+		drawQuestActionsFNV(*q);
+		return;
+	}
 	const auto completion = def ? def->completionStages() : std::vector<std::uint16_t>{};
 	const std::string name = def ? (def->name.empty() ? def->edid : def->name) : Fmt("%08X", q->formID);
 	ImGui::Spacing();
@@ -1256,4 +1262,102 @@ void App::drawQuestDetail()
 		}
 		ImGui::EndTable();
 	}
+}
+
+// (124) New Vegas: the quest's actions in the running game through ReSaverHelper for New Vegas 2 (the game's own console
+// commands: SetStage, StartQuest, StopQuest, ResetQuest, CompleteAllObjectives + CompleteQuest, SetObjectiveDisplayed /
+// SetObjectiveCompleted). Stage scripts run as the game runs them; nothing here changes the save file.
+void App::drawQuestActionsFNV(const quests::QuestState& a_q)
+{
+	const auto info = _live.info();
+	const bool live = info.connected && info.inGame && info.runtime == "NV" && std::atoi(info.helperVersion.c_str()) >= 2;
+	const auto id = a_q.formID;
+	const auto hex = Fmt("%08X", id);
+	ImGui::Spacing();
+	ImGui::SeparatorText(tr("In the running game"));
+	if (!info.connected || info.runtime != "NV") {
+		Dim(tr("Start New Vegas with xNVSE and ReSaverHelper for New Vegas (the optional file on ReSaver Plus's New Vegas page), and load your "
+			"save: the buttons below then change this quest in the game, the way the game's own console commands do."));
+	} else if (std::atoi(info.helperVersion.c_str()) < 2) {
+		TextColored(theme::Caution(), Fmt(tr("The game has ReSaverHelper for New Vegas %s: quests need version 2. Update it from the New Vegas page."),
+										  info.helperVersion.c_str()));
+	} else if (!info.inGame) {
+		TextColored(theme::Caution(), tr("Connected, but no save is loaded in the game yet."));
+	}
+	auto simple = [this, id](const char* a_cmd, const std::string& a_what) {
+		_status = tr("Asking the game: ") + a_what + "...";
+		_live.request({ a_cmd, Fmt("%08X", id), liveNotifyMode(), "ReSaver++: " + a_what }, [this, id, a_what](const LiveLink::Reply& r) {
+			if (!LiveLink::Ok(r)) {
+				_status = tr("The game could not do it: ") + LiveLink::Error(r);
+			} else {
+				const auto f = LiveLink::Field(r, 0);
+				_status = f == "1" ? tr("Done in game: ") + a_what + tr(". Save in the game to keep it.")
+				        : f == "?" ? tr("The game is still busy with it: ") + a_what + "."
+				                   : tr("The game did not do it: ") + a_what + ".";
+			}
+			liveQuest(id);
+		});
+	};
+	ImGui::BeginDisabled(!live);
+	ImGui::TextUnformatted(tr("Set stage:"));
+	ImGui::SameLine();
+	ImGui::SetNextItemWidth(120);
+	ImGui::InputInt("##nvstage", &_nvStageEdit, 1, 10);
+	_nvStageEdit = std::clamp(_nvStageEdit, 0, 255);
+	ImGui::SameLine();
+	if (ImGui::Button(tr("Set stage in game"))) {
+		liveSetStage(id, static_cast<std::uint16_t>(_nvStageEdit), Fmt(tr("quest %s set to stage %d"), hex.c_str(), _nvStageEdit));
+	}
+	tips::Tip(tr("SetStage: the game runs that stage's script (its rewards, journal entries and follow-up quests happen as normal). The "
+				 "stages this save has done are listed above; the quest's own stages are in FNVEdit."));
+	if (ImGui::Button(tr("Start quest in game"))) {
+		simple("START", Fmt(tr("started quest %s"), hex.c_str()));
+	}
+	tips::Tip(tr("StartQuest: the quest starts running (its start-up script runs)."));
+	ImGui::SameLine();
+	if (ImGui::Button(tr("Mark completed"))) {
+		simple("COMPLETE", Fmt(tr("marked quest %s completed"), hex.c_str()));
+	}
+	tips::Tip(tr("CompleteAllObjectives, then CompleteQuest: the quest is marked done in the Pip-Boy. No stage script runs, so no reward is given."));
+	ImGui::SameLine();
+	if (ImGui::Button(tr("Stop quest in game"))) {
+		simple("STOP", Fmt(tr("stopped quest %s"), hex.c_str()));
+	}
+	tips::Tip(tr("StopQuest: the quest stops running; its stages done and objectives stay as they are."));
+	ImGui::SameLine();
+	if (ImGui::Button(tr("Reset quest in game"))) {
+		simple("RESET", Fmt(tr("reset quest %s"), hex.c_str()));
+	}
+	tips::Tip(tr("ResetQuest: the quest goes back to how its plugin starts it (stages not done, variables reset), as if it never ran."));
+	if (!a_q.objectives.empty()) {
+		ImGui::Spacing();
+		Dim(tr("Objectives (as this save has them): show, hide, complete or un-complete one in the game."));
+		for (const auto& o : a_q.objectives) {
+			ImGui::PushID(static_cast<int>(o.index));
+			ImGui::BulletText(tr("objective %d: %s"), o.index, quests::ObjectiveStateText(o.state));
+			auto set = [&](int a_shown, int a_done, const std::string& a_what) {
+				_status = tr("Asking the game: ") + a_what + "...";
+				_live.request({ "APPLY", "objectiveset", Fmt("%08X", id), std::to_string(o.index), std::to_string(a_shown), std::to_string(a_done) },
+					[this, id, a_what](const LiveLink::Reply& r) {
+						_status = LiveLink::Ok(r) && LiveLink::Field(r, 0) == "1" ? tr("Done in game: ") + a_what + tr(". Save in the game to keep it.")
+						                                                          : tr("The game could not do it: ") + (LiveLink::Ok(r) ? LiveLink::Field(r, 1) : LiveLink::Error(r));
+						liveQuest(id);
+					});
+			};
+			ImGui::SameLine();
+			if (ImGui::SmallButton(tr("show"))) {
+				set(1, 0, Fmt(tr("objective %d of %s shown"), o.index, hex.c_str()));
+			}
+			ImGui::SameLine();
+			if (ImGui::SmallButton(tr("complete"))) {
+				set(1, 1, Fmt(tr("objective %d of %s completed"), o.index, hex.c_str()));
+			}
+			ImGui::SameLine();
+			if (ImGui::SmallButton(tr("hide"))) {
+				set(0, 0, Fmt(tr("objective %d of %s hidden"), o.index, hex.c_str()));
+			}
+			ImGui::PopID();
+		}
+	}
+	ImGui::EndDisabled();
 }

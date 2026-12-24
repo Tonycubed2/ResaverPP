@@ -2647,15 +2647,15 @@ tr "Leyendo los nombres de los plugins"
 en "  |  error: "
 tr "  |  error: "
 
-# App.h:885  static constexpr const char* kFnvNotYet = N_("Not for Fallout New Vegas saves yet: this tool reads Skyrim's or Fallout 4's own data.");
+# App.h:887  static constexpr const char* kFnvNotYet = N_("Not for Fallout New Vegas saves yet: this tool reads Skyrim's or Fallout 4's own data.");
 en "Not for Fallout New Vegas saves yet: this tool reads Skyrim's or Fallout 4's own data."
 tr ""
 
-# App.h:901  static constexpr const char* kSkyrimOnlyTip = N_("Skyrim saves only for now: this tool reads Skyrim's own data.");
+# App.h:903  static constexpr const char* kSkyrimOnlyTip = N_("Skyrim saves only for now: this tool reads Skyrim's own data.");
 en "Skyrim saves only for now: this tool reads Skyrim's own data."
 tr "Por ahora solo partidas de Skyrim: esta herramienta lee los datos propios de Skyrim."
 
-# App.h:1201  std::string                    _status = N_("Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window).");
+# App.h:1203  std::string                    _status = N_("Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window).");
 en "Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window)."
 tr "Abre una partida de Skyrim o Fallout 4 (Archivo > Abrir, o suelta un .ess o .fos en esta ventana)."
 
@@ -2986,7 +2986,7 @@ en "API key"
 tr "Clave de API"
 
 # AppAi.cpp:1950  ImGui::Checkbox(tr("Show"), &showKey);
-# AppQuests.cpp:558  ImGui::TextUnformatted(tr("Show"));
+# AppQuests.cpp:560  ImGui::TextUnformatted(tr("Show"));
 en "Show"
 tr "Mostrar"
 
@@ -4527,7 +4527,7 @@ en "%zu change form(s) could not be read: zlib data damaged"
 tr "%zu change form(s) no se pudieron leer: datos zlib dañados"
 
 # AppCheck.cpp:330  list += Fmt(tr("\n  - and %zu more"), _report->damaged.size() - 12);
-# AppQuests.cpp:680  names += Fmt(tr("\n  - and %zu more"), b->list.size() - 25);
+# AppQuests.cpp:682  names += Fmt(tr("\n  - and %zu more"), b->list.size() - 25);
 # AppStarfield.cpp:971  list += Fmt(tr("\n  - and %zu more"), mm.size() - 10);
 en "\n  - and %zu more"
 tr "\n  - y %zu más"
@@ -6017,6 +6017,7 @@ tr "Haz clic para mostrar el error completo y su pila."
 
 # AppExtras.cpp:625  const bool go = ImGui::SmallButton(tr("show"));
 # AppExtras.cpp:995  if (ImGui::SmallButton(tr("show"))) {
+# AppQuests.cpp:1348  if (ImGui::SmallButton(tr("show"))) {
 en "show"
 tr "mostrar"
 
@@ -6138,7 +6139,7 @@ tr "Ninguno de los forms que nombra este log está en esta partida. El log puede
 
 # AppExtras.cpp:943  ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 6);
 # AppExtras.cpp:1216  ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 6);
-# AppQuests.cpp:716  ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthStretch, 1.0f, 1);
+# AppQuests.cpp:718  ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthStretch, 1.0f, 1);
 en "Form ID"
 tr "Form ID"
 
@@ -6430,7 +6431,7 @@ tr "Marca cada partida menos las más nuevas de cada personaje. No se borra nada
 
 # AppExtras.cpp:1362  if (ImGui::Button(tr("Untick all"))) {
 # AppF4Settlements.cpp:294  if (ImGui::Button(tr("Untick all"))) {
-# AppQuests.cpp:704  if (ImGui::Button(tr("Untick all"))) {
+# AppQuests.cpp:706  if (ImGui::Button(tr("Untick all"))) {
 en "Untick all"
 tr "Desmarcar todas"
 
@@ -6657,7 +6658,7 @@ en "scripts"
 tr "scripts"
 
 # AppF4Bloat.cpp:526  list(tr("running"), m.threadScripts);
-# AppQuests.cpp:895  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
+# AppQuests.cpp:897  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
 # AppSkyFollowers.cpp:237  ImGui::Text(tr("Vanilla follower quest: %s"), f.questRunning ? tr("running") : f.questInSave ? tr("not running") : tr("not in the save"));
 en "running"
 tr "en ejecución"
@@ -7275,7 +7276,7 @@ en "ReSaverHelper runs it in the game: the companion's own script sets the affin
 tr "ReSaverHelper lo corre en el juego: el propio script del compañero pone la afinidad (CompanionActorScript.SetAffinity), con sus escenas de umbral y su perk como al jugar normal. "
 
 # AppF4Companions.cpp:499  if (ImGui::Button(tr("Copy console command##aff"))) {
-# AppQuests.cpp:1049  if (ImGui::Button(tr("Copy console command")) && def) {
+# AppQuests.cpp:1055  if (ImGui::Button(tr("Copy console command")) && def) {
 en "Copy console command"
 tr "Copiar el comando de consola"
 
@@ -8681,7 +8682,7 @@ tr "Traídos a tu lado: "
 
 # AppLiveGame.cpp:133  : tr("Brought next to you: ") + _sfGatherNames + tr(". Save in the game to keep it.");
 # AppQuests.cpp:181  _status = f == "1" ? tr("Done in game: ") + a_what + tr(". Save in the game to keep it.") :
-# AppQuests.cpp:235  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
+# AppQuests.cpp:237  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
 en ". Save in the game to keep it."
 tr ". Guarda en el juego para conservarlo."
 
@@ -9955,7 +9956,7 @@ en "Copy the whole log to the clipboard (e.g. to paste in a bug report)."
 tr "Copia todo el log al portapapeles (p. ej. para pegarlo en un reporte de error)."
 
 # AppMore.cpp:760  if (ImGui::Button(tr("Clear"))) {
-# AppQuests.cpp:572  if (ImGui::Button(tr("Clear"), ImVec2(-1, 0))) {
+# AppQuests.cpp:574  if (ImGui::Button(tr("Clear"), ImVec2(-1, 0))) {
 # AppTools.cpp:1526  if (ImGui::SmallButton(tr("Clear##p"))) {
 en "Clear"
 tr "Borrar"
@@ -10270,17 +10271,17 @@ en "Talk to ReSaverHelper.dll in the running game to complete quests, set stages
 tr "Habla con ReSaverHelper.dll en el juego abierto para completar misiones, poner etapas y refrescar el diario desde aquí."
 
 # AppMore.cpp:1078  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
-# AppQuests.cpp:408  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
+# AppQuests.cpp:410  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
 en "Top-left notification"
 tr "Notificación arriba a la izquierda"
 
 # AppMore.cpp:1078  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
-# AppQuests.cpp:408  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
+# AppQuests.cpp:410  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
 en "Message box"
 tr "Cuadro de mensaje"
 
 # AppMore.cpp:1078  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
-# AppQuests.cpp:408  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
+# AppQuests.cpp:410  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
 en "No message"
 tr "Sin mensaje"
 
@@ -10868,14 +10869,14 @@ en "Could not read its stage script: "
 tr "No se pudo leer su script de etapas: "
 
 # AppQuests.cpp:157  _status = tr("Asking the game: ") + a_what + "...";
-# AppQuests.cpp:228  _status = tr("Asking the game: ") + what + "...";
-# AppQuests.cpp:245  _status = tr("Asking the game: ") + what + "...";
+# AppQuests.cpp:230  _status = tr("Asking the game: ") + what + "...";
+# AppQuests.cpp:247  _status = tr("Asking the game: ") + what + "...";
 en "Asking the game: "
 tr "Preguntándole al juego: "
 
 # AppQuests.cpp:161  _status = tr("The game could not do it: ") + LiveLink::Error(r);
-# AppQuests.cpp:231  _status = tr("The game could not do it: ") + LiveLink::Error(r);
-# AppQuests.cpp:248  _status = tr("The game could not do it: ") + LiveLink::Error(r);
+# AppQuests.cpp:233  _status = tr("The game could not do it: ") + LiveLink::Error(r);
+# AppQuests.cpp:250  _status = tr("The game could not do it: ") + LiveLink::Error(r);
 en "The game could not do it: "
 tr "El juego no pudo hacerlo: "
 
@@ -10896,8 +10897,8 @@ en "; that stage's conditions were not met. \"Mark completed\" can still mark it
 tr "; no se cumplieron las condiciones de esa etapa. \"Marcar completada\" todavía puede marcarla como hecha."
 
 # AppQuests.cpp:181  _status = f == "1" ? tr("Done in game: ") + a_what + tr(". Save in the game to keep it.") :
-# AppQuests.cpp:235  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
-# AppQuests.cpp:252  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
+# AppQuests.cpp:237  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
+# AppQuests.cpp:254  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
 en "Done in game: "
 tr "Hecho en el juego: "
 
@@ -10909,651 +10910,756 @@ tr "El juego todavía está corriendo el script de esa etapa: "
 en "The game refused that stage: "
 tr "El juego rechazó esa etapa: "
 
-# AppQuests.cpp:227  const std::string what = Fmt(tr("marked \"%s\" completed"), a_name.c_str());
+# AppQuests.cpp:229  const std::string what = Fmt(tr("marked \"%s\" completed"), a_name.c_str());
 en "marked \"%s\" completed"
 tr "\"%s\" marcada como completada"
 
-# AppQuests.cpp:236  f == "?" ? tr("The game is busy; it does it as soon as it can: ") + what + "." :
+# AppQuests.cpp:238  f == "?" ? tr("The game is busy; it does it as soon as it can: ") + what + "." :
 # AppStarfield.cpp:1855  _outfitResult = tr("The game is busy; it does it as soon as it can: ") + what + ".";
 # AppStarfield.cpp:1882  _status = tr("The game is busy; it does it as soon as it can: ") + what + ".";
 en "The game is busy; it does it as soon as it can: "
 tr "El juego está ocupado; lo hace en cuanto pueda: "
 
-# AppQuests.cpp:237  tr("The game did not mark it completed: ") + what + ".";
+# AppQuests.cpp:239  tr("The game did not mark it completed: ") + what + ".";
 en "The game did not mark it completed: "
 tr "El juego no la marcó como completada: "
 
-# AppQuests.cpp:244  const std::string what = Fmt(tr("stopped \"%s\""), a_name.c_str());
+# AppQuests.cpp:246  const std::string what = Fmt(tr("stopped \"%s\""), a_name.c_str());
 en "stopped \"%s\""
 tr "\"%s\" parada"
 
-# AppQuests.cpp:253  f == "?" ? tr("The game is busy; it stops the quest as soon as it can: ") + what + "." :
+# AppQuests.cpp:255  f == "?" ? tr("The game is busy; it stops the quest as soon as it can: ") + what + "." :
 en "The game is busy; it stops the quest as soon as it can: "
 tr "El juego está ocupado; para la misión en cuanto pueda: "
 
-# AppQuests.cpp:254  tr("The game did not stop it: ") + what + tr(" (a quest with no script at all: use \"Copy stop command\" and the console).");
+# AppQuests.cpp:256  tr("The game did not stop it: ") + what + tr(" (a quest with no script at all: use \"Copy stop command\" and the console).");
 en "The game did not stop it: "
 tr "El juego no la paró: "
 
-# AppQuests.cpp:254  tr("The game did not stop it: ") + what + tr(" (a quest with no script at all: use \"Copy stop command\" and the console).");
+# AppQuests.cpp:256  tr("The game did not stop it: ") + what + tr(" (a quest with no script at all: use \"Copy stop command\" and the console).");
 en " (a quest with no script at all: use \"Copy stop command\" and the console)."
 tr " (una misión sin ningún script: usa \"Copiar comando de parar\" y la consola)."
 
-# AppQuests.cpp:263  std::string sum = Fmt(tr("Stopped %zu of %zu quest(s) in game."), a_b->stopped, a_b->list.size());
+# AppQuests.cpp:265  std::string sum = Fmt(tr("Stopped %zu of %zu quest(s) in game."), a_b->stopped, a_b->list.size());
 en "Stopped %zu of %zu quest(s) in game."
 tr "Se pararon %zu de %zu misión(es) en el juego."
 
-# AppQuests.cpp:265  sum += " " + Fmt(tr("%zu more when the game is free."), a_b->busy);
+# AppQuests.cpp:267  sum += " " + Fmt(tr("%zu more when the game is free."), a_b->busy);
 en "%zu more when the game is free."
 tr "%zu más cuando el juego esté libre."
 
-# AppQuests.cpp:275  sum += " " + Fmt(tr("Not stopped (%zu): %s (a quest with no script at all: use \"Copy stop command\" and the console)."),
+# AppQuests.cpp:277  sum += " " + Fmt(tr("Not stopped (%zu): %s (a quest with no script at all: use \"Copy stop command\" and the console)."),
 en "Not stopped (%zu): %s (a quest with no script at all: use \"Copy stop command\" and the console)."
 tr "No paradas (%zu): %s (una misión sin ningún script: usa \"Copiar comando de parar\" y la consola)."
 
-# AppQuests.cpp:278  _status = sum + tr(" Save in the game to keep it.");
+# AppQuests.cpp:280  _status = sum + tr(" Save in the game to keep it.");
 en " Save in the game to keep it."
 tr " Guarda en el juego para conservarlo."
 
-# AppQuests.cpp:285  _status = Fmt(tr("Stopping quest %zu of %zu in game: %s..."), a_b->next + 1, a_b->list.size(), name.c_str());
+# AppQuests.cpp:287  _status = Fmt(tr("Stopping quest %zu of %zu in game: %s..."), a_b->next + 1, a_b->list.size(), name.c_str());
 en "Stopping quest %zu of %zu in game: %s..."
 tr "Parando la misión %zu de %zu en el juego: %s..."
 
-# AppQuests.cpp:304  const std::string what = Fmt(tr("reset \"%s\""), a_name.c_str());
+# AppQuests.cpp:306  const std::string what = Fmt(tr("reset \"%s\""), a_name.c_str());
 en "reset \"%s\""
 tr "\"%s\" reiniciada"
 
-# AppQuests.cpp:313  f == "?" ? tr("The game is busy; it resets the quest as soon as it can: ") + what + "." :
+# AppQuests.cpp:315  f == "?" ? tr("The game is busy; it resets the quest as soon as it can: ") + what + "." :
 en "The game is busy; it resets the quest as soon as it can: "
 tr "El juego está ocupado; reinicia la misión en cuanto pueda: "
 
-# AppQuests.cpp:314  tr("The game did not reset it: ") + what + tr(" (a quest with no script at all: use \"Copy reset command\" and the console).");
+# AppQuests.cpp:316  tr("The game did not reset it: ") + what + tr(" (a quest with no script at all: use \"Copy reset command\" and the console).");
 en "The game did not reset it: "
 tr "El juego no la reinició: "
 
-# AppQuests.cpp:314  tr("The game did not reset it: ") + what + tr(" (a quest with no script at all: use \"Copy reset command\" and the console).");
+# AppQuests.cpp:316  tr("The game did not reset it: ") + what + tr(" (a quest with no script at all: use \"Copy reset command\" and the console).");
 en " (a quest with no script at all: use \"Copy reset command\" and the console)."
 tr " (una misión sin ningún script: usa \"Copiar comando de reiniciar\" y la consola)."
 
-# AppQuests.cpp:386  _status = Fmt(tr("Quest line done in game (%zu quest(s)). Save in the game to keep it."), _chainRun.size());
+# AppQuests.cpp:388  _status = Fmt(tr("Quest line done in game (%zu quest(s)). Save in the game to keep it."), _chainRun.size());
 en "Quest line done in game (%zu quest(s)). Save in the game to keep it."
 tr "Línea de misiones hecha en el juego (%zu misión(es)). Guarda en el juego para conservarlo."
 
-# AppQuests.cpp:392  liveSetStage(c.formID, c.stage, Fmt(tr("completed \"%s\" (stage %u, %zu of %zu)"), c.name.c_str(), c.stage, _chainPos + 1, _chainRun.size()),
+# AppQuests.cpp:394  liveSetStage(c.formID, c.stage, Fmt(tr("completed \"%s\" (stage %u, %zu of %zu)"), c.name.c_str(), c.stage, _chainPos + 1, _chainRun.size()),
 en "completed \"%s\" (stage %u, %zu of %zu)"
 tr "\"%s\" completada (etapa %u, %zu de %zu)"
 
-# AppQuests.cpp:395  _status += tr("  Stopped the quest line here.");
+# AppQuests.cpp:397  _status += tr("  Stopped the quest line here.");
 en "  Stopped the quest line here."
 tr "  La línea de misiones se detuvo aquí."
 
-# AppQuests.cpp:413  tips::Tip(tr("How the game tells you what ReSaver++ did (also in Options > Settings > Live game)."));
+# AppQuests.cpp:415  tips::Tip(tr("How the game tells you what ReSaver++ did (also in Options > Settings > Live game)."));
 en "How the game tells you what ReSaver++ did (also in Options > Settings > Live game)."
 tr "Cómo te dice el juego lo que hizo ReSaver++ (también en Opciones > Ajustes > Juego abierto)."
 
-# AppQuests.cpp:423  ImGui::TextDisabled("%s", tr("Live game: not connected"));
+# AppQuests.cpp:425  ImGui::TextDisabled("%s", tr("Live game: not connected"));
 en "Live game: not connected"
 tr "Juego abierto: sin conectar"
 
-# AppQuests.cpp:424  tips::Tip(tr("Start Skyrim with ReSaverHelper.dll installed to complete, stop or reset quests, set stages and refresh the journal from here "
+# AppQuests.cpp:426  tips::Tip(tr("Start Skyrim with ReSaverHelper.dll installed to complete, stop or reset quests, set stages and refresh the journal from here "
 en "Start Skyrim with ReSaverHelper.dll installed to complete, stop or reset quests, set stages and refresh the journal from here (Legendary Edition has its own ReSaverHelper)."
 tr "Arranca Skyrim con ReSaverHelper.dll instalado para completar, parar o reiniciar misiones, poner etapas y refrescar el diario desde aquí (Legendary Edition tiene su propio ReSaverHelper)."
 
-# AppQuests.cpp:428  TextColored(theme::Good(), Fmt(tr("Live game: %s %s%s"), info.runtime.c_str(), info.gameVersion.c_str(), info.inGame ? "" : tr(" (main menu)")));
+# AppQuests.cpp:430  TextColored(theme::Good(), Fmt(tr("Live game: %s %s%s"), info.runtime.c_str(), info.gameVersion.c_str(), info.inGame ? "" : tr(" (main menu)")));
 en "Live game: %s %s%s"
 tr "Juego abierto: %s %s%s"
 
-# AppQuests.cpp:428  TextColored(theme::Good(), Fmt(tr("Live game: %s %s%s"), info.runtime.c_str(), info.gameVersion.c_str(), info.inGame ? "" : tr(" (main menu)")));
+# AppQuests.cpp:430  TextColored(theme::Good(), Fmt(tr("Live game: %s %s%s"), info.runtime.c_str(), info.gameVersion.c_str(), info.inGame ? "" : tr(" (main menu)")));
 en " (main menu)"
 tr " (menú principal)"
 
-# AppQuests.cpp:437  _status = tr("The game could not refresh the journal: ") + LiveLink::Error(r);
+# AppQuests.cpp:439  _status = tr("The game could not refresh the journal: ") + LiveLink::Error(r);
 en "The game could not refresh the journal: "
 tr "El juego no pudo refrescar el diario: "
 
-# AppQuests.cpp:442  _status = tr("Nothing to refresh: the journal already lists every objective the running quests show.");
+# AppQuests.cpp:444  _status = tr("Nothing to refresh: the journal already lists every objective the running quests show.");
 en "Nothing to refresh: the journal already lists every objective the running quests show."
 tr "Nada que refrescar: el diario ya lista cada objetivo que muestran las misiones en curso."
 
-# AppQuests.cpp:465  _status = Fmt(tr("Journal refreshed in game: %zu objective(s). Save in the game to keep it."), _liveRefresh.done);
+# AppQuests.cpp:467  _status = Fmt(tr("Journal refreshed in game: %zu objective(s). Save in the game to keep it."), _liveRefresh.done);
 en "Journal refreshed in game: %zu objective(s). Save in the game to keep it."
 tr "Diario refrescado en el juego: %zu objetivo(s). Guarda en el juego para conservarlo."
 
-# AppQuests.cpp:470  if (ImGui::Button(tr("Refresh journal in game"))) {
+# AppQuests.cpp:472  if (ImGui::Button(tr("Refresh journal in game"))) {
 en "Refresh journal in game"
 tr "Refrescar el diario en el juego"
 
-# AppQuests.cpp:476  } else tips::Tip(tr("Brings back quests and objectives the journal stopped showing: each objective a running quest shows that is\n"
+# AppQuests.cpp:478  } else tips::Tip(tr("Brings back quests and objectives the journal stopped showing: each objective a running quest shows that is\n"
 en "Brings back quests and objectives the journal stopped showing: each objective a running quest shows that is\nmissing from the journal's list is hidden and shown again (completed / failed put back), so the game lists it\nagain. Helper 15 leaves the objectives the journal already lists alone, so only those put back appear on screen;\nolder helpers redo every objective, and the screen then shows each one again for many minutes.\n\nMake a save in the game first and keep menus closed until it is done (helper 4 waits for them)."
 tr "Trae de vuelta misiones y objetivos que el diario dejó de mostrar: cada objetivo que muestra una misión en curso y que falta\nen la lista del diario se esconde y se muestra otra vez (completados / fallados se devuelven), así que el juego lo lista\notra vez. El helper 15 no toca los objetivos que el diario ya lista, así que solo salen en pantalla los que se devolvieron;\nlos helpers más viejos rehacen cada objetivo, y la pantalla entonces muestra cada uno otra vez por muchos minutos.\n\nHaz una partida en el juego primero y deja los menús cerrados hasta que termine (el helper 4 los espera)."
 
-# AppQuests.cpp:484  ImGui::ProgressBar(frac, ImVec2(a_compact ? 160.0f : 240.0f, 0), Fmt(tr("%zu / %zu"), _liveRefresh.done, _liveRefresh.total).c_str());
+# AppQuests.cpp:486  ImGui::ProgressBar(frac, ImVec2(a_compact ? 160.0f : 240.0f, 0), Fmt(tr("%zu / %zu"), _liveRefresh.done, _liveRefresh.total).c_str());
 en "%zu / %zu"
 tr "%zu / %zu"
 
-# AppQuests.cpp:502  if (ImGui::Checkbox(tr("Refresh automatically after every save load"), &autoOn)) {
+# AppQuests.cpp:504  if (ImGui::Checkbox(tr("Refresh automatically after every save load"), &autoOn)) {
 en "Refresh automatically after every save load"
 tr "Refrescar automáticamente después de cada carga de partida"
 
-# AppQuests.cpp:506  _status = autoOn ? tr("ReSaverHelper will refresh the journal after every save load (saved in ReSaverHelper.ini).")
+# AppQuests.cpp:508  _status = autoOn ? tr("ReSaverHelper will refresh the journal after every save load (saved in ReSaverHelper.ini).")
 en "ReSaverHelper will refresh the journal after every save load (saved in ReSaverHelper.ini)."
 tr "ReSaverHelper va a refrescar el diario después de cada carga de partida (guardado en ReSaverHelper.ini)."
 
-# AppQuests.cpp:507  : tr("ReSaverHelper will no longer refresh the journal on load.");
+# AppQuests.cpp:509  : tr("ReSaverHelper will no longer refresh the journal on load.");
 en "ReSaverHelper will no longer refresh the journal on load."
 tr "ReSaverHelper ya no va a refrescar el diario al cargar."
 
-# AppQuests.cpp:509  _status = tr("Could not change the helper's setting: ") + LiveLink::Error(r);
+# AppQuests.cpp:511  _status = tr("Could not change the helper's setting: ") + LiveLink::Error(r);
 en "Could not change the helper's setting: "
 tr "No se pudo cambiar el ajuste del helper: "
 
-# AppQuests.cpp:514  tips::Tipf("%s", info.connected ? tr("Saved in ReSaverHelper.ini (bRefreshJournalOnLoad). The helper waits a few seconds after the load,\n"
+# AppQuests.cpp:516  tips::Tipf("%s", info.connected ? tr("Saved in ReSaverHelper.ini (bRefreshJournalOnLoad). The helper waits a few seconds after the load,\n"
 en "Saved in ReSaverHelper.ini (bRefreshJournalOnLoad). The helper waits a few seconds after the load,\nthen refreshes and tells you when it is done."
 tr "Guardado en ReSaverHelper.ini (bRefreshJournalOnLoad). El helper espera unos segundos después de cargar,\nluego refresca y te avisa cuando termina."
 
-# AppQuests.cpp:516  : tr("Start the game with ReSaverHelper.dll to change this, or set bRefreshJournalOnLoad=1 in ReSaverHelper.ini."));
+# AppQuests.cpp:518  : tr("Start the game with ReSaverHelper.dll to change this, or set bRefreshJournalOnLoad=1 in ReSaverHelper.ini."));
 en "Start the game with ReSaverHelper.dll to change this, or set bRefreshJournalOnLoad=1 in ReSaverHelper.ini."
 tr "Arranca el juego con ReSaverHelper.dll para cambiar esto, o pon bRefreshJournalOnLoad=1 en ReSaverHelper.ini."
 
-# AppQuests.cpp:541  ImGui::TextUnformatted(Fmt(fo4() ? tr("Your Pip-Boy shows %zu objective(s).") : tr("Your journal shows %zu objective(s)."), shown).c_str());
+# AppQuests.cpp:543  ImGui::TextUnformatted(Fmt(fo4() ? tr("Your Pip-Boy shows %zu objective(s).") : tr("Your journal shows %zu objective(s)."), shown).c_str());
 en "Your Pip-Boy shows %zu objective(s)."
 tr "Tu Pip-Boy muestra %zu objetivo(s)."
 
-# AppQuests.cpp:541  ImGui::TextUnformatted(Fmt(fo4() ? tr("Your Pip-Boy shows %zu objective(s).") : tr("Your journal shows %zu objective(s)."), shown).c_str());
+# AppQuests.cpp:543  ImGui::TextUnformatted(Fmt(fo4() ? tr("Your Pip-Boy shows %zu objective(s).") : tr("Your journal shows %zu objective(s)."), shown).c_str());
 en "Your journal shows %zu objective(s)."
 tr "Tu diario muestra %zu objetivo(s)."
 
-# AppQuests.cpp:544  TextColored(theme::Warn(), Fmt(tr("%zu of them belong to stopped quests it still shows as in progress."), leftover));
+# AppQuests.cpp:546  TextColored(theme::Warn(), Fmt(tr("%zu of them belong to stopped quests it still shows as in progress."), leftover));
 en "%zu of them belong to stopped quests it still shows as in progress."
 tr "%zu de ellos pertenecen a misiones paradas que todavía muestra en curso."
 
-# AppQuests.cpp:545  tips::Tip(tr("Completed quests and earlier runs of a repeated quest are the journal's Completed list: normal, not counted. Quests "
+# AppQuests.cpp:547  tips::Tip(tr("Completed quests and earlier runs of a repeated quest are the journal's Completed list: normal, not counted. Quests "
 en "Completed quests and earlier runs of a repeated quest are the journal's Completed list: normal, not counted. Quests that repeat by design (radiant, started by the Story Manager) are not counted either."
 tr "Las misiones completadas y las vueltas anteriores de una misión que se repite son la lista de Completadas del diario: normal, no se cuentan. Las misiones que se repiten a propósito (radiantes, arrancadas por el Story Manager) tampoco se cuentan."
 
-# AppQuests.cpp:552  Dim(namesLoading() ? tr("Reading your plugins for quest names, stages and journal text...")
+# AppQuests.cpp:554  Dim(namesLoading() ? tr("Reading your plugins for quest names, stages and journal text...")
 en "Reading your plugins for quest names, stages and journal text..."
 tr "Leyendo tus plugins para los nombres, etapas y textos de diario de las misiones..."
 
-# AppQuests.cpp:553  : tr("Quest names, stages and journal text come from your plugins: set your mods folder in Options > Settings."));
+# AppQuests.cpp:555  : tr("Quest names, stages and journal text come from your plugins: set your mods folder in Options > Settings."));
 en "Quest names, stages and journal text come from your plugins: set your mods folder in Options > Settings."
 tr "Los nombres, etapas y textos de diario de las misiones vienen de tus plugins: pon tu carpeta de mods en Opciones > Ajustes."
 
-# AppQuests.cpp:561  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
+# AppQuests.cpp:563  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
 en "In the Pip-Boy"
 tr "En el Pip-Boy"
 
-# AppQuests.cpp:561  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
+# AppQuests.cpp:563  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
 en "In the journal"
 tr "En el diario"
 
-# AppQuests.cpp:561  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
+# AppQuests.cpp:563  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
 en "quests|Running"
 tr "En curso"
 
-# AppQuests.cpp:561  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
+# AppQuests.cpp:563  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
 # AppStarfield.cpp:699  if (ImGui::Checkbox(tr("Completed"), &done)) {
 # AppStarfield.cpp:1202  ImGui::RadioButton(tr("Completed"), &show, 2);
 en "Completed"
 tr "Completadas"
 
-# AppQuests.cpp:561  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
+# AppQuests.cpp:563  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
 en "All in this save"
 tr "Todas en esta partida"
 
-# AppQuests.cpp:561  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
+# AppQuests.cpp:563  const char* shows[] = { fo4() ? tr("In the Pip-Boy") : tr("In the journal"), trc("quests", "Running"), tr("Completed"), tr("All in this save"), tr("Ev
 en "Every quest in the game"
 tr "Cada misión del juego"
 
-# AppQuests.cpp:563  tips::Tip(tr("Which quests to list: those your journal shows, running ones, completed ones, every quest in this save, or every quest in your plugins."
+# AppQuests.cpp:565  tips::Tip(tr("Which quests to list: those your journal shows, running ones, completed ones, every quest in this save, or every quest in your plugins."
 en "Which quests to list: those your journal shows, running ones, completed ones, every quest in this save, or every quest in your plugins."
 tr "Qué misiones listar: las que muestra tu diario, las en curso, las completadas, cada misión de esta partida, o cada misión de tus plugins."
 
-# AppQuests.cpp:565  ImGui::TextUnformatted(tr("Search"));
+# AppQuests.cpp:567  ImGui::TextUnformatted(tr("Search"));
 # AppTools.cpp:338  go |= ImGui::Button(tr("Search"), ImVec2(110, 0));
 en "Search"
 tr "Buscar"
 
-# AppQuests.cpp:568  ImGui::InputTextWithHint("##qfilter", tr("any word of the quest name, its editor ID or form ID"), _questFilter, sizeof(_questFilter));
+# AppQuests.cpp:570  ImGui::InputTextWithHint("##qfilter", tr("any word of the quest name, its editor ID or form ID"), _questFilter, sizeof(_questFilter));
 en "any word of the quest name, its editor ID or form ID"
 tr "cualquier palabra del nombre de la misión, su editor ID o su form ID"
 
-# AppQuests.cpp:569  tips::Tip(tr("Type any word of a quest's name, its editor ID or its form ID to find it."));
+# AppQuests.cpp:571  tips::Tip(tr("Type any word of a quest's name, its editor ID or its form ID to find it."));
 en "Type any word of a quest's name, its editor ID or its form ID to find it."
 tr "Escribe cualquier palabra del nombre de una misión, su editor ID o su form ID para encontrarla."
 
-# AppQuests.cpp:575  tips::Tip(tr("Clear the search."));
+# AppQuests.cpp:577  tips::Tip(tr("Clear the search."));
 en "Clear the search."
 tr "Borra la búsqueda."
 
-# AppQuests.cpp:578  Dim(tr("Every quest in the game comes from your plugins: they are not read yet."));
+# AppQuests.cpp:580  Dim(tr("Every quest in the game comes from your plugins: they are not read yet."));
 en "Every quest in the game comes from your plugins: they are not read yet."
 tr "Cada misión del juego viene de tus plugins: todavía no se han leído."
 
-# AppQuests.cpp:638  r.status = q ? q->statusText() : tr("not started (not in this save)");
+# AppQuests.cpp:640  r.status = q ? q->statusText() : tr("not started (not in this save)");
 en "not started (not in this save)"
 tr "sin empezar (no está en esta partida)"
 
-# AppQuests.cpp:664  if (ImGui::Button(Fmt(tr("Stop selected (%zu) in game"), _questPicks.size()).c_str())) {
+# AppQuests.cpp:666  if (ImGui::Button(Fmt(tr("Stop selected (%zu) in game"), _questPicks.size()).c_str())) {
 en "Stop selected (%zu) in game"
 tr "Parar las seleccionadas (%zu) en el juego"
 
-# AppQuests.cpp:682  std::string text = Fmt(tr("Stop these %zu quest(s) in the running game, one after another?"), b->list.size()) + names + "\n\n" +
+# AppQuests.cpp:684  std::string text = Fmt(tr("Stop these %zu quest(s) in the running game, one after another?"), b->list.size()) + names + "\n\n" +
 en "Stop these %zu quest(s) in the running game, one after another?"
 tr "¿Parar estas %zu misión(es) en el juego abierto, una tras otra?"
 
-# AppQuests.cpp:683  tr("The game stops each the normal way (Quest.Stop): its scripts are told, the people and items it held are let "
+# AppQuests.cpp:685  tr("The game stops each the normal way (Quest.Stop): its scripts are told, the people and items it held are let "
 en "The game stops each the normal way (Quest.Stop): its scripts are told, the people and items it held are let go, and its objectives leave the journal. None is completed or gives rewards. Quests that start by themselves can start again later. Make a save in the game first."
 tr "El juego para cada una de la forma normal (Quest.Stop): se les avisa a sus scripts, se sueltan las personas y objetos que tenía, y sus objetivos salen del diario. Ninguna se completa ni da recompensas. Las misiones que arrancan solas pueden arrancar otra vez después. Haz una partida en el juego primero."
 
-# AppQuests.cpp:687  text += "\n\n" + Fmt(tr("CAREFUL: %zu of them look like main quests (editor ID MQ...). Stopping the main quest can break the game."), mq);
+# AppQuests.cpp:689  text += "\n\n" + Fmt(tr("CAREFUL: %zu of them look like main quests (editor ID MQ...). Stopping the main quest can break the game."), mq);
 en "CAREFUL: %zu of them look like main quests (editor ID MQ...). Stopping the main quest can break the game."
 tr "CUIDADO: %zu de ellas parecen misiones principales (editor ID MQ...). Parar la misión principal puede romper el juego."
 
-# AppQuests.cpp:689  confirm(tr("Stop selected quests"), text, [this, b] {
+# AppQuests.cpp:691  confirm(tr("Stop selected quests"), text, [this, b] {
 en "Stop selected quests"
 tr "Parar misiones seleccionadas"
 
-# AppQuests.cpp:698  ImGui::SetTooltip(tr("Needs ReSaverHelper version 11 (you have version %s)."), info.helperVersion.c_str());
-# AppQuests.cpp:986  ImGui::SetTooltip(tr("Needs ReSaverHelper version 11 (you have version %s)."), info.helperVersion.c_str());
-# AppQuests.cpp:1006  ImGui::SetTooltip(tr("Needs ReSaverHelper version 11 (you have version %s)."), info.helperVersion.c_str());
+# AppQuests.cpp:700  ImGui::SetTooltip(tr("Needs ReSaverHelper version 11 (you have version %s)."), info.helperVersion.c_str());
+# AppQuests.cpp:992  ImGui::SetTooltip(tr("Needs ReSaverHelper version 11 (you have version %s)."), info.helperVersion.c_str());
+# AppQuests.cpp:1012  ImGui::SetTooltip(tr("Needs ReSaverHelper version 11 (you have version %s)."), info.helperVersion.c_str());
 en "Needs ReSaverHelper version 11 (you have version %s)."
 tr "Necesita ReSaverHelper versión 11 (tienes la versión %s)."
 
-# AppQuests.cpp:700  tips::Tip(tr("Tick quests in the list (the box in front of each), then stop them all in the running game, one after another."));
+# AppQuests.cpp:702  tips::Tip(tr("Tick quests in the list (the box in front of each), then stop them all in the running game, one after another."));
 en "Tick quests in the list (the box in front of each), then stop them all in the running game, one after another."
 tr "Marca misiones en la lista (la casilla delante de cada una), y luego páralas todas en el juego abierto, una tras otra."
 
-# AppQuests.cpp:715  ImGui::TableSetupColumn(tr("Quest"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_DefaultSort, 4.0f, 0);
+# AppQuests.cpp:717  ImGui::TableSetupColumn(tr("Quest"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_DefaultSort, 4.0f, 0);
 # AppStarfield.cpp:694  if (q.ok && ImGui::CollapsingHeader(trId("Quest"), ImGuiTreeNodeFlags_DefaultOpen)) {
 # AppStarfield.cpp:1226  ImGui::TableSetupColumn(tr("Quest"), ImGuiTableColumnFlags_WidthStretch);
 en "Quest"
 tr "Misión"
 
-# AppQuests.cpp:718  ImGui::TableSetupColumn(tr("Stage"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortDescending, 0.7f, 3);
-# AppQuests.cpp:1194  ImGui::TableSetupColumn(tr("Stage"), ImGuiTableColumnFlags_WidthStretch, 0.7f);
+# AppQuests.cpp:720  ImGui::TableSetupColumn(tr("Stage"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortDescending, 0.7f, 3);
+# AppQuests.cpp:1200  ImGui::TableSetupColumn(tr("Stage"), ImGuiTableColumnFlags_WidthStretch, 0.7f);
 en "Stage"
 tr "Etapa"
 
-# AppQuests.cpp:719  ImGui::TableSetupColumn(tr("Shown"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortDescending, 0.7f, 4);
+# AppQuests.cpp:721  ImGui::TableSetupColumn(tr("Shown"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortDescending, 0.7f, 4);
 en "Shown"
 tr "Mostrada"
 
-# AppQuests.cpp:803  return Fmt(tr("started by the Story Manager (%s)"), a_why.substr(sm.size(), a_why.size() - sm.size() - 1).c_str());
+# AppQuests.cpp:805  return Fmt(tr("started by the Story Manager (%s)"), a_why.substr(sm.size(), a_why.size() - sm.size() - 1).c_str());
 en "started by the Story Manager (%s)"
 tr "arrancada por el Story Manager (%s)"
 
-# AppQuests.cpp:806  return tr("allows repeated stages");
+# AppQuests.cpp:808  return tr("allows repeated stages");
 en "allows repeated stages"
 tr "permite etapas repetidas"
 
-# AppQuests.cpp:809  return tr("the journal lists an earlier run of it");
+# AppQuests.cpp:811  return tr("the journal lists an earlier run of it");
 en "the journal lists an earlier run of it"
 tr "el diario lista una vuelta anterior de ella"
 
-# AppQuests.cpp:831  Dim(tr("Click a quest to see its stages, journal entries and objectives, and what completing it gives."));
+# AppQuests.cpp:833  Dim(tr("Click a quest to see its stages, journal entries and objectives, and what completing it gives."));
 en "Click a quest to see its stages, journal entries and objectives, and what completing it gives."
 tr "Haz clic en una misión para ver sus etapas, entradas de diario y objetivos, y lo que da completarla."
 
-# AppQuests.cpp:840  ImGui::Text(tr("In this save: %s, highest stage done %d, %zu objective(s) shown in the journal"), q->statusText(), q->highestDoneStage(), q->shownObje
+# AppQuests.cpp:842  ImGui::Text(tr("In this save: %s, highest stage done %d, %zu objective(s) shown in the journal"), q->statusText(), q->highestDoneStage(), q->shownObje
 en "In this save: %s, highest stage done %d, %zu objective(s) shown in the journal"
 tr "En esta partida: %s, etapa más alta hecha %d, %zu objetivo(s) mostrados en el diario"
 
-# AppQuests.cpp:844  js += (js.empty() ? "" : ",  ") + Fmt(tr("objective %d %s"), o.index, quests::ObjectiveStateText(o.state)) +
+# AppQuests.cpp:846  js += (js.empty() ? "" : ",  ") + Fmt(tr("objective %d %s"), o.index, quests::ObjectiveStateText(o.state)) +
 en "objective %d %s"
 tr "objetivo %d %s"
 
-# AppQuests.cpp:845  (o.instance != q->currentInstance ? tr(" (earlier run)") : "");
+# AppQuests.cpp:847  (o.instance != q->currentInstance ? tr(" (earlier run)") : "");
 en " (earlier run)"
 tr " (vuelta anterior)"
 
-# AppQuests.cpp:847  Dim(js.empty() ? std::string(tr("The journal does not list it.")) : tr("The journal lists: ") + js);
+# AppQuests.cpp:849  Dim(js.empty() ? std::string(tr("The journal does not list it.")) : tr("The journal lists: ") + js);
 en "The journal does not list it."
 tr "El diario no la lista."
 
-# AppQuests.cpp:847  Dim(js.empty() ? std::string(tr("The journal does not list it.")) : tr("The journal lists: ") + js);
+# AppQuests.cpp:849  Dim(js.empty() ? std::string(tr("The journal does not list it.")) : tr("The journal lists: ") + js);
 en "The journal lists: "
 tr "El diario lista: "
 
-# AppQuests.cpp:853  TextColored(theme::Warn(), Fmt(tr("This quest repeats (%s): its mod or the game stops it and starts it again. Stopped with objectives in "
+# AppQuests.cpp:855  TextColored(theme::Warn(), Fmt(tr("This quest repeats (%s): its mod or the game stops it and starts it again. Stopped with objectives in "
 en "This quest repeats (%s): its mod or the game stops it and starts it again. Stopped with objectives in the journal is normal between runs; completing or stopping it yourself can keep it from starting again."
 tr "Esta misión se repite (%s): su mod o el juego la para y la arranca otra vez. Parada con objetivos en el diario es normal entre vueltas; completarla o pararla tú puede impedir que arranque otra vez."
 
-# AppQuests.cpp:857  TextColored(theme::Warn(), Fmt(tr("Stopped without being completed, but the journal still shows %zu of its objectives as in progress."), n));
+# AppQuests.cpp:859  TextColored(theme::Warn(), Fmt(tr("Stopped without being completed, but the journal still shows %zu of its objectives as in progress."), n));
 en "Stopped without being completed, but the journal still shows %zu of its objectives as in progress."
 tr "Parada sin completarse, pero el diario todavía muestra %zu de sus objetivos en curso."
 
-# AppQuests.cpp:859  const std::string repeatNote = repeats ? Fmt(tr("\n\nCAREFUL: this quest repeats (%s). Its mod or the game stops it and starts it again; "
+# AppQuests.cpp:861  const std::string repeatNote = repeats ? Fmt(tr("\n\nCAREFUL: this quest repeats (%s). Its mod or the game stops it and starts it again; "
 en "\n\nCAREFUL: this quest repeats (%s). Its mod or the game stops it and starts it again; closing it out yourself can keep it from ever starting again."
 tr "\n\nCUIDADO: esta misión se repite (%s). Su mod o el juego la para y la arranca otra vez; cerrarla tú puede impedir que vuelva a arrancar nunca."
 
-# AppQuests.cpp:872  if (count && ImGui::CollapsingHeader(Fmt(tr("Scripts on this quest and their properties (%zu)"), count).c_str())) {
+# AppQuests.cpp:874  if (count && ImGui::CollapsingHeader(Fmt(tr("Scripts on this quest and their properties (%zu)"), count).c_str())) {
 en "Scripts on this quest and their properties (%zu)"
 tr "Scripts de esta misión y sus propiedades (%zu)"
 
-# AppQuests.cpp:873  Dim(tr("Click edit to change a property's value in this save; an object property (a Spell, an Actor, a Quest...) can be pointed at "
+# AppQuests.cpp:875  Dim(tr("Click edit to change a property's value in this save; an object property (a Spell, an Actor, a Quest...) can be pointed at "
 en "Click edit to change a property's value in this save; an object property (a Spell, an Actor, a Quest...) can be pointed at any form. Then save (File > Save As)."
 tr "Haz clic en editar para cambiar el valor de una propiedad en esta partida; una propiedad de objeto (un Spell, un Actor, un Quest...) puede apuntar a cualquier form. Después guarda (Archivo > Guardar como)."
 
-# AppQuests.cpp:881  if (ImGui::TreeNodeEx(Fmt(tr("%s  (%zu values)"), p.str(i.script).c_str(), i.data->vars.size()).c_str(), count == 1 ? ImGuiTreeNodeFlags_DefaultOpen :
+# AppQuests.cpp:883  if (ImGui::TreeNodeEx(Fmt(tr("%s  (%zu values)"), p.str(i.script).c_str(), i.data->vars.size()).c_str(), count == 1 ? ImGuiTreeNodeFlags_DefaultOpen :
 en "%s  (%zu values)"
 tr "%s  (%zu valores)"
 
-# AppQuests.cpp:894  TextColored(theme::Good(), Fmt(tr("In the running game: stage %d, %s"), it->second.stage,
+# AppQuests.cpp:896  TextColored(theme::Good(), Fmt(tr("In the running game: stage %d, %s"), it->second.stage,
 en "In the running game: stage %d, %s"
 tr "En el juego abierto: etapa %d, %s"
 
-# AppQuests.cpp:895  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
+# AppQuests.cpp:897  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
 # AppStarfield.cpp:208  LiveLink::Field(r, 4) == "1" ? tr("completed") : LiveLink::Field(r, 3) == "1" ? tr("running") : tr("not running"),
 # AppStarfield.cpp:215  LiveLink::Field(r, 2) == "1" ? tr("completed") : LiveLink::Field(r, 1) == "1" ? tr("running") : tr("not running"), LiveLink::Field(r, 3).c_str());
 en "completed"
 tr "completada"
 
-# AppQuests.cpp:895  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
+# AppQuests.cpp:897  it->second.completed ? tr("completed") : it->second.running ? tr("running") : tr("not running")));
 # AppSkyFollowers.cpp:237  ImGui::Text(tr("Vanilla follower quest: %s"), f.questRunning ? tr("running") : f.questInSave ? tr("not running") : tr("not in the save"));
 # AppSkyFollowers.cpp:422  ImGui::Text(tr("%s: %s"), b.questEdid.c_str(), b.questRunning ? tr("running") : b.questInSave ? tr("not running") : tr("never started"));
 en "not running"
 tr "no está corriendo"
 
-# AppQuests.cpp:897  Dim(tr("In the running game: ") + it->second.error);
+# AppQuests.cpp:899  Dim(tr("In the running game: ") + it->second.error);
 en "In the running game: "
 tr "En el juego abierto: "
 
-# AppQuests.cpp:900  if (ImGui::SmallButton(tr("Check in game"))) {
+# AppQuests.cpp:902  if (ImGui::SmallButton(tr("Check in game"))) {
 en "Check in game"
 tr "Revisar en el juego"
 
-# AppQuests.cpp:903  tips::Tip(tr("Ask the running game for this quest's current stage and state."));
+# AppQuests.cpp:905  tips::Tip(tr("Ask the running game for this quest's current stage and state."));
 en "Ask the running game for this quest's current stage and state."
 tr "Pregúntale al juego abierto la etapa y el estado actuales de esta misión."
 
-# AppQuests.cpp:911  if (ImGui::Button(tr("Complete quest in game"))) {
+# AppQuests.cpp:917  if (ImGui::Button(tr("Complete quest in game"))) {
 en "Complete quest in game"
 tr "Completar misión en el juego"
 
-# AppQuests.cpp:930  earlier = tr("\n\nEarlier quests of this quest line are not completed:") + earlier +
+# AppQuests.cpp:936  earlier = tr("\n\nEarlier quests of this quest line are not completed:") + earlier +
 en "\n\nEarlier quests of this quest line are not completed:"
 tr "\n\nMisiones anteriores de esta línea de misiones no están completadas:"
 
-# AppQuests.cpp:931  tr("\nThis button completes only this quest. To complete them too, use \"Complete ... earlier quest(s) and this one\" below.");
+# AppQuests.cpp:937  tr("\nThis button completes only this quest. To complete them too, use \"Complete ... earlier quest(s) and this one\" below.");
 en "\nThis button completes only this quest. To complete them too, use \"Complete ... earlier quest(s) and this one\" below."
 tr "\nEste botón completa solo esta misión. Para completarlas también, usa \"Completar ... misión(es) anteriores y esta\" abajo."
 
-# AppQuests.cpp:933  confirm(tr("Complete quest"),
+# AppQuests.cpp:939  confirm(tr("Complete quest"),
 en "Complete quest"
 tr "Completar misión"
 
-# AppQuests.cpp:934  Fmt(tr("Set \"%s\" to its completion stage %u in the running game?\n\nThe game runs that stage's own script, so its rewards are given and "
+# AppQuests.cpp:940  Fmt(tr("Set \"%s\" to its completion stage %u in the running game?\n\nThe game runs that stage's own script, so its rewards are given and "
 en "Set \"%s\" to its completion stage %u in the running game?\n\nThe game runs that stage's own script, so its rewards are given and follow-up quests start the normal way.%s\n\nSkipping a quest's earlier stages can leave things unfinished (items not collected, people not met). Make a save in the game first.%s"
 tr "¿Poner \"%s\" en su etapa de completar %u en el juego abierto?\n\nEl juego corre el propio script de esa etapa, así que se dan sus recompensas y las misiones siguientes arrancan de la forma normal.%s\n\nSaltarse las etapas anteriores de una misión puede dejar cosas sin terminar (objetos sin recoger, gente sin conocer). Haz una partida en el juego primero.%s"
 
-# AppQuests.cpp:937  name.c_str(), st, effects.empty() ? "" : (tr("\n\nWhat the stage script does:") + effects).c_str(),
+# AppQuests.cpp:943  name.c_str(), st, effects.empty() ? "" : (tr("\n\nWhat the stage script does:") + effects).c_str(),
 en "\n\nWhat the stage script does:"
 tr "\n\nLo que hace el script de la etapa:"
 
-# AppQuests.cpp:939  tr("\n\nThis quest has not started in this save: setting the stage starts it and completes it at once. Its people and "
+# AppQuests.cpp:945  tr("\n\nThis quest has not started in this save: setting the stage starts it and completes it at once. Its people and "
 en "\n\nThis quest has not started in this save: setting the stage starts it and completes it at once. Its people and places are not set up yet, so parts of its script may do nothing, and quests that come after it may still start."
 tr "\n\nEsta misión no ha empezado en esta partida: poner la etapa la arranca y la completa de una vez. Sus personas y lugares todavía no están preparados, así que partes de su script puede que no hagan nada, y las misiones que vienen después todavía pueden arrancar."
 
-# AppQuests.cpp:941  [this, fid = q->formID, st, name] { liveSetStage(fid, st, Fmt(tr("completed \"%s\" (stage %u)"), name.c_str(), st), {},
+# AppQuests.cpp:947  [this, fid = q->formID, st, name] { liveSetStage(fid, st, Fmt(tr("completed \"%s\" (stage %u)"), name.c_str(), st), {},
 en "completed \"%s\" (stage %u)"
 tr "\"%s\" completada (etapa %u)"
 
-# AppQuests.cpp:948  ImGui::SetTooltip("%s", tr("No stage of this quest is marked as completing it."));
+# AppQuests.cpp:954  ImGui::SetTooltip("%s", tr("No stage of this quest is marked as completing it."));
 en "No stage of this quest is marked as completing it."
 tr "Ninguna etapa de esta misión está marcada como la que la completa."
 
-# AppQuests.cpp:950  tips::Tip(tr("Set the quest to its completion stage in the running game. The stage's own script runs, so rewards are given and "
+# AppQuests.cpp:956  tips::Tip(tr("Set the quest to its completion stage in the running game. The stage's own script runs, so rewards are given and "
 en "Set the quest to its completion stage in the running game. The stage's own script runs, so rewards are given and follow-up quests start the normal way. Make a save in the game first."
 tr "Pone la misión en su etapa de completar en el juego abierto. Corre el propio script de la etapa, así que se dan las recompensas y las misiones siguientes arrancan de la forma normal. Haz una partida en el juego primero."
 
-# AppQuests.cpp:955  if (ImGui::Button(tr("Mark completed"))) {
-# AppQuests.cpp:956  confirm(tr("Mark completed"),
+# AppQuests.cpp:961  if (ImGui::Button(tr("Mark completed"))) {
+# AppQuests.cpp:962  confirm(tr("Mark completed"),
+# AppQuests.cpp:1318  if (ImGui::Button(tr("Mark completed"))) {
 en "Mark completed"
 tr "Marcar completada"
 
-# AppQuests.cpp:957  Fmt(tr("Mark \"%s\" as completed in the running game, without running its stage script?\n\nIts objectives are completed and it moves to "
+# AppQuests.cpp:963  Fmt(tr("Mark \"%s\" as completed in the running game, without running its stage script?\n\nIts objectives are completed and it moves to "
 en "Mark \"%s\" as completed in the running game, without running its stage script?\n\nIts objectives are completed and it moves to the completed quests in the journal. Unlike \"Complete quest in game\", no rewards are given and quests that normally follow it are NOT started. Use it when the game refuses the completion stage. Make a save in the game first."
 tr "¿Marcar \"%s\" como completada en el juego abierto, sin correr su script de etapa?\n\nSus objetivos se completan y pasa a las misiones completadas del diario. A diferencia de \"Completar misión en el juego\", no se dan recompensas y las misiones que normalmente la siguen NO arrancan. Úsalo cuando el juego rechaza la etapa de completar. Haz una partida en el juego primero."
 
-# AppQuests.cpp:967  ImGui::SetTooltip(tr("Needs ReSaverHelper version 3 (you have version %s)."), info.helperVersion.c_str());
+# AppQuests.cpp:973  ImGui::SetTooltip(tr("Needs ReSaverHelper version 3 (you have version %s)."), info.helperVersion.c_str());
 en "Needs ReSaverHelper version 3 (you have version %s)."
 tr "Necesita ReSaverHelper versión 3 (tienes la versión %s)."
 
-# AppQuests.cpp:969  tips::Tip(tr("Mark the quest completed in the running game without running its stage script: no rewards, and follow-up quests do "
+# AppQuests.cpp:975  tips::Tip(tr("Mark the quest completed in the running game without running its stage script: no rewards, and follow-up quests do "
 en "Mark the quest completed in the running game without running its stage script: no rewards, and follow-up quests do not start. Use it when the game refuses the completion stage."
 tr "Marca la misión como completada en el juego abierto sin correr su script de etapa: sin recompensas, y las misiones siguientes no arrancan. Úsalo cuando el juego rechaza la etapa de completar."
 
-# AppQuests.cpp:974  if (ImGui::Button(tr("Stop quest in game"))) {
+# AppQuests.cpp:980  if (ImGui::Button(tr("Stop quest in game"))) {
+# AppQuests.cpp:1323  if (ImGui::Button(tr("Stop quest in game"))) {
 en "Stop quest in game"
 tr "Parar misión en el juego"
 
-# AppQuests.cpp:975  confirm(tr("Stop quest"),
+# AppQuests.cpp:981  confirm(tr("Stop quest"),
 en "Stop quest"
 tr "Parar misión"
 
-# AppQuests.cpp:976  Fmt(tr("Stop \"%s\" in the running game?\n\nThe game stops it the normal way (Quest.Stop): its scripts are told, the people and "
+# AppQuests.cpp:982  Fmt(tr("Stop \"%s\" in the running game?\n\nThe game stops it the normal way (Quest.Stop): its scripts are told, the people and "
 en "Stop \"%s\" in the running game?\n\nThe game stops it the normal way (Quest.Stop): its scripts are told, the people and items it held are let go, and its objectives leave the journal. It is not completed and gives no rewards. A quest that starts by itself can start again later. Make a save in the game first."
 tr "¿Parar \"%s\" en el juego abierto?\n\nEl juego la para de la forma normal (Quest.Stop): se les avisa a sus scripts, se sueltan las personas y objetos que tenía, y sus objetivos salen del diario. No se completa y no da recompensas. Una misión que arranca sola puede arrancar otra vez después. Haz una partida en el juego primero."
 
-# AppQuests.cpp:988  tips::Tip(tr("Stop the quest in the running game, the way the game itself stops a quest: no rewards, its objectives leave the journal."));
+# AppQuests.cpp:994  tips::Tip(tr("Stop the quest in the running game, the way the game itself stops a quest: no rewards, its objectives leave the journal."));
 en "Stop the quest in the running game, the way the game itself stops a quest: no rewards, its objectives leave the journal."
 tr "Para la misión en el juego abierto, como el juego mismo para una misión: sin recompensas, sus objetivos salen del diario."
 
-# AppQuests.cpp:992  if (ImGui::Button(tr("Reset quest in game"))) {
+# AppQuests.cpp:998  if (ImGui::Button(tr("Reset quest in game"))) {
+# AppQuests.cpp:1328  if (ImGui::Button(tr("Reset quest in game"))) {
 en "Reset quest in game"
 tr "Reiniciar misión en el juego"
 
-# AppQuests.cpp:993  confirm(tr("Reset quest"),
+# AppQuests.cpp:999  confirm(tr("Reset quest"),
 en "Reset quest"
 tr "Reiniciar misión"
 
-# AppQuests.cpp:994  Fmt(tr("Reset \"%s\" in the running game, as if it was never done?\n\nThe game's own reset (Quest.Reset): its stages, objectives "
+# AppQuests.cpp:1000  Fmt(tr("Reset \"%s\" in the running game, as if it was never done?\n\nThe game's own reset (Quest.Reset): its stages, objectives "
 en "Reset \"%s\" in the running game, as if it was never done?\n\nThe game's own reset (Quest.Reset): its stages, objectives and the people and items it held are cleared, and it leaves the journal. A quest that normally starts with the game starts again from its beginning; others can be started again the normal way (talking to the quest giver, reading the note...).\n\nNot undone: rewards and items you already got, and anything other quests or mods did because of it. Values the quest's own scripts keep are not cleared either, so a few mods' quests may still remember parts. Make a save in the game first."
 tr "¿Reiniciar \"%s\" en el juego abierto, como si nunca se hubiera hecho?\n\nEl propio reinicio del juego (Quest.Reset): se borran sus etapas, objetivos y las personas y objetos que tenía, y sale del diario. Una misión que normalmente arranca con el juego arranca otra vez desde el principio; las otras se pueden arrancar otra vez de la forma normal (hablando con quien da la misión, leyendo la nota...).\n\nNo se deshace: las recompensas y objetos que ya recibiste, y lo que otras misiones o mods hicieron por ella. Los valores que guardan los propios scripts de la misión tampoco se borran, así que las misiones de algunos mods todavía pueden recordar partes. Haz una partida en el juego primero."
 
-# AppQuests.cpp:1008  tips::Tip(tr("Reset the quest in the running game so it acts as if it was never done: stages and objectives cleared, out of the journal."));
+# AppQuests.cpp:1014  tips::Tip(tr("Reset the quest in the running game so it acts as if it was never done: stages and objectives cleared, out of the journal."));
 en "Reset the quest in the running game so it acts as if it was never done: stages and objectives cleared, out of the journal."
 tr "Reinicia la misión en el juego abierto para que se porte como si nunca se hubiera hecho: etapas y objetivos borrados, fuera del diario."
 
-# AppQuests.cpp:1021  const bool tipOpen722 = ImGui::BeginCombo("##stage", stageList.empty() ? tr("stage") : Fmt(tr("stage %u"), stageList[_setStageIdx]).c_str());
+# AppQuests.cpp:1027  const bool tipOpen722 = ImGui::BeginCombo("##stage", stageList.empty() ? tr("stage") : Fmt(tr("stage %u"), stageList[_setStageIdx]).c_str());
 # AppStarfield.cpp:769  ImGui::InputInt(tr("stage"), &_liveQuestSFStage, 0, 0);
 en "stage"
 tr "etapa"
 
-# AppQuests.cpp:1021  const bool tipOpen722 = ImGui::BeginCombo("##stage", stageList.empty() ? tr("stage") : Fmt(tr("stage %u"), stageList[_setStageIdx]).c_str());
-# AppQuests.cpp:1025  if (ImGui::Selectable(Fmt(tr("stage %u"), stageList[i]).c_str(), i == _setStageIdx)) {
+# AppQuests.cpp:1027  const bool tipOpen722 = ImGui::BeginCombo("##stage", stageList.empty() ? tr("stage") : Fmt(tr("stage %u"), stageList[_setStageIdx]).c_str());
+# AppQuests.cpp:1031  if (ImGui::Selectable(Fmt(tr("stage %u"), stageList[i]).c_str(), i == _setStageIdx)) {
 en "stage %u"
 tr "etapa %u"
 
-# AppQuests.cpp:1022  tips::Tip(tr("The stage \"Set stage in game\" and \"Copy console command\" use. Stages come from the quest's plugin."));
+# AppQuests.cpp:1028  tips::Tip(tr("The stage \"Set stage in game\" and \"Copy console command\" use. Stages come from the quest's plugin."));
 en "The stage \"Set stage in game\" and \"Copy console command\" use. Stages come from the quest's plugin."
 tr "La etapa que usan \"Poner etapa en el juego\" y \"Copiar el comando de consola\". Las etapas vienen del plugin de la misión."
 
-# AppQuests.cpp:1034  if (ImGui::Button(tr("Set stage in game")) && !stageList.empty()) {
+# AppQuests.cpp:1040  if (ImGui::Button(tr("Set stage in game")) && !stageList.empty()) {
+# AppQuests.cpp:1308  if (ImGui::Button(tr("Set stage in game"))) {
 en "Set stage in game"
 tr "Poner etapa en el juego"
 
-# AppQuests.cpp:1036  confirm(tr("Set stage"), Fmt(tr("Set \"%s\" to stage %u in the running game? The stage's script runs. Make a save in the game first."), name.c_str(), 
+# AppQuests.cpp:1042  confirm(tr("Set stage"), Fmt(tr("Set \"%s\" to stage %u in the running game? The stage's script runs. Make a save in the game first."), name.c_str(), 
 en "Set stage"
 tr "Poner etapa"
 
-# AppQuests.cpp:1036  confirm(tr("Set stage"), Fmt(tr("Set \"%s\" to stage %u in the running game? The stage's script runs. Make a save in the game first."), name.c_str(), 
+# AppQuests.cpp:1042  confirm(tr("Set stage"), Fmt(tr("Set \"%s\" to stage %u in the running game? The stage's script runs. Make a save in the game first."), name.c_str(), 
 en "Set \"%s\" to stage %u in the running game? The stage's script runs. Make a save in the game first."
 tr "¿Poner \"%s\" en la etapa %u en el juego abierto? Corre el script de la etapa. Haz una partida en el juego primero."
 
-# AppQuests.cpp:1037  [this, fid = q->formID, st, name] { liveSetStage(fid, st, Fmt(tr("\"%s\" set to stage %u"), name.c_str(), st), {},
+# AppQuests.cpp:1043  [this, fid = q->formID, st, name] { liveSetStage(fid, st, Fmt(tr("\"%s\" set to stage %u"), name.c_str(), st), {},
 en "\"%s\" set to stage %u"
 tr "\"%s\" puesta en la etapa %u"
 
-# AppQuests.cpp:1044  tips::Tip(tr("Set the quest to the stage picked on the left in the running game. That stage's script runs. Skipping stages can "
+# AppQuests.cpp:1050  tips::Tip(tr("Set the quest to the stage picked on the left in the running game. That stage's script runs. Skipping stages can "
 en "Set the quest to the stage picked on the left in the running game. That stage's script runs. Skipping stages can leave things unfinished; make a save in the game first."
 tr "Pone la misión en la etapa escogida a la izquierda en el juego abierto. Corre el script de esa etapa. Saltarse etapas puede dejar cosas sin terminar; haz una partida en el juego primero."
 
-# AppQuests.cpp:1052  _status = Fmt(tr("Copied: setstage %s %u  (paste it into the game's console with Ctrl+V)"), def->edid.c_str(), st);
+# AppQuests.cpp:1058  _status = Fmt(tr("Copied: setstage %s %u  (paste it into the game's console with Ctrl+V)"), def->edid.c_str(), st);
 en "Copied: setstage %s %u  (paste it into the game's console with Ctrl+V)"
 tr "Copiado: setstage %s %u  (pégalo en la consola del juego con Ctrl+V)"
 
-# AppQuests.cpp:1055  tips::Tip(tr("Copies the console command that completes the quest (its completion stage), or sets the stage picked on the left."));
+# AppQuests.cpp:1061  tips::Tip(tr("Copies the console command that completes the quest (its completion stage), or sets the stage picked on the left."));
 en "Copies the console command that completes the quest (its completion stage), or sets the stage picked on the left."
 tr "Copia el comando de consola que completa la misión (su etapa de completar), o pone la etapa escogida a la izquierda."
 
-# AppQuests.cpp:1058  if (ImGui::Button(tr("Copy stop command")) && def) {
+# AppQuests.cpp:1064  if (ImGui::Button(tr("Copy stop command")) && def) {
 en "Copy stop command"
 tr "Copiar comando de parar"
 
-# AppQuests.cpp:1060  _status = Fmt(tr("Copied: stopquest %s  (paste it into the game's console with Ctrl+V)"), def->edid.c_str());
+# AppQuests.cpp:1066  _status = Fmt(tr("Copied: stopquest %s  (paste it into the game's console with Ctrl+V)"), def->edid.c_str());
 en "Copied: stopquest %s  (paste it into the game's console with Ctrl+V)"
 tr "Copiado: stopquest %s  (pégalo en la consola del juego con Ctrl+V)"
 
-# AppQuests.cpp:1063  tips::Tip(tr("Copies the console command that stops the quest (no helper needed): open the console in the game and paste it with Ctrl+V."));
+# AppQuests.cpp:1069  tips::Tip(tr("Copies the console command that stops the quest (no helper needed): open the console in the game and paste it with Ctrl+V."));
 en "Copies the console command that stops the quest (no helper needed): open the console in the game and paste it with Ctrl+V."
 tr "Copia el comando de consola que para la misión (no hace falta el helper): abre la consola en el juego y pégalo con Ctrl+V."
 
-# AppQuests.cpp:1066  if (ImGui::Button(tr("Copy reset command")) && def) {
+# AppQuests.cpp:1072  if (ImGui::Button(tr("Copy reset command")) && def) {
 en "Copy reset command"
 tr "Copiar comando de reiniciar"
 
-# AppQuests.cpp:1068  _status = Fmt(tr("Copied: resetquest %s  (paste it into the game's console with Ctrl+V)"), def->edid.c_str());
+# AppQuests.cpp:1074  _status = Fmt(tr("Copied: resetquest %s  (paste it into the game's console with Ctrl+V)"), def->edid.c_str());
 en "Copied: resetquest %s  (paste it into the game's console with Ctrl+V)"
 tr "Copiado: resetquest %s  (pégalo en la consola del juego con Ctrl+V)"
 
-# AppQuests.cpp:1071  tips::Tip(tr("Copies the console command that resets the quest as if never done (no helper needed): paste it into the game's console."));
+# AppQuests.cpp:1077  tips::Tip(tr("Copies the console command that resets the quest as if never done (no helper needed): paste it into the game's console."));
 en "Copies the console command that resets the quest as if never done (no helper needed): paste it into the game's console."
 tr "Copia el comando de consola que reinicia la misión como si nunca se hubiera hecho (no hace falta el helper): pégalo en la consola del juego."
 
-# AppQuests.cpp:1072  ImGui::TextDisabled("%s", tr("The game confirms with:"));
+# AppQuests.cpp:1078  ImGui::TextDisabled("%s", tr("The game confirms with:"));
 en "The game confirms with:"
 tr "El juego confirma con:"
 
-# AppQuests.cpp:1078  Dim(tr("Stages, journal entries and objectives are read from your plugins once your mods folder is set."));
+# AppQuests.cpp:1084  Dim(tr("Stages, journal entries and objectives are read from your plugins once your mods folder is set."));
 en "Stages, journal entries and objectives are read from your plugins once your mods folder is set."
 tr "Las etapas, entradas de diario y objetivos se leen de tus plugins cuando tu carpeta de mods esté puesta."
 
-# AppQuests.cpp:1090  ImGui::SeparatorText(Fmt(tr("Earlier quests in this quest line (%zu not completed)"), open).c_str());
+# AppQuests.cpp:1096  ImGui::SeparatorText(Fmt(tr("Earlier quests in this quest line (%zu not completed)"), open).c_str());
 en "Earlier quests in this quest line (%zu not completed)"
 tr "Misiones anteriores de esta línea de misiones (%zu sin completar)"
 
-# AppQuests.cpp:1091  Dim(tr("These quests lead to this one: their journal names it as the next quest, or their last stage starts it. Ticked ones are "
+# AppQuests.cpp:1097  Dim(tr("These quests lead to this one: their journal names it as the next quest, or their last stage starts it. Ticked ones are "
 en "These quests lead to this one: their journal names it as the next quest, or their last stage starts it. Ticked ones are completed first, oldest first, then this quest. Quests that are one of several ways to get here (two factions, two endings) are not ticked: tick the one you want."
 tr "Estas misiones llevan a esta: su diario la nombra como la siguiente misión, o su última etapa la arranca. Las marcadas se completan primero, la más vieja primero, y luego esta misión. Las misiones que son uno de varios caminos para llegar aquí (dos facciones, dos finales) no se marcan: marca la que quieras."
 
-# AppQuests.cpp:1100  tips::Tip(tr("Ticked quests are completed first, oldest first, before this one."));
+# AppQuests.cpp:1106  tips::Tip(tr("Ticked quests are completed first, oldest first, before this one."));
 en "Ticked quests are completed first, oldest first, before this one."
 tr "Las misiones marcadas se completan primero, la más vieja primero, antes de esta."
 
-# AppQuests.cpp:1102  ImGui::TextDisabled(tr("stage %u%s"), c.stage, c.alternative ? tr("   (one of several ways here)") : "");
+# AppQuests.cpp:1108  ImGui::TextDisabled(tr("stage %u%s"), c.stage, c.alternative ? tr("   (one of several ways here)") : "");
 en "stage %u%s"
 tr "etapa %u%s"
 
-# AppQuests.cpp:1102  ImGui::TextDisabled(tr("stage %u%s"), c.stage, c.alternative ? tr("   (one of several ways here)") : "");
+# AppQuests.cpp:1108  ImGui::TextDisabled(tr("stage %u%s"), c.stage, c.alternative ? tr("   (one of several ways here)") : "");
 en "   (one of several ways here)"
 tr "   (uno de varios caminos aquí)"
 
-# AppQuests.cpp:1117  if (ImGui::Button(Fmt(tr("Complete %zu earlier quest(s) and this one in game"), run.size() - 1).c_str())) {
+# AppQuests.cpp:1123  if (ImGui::Button(Fmt(tr("Complete %zu earlier quest(s) and this one in game"), run.size() - 1).c_str())) {
 en "Complete %zu earlier quest(s) and this one in game"
 tr "Completar %zu misión(es) anteriores y esta en el juego"
 
-# AppQuests.cpp:1120  list += Fmt(tr("\n    %s (stage %u)"), c.name.c_str(), c.stage);
+# AppQuests.cpp:1126  list += Fmt(tr("\n    %s (stage %u)"), c.name.c_str(), c.stage);
 en "\n    %s (stage %u)"
 tr "\n    %s (etapa %u)"
 
-# AppQuests.cpp:1122  confirm(tr("Complete quest line"),
+# AppQuests.cpp:1128  confirm(tr("Complete quest line"),
 en "Complete quest line"
 tr "Completar línea de misiones"
 
-# AppQuests.cpp:1123  tr("Complete these quests in the running game, one after the other, in this order?") + list +
+# AppQuests.cpp:1129  tr("Complete these quests in the running game, one after the other, in this order?") + list +
 en "Complete these quests in the running game, one after the other, in this order?"
 tr "¿Completar estas misiones en el juego abierto, una tras otra, en este orden?"
 
-# AppQuests.cpp:1124  tr("\n\nEach stage's own script runs (rewards, follow-up quests). If the game refuses a stage, it stops there. "
+# AppQuests.cpp:1130  tr("\n\nEach stage's own script runs (rewards, follow-up quests). If the game refuses a stage, it stops there. "
 en "\n\nEach stage's own script runs (rewards, follow-up quests). If the game refuses a stage, it stops there. Skipping quests can leave things unfinished. Make a save in the game first."
 tr "\n\nCorre el propio script de cada etapa (recompensas, misiones siguientes). Si el juego rechaza una etapa, se detiene ahí. Saltarse misiones puede dejar cosas sin terminar. Haz una partida en el juego primero."
 
-# AppQuests.cpp:1132  tips::Tip(tr("Complete the ticked earlier quests of this quest line one after the other, then this one, each through its own completion stage. Stops i
+# AppQuests.cpp:1138  tips::Tip(tr("Complete the ticked earlier quests of this quest line one after the other, then this one, each through its own completion stage. Stops i
 en "Complete the ticked earlier quests of this quest line one after the other, then this one, each through its own completion stage. Stops if the game refuses a stage."
 tr "Completa una tras otra las misiones anteriores marcadas de esta línea de misiones, y luego esta, cada una con su propia etapa de completar. Se detiene si el juego rechaza una etapa."
 
-# AppQuests.cpp:1139  ImGui::TextDisabled(tr("working: %zu of %zu"), _chainPos + 1, _chainRun.size());
+# AppQuests.cpp:1145  ImGui::TextDisabled(tr("working: %zu of %zu"), _chainPos + 1, _chainRun.size());
 en "working: %zu of %zu"
 tr "trabajando: %zu de %zu"
 
-# AppQuests.cpp:1142  Dim(tr("Looking for earlier quests of this quest line (your mods' scripts are still being read)..."));
+# AppQuests.cpp:1148  Dim(tr("Looking for earlier quests of this quest line (your mods' scripts are still being read)..."));
 en "Looking for earlier quests of this quest line (your mods' scripts are still being read)..."
 tr "Buscando misiones anteriores de esta línea de misiones (todavía se están leyendo los scripts de tus mods)..."
 
-# AppQuests.cpp:1148  ImGui::SeparatorText(tr("What completing it does"));
+# AppQuests.cpp:1154  ImGui::SeparatorText(tr("What completing it does"));
 en "What completing it does"
 tr "Lo que hace completarla"
 
-# AppQuests.cpp:1154  ImGui::Text(tr("Stage %u completes the quest."), st);
+# AppQuests.cpp:1160  ImGui::Text(tr("Stage %u completes the quest."), st);
 en "Stage %u completes the quest."
 tr "La etapa %u completa la misión."
 
-# AppQuests.cpp:1157  Dim(tr("  Its stage has no script."));
+# AppQuests.cpp:1163  Dim(tr("  Its stage has no script."));
 en "  Its stage has no script."
 tr "  Su etapa no tiene script."
 
-# AppQuests.cpp:1159  Dim(tr("  Its script gives nothing directly (rewards, if any, come from other scripts or dialogue)."));
+# AppQuests.cpp:1165  Dim(tr("  Its script gives nothing directly (rewards, if any, come from other scripts or dialogue)."));
 en "  Its script gives nothing directly (rewards, if any, come from other scripts or dialogue)."
 tr "  Su script no da nada directamente (las recompensas, si las hay, vienen de otros scripts o del diálogo)."
 
-# AppQuests.cpp:1163  TextColored(col, (e.kind == quests::Effect::Kind::kReward ? tr("  gives / changes:  ") : e.kind == quests::Effect::Kind::kQuest ? tr("  quests:  ") : 
+# AppQuests.cpp:1169  TextColored(col, (e.kind == quests::Effect::Kind::kReward ? tr("  gives / changes:  ") : e.kind == quests::Effect::Kind::kQuest ? tr("  quests:  ") : 
 en "  gives / changes:  "
 tr "  da / cambia:  "
 
-# AppQuests.cpp:1163  TextColored(col, (e.kind == quests::Effect::Kind::kReward ? tr("  gives / changes:  ") : e.kind == quests::Effect::Kind::kQuest ? tr("  quests:  ") : 
+# AppQuests.cpp:1169  TextColored(col, (e.kind == quests::Effect::Kind::kReward ? tr("  gives / changes:  ") : e.kind == quests::Effect::Kind::kQuest ? tr("  quests:  ") : 
 en "  quests:  "
 tr "  misiones:  "
 
-# AppQuests.cpp:1163  TextColored(col, (e.kind == quests::Effect::Kind::kReward ? tr("  gives / changes:  ") : e.kind == quests::Effect::Kind::kQuest ? tr("  quests:  ") : 
+# AppQuests.cpp:1169  TextColored(col, (e.kind == quests::Effect::Kind::kReward ? tr("  gives / changes:  ") : e.kind == quests::Effect::Kind::kQuest ? tr("  quests:  ") : 
 en "  calls:  "
 tr "  llama:  "
 
-# AppQuests.cpp:1165  if (!body.empty() && ImGui::TreeNode(Fmt("##body%u", st).c_str(), tr("Its full script (%zu lines)"), body.size())) {
+# AppQuests.cpp:1171  if (!body.empty() && ImGui::TreeNode(Fmt("##body%u", st).c_str(), tr("Its full script (%zu lines)"), body.size())) {
 en "Its full script (%zu lines)"
 tr "Su script completo (%zu líneas)"
 
-# AppQuests.cpp:1179  if (!def->properties.empty() && ImGui::TreeNode("props", tr("Properties of its stage script (%zu)"), def->properties.size())) {
+# AppQuests.cpp:1185  if (!def->properties.empty() && ImGui::TreeNode("props", tr("Properties of its stage script (%zu)"), def->properties.size())) {
 en "Properties of its stage script (%zu)"
 tr "Propiedades de su script de etapa (%zu)"
 
-# AppQuests.cpp:1183  v = Fmt(tr("alias %d of this quest"), p.alias);
+# AppQuests.cpp:1189  v = Fmt(tr("alias %d of this quest"), p.alias);
 en "alias %d of this quest"
 tr "alias %d de esta misión"
 
-# AppQuests.cpp:1192  ImGui::SeparatorText(Fmt(tr("Stages (%zu)"), def->stages.size()).c_str());
+# AppQuests.cpp:1198  ImGui::SeparatorText(Fmt(tr("Stages (%zu)"), def->stages.size()).c_str());
 en "Stages (%zu)"
 tr "Etapas (%zu)"
 
-# AppQuests.cpp:1195  ImGui::TableSetupColumn(tr("Done"), ImGuiTableColumnFlags_WidthStretch, 0.5f);
+# AppQuests.cpp:1201  ImGui::TableSetupColumn(tr("Done"), ImGuiTableColumnFlags_WidthStretch, 0.5f);
 en "Done"
 tr "Hecha"
 
-# AppQuests.cpp:1196  ImGui::TableSetupColumn(tr("Journal entry"), ImGuiTableColumnFlags_WidthStretch, 6.0f);
+# AppQuests.cpp:1202  ImGui::TableSetupColumn(tr("Journal entry"), ImGuiTableColumnFlags_WidthStretch, 6.0f);
 en "Journal entry"
 tr "Entrada de diario"
 
-# AppQuests.cpp:1208  TextColored(theme::Good(), tr("done"));
+# AppQuests.cpp:1214  TextColored(theme::Good(), tr("done"));
 # AppTransplant.cpp:963  it->second->ok ? (it->second->why.empty() ? tr("done") : tr("done: ") + it->second->why) : tr("not done: ") + it->second->why);
 en "done"
 tr "hecha"
 
-# AppQuests.cpp:1218  TextColored(theme::Good(), tr("[completes the quest]"));
+# AppQuests.cpp:1224  TextColored(theme::Good(), tr("[completes the quest]"));
 en "[completes the quest]"
 tr "[completa la misión]"
 
-# AppQuests.cpp:1221  TextColored(theme::Bad(), tr("[fails the quest]"));
+# AppQuests.cpp:1227  TextColored(theme::Bad(), tr("[fails the quest]"));
 en "[fails the quest]"
 tr "[hace fallar la misión]"
 
-# AppQuests.cpp:1231  ImGui::SeparatorText(Fmt(tr("Objectives (%zu)"), def->objectives.size()).c_str());
+# AppQuests.cpp:1237  ImGui::SeparatorText(Fmt(tr("Objectives (%zu)"), def->objectives.size()).c_str());
 en "Objectives (%zu)"
 tr "Objetivos (%zu)"
 
-# AppQuests.cpp:1235  ImGui::TableSetupColumn(tr("Objective"), ImGuiTableColumnFlags_WidthStretch, 5.0f);
+# AppQuests.cpp:1241  ImGui::TableSetupColumn(tr("Objective"), ImGuiTableColumnFlags_WidthStretch, 5.0f);
 en "Objective"
 tr "Objetivo"
+
+# AppQuests.cpp:1277  ImGui::SeparatorText(tr("In the running game"));
+# AppStarfield.cpp:754  if (c->refID.type() != RefID::Type::kCreated && ImGui::CollapsingHeader(trId("In the running game"), ImGuiTreeNodeFlags_DefaultOpen)) {
+en "In the running game"
+tr "En el juego abierto"
+
+# AppQuests.cpp:1279  Dim(tr("Start New Vegas with xNVSE and ReSaverHelper for New Vegas (the optional file on ReSaver Plus's New Vegas page), and load your "
+en "Start New Vegas with xNVSE and ReSaverHelper for New Vegas (the optional file on ReSaver Plus's New Vegas page), and load your save: the buttons below then change this quest in the game, the way the game's own console commands do."
+tr ""
+
+# AppQuests.cpp:1282  TextColored(theme::Caution(), Fmt(tr("The game has ReSaverHelper for New Vegas %s: quests need version 2. Update it from the New Vegas page."),
+en "The game has ReSaverHelper for New Vegas %s: quests need version 2. Update it from the New Vegas page."
+tr ""
+
+# AppQuests.cpp:1285  TextColored(theme::Caution(), tr("Connected, but no save is loaded in the game yet."));
+en "Connected, but no save is loaded in the game yet."
+tr ""
+
+# AppQuests.cpp:1295  : f == "?" ? tr("The game is still busy with it: ") + a_what + "."
+en "The game is still busy with it: "
+tr ""
+
+# AppQuests.cpp:1296  : tr("The game did not do it: ") + a_what + ".";
+en "The game did not do it: "
+tr ""
+
+# AppQuests.cpp:1302  ImGui::TextUnformatted(tr("Set stage:"));
+en "Set stage:"
+tr ""
+
+# AppQuests.cpp:1309  liveSetStage(id, static_cast<std::uint16_t>(_nvStageEdit), Fmt(tr("quest %s set to stage %d"), hex.c_str(), _nvStageEdit));
+en "quest %s set to stage %d"
+tr ""
+
+# AppQuests.cpp:1311  tips::Tip(tr("SetStage: the game runs that stage's script (its rewards, journal entries and follow-up quests happen as normal). The "
+en "SetStage: the game runs that stage's script (its rewards, journal entries and follow-up quests happen as normal). The stages this save has done are listed above; the quest's own stages are in FNVEdit."
+tr ""
+
+# AppQuests.cpp:1313  if (ImGui::Button(tr("Start quest in game"))) {
+en "Start quest in game"
+tr ""
+
+# AppQuests.cpp:1314  simple("START", Fmt(tr("started quest %s"), hex.c_str()));
+en "started quest %s"
+tr ""
+
+# AppQuests.cpp:1316  tips::Tip(tr("StartQuest: the quest starts running (its start-up script runs)."));
+en "StartQuest: the quest starts running (its start-up script runs)."
+tr ""
+
+# AppQuests.cpp:1319  simple("COMPLETE", Fmt(tr("marked quest %s completed"), hex.c_str()));
+en "marked quest %s completed"
+tr ""
+
+# AppQuests.cpp:1321  tips::Tip(tr("CompleteAllObjectives, then CompleteQuest: the quest is marked done in the Pip-Boy. No stage script runs, so no reward is given."));
+en "CompleteAllObjectives, then CompleteQuest: the quest is marked done in the Pip-Boy. No stage script runs, so no reward is given."
+tr ""
+
+# AppQuests.cpp:1324  simple("STOP", Fmt(tr("stopped quest %s"), hex.c_str()));
+en "stopped quest %s"
+tr ""
+
+# AppQuests.cpp:1326  tips::Tip(tr("StopQuest: the quest stops running; its stages done and objectives stay as they are."));
+en "StopQuest: the quest stops running; its stages done and objectives stay as they are."
+tr ""
+
+# AppQuests.cpp:1329  simple("RESET", Fmt(tr("reset quest %s"), hex.c_str()));
+en "reset quest %s"
+tr ""
+
+# AppQuests.cpp:1331  tips::Tip(tr("ResetQuest: the quest goes back to how its plugin starts it (stages not done, variables reset), as if it never ran."));
+en "ResetQuest: the quest goes back to how its plugin starts it (stages not done, variables reset), as if it never ran."
+tr ""
+
+# AppQuests.cpp:1334  Dim(tr("Objectives (as this save has them): show, hide, complete or un-complete one in the game."));
+en "Objectives (as this save has them): show, hide, complete or un-complete one in the game."
+tr ""
+
+# AppQuests.cpp:1337  ImGui::BulletText(tr("objective %d: %s"), o.index, quests::ObjectiveStateText(o.state));
+en "objective %d: %s"
+tr ""
+
+# AppQuests.cpp:1349  set(1, 0, Fmt(tr("objective %d of %s shown"), o.index, hex.c_str()));
+en "objective %d of %s shown"
+tr ""
+
+# AppQuests.cpp:1352  if (ImGui::SmallButton(tr("complete"))) {
+en "complete"
+tr ""
+
+# AppQuests.cpp:1353  set(1, 1, Fmt(tr("objective %d of %s completed"), o.index, hex.c_str()));
+en "objective %d of %s completed"
+tr ""
+
+# AppQuests.cpp:1356  if (ImGui::SmallButton(tr("hide"))) {
+en "hide"
+tr ""
+
+# AppQuests.cpp:1357  set(0, 0, Fmt(tr("objective %d of %s hidden"), o.index, hex.c_str()));
+en "objective %d of %s hidden"
+tr ""
 
 # AppSaveCopy.cpp:52  changed |= ImGui::RadioButton(tr("Keep"), &a_use, 0);
 en "Keep"
@@ -13113,10 +13219,6 @@ tr "Etapa %u marcada como no hecha"
 # AppStarfield.cpp:750  ImGui::TextDisabled("%s", tr("Ticking a stage only marks it done (Quest.IsStageDone): its script fragment does not run."));
 en "Ticking a stage only marks it done (Quest.IsStageDone): its script fragment does not run."
 tr "Marcar una etapa solo la marca como hecha (Quest.IsStageDone): su fragmento de script no corre."
-
-# AppStarfield.cpp:754  if (c->refID.type() != RefID::Type::kCreated && ImGui::CollapsingHeader(trId("In the running game"), ImGuiTreeNodeFlags_DefaultOpen)) {
-en "In the running game"
-tr "En el juego abierto"
 
 # AppStarfield.cpp:759  ImGui::TextDisabled("%s", !info.connected ? tr("Not connected: start Starfield with SFSE and the Starfield ReSaverHelper.dll installed.")
 en "Not connected: start Starfield with SFSE and the Starfield ReSaverHelper.dll installed."
