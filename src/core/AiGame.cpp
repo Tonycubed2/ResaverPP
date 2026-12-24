@@ -354,12 +354,12 @@ WHAT WORKS ON A NEW VEGAS SAVE (the app's windows; tell the user which one to op
 - Save check (F2): what was read, mods no longer in the load order, scripts and script variables of removed mods (button: Remove the dead scripts and clear those variables).
 - Edit player: level, experience, caps, S.P.E.C.I.A.L., script actor values (skill bonuses, karma); perks (set rank, remove, add by form ID); inventory (set count, remove, add by form ID); active effects (remove ticked ones, or tick the ones from removed mods).
 - Character effects: opens Edit player at the active effects.
-- Find NPCs (where each actor is; Move to me for a lost companion in the same cell or worldspace), Quests (view only), Mods view, Mods no longer installed (Review and remove their leftovers), Leftover items, Reset Havok, Purify FormLists, Batch Clean (a list of plugin names or script form IDs whose script data is removed), NVSE co-save (view, remove a removed plugin's data), Save bloat by mod, Transplant progress (an old broken save into a good one), Compare, Report, Save history, Manage saves folder, Collect all logs.
+- Find NPCs (where each actor is; Move to me for a lost companion in the same cell or worldspace), Quests (with the helper 2 running: set stage, start, mark completed, stop, reset, objectives), Mods view, Mods no longer installed (Review and remove their leftovers), Leftover items, Reset Havok, Purify FormLists, Batch Clean (a list of plugin names or script form IDs whose script data is removed), NVSE co-save (view, remove a removed plugin's data), Save bloat by mod, Transplant progress (an old broken save into a good one), Compare, Report, Save history, Manage saves folder, Collect all logs.
 - Not for New Vegas: the Papyrus tools (missing scripts, unattached instances, threads, arrays, purge a script, the Papyrus log), the SkyUI MCM fix, Merged patch, File conflicts, the crash log reader, run_cli (the command line has no New Vegas options), analyze_logs, list_logs, search_logs, find_form, quest_info, leftover_items, fo4_player. These tools answer that they are not available.
 
 THE RUNNING GAME (ReSaverHelper for New Vegas)
 - An optional xNVSE plugin of ReSaver Plus (Data\NVSE\Plugins\ReSaverHelper.dll; New Vegas 1.4.0.525, xNVSE 6 or later). get_app_state says whether it is connected (game NV) and whether a save is loaded. Its log: Documents\My Games\FalloutNV\NVSE\ReSaverHelper.log.
-- Commands (one per call, fields as separate items): HELLO; GETOPTION <name>; SETOPTION <name> <value>; NOTIFY <hud|box|none|ini> <text>; SAVEGAME <notify> (a new save ReSaverPP_Rescue_<date>); CONTROLS <notify> (EnablePlayerControls); RESCUE <notify> (both); APPLY with one record: additem <8-hex form id> <count>, addperk <form id> <ranks>, setstage <quest form id> <stage 0-255>, completequest <quest form id>, objective <quest form id> <index> <1 shown | 2 completed | 3 both>. Nothing else: no CONSOLE, no QUEST, no GATHER. A form id must be the running game's (its load order).
+- Commands (one per call, fields as separate items): HELLO; GETOPTION <name>; SETOPTION <name> <value>; NOTIFY <hud|box|none|ini> <text>; SAVEGAME <notify> (a new save ReSaverPP_Rescue_<date>); CONTROLS <notify> (EnablePlayerControls); RESCUE <notify> (both); APPLY with one record: additem <8-hex form id> <count>, addperk <form id> <ranks>, setstage <quest form id> <stage 0-255>, completequest <quest form id>, objective <quest form id> <index> <1 shown | 2 completed | 3 both>, objectiveset <quest form id> <index> <shown 0|1> <completed 0|1>. From helper version 2 also: QUEST <quest form id> (current stage, running, completed), SETSTAGE <quest> <stage> <notify> <message>, START / STOP / RESET / COMPLETE <quest> <notify> <message> (StartQuest, StopQuest, ResetQuest, CompleteAllObjectives + CompleteQuest). Nothing else: no CONSOLE, no GATHER. A form id must be the running game's (its load order).
 - Holding Ctrl for 8 seconds in the game does RESCUE.
 
 LOGS (Fallout New Vegas)
@@ -532,13 +532,15 @@ THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text b
 	std::string HelperRefusal(const std::string& a_runtime, const std::string& a_command, int a_version)
 	{
 		if (HelperIsNv(a_runtime)) {
-			static const std::set<std::string> nv = { "HELLO", "GETOPTION", "SETOPTION", "NOTIFY", "APPLY", "SAVEGAME", "CONTROLS", "RESCUE" };
+			static const std::set<std::string> nv = { "HELLO", "GETOPTION", "SETOPTION", "NOTIFY", "APPLY", "SAVEGAME", "CONTROLS", "RESCUE",
+				"QUEST", "SETSTAGE", "START", "STOP", "RESET", "COMPLETE" };
 			if (nv.contains(Upper(a_command))) {
 				return {};
 			}
 			return "not available in ReSaverHelper for New Vegas: " + Upper(a_command) +
-			       ". It has HELLO, GETOPTION, SETOPTION, NOTIFY, SAVEGAME, CONTROLS, RESCUE and APPLY (additem, addperk, setstage, "
-			       "completequest, objective records). Nothing was sent to the game.";
+			       ". It has HELLO, GETOPTION, SETOPTION, NOTIFY, SAVEGAME, CONTROLS, RESCUE, APPLY (additem, addperk, setstage, "
+			       "completequest, objective, objectiveset records) and from version 2 QUEST, SETSTAGE, START, STOP, RESET, COMPLETE. "
+			       "Nothing was sent to the game.";
 		}
 		if (a_runtime == "LE" && Upper(a_command) == "GHOSTREMOVE") {
 			return "not available in ReSaverHelper LE: GHOSTREMOVE (ghost actors) is in the SE/AE/VR helper from version 15, and the LE "
