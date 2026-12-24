@@ -6,6 +6,8 @@
 #include "core/Text.h"
 #include <mutex>
 #include <set>
+#include <sstream>
+#include "core/FNVTools.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -833,6 +835,11 @@ void App::drawBatchModal()
 	}
 	ImGui::SetNextWindowSize(ImVec2(760, 600), ImGuiCond_Appearing);
 	if (!ImGui::BeginPopupModal(trId("Batch Clean"))) {
+		return;
+	}
+	if (fnv()) {  // (124) New Vegas: scripts are forms, named by plugin or form ID
+		drawBatchFNV();
+		ImGui::EndPopup();
 		return;
 	}
 	if (!_batchResolved) {
@@ -1963,4 +1970,61 @@ void App::drawPlayer()
 		}
 	}
 	ImGui::End();
+}
+
+// (124) Batch Clean for New Vegas: the save names scripts by form ID only, so the list holds plugin names (every script from
+// that plugin) and script form IDs (8 hex digits). The script data of the matching scripts is taken off the references that
+// run them, and script variables holding their forms are set to none.
+void App::drawBatchFNV()
+{
+	ImGui::TextWrapped("%s", tr("New Vegas saves name scripts by form ID only. One entry per line: a plugin name (MyMod.esp: every script from it) "
+					   "or a script's form ID (8 hex digits, as FNVEdit shows it). Lines starting with ; or # are ignored."));
+	ImGui::InputTextMultiline("##batchnv", _batchBuf, sizeof(_batchBuf), ImVec2(-1, -ImGui::GetFrameHeightWithSpacing() * 3.5f));
+	std::set<std::string> plugins;
+	std::set<std::uint32_t> ids;
+	{
+		std::istringstream in(_batchBuf);
+		std::string        line;
+		while (std::getline(in, line)) {
+			while (!line.empty() && std::isspace(static_cast<unsigned char>(line.back()))) line.pop_back();
+			std::size_t b = 0;
+			while (b < line.size() && std::isspace(static_cast<unsigned char>(line[b]))) ++b;
+			line = line.substr(b);
+			if (line.empty() || line[0] == ';' || line[0] == '#') continue;
+			char* end = nullptr;
+			const auto v = std::strtoul(line.c_str(), &end, 16);
+			if (line.size() == 8 && end && !*end) {
+				ids.insert(static_cast<std::uint32_t>(v));
+			} else {
+				std::string l = line;
+				for (auto& c : l) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+				plugins.insert(l);
+			}
+		}
+	}
+	auto dead = [&](std::uint32_t f) {
+		if (!f || (f >> 24) == 0xFF) {
+			return false;
+		}
+		if (ids.contains(f)) {
+			return true;
+		}
+		auto pl = _save->pluginOf(f);
+		for (auto& c : pl) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+		return plugins.contains(pl);
+	};
+	const auto r = fnv::CleanScriptsWhere(*_save, dead, true);
+	ImGui::Text(tr("Matches in this save: %zu script(s) on %zu record(s), %zu variable(s) holding their forms."), r.deadScripts, r.forms, r.deadVars);
+	ImGui::BeginDisabled(r.deadScripts + r.deadVars == 0);
+	if (ImGui::Button(tr("Clean them"), ImVec2(180, 0))) {
+		const auto w = fnv::CleanScriptsWhere(*_save, dead, false);
+		ImGui::CloseCurrentPopup();
+		markEdited(Fmt(tr("Batch clean: %zu script(s) removed, %zu variable(s) cleared, %zu record(s) changed"), w.deadScripts, w.deadVars, w.forms));
+	}
+	ImGui::EndDisabled();
+	tips::Tip(tr("Only for mods you uninstalled: their script data on the references and quests is deleted. Save as a new file and keep the original."));
+	ImGui::SameLine();
+	if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+		ImGui::CloseCurrentPopup();
+	}
 }

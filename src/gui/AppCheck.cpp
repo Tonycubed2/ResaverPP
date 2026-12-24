@@ -193,13 +193,39 @@ std::vector<App::CheckItem> App::computeCheckItemsFNV()
 		}
 		it.what = Fmt(tr("Everything: the header, the screenshot, the %zu plugins and all %zu change forms (inventories, positions, quests, "
 						 "actors and their AI, the player), %zu of which could not be read; it writes the save back byte for byte. New "
-						 "Vegas saves have no Papyrus section: the game's scripts keep their variables inside the change forms, so there "
-						 "are no script threads or floods to clean."),
+						 "Vegas saves have no Papyrus section: the game's scripts keep their variables inside the change forms (script "
+						 "leftovers of removed mods are checked below)."),
 			_save->plugins.full.size(), _save->changeForms.size(), bad);
 		if (bad) {
 			it.level = Risk::kCaution;
 		}
 		v.push_back(std::move(it));
+	}
+	// (124) script cleanups: scripts of removed mods and script variables that hold their forms
+	if (!_missing.empty() && !_readOnly) {
+		const auto r = fnv::CleanScripts(*_save, [this](const std::string& a_pl) { return missingPlugin(a_pl); }, true);
+		if (r.deadScripts || r.deadVars) {
+			CheckItem it;
+			it.level = Risk::kCaution;
+			it.title = Fmt(tr("%zu script(s) and %zu script variable(s) belong to removed mods"), r.deadScripts, r.deadVars);
+			it.what = tr("New Vegas keeps a script's variables in the change form of the reference that runs it. These references still name a "
+						 "script from a mod that is no longer in your load order, or keep a variable that points at one of its forms.");
+			for (std::size_t i = 0; i < r.examples.size() && i < 8; ++i) {
+				it.what += "\n  - " + formText(r.examples[i].first) + Fmt(tr(": script %08X"), r.examples[i].second);
+			}
+			CheckOption o;
+			o.label = tr("Remove the dead scripts and clear those variables");
+			o.risk = Risk::kCaution;
+			o.why = tr("Takes the removed mods' script data off these references and sets variables holding their forms to none. Safe for mods "
+					   "you removed for good; a mod you only disabled loses that script data.");
+			o.act = [this] {
+				const auto w = fnv::CleanScripts(*_save, [this](const std::string& a_pl) { return missingPlugin(a_pl); }, false);
+				markChanged(Fmt(tr("Script cleanup: %zu script(s) removed, %zu variable(s) cleared, %zu record(s) changed"), w.deadScripts,
+					w.deadVars, w.forms));
+			};
+			it.options.push_back(std::move(o));
+			v.push_back(std::move(it));
+		}
 	}
 	if (!_missing.empty()) {
 		std::size_t gone = 0, disabled = 0;

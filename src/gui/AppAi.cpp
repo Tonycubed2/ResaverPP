@@ -662,7 +662,7 @@ void App::aiSend(const std::string& a_text)
 std::string App::aiSystemPrompt()
 {
 	namespace ag = ess::aigame;
-	const auto  game = _save ? ag::FromFlags(_save->isFO4(), _save->isLE(), _vr, _save->isSF()) : ag::FromFlags(fo4Game(), false, _vr, sfGame());
+	const auto  game = _save ? ag::FromFlags(_save->isFO4(), _save->isLE(), _vr, _save->isSF(), _save->isFNV()) : ag::FromFlags(fo4Game(), false, _vr, sfGame(), _game == 4);
 	std::string s = ag::Lesson(game);
 	s += ess::CliUsage();
 	s += "\nCURRENT STATE (when this message was sent)\n";
@@ -694,14 +694,14 @@ std::string App::aiSystemPrompt()
 	s += "- game folder (--game): " + (gameFolder().empty() ? std::string("not found") : platform::ToUtf8(gameFolder())) + "\n";
 	const auto li = _live.info();
 	if (li.connected) {
-		s += "- running game: connected (ReSaverHelper " + li.helperVersion + ", " + (ag::HelperIsFo4(li.runtime) ? "Fallout 4 " : ag::HelperIsSf(li.runtime) ? "Starfield " : "") + "game " +
+		s += "- running game: connected (ReSaverHelper " + li.helperVersion + ", " + (ag::HelperIsFo4(li.runtime) ? "Fallout 4 " : ag::HelperIsSf(li.runtime) ? "Starfield " : ag::HelperIsNv(li.runtime) ? "New Vegas " : "") + "game " +
 		     li.gameVersion + " " + li.runtime + ", " + (li.inGame ? "a save is loaded" : "at the main menu, no save loaded") + ")\n";
-		if (ag::HelperIsFo4(li.runtime) != ag::IsFo4(game) || ag::HelperIsSf(li.runtime) != ag::IsSf(game)) {
+		if (ag::HelperIsFo4(li.runtime) != ag::IsFo4(game) || ag::HelperIsSf(li.runtime) != ag::IsSf(game) || ag::HelperIsNv(li.runtime) != ag::IsNv(game)) {
 			s += "  (the running game is not the game of the open save)\n";
 		}
 	} else {
 		s += std::string("- running game: not connected (the game is not running, or ReSaverHelper.dll is not installed") +
-		     (ag::IsFo4(game) ? " in Data\\F4SE\\Plugins" : ag::IsSf(game) ? " in Data\\SFSE\\Plugins, or the game was not started with sfse_loader.exe" : "") + ")\n";
+		     (ag::IsNv(game) ? " in Data\\NVSE\\Plugins, or the game was not started with xNVSE" : ag::IsFo4(game) ? " in Data\\F4SE\\Plugins" : ag::IsSf(game) ? " in Data\\SFSE\\Plugins, or the game was not started with sfse_loader.exe" : "") + ")\n";
 	}
 	// the user's own notes for the AI
 	std::ifstream notes(platform::ExeFolder() / "ReSaverPP AI notes.txt");
@@ -739,7 +739,7 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 		st.le = _save && _save->isLE();
 		st.fo4 = _save && _save->isFO4();
 		st.sf = _save && _save->isSF();
-		st.game = _save ? ess::aigame::FromFlags(st.fo4, st.le, _vr, st.sf) : ess::aigame::FromFlags(fo4Game(), false, _vr, sfGame());
+		st.game = _save ? ess::aigame::FromFlags(st.fo4, st.le, _vr, st.sf, _save->isFNV()) : ess::aigame::FromFlags(fo4Game(), false, _vr, sfGame(), _game == 4);
 		st.gameVersion = st.fo4 || st.sf ? _save->gameVersion : std::string();
 		st.savesDir = savesFolder();
 		st.gameDir = gameFolder();
@@ -961,7 +961,10 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 		}
 		a_shown = shown;
 		if (!st.live.connected) {
-			return fail(ess::aigame::IsSf(st.game)
+			return fail(ess::aigame::IsNv(st.game)
+			                ? "the game is not connected: New Vegas is not running with xNVSE, or ReSaverHelper for New Vegas is not installed "
+			                  "(Data\\NVSE\\Plugins\\ReSaverHelper.dll, an optional file on ReSaver Plus's New Vegas page)"
+			            : ess::aigame::IsSf(st.game)
 			                ? "the game is not connected: Starfield is not running through sfse_loader.exe, or ReSaverHelper.dll is not "
 			                  "installed in Data\\SFSE\\Plugins (it needs SFSE and the Address Library for SFSE Plugins)"
 			            : ess::aigame::IsFo4(st.game)
@@ -2127,7 +2130,7 @@ void App::drawAiChat()
 	if (empty) {
 		ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
 		ImGui::PushTextWrapPos(0);
-		const auto game = _save ? ess::aigame::FromFlags(_save->isFO4(), _save->isLE(), _vr, _save->isSF()) : ess::aigame::FromFlags(fo4Game(), false, _vr, sfGame());
+		const auto game = _save ? ess::aigame::FromFlags(_save->isFO4(), _save->isLE(), _vr, _save->isSF(), _save->isFNV()) : ess::aigame::FromFlags(fo4Game(), false, _vr, sfGame(), _game == 4);
 		ImGui::TextUnformatted(tr(ess::aigame::ChatIntro(game).c_str()));  // v111: through the language file
 		ImGui::PopTextWrapPos();
 		ImGui::PopStyleColor();

@@ -42,6 +42,17 @@ namespace ess::fnv
 		std::vector<std::uint32_t> refs;  // FOLLOWER (0x1D): the actors following this one (raw refIDs)
 	};
 
+	// an active effect (the player's list; actors keep theirs in the process): its magic item, the effect's index in it,
+	// the effect type and its own data (a sized block, not read)
+	struct Effect
+	{
+		std::uint32_t item = 0;  // raw refID of the magic item (spell, ingestible, enchantment...)
+		std::uint8_t  index = 0;
+		std::uint32_t type = 0;
+		std::uint32_t dataSize = 0;
+		Span          span;
+	};
+
 	struct Item
 	{
 		std::uint32_t itemRef = 0;  // raw refID
@@ -68,6 +79,8 @@ namespace ess::fnv
 		bool          hasFormFlags = false;
 		std::uint32_t formFlags = 0;
 		std::vector<Extra> extras;         // the reference's own extra data list
+		Span          extrasSpan;          // its vsval count and every extra
+		std::vector<std::size_t> scriptRefAt;  // (124) script variables holding a form: where their refIDs are
 		bool          hasInventory = false;
 		Span          inventorySpan;       // the vsval count and every item change
 		Span          inventoryCount;      // the vsval count alone
@@ -81,7 +94,10 @@ namespace ess::fnv
 		// the player (ACHR 00000014)
 		bool          player = false;
 		std::size_t   playerAVAt = 0;      // three lists of 77 f32 (temporary, script, damage), each value followed by '|'
-		std::vector<std::pair<std::uint32_t, std::uint8_t>> perks;  // raw refID, rank
+		std::vector<std::pair<std::uint32_t, std::uint8_t>> perks;  // raw refID, rank (from 1)
+		Span          perksSpan;           // the vsval count and every perk
+		std::vector<Effect> playerEffects; // the player's active effects
+		Span          playerEffectsSpan;   // the vsval count and every effect
 		std::uint32_t activeQuest = 0;
 		// quests
 		bool          hasQuestFlags = false;

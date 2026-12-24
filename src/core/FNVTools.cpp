@@ -1,6 +1,7 @@
 // ReSaver++ - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
 // Fallout New Vegas tools on decoded change forms (FNVTools.h).
 #include "FNVTools.h"
+#include "PropertyEdit.h"
 
 #include <algorithm>
 #include <cmath>
@@ -353,6 +354,9 @@ namespace ess::fnv
 		for (const auto& [r, rank] : p.refData.perks) {
 			p.perks.emplace_back(FormOf(a_save, r), rank);
 		}
+		for (const auto& e : p.refData.playerEffects) {
+			p.effects.push_back({ FormOf(a_save, e.item), e.index, static_cast<int>(e.type), e.dataSize });
+		}
 		for (const auto& it : p.refData.items) {
 			const auto f = FormOf(a_save, it.itemRef);
 			p.items.emplace_back(f, it.count);
@@ -468,5 +472,316 @@ namespace ess::fnv
 		auto nd = c->data;
 		std::memcpy(&nd[d.playerAVAt + static_cast<std::size_t>(77 + a_av) * 5], &a_value, 4);
 		return Commit(a_save, *c, std::move(nd), c->changeFlags);
+	}
+
+	namespace
+	{
+		void PutRef(std::vector<std::uint8_t>& a_out, std::uint32_t a_raw)
+		{
+			a_out.push_back(static_cast<std::uint8_t>(a_raw >> 16));
+			a_out.push_back(static_cast<std::uint8_t>(a_raw >> 8));
+			a_out.push_back(static_cast<std::uint8_t>(a_raw));
+			a_out.push_back('|');
+		}
+
+		void PutU32(std::vector<std::uint8_t>& a_out, std::uint32_t a_v)
+		{
+			for (int i = 0; i < 4; ++i) {
+				a_out.push_back(static_cast<std::uint8_t>(a_v >> (8 * i)));
+			}
+			a_out.push_back('|');
+		}
+
+		// the player's record with the bytes [a_span) replaced by a_new
+		std::string Splice(SaveFile& a_save, ChangeForm& a_cf, const Span& a_span, const std::vector<std::uint8_t>& a_new)
+		{
+			std::vector<std::uint8_t> nd(a_cf.data.begin(), a_cf.data.begin() + static_cast<std::ptrdiff_t>(a_span.begin));
+			nd.insert(nd.end(), a_new.begin(), a_new.end());
+			nd.insert(nd.end(), a_cf.data.begin() + static_cast<std::ptrdiff_t>(a_span.end), a_cf.data.end());
+			return Commit(a_save, a_cf, std::move(nd), a_cf.changeFlags);
+		}
+
+		ChangeForm* PlayerRef(SaveFile& a_save, Data& a_d, std::string& a_why)
+		{
+			auto* c = Find(a_save, 0x14, kACHR);
+			if (!c) {
+				a_why = "the player's record is not in this save";
+				return nullptr;
+			}
+			a_d = Decode(a_save, *c);
+			if (!a_d.ok) {
+				a_why = "the player's record could not be read (" + a_d.error + ")";
+				return nullptr;
+			}
+			return c;
+		}
+
+		std::string WritePerks(SaveFile& a_save, ChangeForm& a_cf, const Data& a_d, const std::vector<std::pair<std::uint32_t, std::uint8_t>>& a_perks)
+		{
+			auto out = VsvalBytes(static_cast<std::uint32_t>(a_perks.size()));
+			for (const auto& [r, rank] : a_perks) {
+				PutRef(out, r);
+				out.push_back(rank);
+				out.push_back('|');
+			}
+			return Splice(a_save, a_cf, a_d.perksSpan, out);
+		}
+	}
+
+	std::string SetPerkRank(SaveFile& a_save, std::uint32_t a_perk, int a_rank)
+	{
+		if (a_rank < 0 || a_rank > 255) {
+			return "a perk rank goes from 1 to 255 (0 removes the perk)";
+		}
+		Data        d;
+		std::string why;
+		auto*       c = PlayerRef(a_save, d, why);
+		if (!c) {
+			return why;
+		}
+		auto perks = d.perks;
+		bool found = false;
+		for (auto it = perks.begin(); it != perks.end();) {
+			if (FormOf(a_save, it->first) == a_perk) {
+				found = true;
+				if (a_rank == 0) {
+					it = perks.erase(it);
+					continue;
+				}
+				it->second = static_cast<std::uint8_t>(a_rank);
+			}
+			++it;
+		}
+		if (!found) {
+			return "the player does not have this perk";
+		}
+		return WritePerks(a_save, *c, d, perks);
+	}
+
+	std::string AddPerk(SaveFile& a_save, std::uint32_t a_perk, int a_rank)
+	{
+		if (!a_perk || a_rank < 1 || a_rank > 255) {
+			return "pick a perk and a rank from 1 to 255";
+		}
+		Data        d;
+		std::string why;
+		auto*       c = PlayerRef(a_save, d, why);
+		if (!c) {
+			return why;
+		}
+		for (const auto& [r, rank] : d.perks) {
+			if (FormOf(a_save, r) == a_perk) {
+				return "the player already has this perk: change its rank instead";
+			}
+		}
+		const auto formsBefore = a_save.formIDs.size();
+		const auto ref = props::RefFor(a_save, a_perk);
+		if (!ref.data) {
+			return "no room for another form in the save";
+		}
+		auto perks = d.perks;
+		perks.emplace_back(ref.data, static_cast<std::uint8_t>(a_rank));
+		why = WritePerks(a_save, *c, d, perks);
+		if (!why.empty()) {
+			a_save.formIDs.resize(formsBefore);
+		}
+		return why;
+	}
+
+	std::string SetItemCount(SaveFile& a_save, std::uint32_t a_item, std::int32_t a_count)
+	{
+		if (a_count == 0) {
+			Data        d;
+			std::string why;
+			auto*       c = PlayerRef(a_save, d, why);
+			if (!c) {
+				return why;
+			}
+			std::size_t n = 0;
+			why = RemoveItems(a_save, *c, { a_item }, &n);
+			if (why.empty() && !n) {
+				return "the player does not have this item";
+			}
+			return why;
+		}
+		Data        d;
+		std::string why;
+		auto*       c = PlayerRef(a_save, d, why);
+		if (!c) {
+			return why;
+		}
+		for (const auto& it : d.items) {
+			if (FormOf(a_save, it.itemRef) == a_item) {
+				auto nd = c->data;
+				std::memcpy(&nd[it.countAt], &a_count, 4);
+				return Commit(a_save, *c, std::move(nd), c->changeFlags);
+			}
+		}
+		return "the player does not have this item: add it instead";
+	}
+
+	std::string AddItem(SaveFile& a_save, std::uint32_t a_item, std::int32_t a_count)
+	{
+		if (!a_item || a_count <= 0) {
+			return "pick an item and a count of 1 or more";
+		}
+		Data        d;
+		std::string why;
+		auto*       c = PlayerRef(a_save, d, why);
+		if (!c) {
+			return why;
+		}
+		if (!d.hasInventory) {
+			return "the player's record keeps no inventory changes yet";
+		}
+		for (const auto& it : d.items) {
+			if (FormOf(a_save, it.itemRef) == a_item) {
+				return "the player already has this item: change its count instead";
+			}
+		}
+		const auto formsBefore = a_save.formIDs.size();
+		const auto ref = props::RefFor(a_save, a_item);
+		if (!ref.data) {
+			return "no room for another form in the save";
+		}
+		// the new item change: refID, count, no stacks of extra data
+		std::vector<std::uint8_t> out = VsvalBytes(static_cast<std::uint32_t>(d.items.size() + 1));
+		out.insert(out.end(), c->data.begin() + static_cast<std::ptrdiff_t>(d.inventoryCount.end),
+			c->data.begin() + static_cast<std::ptrdiff_t>(d.inventorySpan.end));
+		PutRef(out, ref.data);
+		PutU32(out, static_cast<std::uint32_t>(a_count));
+		const auto none = VsvalBytes(0);
+		out.insert(out.end(), none.begin(), none.end());
+		why = Splice(a_save, *c, d.inventorySpan, out);
+		if (!why.empty()) {
+			a_save.formIDs.resize(formsBefore);
+		}
+		return why;
+	}
+
+	std::string RemoveEffects(SaveFile& a_save, const std::set<std::size_t>& a_positions, std::size_t* a_removed)
+	{
+		if (a_removed) {
+			*a_removed = 0;
+		}
+		Data        d;
+		std::string why;
+		auto*       c = PlayerRef(a_save, d, why);
+		if (!c) {
+			return why;
+		}
+		std::vector<std::uint8_t> out;
+		std::size_t               keep = 0, gone = 0;
+		std::vector<std::uint8_t> body;
+		for (std::size_t i = 0; i < d.playerEffects.size(); ++i) {
+			const auto& e = d.playerEffects[i];
+			if (a_positions.contains(i)) {
+				++gone;
+				continue;
+			}
+			++keep;
+			body.insert(body.end(), c->data.begin() + static_cast<std::ptrdiff_t>(e.span.begin), c->data.begin() + static_cast<std::ptrdiff_t>(e.span.end));
+		}
+		if (!gone) {
+			return {};
+		}
+		out = VsvalBytes(static_cast<std::uint32_t>(keep));
+		out.insert(out.end(), body.begin(), body.end());
+		why = Splice(a_save, *c, d.playerEffectsSpan, out);
+		if (why.empty() && a_removed) {
+			*a_removed = gone;
+		}
+		return why;
+	}
+
+	ScriptCleanup CleanScripts(SaveFile& a_save, const std::function<bool(const std::string&)>& a_missing, bool a_dryRun)
+	{
+		return CleanScriptsWhere(
+			a_save,
+			[&](std::uint32_t f) {
+				if (!f) {
+					return true;  // points at no form
+				}
+				if ((f >> 24) == 0xFF) {
+					return false;  // made in game
+				}
+				const auto pl = a_save.pluginOf(f);
+				return pl.empty() || pl == "?" || a_missing(pl);
+			},
+			a_dryRun);
+	}
+
+	ScriptCleanup CleanScriptsWhere(SaveFile& a_save, const std::function<bool(std::uint32_t)>& a_dead, bool a_dryRun)
+	{
+		ScriptCleanup r;
+		auto gone = [&](std::uint32_t a_raw) {
+			if (!a_raw) {
+				return false;  // none
+			}
+			return a_dead(FormOf(a_save, a_raw));
+		};
+		for (auto& c : a_save.changeForms) {
+			const auto d = Decode(a_save, c);
+			if (!d.ok) {
+				continue;
+			}
+			std::vector<std::size_t> deadExtras;
+			for (std::size_t i = 0; i < d.extras.size(); ++i) {
+				if (d.extras[i].type == 0x0D && gone(d.extras[i].ref)) {
+					deadExtras.push_back(i);
+				}
+			}
+			std::vector<std::size_t> deadVars;
+			for (auto at : d.scriptRefAt) {
+				const std::uint32_t raw = std::uint32_t(c.data[at]) << 16 | std::uint32_t(c.data[at + 1]) << 8 | c.data[at + 2];
+				bool inDeadExtra = false;
+				for (auto i : deadExtras) {
+					inDeadExtra = inDeadExtra || (at >= d.extras[i].span.begin && at < d.extras[i].span.end);
+				}
+				if (!inDeadExtra && gone(raw)) {
+					deadVars.push_back(at);
+				}
+			}
+			if (deadExtras.empty() && deadVars.empty()) {
+				continue;
+			}
+			const auto holder = a_save.formIDOf(c.refID);
+			for (auto i : deadExtras) {
+				if (r.examples.size() < 200) {
+					r.examples.emplace_back(holder, FormOf(a_save, d.extras[i].ref));
+				}
+			}
+			if (a_dryRun) {
+				r.deadScripts += deadExtras.size();
+				r.deadVars += deadVars.size();
+				++r.forms;
+				continue;
+			}
+			auto nd = c.data;
+			for (auto at : deadVars) {
+				nd[at] = nd[at + 1] = nd[at + 2] = 0;
+			}
+			if (!deadExtras.empty()) {
+				std::vector<std::uint8_t> list = VsvalBytes(static_cast<std::uint32_t>(d.extras.size() - deadExtras.size()));
+				for (std::size_t i = 0; i < d.extras.size(); ++i) {
+					if (std::find(deadExtras.begin(), deadExtras.end(), i) == deadExtras.end()) {
+						list.insert(list.end(), nd.begin() + static_cast<std::ptrdiff_t>(d.extras[i].span.begin),
+							nd.begin() + static_cast<std::ptrdiff_t>(d.extras[i].span.end));
+					}
+				}
+				std::vector<std::uint8_t> out(nd.begin(), nd.begin() + static_cast<std::ptrdiff_t>(d.extrasSpan.begin));
+				out.insert(out.end(), list.begin(), list.end());
+				out.insert(out.end(), nd.begin() + static_cast<std::ptrdiff_t>(d.extrasSpan.end), nd.end());
+				nd = std::move(out);
+			}
+			if (Commit(a_save, c, std::move(nd), c.changeFlags).empty()) {
+				r.deadScripts += deadExtras.size();
+				r.deadVars += deadVars.size();
+				++r.forms;
+			} else {
+				++r.failed;
+			}
+		}
+		return r;
 	}
 }

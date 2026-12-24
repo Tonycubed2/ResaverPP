@@ -118,12 +118,18 @@ bool App::FnvAllowed(Sc a_which)
 	case Sc::kLeftovers:
 	case Sc::kHavok:
 	case Sc::kTransplant:
+	case Sc::kCharEffects:
+	case Sc::kBatch:
 	case Sc::kPurify:
 	case Sc::kCosave:
 	case Sc::kReport:
 	case Sc::kHistory:
 	case Sc::kSavesMgr:
 	case Sc::kCompare:
+	case Sc::kCollectLogs:  // (124) the New Vegas logs: xNVSE's and its plugins' in the game folder, the crash loggers'
+	case Sc::kLiveGame:     // (124) ReSaverHelper for New Vegas: save, controls
+	case Sc::kAskAi:        // (124) the AI with New Vegas in its instructions
+	case Sc::kBloat:        // (124) what fills the save (AppFNV.cpp)
 		return true;
 	default:
 		return false;
@@ -289,7 +295,15 @@ void App::shortcut(Sc a_which)
 		_savesLoaded = false;
 		break;
 	case Sc::kCosave: _showCosave = true; break;
-	case Sc::kCharEffects: _showCharFx = true; break;
+	case Sc::kCharEffects:
+		if (fnv()) {  // (124) New Vegas: the player's active effects, in Edit player
+			_showPlayer = true;
+			_pvLoaded = false;
+			_fnvFocusEffects = true;
+		} else {
+			_showCharFx = true;
+		}
+		break;
 	case Sc::kMerge: _showMerge = true; break;
 	case Sc::kFileConflicts: _showAssets = true; break;
 	case Sc::kOpenPex:

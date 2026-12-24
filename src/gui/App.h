@@ -636,6 +636,16 @@ private:
 		std::vector<std::string> renamedTo;  // enabled plugins that look like this one renamed (Mod.esp -> Mod.esl)
 	};
 	std::vector<MissingMod> _missing;
+	bool missingPlugin(const std::string& a_plugin) const  // (124) in the save, not in the load order read
+	{
+		for (const auto& m : _missing) {
+			if (m.plugin.size() == a_plugin.size() &&
+				std::equal(m.plugin.begin(), m.plugin.end(), a_plugin.begin(), [](char x, char y) { return std::tolower(static_cast<unsigned char>(x)) == std::tolower(static_cast<unsigned char>(y)); })) {
+				return true;
+			}
+		}
+		return false;
+	}
 	std::string             _missingSource;  // which load order it was compared with
 	bool                    _missingOpen = false, _missingDismissed = false;
 	bool                    _installKnown = false, _missingOpenWhenReady = false;  // the mods were scanned: "installed" can be told
@@ -814,6 +824,13 @@ private:
 	ess::fnv::Player _fnvPlayer;
 	int         _fnvSpecialEdit[7]{}, _fnvCapsEdit = 0, _fnvLevelEdit = 1;
 	float       _fnvAVEdit[77]{};
+	// (124) perks, inventory and active effects edits
+	std::map<std::uint32_t, int> _fnvPerkEdit, _fnvItemEdit;
+	char        _fnvAddPerk[16]{}, _fnvAddItem[16]{};
+	int         _fnvAddPerkRank = 1, _fnvAddItemCount = 1;
+	std::set<std::size_t> _fnvEffectPick;
+	bool        _fnvFocusEffects = false;
+	void        drawBatchFNV();  // (124) Batch Clean for New Vegas (AppTools.cpp)  // Character effects opened the Edit player window
 	std::vector<char> _nvseRemove;
 	const void* _nvseFor = nullptr;
 	// Fallout 4 settlements: build budget, its reset, the Save check's settlement findings (AppF4Settlements.cpp)

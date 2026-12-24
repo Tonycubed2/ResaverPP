@@ -16,13 +16,15 @@ namespace ess::aigame
 		kSkyrimVR,
 		kSkyrimLE,  // Legendary Edition
 		kFallout4,
-		kStarfield
+		kStarfield,
+		kFalloutNV  // (124)
 	};
 	// the open save's game (a_fo4 / a_le from the save, a_vr from the app's game setup)
-	Game        FromFlags(bool a_fo4, bool a_le, bool a_vr, bool a_sf = false);
+	Game        FromFlags(bool a_fo4, bool a_le, bool a_vr, bool a_sf = false, bool a_nv = false);
 	const char* Name(Game a_game);  // "Skyrim Special Edition / AE", "Skyrim VR", "Skyrim Legendary Edition", "Fallout 4"
 	inline bool IsFo4(Game a_game) { return a_game == Game::kFallout4; }
 	inline bool IsSf(Game a_game) { return a_game == Game::kStarfield; }
+	inline bool IsNv(Game a_game) { return a_game == Game::kFalloutNV; }
 	// a tool of the chat that does not work for this game: "" when it does, else the answer for the AI
 	std::string ToolRefusal(Game a_game, const std::string& a_tool);
 
@@ -41,6 +43,7 @@ namespace ess::aigame
 	// The connected ReSaverHelper's game, from HELLO's game field: F4 / F4NG / F4AE are the Fallout 4 helper
 	bool        HelperIsFo4(const std::string& a_runtime);
 	bool        HelperIsSf(const std::string& a_runtime);  // SF: the Starfield helper (SFSE)
+	bool        HelperIsNv(const std::string& a_runtime);  // NV: the New Vegas helper (xNVSE)
 	// game_command: "" when the connected helper has a_command, else the answer for the AI. a_version: the helper's
 	// version from HELLO (-1 unknown): CONSOLE needs the SE/AE/VR helper 25
 	std::string HelperRefusal(const std::string& a_runtime, const std::string& a_command, int a_version = -1);

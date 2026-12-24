@@ -187,13 +187,75 @@ void App::drawPlayerFNV()
 		}
 	}
 
+	// a form ID typed in hex, if it belongs to a plugin of the save (or the game)
+	auto parseForm = [this](const char* a_text, std::uint32_t& a_out) -> bool {
+		char* end = nullptr;
+		const auto v = std::strtoul(a_text, &end, 16);
+		if (!a_text[0] || (end && *end) || v == 0 || v > 0xFFFFFFFFul) {
+			return false;
+		}
+		a_out = static_cast<std::uint32_t>(v);
+		const auto pl = _save->pluginOf(a_out);
+		return !pl.empty() && pl != "?" && (a_out >> 24) != 0xFF;
+	};
+
 	if (ImGui::CollapsingHeader(Fmt(tr("Perks (%zu)###perks"), P.perks.size()).c_str(), ImGuiTreeNodeFlags_DefaultOpen)) {
-		for (const auto& [id, rank] : P.perks) {
-			ImGui::BulletText("%s  (rank %d)", formText(id).c_str(), rank);
+		ImGui::TextWrapped("%s", tr("Change a perk's rank, take a perk off, or add one by its form ID (FNVEdit, or the console's help "
+						   "command). A perk taken off keeps any ability it gave: remove that in Active effects below."));
+		if (ImGui::BeginTable("perks", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit)) {
+			for (const auto& [id, rank] : P.perks) {
+				ImGui::PushID(static_cast<int>(id));
+				ImGui::TableNextRow();
+				ImGui::TableNextColumn();
+				ImGui::TextUnformatted(formText(id).c_str());
+				ImGui::TableNextColumn();
+				auto& e = _fnvPerkEdit.try_emplace(id, rank).first->second;
+				ImGui::SetNextItemWidth(110);
+				ImGui::InputInt("##rank", &e, 1, 1);
+				e = std::clamp(e, 1, 255);
+				ImGui::TableNextColumn();
+				ImGui::BeginDisabled(e == rank);
+				if (ImGui::SmallButton(tr("Set rank"))) {
+					done(fnv::SetPerkRank(*_save, id, e), Fmt(tr("Perk %08X set to rank %d"), id, e));
+					_fnvPerkEdit.clear();
+				}
+				ImGui::EndDisabled();
+				ImGui::TableNextColumn();
+				if (ImGui::SmallButton(tr("Remove"))) {
+					done(fnv::SetPerkRank(*_save, id, 0), Fmt(tr("Perk %08X removed"), id));
+					_fnvPerkEdit.clear();
+				}
+				ImGui::PopID();
+			}
+			ImGui::EndTable();
 		}
 		if (P.perks.empty()) {
 			ImGui::TextDisabled("%s", tr("no perks yet"));
 		}
+		ImGui::TextUnformatted(tr("Add a perk:"));
+		ImGui::SameLine();
+		ImGui::SetNextItemWidth(120);
+		ImGui::InputTextWithHint("##addperk", tr("form ID"), _fnvAddPerk, sizeof(_fnvAddPerk), ImGuiInputTextFlags_CharsHexadecimal);
+		ImGui::SameLine();
+		ImGui::SetNextItemWidth(110);
+		ImGui::InputInt(tr("rank##addperk"), &_fnvAddPerkRank, 1, 1);
+		_fnvAddPerkRank = std::clamp(_fnvAddPerkRank, 1, 255);
+		ImGui::SameLine();
+		std::uint32_t newPerk = 0;
+		const bool    perkOk = parseForm(_fnvAddPerk, newPerk);
+		ImGui::BeginDisabled(!perkOk);
+		if (ImGui::SmallButton(tr("Add##perk"))) {
+			done(fnv::AddPerk(*_save, newPerk, _fnvAddPerkRank), Fmt(tr("Perk %08X added at rank %d"), newPerk, _fnvAddPerkRank));
+			_fnvAddPerk[0] = 0;
+			_fnvPerkEdit.clear();
+		}
+		ImGui::EndDisabled();
+		if (_fnvAddPerk[0] && !perkOk) {
+			ImGui::SameLine();
+			TextColored(theme::Caution(), tr("not a form ID of a plugin in this save"));
+		}
+		tips::Tip(tr("The perk's form ID in your load order, 8 hex digits (the first two are the plugin's place in the load order). The save "
+					 "only stores the perk; make sure it really is a perk (PERK record), or the game ignores it."));
 	}
 
 	if (ImGui::CollapsingHeader(Fmt(tr("Followers (%zu)###fol"), P.teammates.size()).c_str(), ImGuiTreeNodeFlags_DefaultOpen)) {
@@ -218,10 +280,122 @@ void App::drawPlayerFNV()
 	}
 
 	if (ImGui::CollapsingHeader(Fmt(tr("Inventory (%zu)###inv"), P.items.size()).c_str())) {
-		ImGui::TextWrapped("%s", tr("Each item's count is how many more (or fewer) the player has than the base record gives."));
-		for (const auto& [id, n] : P.items) {
-			ImGui::BulletText("%s  x%d", formText(id).c_str(), n);
+		ImGui::TextWrapped("%s", tr("Each item's count is how many more (or fewer) the player has than the base record gives. Change it, "
+						   "remove the item, or add a new one by its form ID (a plain item, as the game adds one)."));
+		if (ImGui::BeginTable("inv", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollY, ImVec2(0, 320))) {
+			for (const auto& [id, n] : P.items) {
+				if (id == 0xF) {
+					continue;  // caps: Character above
+				}
+				ImGui::PushID(static_cast<int>(id));
+				ImGui::TableNextRow();
+				ImGui::TableNextColumn();
+				ImGui::TextUnformatted(formText(id).c_str());
+				ImGui::TableNextColumn();
+				auto& e = _fnvItemEdit.try_emplace(id, n).first->second;
+				ImGui::SetNextItemWidth(130);
+				ImGui::InputInt("##count", &e, 1, 10);
+				ImGui::TableNextColumn();
+				ImGui::BeginDisabled(e == n || e == 0);
+				if (ImGui::SmallButton(tr("Set count"))) {
+					done(fnv::SetItemCount(*_save, id, e), Fmt(tr("Item %08X count set to %d"), id, e));
+					_fnvItemEdit.clear();
+				}
+				ImGui::EndDisabled();
+				ImGui::TableNextColumn();
+				if (ImGui::SmallButton(tr("Remove"))) {
+					done(fnv::SetItemCount(*_save, id, 0), Fmt(tr("Item %08X removed"), id));
+					_fnvItemEdit.clear();
+				}
+				ImGui::PopID();
+			}
+			ImGui::EndTable();
 		}
+		ImGui::TextUnformatted(tr("Add an item:"));
+		ImGui::SameLine();
+		ImGui::SetNextItemWidth(120);
+		ImGui::InputTextWithHint("##additem", tr("form ID"), _fnvAddItem, sizeof(_fnvAddItem), ImGuiInputTextFlags_CharsHexadecimal);
+		ImGui::SameLine();
+		ImGui::SetNextItemWidth(130);
+		ImGui::InputInt(tr("count##additem"), &_fnvAddItemCount, 1, 10);
+		_fnvAddItemCount = std::clamp(_fnvAddItemCount, 1, 1000000);
+		ImGui::SameLine();
+		std::uint32_t newItem = 0;
+		const bool    itemOk = parseForm(_fnvAddItem, newItem);
+		ImGui::BeginDisabled(!itemOk);
+		if (ImGui::SmallButton(tr("Add##item"))) {
+			done(fnv::AddItem(*_save, newItem, _fnvAddItemCount), Fmt(tr("Item %08X x%d added"), newItem, _fnvAddItemCount));
+			_fnvAddItem[0] = 0;
+			_fnvItemEdit.clear();
+		}
+		ImGui::EndDisabled();
+		if (_fnvAddItem[0] && !itemOk) {
+			ImGui::SameLine();
+			TextColored(theme::Caution(), tr("not a form ID of a plugin in this save"));
+		}
+		tips::Tip(tr("The item's form ID in your load order, 8 hex digits. Use one of an item (weapon, armor, aid, ammo, misc...): the save does "
+					 "not know record types, and the game drops an entry that is not an item."));
+	}
+
+	if (_fnvFocusEffects) {
+		ImGui::SetNextItemOpen(true);
+		ImGui::SetScrollHereY(0.0f);
+	}
+	if (ImGui::CollapsingHeader(Fmt(tr("Active effects (%zu)###fx"), P.effects.size()).c_str())) {
+		_fnvFocusEffects = false;
+		ImGui::TextWrapped("%s", tr("The effects on the player right now: abilities from perks and traits, chems, food, radiation, diseases, "
+						   "addictions, effects from mods. Tick an effect that should not be there (a mod you removed, an effect stuck on you) "
+						   "and remove it. The game adds a perk's or ability's effects again if the perk or ability is still there."));
+		if (ImGui::BeginTable("fx", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollY, ImVec2(0, 260))) {
+			ImGui::TableSetupColumn("");
+			ImGui::TableSetupColumn(tr("From (magic item)"));
+			ImGui::TableSetupColumn(tr("Effect"));
+			ImGui::TableSetupColumn(tr("Plugin"));
+			ImGui::TableHeadersRow();
+			for (std::size_t i = 0; i < P.effects.size(); ++i) {
+				const auto& e = P.effects[i];
+				ImGui::PushID(static_cast<int>(i));
+				ImGui::TableNextRow();
+				ImGui::TableNextColumn();
+				bool on = _fnvEffectPick.contains(i);
+				if (ImGui::Checkbox("##pick", &on)) {
+					if (on) {
+						_fnvEffectPick.insert(i);
+					} else {
+						_fnvEffectPick.erase(i);
+					}
+				}
+				ImGui::TableNextColumn();
+				ImGui::TextUnformatted(e.item ? formText(e.item).c_str() : tr("(none)"));
+				ImGui::TableNextColumn();
+				ImGui::Text(tr("effect %d of it"), e.index + 1);
+				ImGui::TableNextColumn();
+				const auto pl = e.item ? _save->pluginOf(e.item) : std::string();
+				ImGui::TextUnformatted(pl.c_str());
+				ImGui::PopID();
+			}
+			ImGui::EndTable();
+		}
+		ImGui::BeginDisabled(_fnvEffectPick.empty());
+		if (ImGui::Button(Fmt(tr("Remove %zu ticked effect(s)"), _fnvEffectPick.size()).c_str())) {
+			std::size_t n = 0;
+			const auto  why = fnv::RemoveEffects(*_save, _fnvEffectPick, &n);
+			done(why, Fmt(tr("%zu active effect(s) removed from the player"), n));
+			_fnvEffectPick.clear();
+		}
+		ImGui::EndDisabled();
+		ImGui::SameLine();
+		if (ImGui::SmallButton(tr("Tick the ones from removed mods"))) {
+			_fnvEffectPick.clear();
+			for (std::size_t i = 0; i < P.effects.size(); ++i) {
+				const auto pl = P.effects[i].item ? _save->pluginOf(P.effects[i].item) : std::string();
+				if (P.effects[i].item == 0 || pl.empty() || pl == "?" || missingPlugin(pl)) {
+					_fnvEffectPick.insert(i);
+				}
+			}
+		}
+		tips::Tip(tr("Ticks every effect whose magic item belongs to a mod that is in the save but no longer in your load order (or to no form "
+					 "at all)."));
 	}
 	ImGui::End();
 }

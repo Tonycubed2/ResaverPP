@@ -165,6 +165,7 @@ void App::drawLiveGame()
 	ImGui::Spacing();
 
 	const auto info = _live.info();
+	const bool nvg = info.connected && info.runtime == "NV";  // (124) New Vegas helper: save, controls, both (no followers)
 	const bool ready = info.connected && info.inGame && helperAtLeast(kRescueHelper);
 	if (!_liveEnabled) {
 		Colored(theme::Caution(), tr("The link to the running game is switched off in Options > Settings."));
@@ -205,19 +206,19 @@ void App::drawLiveGame()
 					 : why.c_str());
 		ImGui::SameLine();
 	}
-	if (!sfg && ImGui::Button(fo4 ? tr("Call my companion and Dogmeat") : tr("Gather followers"), big)) {
+	if (!sfg && !nvg && ImGui::Button(fo4 ? tr("Call my companion and Dogmeat") : tr("Gather followers"), big)) {
 		liveListFollowers();
 	}
-	if (!sfg)
+	if (!sfg && !nvg)
 	tips::Tip(fo4 ? tr("Fallout 4: your current companion and Dogmeat are teleported to you by the game's own follower system (the same "
 				   "teleport the game uses). Followers from mods that use their own system are not moved.")
 				 : tr("Every follower you have (vanilla, DLC, and follower mods: anyone following you or set as your teammate) is brought next "
 			  "to you, wherever they are: lost, stuck, left in another city or cell. They are placed in a half circle behind you. "
 			  "You get the list first: untick anyone who is not with you (a follower you left at home), and they are remembered "
 			  "for the hold-Ctrl rescue too (sGatherSkip in ReSaverHelper.ini)."));
-	if (!sfg) {
+	if (!sfg && !nvg) {
 		ImGui::SameLine();
-	} else {
+	} else if (sfg) {
 		ImGui::NewLine();
 	}
 	if (ImGui::Button(tr("Get my controls back"), big)) {
@@ -232,7 +233,7 @@ void App::drawLiveGame()
 	}
 	tips::Tip(tr("Saves the game as a new save, ReSaverPP_Rescue_<date>_<time>: your other saves are not touched."));
 	ImGui::SameLine();
-	if (sfg) {
+	if (sfg || nvg) {
 		if (ImGui::Button(tr("Both: save, then controls"), big)) {
 			liveGameAction("RESCUE", tr("Saving and switching your controls on"));
 		}
@@ -240,7 +241,7 @@ void App::drawLiveGame()
 	} else if (ImGui::Button(tr("All three: save, controls, followers"), big)) {
 		liveGameAction("RESCUE", tr("Saving, switching your controls on and bringing your followers"));
 	}
-	if (!sfg) {
+	if (!sfg && !nvg) {
 		tips::Tip(tr("Saves the game (a new save), switches your controls back on and brings every follower next to you: the same as holding "
 				  "Ctrl in the game. The save is made first, so it is the game as it was before the followers moved."));
 	}

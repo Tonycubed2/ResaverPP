@@ -1,5 +1,6 @@
 // ReSaver++ - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
 #include "SaveBloat.h"
+#include "ChangeFormFNV.h"
 
 #include "ChangeFormData.h"
 #include "ChangeFormFO4.h"
@@ -244,6 +245,27 @@ namespace ess::bloat
 				for (const auto& it : r.items) {
 					const auto item = it.refIndex < c.sfRefs.size() ? a_save.formIDOf(c.sfRefs[it.refIndex]) : 0;
 					d.inventory.push_back({ item, it.end - it.begin, static_cast<std::int64_t>(it.total()) });
+				}
+				continue;
+			}
+			if (a_save.isFNV()) {
+				// (124) New Vegas: references and actors through the New Vegas decoder (a created reference's base, its items)
+				if (c.typeCode() > fnv::kPFLA) {
+					continue;
+				}
+				const auto r = fnv::Decode(a_save, c);
+				if (!r.ok) {
+					++rep.decodeFailures;
+					continue;
+				}
+				auto&      d = decoded[i];
+				const auto fid = a_save.formIDOf(c.refID);
+				d.ok = true;
+				if (r.initialKind == 5 && r.createdBase) {
+					createdBase[fid] = a_save.formIDOf(RefID{ r.createdBase });
+				}
+				for (const auto& it : r.items) {
+					d.inventory.push_back({ a_save.formIDOf(RefID{ it.itemRef }), it.span.end - it.span.begin, it.count });
 				}
 				continue;
 			}

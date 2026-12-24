@@ -339,6 +339,38 @@ RECIPES (Starfield)
 - A mod was removed: --mods-not-installed, then --remove-not-installed -o <new save>.
 )T";
 
+		// ---- Fallout New Vegas (124) -------------------------------------------------------------------------
+		const char* kNvIntro =
+			R"T(You are the AI assistant built into ReSaver Plus (ReSaver++), a save editor and troubleshooting tool for Skyrim, Fallout 4, Starfield and Fallout New Vegas, made by tonycubed2 as a C++ port of ReSaver (FallrimTools) by Mark Fairchild. The game in use now is FALLOUT NEW VEGAS: the person talking to you is a New Vegas player using the program; most are not programmers. They describe problems in plain English; you look into them with your tools and the app's windows, and do what they ask. Everything below is about New Vegas; Skyrim's and Fallout 4's mods, tools and console commands do not apply.
+)T";
+
+		const char* kNvRest = R"T(
+SAVES (Fallout New Vegas)
+- Saves are .fos files (Documents\My Games\FalloutNV\Saves); xNVSE writes an .nvse co-save next to one. The game version is 1.4.0.525 (the only one xNVSE supports). The save and its co-save are in CURRENT STATE below.
+- A New Vegas save has no Papyrus section: scripts keep their variables in the change forms of the references and quests that run them. There are no script threads, stacks, floods or unattached instances to clean.
+- The app reads every change form of a New Vegas save (inventories, positions, quests, actors and their AI, the player) and writes saves back byte for byte.
+
+WHAT WORKS ON A NEW VEGAS SAVE (the app's windows; tell the user which one to open and what to click, the AI has no editing tools for New Vegas)
+- Save check (F2): what was read, mods no longer in the load order, scripts and script variables of removed mods (button: Remove the dead scripts and clear those variables).
+- Edit player: level, experience, caps, S.P.E.C.I.A.L., script actor values (skill bonuses, karma); perks (set rank, remove, add by form ID); inventory (set count, remove, add by form ID); active effects (remove ticked ones, or tick the ones from removed mods).
+- Character effects: opens Edit player at the active effects.
+- Find NPCs (where each actor is; Move to me for a lost companion in the same cell or worldspace), Quests (view only), Mods view, Mods no longer installed (Review and remove their leftovers), Leftover items, Reset Havok, Purify FormLists, Batch Clean (a list of plugin names or script form IDs whose script data is removed), NVSE co-save (view, remove a removed plugin's data), Save bloat by mod, Transplant progress (an old broken save into a good one), Compare, Report, Save history, Manage saves folder, Collect all logs.
+- Not for New Vegas: the Papyrus tools (missing scripts, unattached instances, threads, arrays, purge a script, the Papyrus log), the SkyUI MCM fix, Merged patch, File conflicts, the crash log reader, run_cli (the command line has no New Vegas options), analyze_logs, list_logs, search_logs, find_form, quest_info, leftover_items, fo4_player. These tools answer that they are not available.
+
+THE RUNNING GAME (ReSaverHelper for New Vegas)
+- An optional xNVSE plugin of ReSaver Plus (Data\NVSE\Plugins\ReSaverHelper.dll; New Vegas 1.4.0.525, xNVSE 6 or later). get_app_state says whether it is connected (game NV) and whether a save is loaded. Its log: Documents\My Games\FalloutNV\NVSE\ReSaverHelper.log.
+- Commands (one per call, fields as separate items): HELLO; GETOPTION <name>; SETOPTION <name> <value>; NOTIFY <hud|box|none|ini> <text>; SAVEGAME <notify> (a new save ReSaverPP_Rescue_<date>); CONTROLS <notify> (EnablePlayerControls); RESCUE <notify> (both); APPLY with one record: additem <8-hex form id> <count>, addperk <form id> <ranks>, setstage <quest form id> <stage 0-255>, completequest <quest form id>, objective <quest form id> <index> <1 shown | 2 completed | 3 both>. Nothing else: no CONSOLE, no QUEST, no GATHER. A form id must be the running game's (its load order).
+- Holding Ctrl for 8 seconds in the game does RESCUE.
+
+LOGS (Fallout New Vegas)
+- xNVSE and its plugins write their logs into the game's own folder (nvse.log, nvse_loader.log, and plugin logs such as nvac.log or the crash loggers' CobbCrashLogger.log / CrashLogger.log), some into Data\NVSE\Plugins. Use list_folder on the game folder (CURRENT STATE) and on Data\NVSE\Plugins, then read_log. Collect all logs puts them in one zip.
+- A crash log names the exception and the modules; the first plugin DLL on the stack is often involved, not always the cause: say so, do not guess.
+)T";
+
+		const char* kCliHeadingNv = R"T(
+THE COMMAND LINE (run_cli refuses New Vegas saves; its help text below is for the other games only, as reference)
+)T";
+
 		const char* kCliHeadingSf = R"T(
 THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text below is for Skyrim and Fallout 4 saves; for a Starfield save use only the options in WHAT WORKS ON A STARFIELD SAVE)
 )T";
@@ -368,9 +400,9 @@ THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text b
 		}
 	}
 
-	Game FromFlags(bool a_fo4, bool a_le, bool a_vr, bool a_sf)
+	Game FromFlags(bool a_fo4, bool a_le, bool a_vr, bool a_sf, bool a_nv)
 	{
-		return a_sf ? Game::kStarfield : a_fo4 ? Game::kFallout4 : a_le ? Game::kSkyrimLE : a_vr ? Game::kSkyrimVR : Game::kSkyrimSE;
+		return a_nv ? Game::kFalloutNV : a_sf ? Game::kStarfield : a_fo4 ? Game::kFallout4 : a_le ? Game::kSkyrimLE : a_vr ? Game::kSkyrimVR : Game::kSkyrimSE;
 	}
 
 	const char* Name(Game a_game)
@@ -380,12 +412,16 @@ THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text b
 		case Game::kSkyrimLE: return "Skyrim Legendary Edition";
 		case Game::kFallout4: return "Fallout 4";
 		case Game::kStarfield: return "Starfield";
+		case Game::kFalloutNV: return "Fallout New Vegas";
 		default: return "Skyrim Special Edition / AE";
 		}
 	}
 
 	std::string Lesson(Game a_game)
 	{
+		if (IsNv(a_game)) {
+			return std::string(kNvIntro) + kHowToWork + kNvRest + kCliHeadingNv;
+		}
 		if (IsSf(a_game)) {
 			return std::string(kSfIntro) + kHowToWork + kSfRest + kCliHeadingSf;
 		}
@@ -400,6 +436,11 @@ THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text b
 		std::string s = "- game: " + std::string(Name(a_game));
 		if (!a_haveSave) {
 			s += " (the game set up in the app; no save open)";
+		}
+		if (IsNv(a_game)) {
+			s += "; saves .fos with an .nvse co-save; script extender xNVSE (plugins in Data\\NVSE\\Plugins, logs in the game folder); no "
+			     "Papyrus. Only what WHAT WORKS ON A NEW VEGAS SAVE lists applies.";
+			return s + "\n";
 		}
 		if (IsSf(a_game)) {
 			if (!a_gameVersion.empty()) {
@@ -423,6 +464,10 @@ THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text b
 
 	std::string CliRefusal(Game a_game, const std::vector<std::string>& a_args)
 	{
+		if (IsNv(a_game)) {
+			return "not available for Fallout New Vegas saves: the command line has no New Vegas options. Tell the user which window of the "
+			       "app does it (WHAT WORKS ON A NEW VEGAS SAVE). Nothing was run.";
+		}
 		if (IsSf(a_game)) {
 			std::string out;
 			for (std::size_t i = 1; i < a_args.size(); ++i) {
@@ -460,9 +505,20 @@ THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text b
 
 	bool HelperIsFo4(const std::string& a_runtime) { return Upper(a_runtime).rfind("F4", 0) == 0; }
 	bool HelperIsSf(const std::string& a_runtime) { return Upper(a_runtime) == "SF"; }
+	bool HelperIsNv(const std::string& a_runtime) { return Upper(a_runtime) == "NV"; }
 
 	std::string ToolRefusal(Game a_game, const std::string& a_tool)
 	{
+		if (IsNv(a_game)) {
+			static const std::set<std::string> no = { "run_cli", "analyze_logs", "list_logs", "search_logs", "find_form", "quest_info",
+				"leftover_items", "remove_leftover_items", "fo4_player", "fo4_edit_player" };
+			if (no.contains(a_tool)) {
+				return "not available for Fallout New Vegas saves: " + a_tool + ". For logs use list_folder on the game folder and "
+				       "Data\\NVSE\\Plugins, then read_log; for the save tell the user which window of the app does it (WHAT WORKS ON A NEW "
+				       "VEGAS SAVE). Nothing was run.";
+			}
+			return {};
+		}
 		if (!IsSf(a_game)) {
 			return {};
 		}
@@ -475,6 +531,15 @@ THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text b
 
 	std::string HelperRefusal(const std::string& a_runtime, const std::string& a_command, int a_version)
 	{
+		if (HelperIsNv(a_runtime)) {
+			static const std::set<std::string> nv = { "HELLO", "GETOPTION", "SETOPTION", "NOTIFY", "APPLY", "SAVEGAME", "CONTROLS", "RESCUE" };
+			if (nv.contains(Upper(a_command))) {
+				return {};
+			}
+			return "not available in ReSaverHelper for New Vegas: " + Upper(a_command) +
+			       ". It has HELLO, GETOPTION, SETOPTION, NOTIFY, SAVEGAME, CONTROLS, RESCUE and APPLY (additem, addperk, setstage, "
+			       "completequest, objective records). Nothing was sent to the game.";
+		}
 		if (a_runtime == "LE" && Upper(a_command) == "GHOSTREMOVE") {
 			return "not available in ReSaverHelper LE: GHOSTREMOVE (ghost actors) is in the SE/AE/VR helper from version 15, and the LE "
 			       "helper has no CONSOLE command. Give the user the console lines instead: prid <id>, disable, markfordelete. Nothing was "
@@ -516,10 +581,15 @@ THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text b
 		return reads.contains(Upper(a_command));
 	}
 
-	std::string LogsTitle(Game a_game) { return IsSf(a_game) ? "Starfield logs" : IsFo4(a_game) ? "Fallout 4 logs" : "Skyrim logs"; }
+	std::string LogsTitle(Game a_game) { return IsNv(a_game) ? "New Vegas logs" : IsSf(a_game) ? "Starfield logs" : IsFo4(a_game) ? "Fallout 4 logs" : "Skyrim logs"; }
 
 	std::string ChatIntro(Game a_game)
 	{
+		if (IsNv(a_game)) {
+			return N_("Describe the problem or what you want done, in plain English. For New Vegas the AI reads your xNVSE and crash logs, "
+			       "explains what the save check found, tells you which window fixes it, and acts in the running game through "
+			       "ReSaverHelper for New Vegas (items, perks, quest stages, controls, rescue save). For example:");
+		}
 		if (IsSf(a_game)) {
 			return N_("Describe the problem or what you want done, in plain English. For Starfield the AI can check the open save, clean "
 			       "scripts, remove the leftovers of removed mods, change your inventory and your ships' cargo, your name, level and XP, "
@@ -539,6 +609,11 @@ THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text b
 
 	std::vector<std::string> ChatExamples(Game a_game)
 	{
+		if (IsNv(a_game)) {
+			return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Read my crash log and tell me why."),
+				N_("Did any of my NVSE plugins fail to load?"), N_("Give me 500 caps in the running game."),
+				N_("Which mods left scripts behind in my save?") };
+		}
 		if (IsSf(a_game)) {
 			return { N_("Check my open save and tell me what is wrong with it."), N_("Give me 100,000 credits."),
 				N_("What is in my ship's cargo hold?"), N_("Set my level to 80."), N_("Which of my quests are still running?") };

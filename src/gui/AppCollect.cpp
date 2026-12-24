@@ -150,14 +150,14 @@ void App::collectZip(const std::filesystem::path& a_report, const std::string& a
 
 	// Documents\My Games\<game>
 	const char* games[] = { "Skyrim Special Edition", "Skyrim Special Edition GOG", "Skyrim Special Edition EPIC", "Skyrim VR", "Skyrim", "Fallout4",
-		"Starfield" };
+		"Starfield", "FalloutNV" };
 	for (const auto& mg : myGamesFolders()) {
 		for (const char* g : games) {
 			const auto dir = mg / g;
 			if (!std::filesystem::is_directory(dir, ec)) {
 				continue;
 			}
-			const char* se = std::string(g) == "Fallout4" ? "F4SE" : std::string(g) == "Starfield" ? "SFSE" : "SKSE";
+			const char* se = std::string(g) == "Fallout4" ? "F4SE" : std::string(g) == "Starfield" ? "SFSE" : std::string(g) == "FalloutNV" ? "NVSE" : "SKSE";
 			addTree(dir / se, std::string(g) + "/" + se);
 			addTree(dir / "Logs", std::string(g) + "/Logs");
 			for (std::filesystem::directory_iterator it(dir, ec), end; !ec && it != end; it.increment(ec)) {
@@ -181,6 +181,28 @@ void App::collectZip(const std::filesystem::path& a_report, const std::string& a
 	// .NET Script Framework crash logs
 	if (const auto gf = gameFolder(); !gf.empty()) {
 		addTree(gf / "Data" / "NetScriptFramework" / "Crash", "NetScriptFramework crash logs");
+		// (124) New Vegas: xNVSE and its plugins (JIP, NVAC, the crash loggers...) write their logs into the game's own folder;
+		// every .log there, the crash loggers' folders of older logs, and logs in Data\NVSE\Plugins
+		if (std::filesystem::is_regular_file(gf / "FalloutNV.exe", ec)) {
+			for (std::filesystem::directory_iterator it(gf, ec), end; !ec && it != end; it.increment(ec)) {
+				if (it->is_regular_file(ec) && LowerC(platform::ToUtf8(it->path().extension())) == ".log") {
+					add(it->path(), "New Vegas folder/" + platform::ToUtf8(it->path().filename()));
+				}
+			}
+			ec.clear();
+			for (const char* d : { "Crash Logs", "CrashLogs", "crashlogs" }) {
+				addTree(gf / d, std::string("New Vegas folder/") + d);
+			}
+			const auto plugins = gf / "Data" / "NVSE" / "Plugins";
+			for (std::filesystem::directory_iterator it(plugins, ec), end; !ec && it != end; it.increment(ec)) {
+				const auto ext = LowerC(platform::ToUtf8(it->path().extension()));
+				if (it->is_regular_file(ec) && (ext == ".log" || ext == ".ini")) {
+					add(it->path(), "New Vegas folder/Data/NVSE/Plugins/" + platform::ToUtf8(it->path().filename()));
+				}
+			}
+			ec.clear();
+			addTree(plugins / "Crash Logs", "New Vegas folder/Data/NVSE/Plugins/Crash Logs");
+		}
 	}
 	// Mod Organizer
 	if (_mo2) {
@@ -216,7 +238,7 @@ void App::collectZip(const std::filesystem::path& a_report, const std::string& a
 		for (std::size_t i = 0; i < saves.size() && i < 3; ++i) {
 			const auto& s = saves[i].second;
 			add(s, "Saves/" + platform::ToUtf8(s.filename()));
-			for (const char* co : { ".skse", ".f4se", ".sfse" }) {
+			for (const char* co : { ".skse", ".f4se", ".sfse", ".nvse" }) {
 				auto c = s;
 				c.replace_extension(co);
 				if (std::filesystem::is_regular_file(c, ec)) {

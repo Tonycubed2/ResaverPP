@@ -128,6 +128,7 @@ namespace ess::fnv
 			{
 				p.cnt([&] {
 					if (p.u32() & 0x80000000) {
+						d.scriptRefAt.push_back(p.o);  // (124) a variable holding a form: its 3 bytes
 						p.ref();
 					} else {
 						p.by(8);
@@ -593,14 +594,27 @@ namespace ess::fnv
 				p.skip({ 4, 4, 4 });
 				p.ref();
 			}
-			void effects()
+			void effects(std::vector<Effect>* a_out = nullptr, Span* a_span = nullptr)
 			{
+				if (a_span) {
+					a_span->begin = p.o;
+				}
 				p.cnt([&] {
-					p.ref();
-					p.u8();
-					p.vs();
-					p.take(p.vs());
+					Effect e;
+					e.span.begin = p.o;
+					e.item = p.ref();
+					e.index = p.u8();
+					e.type = p.vs();
+					e.dataSize = p.vs();
+					p.take(e.dataSize);
+					e.span.end = p.o;
+					if (a_out) {
+						a_out->push_back(e);
+					}
 				});
+				if (a_span) {
+					a_span->end = p.o;
+				}
 			}
 
 			Extra extra(bool npc)
@@ -727,7 +741,9 @@ namespace ess::fnv
 					p.f32();
 				}
 				if (f & (actor ? kActorExtra : kRefrExtra)) {
+					d.extrasSpan.begin = p.o;
 					d.extras = extraList(npc);
+					d.extrasSpan.end = p.o;
 				}
 				if (f & 0x08000020) {
 					d.hasInventory = true;
@@ -944,10 +960,12 @@ namespace ess::fnv
 					p.ref();
 					p.skip({ 1, 1 });
 				});
+				d.perksSpan.begin = p.o;
 				p.cnt([&] {
 					const auto r = p.ref();
 					d.perks.emplace_back(r, p.u8());
 				});
+				d.perksSpan.end = p.o;
 				p.cnt([&] {
 					p.skip({ 4, 4 });
 					p.ref();
@@ -964,7 +982,7 @@ namespace ess::fnv
 					p.ref();
 					p.u32();
 				});
-				effects();
+				effects(&d.playerEffects, &d.playerEffectsSpan);
 				p.skip({ 4, 4, 4 });
 				p.cnt([&] {
 					p.ref();
