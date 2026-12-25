@@ -784,6 +784,7 @@ void App::drawLoadOrderCheck()
 		const auto gf = gameFolder();
 		locheck::Options o;
 		o.game = game;
+		o.dataIsVirtual = _mo2 && !_profile.empty();  // (126) Mod Organizer: plugins are not in the real Data folder
 		const int  g = _game == 2 ? 2 : -1;
 		const bool isSf = game == locheck::Game::kStarfield;
 		const auto sfDirs = isSf ? sfDataDirs() : std::vector<std::filesystem::path>{};  // (with the Mod Organizer profile's mods)
@@ -806,6 +807,7 @@ void App::drawLoadOrderCheck()
 				return;
 			}
 			o.loadOrder = merge::ReadLoadOrder(pluginsTxt, gf, g);  // (not on the window's thread)
+			if (!gf.empty()) o.dataFolder = gf / "Data";
 			job->plugins = o.loadOrder.size();
 			o.findPlugin = [src, gf](const std::string& a_name) -> std::optional<std::filesystem::path> {
 				if (auto p = src->pluginPath(a_name)) {
@@ -962,7 +964,7 @@ void App::drawLoadOrderCheck()
 				ImGui::PopStyleColor();
 			}
 			ImGui::TableNextColumn();
-			std::string kind = p.path.empty() ? tr("not found")
+			std::string kind = p.ghost ? tr("ghosted: not loaded") : p.path.empty() ? tr("not found")
 			                   : p.light      ? (p.esm ? tr("light master") : tr("light"))
 			                   : p.medium     ? (p.esm ? tr("medium master") : tr("medium"))
 			                   : p.esm        ? tr("master")
@@ -1058,7 +1060,9 @@ void App::drawMasterTree()
 		Colored(a_col, a_text);
 	};
 	auto pluginNotes = [&](std::size_t a_i) {
-		if (P[a_i].path.empty()) {
+		if (P[a_i].ghost) {
+			note(theme::Caution(), tr("(ghosted: the game does not load it)"));
+		} else if (P[a_i].path.empty()) {
 			note(theme::Caution(), tr("(file not found)"));
 		} else if (!P[a_i].error.empty()) {
 			note(theme::Caution(), tr("(could not be read)"));
@@ -1224,9 +1228,11 @@ void App::bloatCheckItems(std::vector<CheckItem>& a_items)
 			const auto gf = gameFolder();
 			locheck::Options o;
 			o.game = GameOf(_game, le);
+			o.dataIsVirtual = _mo2 && !_profile.empty();  // (126) Mod Organizer: plugins are not in the real Data folder
 			const int  game = _game == 2 ? 2 : -1;
 			std::thread([job, src, gf, o, pluginsTxt, game]() mutable {
 				o.loadOrder = merge::ReadLoadOrder(pluginsTxt, gf, game);  // (reads the file and the plugins' headers: not on the window's thread)
+				if (!gf.empty()) o.dataFolder = gf / "Data";
 				job->plugins = o.loadOrder.size();
 				o.findPlugin = [src, gf](const std::string& a_name) -> std::optional<std::filesystem::path> {
 					if (auto p = src->pluginPath(a_name)) {

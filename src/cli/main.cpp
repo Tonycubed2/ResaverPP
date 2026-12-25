@@ -136,6 +136,8 @@ static int LoadOrderCheckMain(int argc, char** argv)
 	locheck::Options opt;
 	opt.game = fo4 ? locheck::Game::kFallout4 : le ? locheck::Game::kSkyrimLE : locheck::Game::kSkyrimSE;
 	opt.loadOrder = merge::ReadLoadOrder(pluginsTxt, game, fo4 ? 2 : -1);
+	if (!game.empty()) opt.dataFolder = game / "Data";
+	opt.dataIsVirtual = !profile.empty();  // (126) a Mod Organizer profile: its plugins are not in the real Data folder
 	opt.findPlugin = [&](const std::string& a_name) -> std::optional<std::filesystem::path> {
 		if (auto p = src.pluginPath(a_name)) {
 			return p;

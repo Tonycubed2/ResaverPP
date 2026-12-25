@@ -240,6 +240,19 @@ namespace ess::locheck
 			const auto& name = a_opt.loadOrder[i];
 			PluginInfo  p;
 			p.name = name;
+			// (126) ghosted (Vortex): only <name>.ghost in the Data folder. The game does not load it, so it takes no slot
+			// (its file in Vortex's staging folder is found by findPlugin, and was counted as a loaded plugin)
+			if (!sf && !a_opt.dataIsVirtual && !a_opt.dataFolder.empty()) {
+				std::error_code gec;
+				if (std::filesystem::exists(a_opt.dataFolder / (name + ".ghost"), gec) && !std::filesystem::exists(a_opt.dataFolder / name, gec)) {
+					p.ghost = true;
+					++r.ghosted;
+					const auto l = Lower(name);
+					p.eslExt = l.ends_with(".esl");
+					r.plugins.push_back(std::move(p));
+					continue;
+				}
+			}
 			const auto path = a_opt.findPlugin ? a_opt.findPlugin(name) : std::nullopt;
 			if (!path) {
 				++r.missing;
@@ -336,6 +349,13 @@ namespace ess::locheck
 			// masters
 			for (const auto& m : p.masters) {
 				auto it = pos.find(Lower(m));
+				if (it != pos.end() && r.plugins[it->second].ghost) {
+					add(Severity::kError, p.name, p.name + " needs " + m + ", which is ghosted (renamed to " + m + ".ghost in the Data folder, "
+					                                  "as Vortex does for plugins it keeps out). The game does not load " + m + ", so it cannot load " +
+					                                  p.name + (fo4 ? " either." : " either (Skyrim crashes at the start). Unghost " + m +
+					                                  " in Vortex's Plugins tab, or disable " + p.name + "."));
+					continue;
+				}
 				if (it == pos.end()) {
 					add(Severity::kError, p.name, p.name + " needs " + m + ", which is not in the load order. The game cannot load " + p.name +
 					                                  (sf    ? " (Starfield leaves it out)."
@@ -414,13 +434,23 @@ namespace ess::locheck
 			std::snprintf(sum, sizeof(sum), "%zu plugins: %zu full of %zu, %zu medium of %zu, %zu light of %zu%s.", r.plugins.size(), r.full, L.maxFull,
 				r.medium, L.maxMedium, r.light, L.maxLight, r.missing ? (", " + std::to_string(r.missing) + " not found").c_str() : "");
 		} else if (L.light) {
-			std::snprintf(sum, sizeof(sum), "%zu plugins: %zu full of %zu, %zu light of %zu%s.", r.plugins.size(), r.full, L.maxFull, r.light, L.maxLight,
+			std::snprintf(sum, sizeof(sum), "%zu plugins: %zu full of %zu, %zu light of %zu%s.", r.plugins.size() - r.ghosted, r.full, L.maxFull, r.light, L.maxLight,
 				r.missing ? (", " + std::to_string(r.missing) + " not found").c_str() : "");
 		} else {
-			std::snprintf(sum, sizeof(sum), "%zu plugins of %zu%s.", r.plugins.size(), L.maxFull,
+			std::snprintf(sum, sizeof(sum), "%zu plugins of %zu%s.", r.plugins.size() - r.ghosted, L.maxFull,
 				r.missing ? (", " + std::to_string(r.missing) + " not found").c_str() : "");
 		}
 		add(Severity::kInfo, "", sum);
+		if (r.ghosted) {
+			std::string list;
+			std::size_t n = 0;
+			for (const auto& p : r.plugins) {
+				if (p.ghost && n++ < 20) list += (list.empty() ? "" : ", ") + p.name;
+			}
+			if (n > 20) list += ", and " + std::to_string(n - 20) + " more";
+			add(Severity::kInfo, "", std::to_string(r.ghosted) + " plugins are ghosted (renamed to .ghost in the Data folder, as Vortex does for "
+			                         "plugins it keeps out): the game does not load them, so they take no plugin slot and are not counted above: " + list + ".");
+		}
 		std::stable_sort(r.findings.begin(), r.findings.end(), [](const Finding& a, const Finding& b) { return a.severity > b.severity; });
 		return r;
 	}
@@ -667,7 +697,7 @@ namespace ess::locheck
 				std::snprintf(slot, sizeof(slot), "%02X", p.slot);
 			}
 			std::snprintf(b, sizeof(b), "  %-7s %-50s %s%s%s HEDR %.2f%s", slot, p.name.c_str(), p.esm ? "M" : "-", p.light ? "L" : "-",
-				p.eslFlag ? "f" : "-", p.hedr, p.path.empty() ? "  (not found)" : "");
+				p.eslFlag ? "f" : "-", p.hedr, p.ghost ? "  (ghosted: not loaded)" : p.path.empty() ? "  (not found)" : "");
 			out.push_back(b);
 		}
 		return out;

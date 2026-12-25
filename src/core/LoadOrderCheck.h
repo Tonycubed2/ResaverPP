@@ -78,6 +78,7 @@ namespace ess::locheck
 		std::uint16_t            formVersion = 0;  // the header record's version
 		std::vector<std::string> masters;
 		int                      slot = -1;        // load index (full) or light index, in the order the game loads (GameOrder)
+		bool                     ghost = false;    // (126) ghosted: in the Data folder only as <name>.ghost (Vortex): not loaded
 		int                      loadPos = -1;     // position in the order the game loads (GameOrder), -1 not found
 		std::size_t              newRecords = 0;   // records the plugin adds (counted for light plugins only)
 		std::size_t              overRange = 0;    // ... numbered above 0xFFF (a medium plugin: 0xFFFF)
@@ -106,7 +107,7 @@ namespace ess::locheck
 		Game                    game = Game::kFallout4;
 		Limits                  limits;
 		std::vector<PluginInfo> plugins;  // in load order
-		std::size_t             full = 0, light = 0, medium = 0, missing = 0;
+		std::size_t             full = 0, light = 0, medium = 0, missing = 0, ghosted = 0;
 		std::vector<Finding>    findings;  // errors first
 		bool                    hasErrors() const;
 		std::size_t             count(Severity a_s) const;
@@ -117,6 +118,11 @@ namespace ess::locheck
 		Game                     game = Game::kFallout4;
 		std::vector<std::string> loadOrder;  // enabled plugins in load order (MergedPatch::ReadLoadOrder)
 		std::function<std::optional<std::filesystem::path>(const std::string&)> findPlugin;
+		// (126) the game's Data folder, for ghosted plugins: Vortex hides a plugin from the game by renaming it to
+		// <name>.ghost there (the game opens plugins by their exact name, so it never loads one). Not used under Mod
+		// Organizer (dataIsVirtual): its plugins are not in the real Data folder, so an old .ghost file there means nothing.
+		std::filesystem::path dataFolder;
+		bool                  dataIsVirtual = false;
 	};
 
 	Result Check(const Options& a_opt);
