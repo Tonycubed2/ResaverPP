@@ -151,7 +151,7 @@ tr "模组"
 
 # App.cpp:38  case App::Cat::kPlugins: return N_("Plugins");
 # App.cpp:2550  KV(tr("Plugins"), _save->plugins.hasLite ? Fmt(tr("%zu full + %zu light"), _save->plugins.full.size(), _save->plugins.lite.size())
-# AppF4Bloat.cpp:918  if (!ImGui::BeginTabItem(tr("Plugins"))) {
+# AppF4Bloat.cpp:920  if (!ImGui::BeginTabItem(tr("Plugins"))) {
 en "Plugins"
 tr "插件"
 
@@ -2169,7 +2169,7 @@ en ", %zu unreadable"
 tr "，%zu 个无法读取"
 
 # App.cpp:3562  case mods::Kind::kPlugin: return tr("plugin");
-# AppF4Bloat.cpp:969  : tr("plugin");
+# AppF4Bloat.cpp:971  : tr("plugin");
 en "plugin"
 tr "插件"
 
@@ -3568,7 +3568,7 @@ en "%s: %zu wrong entries"
 tr ""
 
 # AppCellIndex.cpp:88  if (ImGui::SmallButton(tr("Repair cell index"))) {
-# AppF4Bloat.cpp:889  if (ImGui::Button(tr("Repair cell index"))) {
+# AppF4Bloat.cpp:891  if (ImGui::Button(tr("Repair cell index"))) {
 en "Repair cell index"
 tr ""
 
@@ -4149,7 +4149,7 @@ en "Worn (%zu)"
 tr "穿戴（%zu）"
 
 # AppCharEffects.cpp:735  ImGui::TableSetupColumn(tr("Slot"));
-# AppF4Bloat.cpp:930  ImGui::TableSetupColumn(tr("Slot"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 4.5f);
+# AppF4Bloat.cpp:932  ImGui::TableSetupColumn(tr("Slot"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 4.5f);
 en "Slot"
 tr "部位"
 
@@ -5724,7 +5724,7 @@ tr "最大的对象："
 
 # AppCosave.cpp:723  ImGui::TableSetupColumn(tr("Kind"));
 # AppCosave.cpp:765  ImGui::TableSetupColumn(tr("Kind"), ImGuiTableColumnFlags_WidthFixed, 100);
-# AppF4Bloat.cpp:932  ImGui::TableSetupColumn(tr("Kind"), ImGuiTableColumnFlags_WidthStretch, 1.2f);
+# AppF4Bloat.cpp:934  ImGui::TableSetupColumn(tr("Kind"), ImGuiTableColumnFlags_WidthStretch, 1.2f);
 en "Kind"
 tr "类型"
 
@@ -6558,7 +6558,7 @@ tr "分析数组"
 
 # AppF4Bloat.cpp:340  case bloat::Tool::kMissingMods: links.push_back({ tr("Mods no longer installed"), Sc::kMissingMods }); break;
 # AppF4Bloat.cpp:356  links.push_back({ tr("Mods no longer installed"), Sc::kMissingMods });
-# AppF4Bloat.cpp:1328  o.label = tr("Mods no longer installed");
+# AppF4Bloat.cpp:1334  o.label = tr("Mods no longer installed");
 en "Mods no longer installed"
 tr "已被移除的模组"
 
@@ -6725,8 +6725,8 @@ en "Mod Organizer's locked positions (%s) are checked first."
 tr "会先检查 Mod Organizer 的锁定位置（%s）。"
 
 # AppF4Bloat.cpp:662  if (ImGui::Button(tr("Fix the order")) || std::exchange(st.loFixTestWrite, false)) {
-# AppF4Bloat.cpp:906  if (ImGui::Button(tr("Fix the order"))) {
-# AppF4Bloat.cpp:1284  fx.label = tr("Fix the order");
+# AppF4Bloat.cpp:908  if (ImGui::Button(tr("Fix the order"))) {
+# AppF4Bloat.cpp:1290  fx.label = tr("Fix the order");
 en "Fix the order"
 tr "修复顺序"
 
@@ -6791,200 +6791,208 @@ tr "重新检查"
 en "Check the load order"
 tr "检查加载顺序"
 
-# AppF4Bloat.cpp:834  ImGui::TextDisabled("%s", tr("waiting for the scan of your mods..."));
+# AppF4Bloat.cpp:836  ImGui::TextDisabled("%s", tr("waiting for the scan of your mods..."));
 en "waiting for the scan of your mods..."
 tr "正在等待扫描你的模组……"
 
-# AppF4Bloat.cpp:838  ImGui::TextDisabled(tr("reading %zu plugins..."), st.lo->plugins.load());
+# AppF4Bloat.cpp:840  ImGui::TextDisabled(tr("reading %zu plugins..."), st.lo->plugins.load());
 en "reading %zu plugins..."
 tr "正在读取 %zu 个插件……"
 
-# AppF4Bloat.cpp:851  ImGui::Text(tr("Full plugins: %zu of %zu"), r.full, lim.maxFull);
+# AppF4Bloat.cpp:853  ImGui::Text(tr("Full plugins: %zu of %zu"), r.full, lim.maxFull);
 en "Full plugins: %zu of %zu"
 tr "完整插件：%zu / %zu"
 
-# AppF4Bloat.cpp:854  ImGui::Text(tr("Medium plugins: %zu of %zu"), r.medium, lim.maxMedium);
+# AppF4Bloat.cpp:856  ImGui::Text(tr("Medium plugins: %zu of %zu"), r.medium, lim.maxMedium);
 en "Medium plugins: %zu of %zu"
 tr "中型插件：%zu / %zu"
 
-# AppF4Bloat.cpp:857  ImGui::Text(tr("Light plugins: %zu of %zu"), r.light, lim.maxLight);
+# AppF4Bloat.cpp:859  ImGui::Text(tr("Light plugins: %zu of %zu"), r.light, lim.maxLight);
 en "Light plugins: %zu of %zu"
 tr "轻型插件：%zu / %zu"
 
-# AppF4Bloat.cpp:859  ImGui::Text(tr("Plugins: %zu of %zu"), r.full + r.light, lim.maxFull);
+# AppF4Bloat.cpp:861  ImGui::Text(tr("Plugins: %zu of %zu"), r.full + r.light, lim.maxFull);
 en "Plugins: %zu of %zu"
 tr "插件：%zu / %zu"
 
-# AppF4Bloat.cpp:864  Colored(theme::Good(), tr("No problems found."));
+# AppF4Bloat.cpp:866  Colored(theme::Good(), tr("No problems found."));
 en "No problems found."
 tr "未发现问题。"
 
-# AppF4Bloat.cpp:869  Colored(theme::Warn(), Fmt(tr("%zu plugins were not found, and ReSaver Plus has not found your Mod Organizer setup: "
+# AppF4Bloat.cpp:871  Colored(theme::Warn(), Fmt(tr("%zu plugins were not found, and ReSaver Plus has not found your Mod Organizer setup: "
 en "%zu plugins were not found, and ReSaver Plus has not found your Mod Organizer setup: they may well be in your mods. Set your Mod Organizer mods folder (its mod_directory, e.g. a separate mods folder) in Options > Settings, then Check again."
 tr "有 %zu 个插件未找到，且 ReSaver Plus 未找到你的 Mod Organizer 设置：它们很可能在你的模组里。请在 Options > Settings 中设置 Mod Organizer 的模组文件夹（其 mod_directory，例如单独的模组文件夹），然后点击 Check again。"
 
-# AppF4Bloat.cpp:897  tips::Tip(tr("Rebuilds the plugin's worldspace cell index from where its cells really are, as xEdit does when it "
+# AppF4Bloat.cpp:899  tips::Tip(tr("Rebuilds the plugin's worldspace cell index from where its cells really are, as xEdit does when it "
 en "Rebuilds the plugin's worldspace cell index from where its cells really are, as xEdit does when it saves. The original file is kept next to it (.resaverpp.bak). Close the game first."
 tr ""
 
-# AppF4Bloat.cpp:910  ImGui::TextDisabled("%s", tr("moves each late master to just before the first plugin that needs it; shows the moves first"));
+# AppF4Bloat.cpp:912  ImGui::TextDisabled("%s", tr("moves each late master to just before the first plugin that needs it; shows the moves first"));
 en "moves each late master to just before the first plugin that needs it; shows the moves first"
 tr "把每个排得过晚的主文件移到第一个需要它的插件之前；先显示要做的移动"
 
-# AppF4Bloat.cpp:919  if (ImGui::BeginTabItem(tr("Master tree"))) {
-# AppF4Bloat.cpp:992  if (ImGui::BeginTabItem(tr("Master tree"), nullptr, st.loTreeSelect ? ImGuiTabItemFlags_SetSelected : 0)) {  // (drawn above when open)
+# AppF4Bloat.cpp:921  if (ImGui::BeginTabItem(tr("Master tree"))) {
+# AppF4Bloat.cpp:994  if (ImGui::BeginTabItem(tr("Master tree"), nullptr, st.loTreeSelect ? ImGuiTabItemFlags_SetSelected : 0)) {  // (drawn above when open)
 en "Master tree"
 tr "主文件树"
 
-# AppF4Bloat.cpp:927  ImGui::Checkbox(tr("Only plugins with a problem"), &st.loOnlyProblems);
+# AppF4Bloat.cpp:929  ImGui::Checkbox(tr("Only plugins with a problem"), &st.loOnlyProblems);
 en "Only plugins with a problem"
 tr "仅显示有问题的插件"
 
-# AppF4Bloat.cpp:933  ImGui::TableSetupColumn(tr("Header"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 4);
+# AppF4Bloat.cpp:935  ImGui::TableSetupColumn(tr("Header"), ImGuiTableColumnFlags_WidthFixed, ImGui::GetFontSize() * 4);
 en "Header"
 tr "头部"
 
-# AppF4Bloat.cpp:934  ImGui::TableSetupColumn(tr("New forms"), ImGuiTableColumnFlags_WidthStretch, 1.2f);
+# AppF4Bloat.cpp:936  ImGui::TableSetupColumn(tr("New forms"), ImGuiTableColumnFlags_WidthStretch, 1.2f);
 en "New forms"
 tr "新表单"
 
-# AppF4Bloat.cpp:935  ImGui::TableSetupColumn(tr("Masters"), ImGuiTableColumnFlags_WidthStretch, 3.0f);
+# AppF4Bloat.cpp:937  ImGui::TableSetupColumn(tr("Masters"), ImGuiTableColumnFlags_WidthStretch, 3.0f);
 en "Masters"
 tr "主文件"
 
-# AppF4Bloat.cpp:965  std::string kind = p.path.empty() ? tr("not found")
+# AppF4Bloat.cpp:967  std::string kind = p.ghost ? tr("ghosted: not loaded") : p.path.empty() ? tr("not found")
+en "ghosted: not loaded"
+tr "已隐藏 (.ghost)：不加载"
+
+# AppF4Bloat.cpp:967  std::string kind = p.ghost ? tr("ghosted: not loaded") : p.path.empty() ? tr("not found")
 en "not found"
 tr "未找到"
 
-# AppF4Bloat.cpp:966  : p.light      ? (p.esm ? tr("light master") : tr("light"))
+# AppF4Bloat.cpp:968  : p.light      ? (p.esm ? tr("light master") : tr("light"))
 en "light master"
 tr "轻型主文件"
 
-# AppF4Bloat.cpp:966  : p.light      ? (p.esm ? tr("light master") : tr("light"))
+# AppF4Bloat.cpp:968  : p.light      ? (p.esm ? tr("light master") : tr("light"))
 # AppMissing.cpp:892  a_plugin.c_str(), pre.name.c_str(), std::string(pre.kind) == "light" ? tr("light") : std::string(pre.kind) == "medium" ? tr("medium") : tr("full"), pl
 # AppStarfield.cpp:926  auto kindName = [](int k) { return k == 1 ? tr("light") : k == 2 ? tr("medium") : tr("full"); };
 en "light"
 tr "轻型"
 
-# AppF4Bloat.cpp:967  : p.medium     ? (p.esm ? tr("medium master") : tr("medium"))
+# AppF4Bloat.cpp:969  : p.medium     ? (p.esm ? tr("medium master") : tr("medium"))
 en "medium master"
 tr "中型主文件"
 
-# AppF4Bloat.cpp:967  : p.medium     ? (p.esm ? tr("medium master") : tr("medium"))
+# AppF4Bloat.cpp:969  : p.medium     ? (p.esm ? tr("medium master") : tr("medium"))
 # AppMissing.cpp:892  a_plugin.c_str(), pre.name.c_str(), std::string(pre.kind) == "light" ? tr("light") : std::string(pre.kind) == "medium" ? tr("medium") : tr("full"), pl
 # AppStarfield.cpp:926  auto kindName = [](int k) { return k == 1 ? tr("light") : k == 2 ? tr("medium") : tr("full"); };
 en "medium"
 tr "中型"
 
-# AppF4Bloat.cpp:968  : p.esm        ? tr("master")
+# AppF4Bloat.cpp:970  : p.esm        ? tr("master")
 en "master"
 tr "主文件"
 
-# AppF4Bloat.cpp:971  kind += tr(" (flag)");
+# AppF4Bloat.cpp:973  kind += tr(" (flag)");
 en " (flag)"
 tr "（标志）"
 
-# AppF4Bloat.cpp:980  ImGui::Text(tr("%zu (up to %03X)"), p.newRecords, p.maxObjectID);
+# AppF4Bloat.cpp:982  ImGui::Text(tr("%zu (up to %03X)"), p.newRecords, p.maxObjectID);
 en "%zu (up to %03X)"
 tr "%zu（最多到 %03X）"
 
-# AppF4Bloat.cpp:1019  ImGui::RadioButton(tr("Needs (the masters of each plugin)"), &st.loTreeView, 0);
+# AppF4Bloat.cpp:1021  ImGui::RadioButton(tr("Needs (the masters of each plugin)"), &st.loTreeView, 0);
 en "Needs (the masters of each plugin)"
 tr "依赖（每个插件的主文件）"
 
-# AppF4Bloat.cpp:1021  ImGui::RadioButton(tr("Needed by (what stops working without it)"), &st.loTreeView, 1);
+# AppF4Bloat.cpp:1023  ImGui::RadioButton(tr("Needed by (what stops working without it)"), &st.loTreeView, 1);
 en "Needed by (what stops working without it)"
 tr "被依赖（没有它会失效的插件）"
 
-# AppF4Bloat.cpp:1023  ImGui::InputTextWithHint("##lotree", tr("search for a plugin"), st.loTreeFilter, sizeof(st.loTreeFilter));
+# AppF4Bloat.cpp:1025  ImGui::InputTextWithHint("##lotree", tr("search for a plugin"), st.loTreeFilter, sizeof(st.loTreeFilter));
 en "search for a plugin"
 tr "搜索插件"
 
-# AppF4Bloat.cpp:1025  ImGui::TextDisabled("%s", tr("Right-click a plugin to copy the list of plugins that need it."));
+# AppF4Bloat.cpp:1027  ImGui::TextDisabled("%s", tr("Right-click a plugin to copy the list of plugins that need it."));
 en "Right-click a plugin to copy the list of plugins that need it."
 tr "右键单击插件可复制需要它的插件列表。"
 
-# AppF4Bloat.cpp:1041  ImGui::TextDisabled(tr("No plugin needs %s."), text::ToUtf8(a_name).c_str());
+# AppF4Bloat.cpp:1043  ImGui::TextDisabled(tr("No plugin needs %s."), text::ToUtf8(a_name).c_str());
 en "No plugin needs %s."
 tr "没有插件需要 %s。"
 
-# AppF4Bloat.cpp:1042  } else if (ImGui::MenuItem(Fmt(tr("Copy the %zu plugins that need %s"), a_total, text::ToUtf8(a_name).c_str()).c_str())) {
+# AppF4Bloat.cpp:1044  } else if (ImGui::MenuItem(Fmt(tr("Copy the %zu plugins that need %s"), a_total, text::ToUtf8(a_name).c_str()).c_str())) {
 en "Copy the %zu plugins that need %s"
 tr "复制 %zu 个需要 %s 的插件"
 
-# AppF4Bloat.cpp:1052  ImGui::SetTooltip(tr("Without %s, %zu plugins stop working (patches of patches included)."), text::ToUtf8(a_name).c_str(), a_total);
+# AppF4Bloat.cpp:1054  ImGui::SetTooltip(tr("Without %s, %zu plugins stop working (patches of patches included)."), text::ToUtf8(a_name).c_str(), a_total);
 en "Without %s, %zu plugins stop working (patches of patches included)."
 tr "没有 %s，将有 %zu 个插件失效（包括补丁的补丁）。"
 
-# AppF4Bloat.cpp:1062  note(theme::Caution(), tr("(file not found)"));
+# AppF4Bloat.cpp:1064  note(theme::Caution(), tr("(ghosted: the game does not load it)"));
+en "(ghosted: the game does not load it)"
+tr "（已隐藏 .ghost：游戏不加载它）"
+
+# AppF4Bloat.cpp:1066  note(theme::Caution(), tr("(file not found)"));
 en "(file not found)"
 tr "（未找到文件）"
 
-# AppF4Bloat.cpp:1064  note(theme::Caution(), tr("(could not be read)"));
+# AppF4Bloat.cpp:1068  note(theme::Caution(), tr("(could not be read)"));
 en "(could not be read)"
 tr "（无法读取）"
 
-# AppF4Bloat.cpp:1096  note(theme::Bad(), tr("(needs itself through its masters)"));
+# AppF4Bloat.cpp:1100  note(theme::Bad(), tr("(needs itself through its masters)"));
 en "(needs itself through its masters)"
 tr "（通过其主文件依赖自身）"
 
-# AppF4Bloat.cpp:1100  ImGui::TextDisabled(tr("%zu masters"), g.masters[a_i].size());
+# AppF4Bloat.cpp:1104  ImGui::TextDisabled(tr("%zu masters"), g.masters[a_i].size());
 en "%zu masters"
 tr "%zu 个主文件"
 
-# AppF4Bloat.cpp:1103  ImGui::TextDisabled(tr("needed by %zu (%zu in all)"), g.dependents[a_i].size(), st.loTreeAll[a_i]);
+# AppF4Bloat.cpp:1107  ImGui::TextDisabled(tr("needed by %zu (%zu in all)"), g.dependents[a_i].size(), st.loTreeAll[a_i]);
 en "needed by %zu (%zu in all)"
 tr "被 %zu 个依赖（共 %zu 个）"
 
-# AppF4Bloat.cpp:1117  note(theme::Bad(), tr("(not in the load order: not enabled or not installed)"));
+# AppF4Bloat.cpp:1121  note(theme::Bad(), tr("(not in the load order: not enabled or not installed)"));
 en "(not in the load order: not enabled or not installed)"
 tr "（不在加载顺序中：未启用或未安装）"
 
-# AppF4Bloat.cpp:1120  l.late ? Fmt(tr("(loads after %s: it must load before it)"), text::ToUtf8(P[a_i].name).c_str()) : std::string());
+# AppF4Bloat.cpp:1124  l.late ? Fmt(tr("(loads after %s: it must load before it)"), text::ToUtf8(P[a_i].name).c_str()) : std::string());
 en "(loads after %s: it must load before it)"
 tr "（在 %s 之后加载：必须在它之前加载）"
 
-# AppF4Bloat.cpp:1158  note(theme::Bad(), Fmt(tr("(not in the load order, needed by %zu)"), deps.size()));
+# AppF4Bloat.cpp:1162  note(theme::Bad(), Fmt(tr("(not in the load order, needed by %zu)"), deps.size()));
 en "(not in the load order, needed by %zu)"
 tr "（不在加载顺序中，被 %zu 个插件需要）"
 
-# AppF4Bloat.cpp:1185  ImGui::TextDisabled("%s", tr("No plugin matches the search."));
+# AppF4Bloat.cpp:1189  ImGui::TextDisabled("%s", tr("No plugin matches the search."));
 en "No plugin matches the search."
 tr "没有与搜索匹配的插件。"
 
-# AppF4Bloat.cpp:1258  it.title = errors ? Fmt(tr("Your load order has %zu problem(s) that break plugins"), errors)
+# AppF4Bloat.cpp:1264  it.title = errors ? Fmt(tr("Your load order has %zu problem(s) that break plugins"), errors)
 en "Your load order has %zu problem(s) that break plugins"
 tr "你的加载顺序有 %zu 个会破坏插件的问题"
 
-# AppF4Bloat.cpp:1259  : Fmt(tr("Your load order has %zu thing(s) to look at"), warnings);
+# AppF4Bloat.cpp:1265  : Fmt(tr("Your load order has %zu thing(s) to look at"), warnings);
 en "Your load order has %zu thing(s) to look at"
 tr "你的加载顺序有 %zu 项需要查看"
 
-# AppF4Bloat.cpp:1272  it.what = Fmt(tr("Full plugins %zu of %zu, light plugins %zu of %zu."), r.full, r.limits.maxFull, r.light, r.limits.maxLight) + list;
+# AppF4Bloat.cpp:1278  it.what = Fmt(tr("Full plugins %zu of %zu, light plugins %zu of %zu."), r.full, r.limits.maxFull, r.light, r.limits.maxLight) + list;
 en "Full plugins %zu of %zu, light plugins %zu of %zu."
 tr "完整插件 %zu / %zu，轻型插件 %zu / %zu。"
 
-# AppF4Bloat.cpp:1274  o.label = tr("Show the load order check");
+# AppF4Bloat.cpp:1280  o.label = tr("Show the load order check");
 en "Show the load order check"
 tr "显示加载顺序检查"
 
-# AppF4Bloat.cpp:1286  fx.why = tr("Moves each master that loads after a plugin needing it to just before that plugin, in your mod manager's "
+# AppF4Bloat.cpp:1292  fx.why = tr("Moves each master that loads after a plugin needing it to just before that plugin, in your mod manager's "
 en "Moves each master that loads after a plugin needing it to just before that plugin, in your mod manager's plugins.txt / loadorder.txt. Shows the moves first and asks; the files are backed up next to themselves."
 tr "在你的模组管理器的 plugins.txt / loadorder.txt 中，把每个排在需要它的插件之后的主文件移到该插件之前。会先显示要做的移动并询问；文件会在旁边备份。"
 
-# AppF4Bloat.cpp:1320  it.title = Fmt(tr("%s is no longer in your load order but still takes %s of this save"), text::ToUtf8(m.name).c_str(), bloat::Bytes(m.total()).c_str()
+# AppF4Bloat.cpp:1326  it.title = Fmt(tr("%s is no longer in your load order but still takes %s of this save"), text::ToUtf8(m.name).c_str(), bloat::Bytes(m.total()).c_str()
 en "%s is no longer in your load order but still takes %s of this save"
 tr "%s 已不在你的加载顺序中，但仍占用此存档的 %s"
 
-# AppF4Bloat.cpp:1321  it.what = sf() ? Fmt(tr("%s script instances, %s threads, %s changed forms of its own (%s). Objects it spawned during play are not "
+# AppF4Bloat.cpp:1327  it.what = sf() ? Fmt(tr("%s script instances, %s threads, %s changed forms of its own (%s). Objects it spawned during play are not "
 en "%s script instances, %s threads, %s changed forms of its own (%s). Objects it spawned during play are not counted here (Starfield's change form data is not decoded)."
 tr ""
 
-# AppF4Bloat.cpp:1325  : Fmt(tr("%s script instances, %s changed forms, %s created objects, %s inventory entries."), bloat::Num(m.instances.count).c_str(),
+# AppF4Bloat.cpp:1331  : Fmt(tr("%s script instances, %s changed forms, %s created objects, %s inventory entries."), bloat::Num(m.instances.count).c_str(),
 en "%s script instances, %s changed forms, %s created objects, %s inventory entries."
 tr "%s 个脚本实例、%s 个变更表单、%s 个创建的对象、%s 个物品栏条目。"
 
-# AppF4Bloat.cpp:1330  o.why = tr("Shows what the mod left and cleans it after you confirm.");
+# AppF4Bloat.cpp:1336  o.why = tr("Shows what the mod left and cleans it after you confirm.");
 en "Shows what the mod left and cleans it after you confirm."
 tr "显示该模组留下的内容，并在你确认后清理。"
 
@@ -16550,89 +16558,89 @@ tr "在 %s 时：%s"
 en "Please report this on the mod page with the file ReSaverPP-startup.log (next to ReSaverPP.exe, or in %TEMP%)."
 tr "请在模组页面上连同 ReSaverPP-startup.log 文件报告此问题（位于 ReSaverPP.exe 旁，或 %TEMP% 中）。"
 
-# AiGame.cpp:589  return N_("Describe the problem or what you want done, in plain English. For New Vegas the AI reads your xNVSE and crash logs, "
+# AiGame.cpp:591  return N_("Describe the problem or what you want done, in plain English. For New Vegas the AI reads your xNVSE and crash logs, "
 en "Describe the problem or what you want done, in plain English. For New Vegas the AI reads your xNVSE and crash logs, explains what the save check found, tells you which window fixes it, and acts in the running game through ReSaverHelper for New Vegas (items, perks, quest stages, controls, rescue save). For example:"
 tr ""
 
-# AiGame.cpp:594  return N_("Describe the problem or what you want done, in plain English. For Starfield the AI can check the open save, clean "
+# AiGame.cpp:596  return N_("Describe the problem or what you want done, in plain English. For Starfield the AI can check the open save, clean "
 en "Describe the problem or what you want done, in plain English. For Starfield the AI can check the open save, clean scripts, remove the leftovers of removed mods, change your inventory and your ships' cargo, your name, level and XP, actor values and face, and act in the running game through ReSaverHelper (quests, controls, rescue save). Edits always go to a new save. For example:"
 tr ""
 
-# AiGame.cpp:600  return N_("Describe the problem or what you want done, in plain English. For Fallout 4 the AI can check the open save, read "
+# AiGame.cpp:602  return N_("Describe the problem or what you want done, in plain English. For Fallout 4 the AI can check the open save, read "
 en "Describe the problem or what you want done, in plain English. For Fallout 4 the AI can check the open save, read your Fallout 4 logs (F4SE, Buffout 4 crash logs, Papyrus), look at quests and the player (level, experience, caps, S.P.E.C.I.A.L., perks), clean scripts, remove a mod's leftovers, and act in the running game through ReSaverHelper (companion, controls, rescue save). Edits always go to a new save. For example:"
 tr ""
 
-# AiGame.cpp:605  return N_("Describe the problem or what you want done, in plain English. The AI can check the open save, read your Skyrim logs, look "
+# AiGame.cpp:607  return N_("Describe the problem or what you want done, in plain English. The AI can check the open save, read your Skyrim logs, look "
 en "Describe the problem or what you want done, in plain English. The AI can check the open save, read your Skyrim logs, look at quests, NPCs and the player, clean scripts, remove mods from the save, and act in the running game through ReSaverHelper. Edits always go to a new save. For example:"
 tr ""
 
-# AiGame.cpp:613  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Read my crash log and tell me why."),
-# AiGame.cpp:618  return { N_("Check my open save and tell me what is wrong with it."), N_("Give me 100,000 credits."),
-# AiGame.cpp:622  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Look at my Buffout 4 crash log and tell me why."),
+# AiGame.cpp:615  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Read my crash log and tell me why."),
+# AiGame.cpp:620  return { N_("Check my open save and tell me what is wrong with it."), N_("Give me 100,000 credits."),
+# AiGame.cpp:624  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Look at my Buffout 4 crash log and tell me why."),
 en "Check my open save and tell me what is wrong with it."
 tr ""
 
-# AiGame.cpp:613  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Read my crash log and tell me why."),
+# AiGame.cpp:615  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Read my crash log and tell me why."),
 en "My game crashed. Read my crash log and tell me why."
 tr ""
 
-# AiGame.cpp:614  N_("Did any of my NVSE plugins fail to load?"), N_("Give me 500 caps in the running game."),
+# AiGame.cpp:616  N_("Did any of my NVSE plugins fail to load?"), N_("Give me 500 caps in the running game."),
 en "Did any of my NVSE plugins fail to load?"
 tr ""
 
-# AiGame.cpp:614  N_("Did any of my NVSE plugins fail to load?"), N_("Give me 500 caps in the running game."),
+# AiGame.cpp:616  N_("Did any of my NVSE plugins fail to load?"), N_("Give me 500 caps in the running game."),
 en "Give me 500 caps in the running game."
 tr ""
 
-# AiGame.cpp:615  N_("Which mods left scripts behind in my save?") };
+# AiGame.cpp:617  N_("Which mods left scripts behind in my save?") };
 en "Which mods left scripts behind in my save?"
 tr ""
 
-# AiGame.cpp:618  return { N_("Check my open save and tell me what is wrong with it."), N_("Give me 100,000 credits."),
+# AiGame.cpp:620  return { N_("Check my open save and tell me what is wrong with it."), N_("Give me 100,000 credits."),
 en "Give me 100,000 credits."
 tr ""
 
-# AiGame.cpp:619  N_("What is in my ship's cargo hold?"), N_("Set my level to 80."), N_("Which of my quests are still running?") };
+# AiGame.cpp:621  N_("What is in my ship's cargo hold?"), N_("Set my level to 80."), N_("Which of my quests are still running?") };
 en "What is in my ship's cargo hold?"
 tr ""
 
-# AiGame.cpp:619  N_("What is in my ship's cargo hold?"), N_("Set my level to 80."), N_("Which of my quests are still running?") };
+# AiGame.cpp:621  N_("What is in my ship's cargo hold?"), N_("Set my level to 80."), N_("Which of my quests are still running?") };
 en "Set my level to 80."
 tr ""
 
-# AiGame.cpp:619  N_("What is in my ship's cargo hold?"), N_("Set my level to 80."), N_("Which of my quests are still running?") };
+# AiGame.cpp:621  N_("What is in my ship's cargo hold?"), N_("Set my level to 80."), N_("Which of my quests are still running?") };
 en "Which of my quests are still running?"
 tr ""
 
-# AiGame.cpp:622  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Look at my Buffout 4 crash log and tell me why."),
+# AiGame.cpp:624  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Look at my Buffout 4 crash log and tell me why."),
 en "My game crashed. Look at my Buffout 4 crash log and tell me why."
 tr ""
 
-# AiGame.cpp:623  N_("Which of my quests are still running, and at what stage?"), N_("Did any of my F4SE plugins fail to load?"),
+# AiGame.cpp:625  N_("Which of my quests are still running, and at what stage?"), N_("Did any of my F4SE plugins fail to load?"),
 en "Which of my quests are still running, and at what stage?"
 tr ""
 
-# AiGame.cpp:623  N_("Which of my quests are still running, and at what stage?"), N_("Did any of my F4SE plugins fail to load?"),
+# AiGame.cpp:625  N_("Which of my quests are still running, and at what stage?"), N_("Did any of my F4SE plugins fail to load?"),
 en "Did any of my F4SE plugins fail to load?"
 tr ""
 
-# AiGame.cpp:624  N_("Show my character's S.P.E.C.I.A.L. and perks.") };
+# AiGame.cpp:626  N_("Show my character's S.P.E.C.I.A.L. and perks.") };
 en "Show my character's S.P.E.C.I.A.L. and perks."
 tr ""
 
-# AiGame.cpp:626  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Look at my logs and tell me why."),
+# AiGame.cpp:628  return { N_("Check my open save and tell me what is wrong with it."), N_("My game crashed. Look at my logs and tell me why."),
 en "My game crashed. Look at my logs and tell me why."
 tr ""
 
-# AiGame.cpp:627  N_("Which of my quests are stuck, and can you fix them?"), N_("My follower is lost. Find her and bring her to me."),
+# AiGame.cpp:629  N_("Which of my quests are stuck, and can you fix them?"), N_("My follower is lost. Find her and bring her to me."),
 en "Which of my quests are stuck, and can you fix them?"
 tr ""
 
-# AiGame.cpp:627  N_("Which of my quests are stuck, and can you fix them?"), N_("My follower is lost. Find her and bring her to me."),
+# AiGame.cpp:629  N_("Which of my quests are stuck, and can you fix them?"), N_("My follower is lost. Find her and bring her to me."),
 en "My follower is lost. Find her and bring her to me."
 tr ""
 
-# AiGame.cpp:628  N_("Did any of my SKSE plugins fail to load?") };
+# AiGame.cpp:630  N_("Did any of my SKSE plugins fail to load?") };
 en "Did any of my SKSE plugins fail to load?"
 tr ""
 
