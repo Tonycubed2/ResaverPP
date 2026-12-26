@@ -157,35 +157,12 @@ namespace Server
 						others.push_back(o);
 					}
 				}
-				auto       st = std::make_shared<std::pair<std::string, std::string>>();  // name, why not
-				if (!Game::RunOnMain([st, id] { st->first = Rescue::GoToFollower(id, st->second); }, kWait)) {
+				auto st = std::make_shared<std::pair<std::string, std::string>>();  // name, why not
+				if (!Game::RunOnMain([st, id, others, notify = arg(0)] { st->first = Rescue::GoToWithGroup(id, others, notify, st->second); }, kWait)) {
 					return err("the game is busy (it did not answer within 30 seconds)");
 				}
 				if (st->first.empty()) {
-					Game::Notify(arg(0), "ReSaver++: " + st->second);
 					return { "OK", "0", st->second };
-				}
-				Game::Notify(arg(0), "ReSaver++: taken to " + st->first);
-				if (!others.empty()) {
-					std::thread([id, others, notify = arg(0), to = st->first] {
-						for (int i = 0; i < 120; ++i) {  // up to 60 s for the loading screen
-							std::this_thread::sleep_for(500ms);
-							auto there = std::make_shared<bool>(false);
-							if (!Game::RunOnMain([there, id] { *there = Rescue::PlayerArrivedAt(id); }, 2s) || !*there) {
-								continue;
-							}
-							std::this_thread::sleep_for(1s);  // the cell settles
-							auto names = std::make_shared<std::vector<std::string>>();
-							Game::RunOnMain([names, others] { *names = Rescue::GatherFollowers(&others); }, kWait);
-							std::string list;
-							for (const auto& n : *names) {
-								list += (list.empty() ? "" : ", ") + n;
-							}
-							Game::Notify(notify, list.empty() ? "ReSaver++: nobody else came with you" : "ReSaver++: " + list + " came with you to " + to);
-							return;
-						}
-						spdlog::warn("take me to: the player did not arrive within 60 s; the others were not brought");
-					}).detach();
 				}
 				return { "OK", "1", st->first, std::to_string(others.size()) };
 			}

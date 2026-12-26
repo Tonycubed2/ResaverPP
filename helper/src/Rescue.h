@@ -19,6 +19,11 @@ namespace Rescue
 	// true once the player stands near that follower (same cell, within 1500, no loading screen). Main thread.
 	bool PlayerArrivedAt(RE::FormID a_id);
 
+	// "Take me to" with the group: GoToFollower, then (on its own thread, once the player has arrived after the
+	// loading screen) the others brought to the player there, with a message (a_notify: "hud", "box", "none", "ini").
+	// Used by ReSaver Plus (GOTO) and the F1 page. Returns her name, or "" + a_why. Main thread.
+	std::string GoToWithGroup(RE::FormID a_id, const std::vector<RE::FormID>& a_others, const std::string& a_notify, std::string& a_why);
+
 	// every follower found, one record each: runtime id * Plugin.esp:localid * name * why * where * in sGatherSkip (0/1).
 	// Main thread.
 	std::vector<std::string> ListFollowers();

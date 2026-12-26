@@ -799,6 +799,24 @@ namespace MenuPage
 					}
 					Tip("Moves them next to you, wherever they are (Papyrus MoveTo).");
 					im::SameLine();
+					if (im::SmallButton("Take me to")) {
+						// (29) you go to her; your other followers (not listed in sGatherSkip) come along once you are there
+						std::vector<RE::FormID> others;
+						for (const auto& o : f.list) {
+							if (o.id != fl.id && !o.skip) {
+								others.push_back(o.id);
+							}
+						}
+						Queue([id = fl.id, others] {
+							std::string why;
+							const auto  name = Rescue::GoToWithGroup(id, others, "hud", why);
+							SetStatus(name.empty() ? why : others.empty() ? "Taken to " + name + "." : "Taken to " + name + ": your other followers come along once you are there.");
+							g_followersAt = {};
+						});
+					}
+					Tip("Takes you to them, wherever they are (another city or dungeon: a loading screen). Your other followers "
+						"come along and meet you there, except the ones listed in sGatherSkip.");
+					im::SameLine();
 					if (im::SmallButton(fl.teammate ? "Teammate off" : "Teammate on")) {
 						Queue([id = fl.id, on = !fl.teammate, name = fl.name] {
 							const auto why = SkyFix::Teammate(id, on);

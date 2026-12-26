@@ -335,6 +335,39 @@ namespace Rescue
 		       player->GetPosition().GetDistance(a->GetPosition()) < 1500.0f;
 	}
 
+	std::string GoToWithGroup(RE::FormID a_id, const std::vector<RE::FormID>& a_others, const std::string& a_notify, std::string& a_why)
+	{
+		const auto name = GoToFollower(a_id, a_why);
+		if (name.empty()) {
+			Game::Notify(a_notify, "ReSaver++: " + a_why);
+			return name;
+		}
+		Game::Notify(a_notify, "ReSaver++: taken to " + name);
+		if (a_others.empty()) {
+			return name;
+		}
+		std::thread([a_id, others = a_others, notify = a_notify, name] {
+			for (int i = 0; i < 120; ++i) {  // up to 60 s for the loading screen
+				std::this_thread::sleep_for(std::chrono::milliseconds(500));
+				auto there = std::make_shared<bool>(false);
+				if (!Game::RunOnMain([there, a_id] { *there = PlayerArrivedAt(a_id); }, std::chrono::seconds(2)) || !*there) {
+					continue;
+				}
+				std::this_thread::sleep_for(std::chrono::seconds(1));  // the cell settles
+				auto names = std::make_shared<std::vector<std::string>>();
+				Game::RunOnMain([names, others] { *names = GatherFollowers(&others); }, std::chrono::seconds(30));
+				std::string list;
+				for (const auto& n : *names) {
+					list += (list.empty() ? "" : ", ") + n;
+				}
+				Game::Notify(notify, list.empty() ? "ReSaver++: nobody else came with you" : "ReSaver++: " + list + " came with you to " + name);
+				return;
+			}
+			spdlog::warn("take me to: the player did not arrive within 60 s; the others were not brought");
+		}).detach();
+		return name;
+	}
+
 	void RestoreControls()
 	{
 		Console("EnablePlayerControls");
