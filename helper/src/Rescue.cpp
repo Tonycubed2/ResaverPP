@@ -291,6 +291,50 @@ namespace Rescue
 		return names;
 	}
 
+	std::string GoToFollower(RE::FormID a_id, std::string& a_why)
+	{
+		auto* player = RE::PlayerCharacter::GetSingleton();
+		auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+		auto* policy = vm ? vm->GetObjectHandlePolicy() : nullptr;
+		auto* a = RE::TESForm::LookupByID<RE::Actor>(a_id);
+		if (!player || !policy) {
+			a_why = "the game is not ready";
+			return {};
+		}
+		if (!a || a == player || a->IsDeleted()) {
+			a_why = "that follower is not in the game";
+			return {};
+		}
+		const auto h = policy->GetHandleForObject(static_cast<RE::VMTypeID>(RE::Character::FORMTYPE), player);
+		if (!h) {
+			a_why = "the player has no script handle";
+			return {};
+		}
+		RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> none;
+		const float ang = a->GetAngleZ() + 3.14159265f;  // behind her
+		float       x = std::sin(ang) * 120.0f, y = std::cos(ang) * 120.0f;
+		const auto  cell = a->GetParentCell();
+		const auto  pos = a->GetPosition();
+		vm->DispatchMethodCall(h, "ObjectReference", "MoveTo",
+			RE::MakeFunctionArguments(static_cast<RE::TESObjectREFR*>(a), std::move(x), std::move(y), 0.0f, true), none);
+		const auto name = NameOf(a);
+		spdlog::info("take me to: player moved to follower {:08X} ({}) in {} {:08X} at {:.0f}, {:.0f}, {:.0f}{}", a_id, name,
+			cell && cell->GetFormEditorID() ? cell->GetFormEditorID() : "", cell ? cell->GetFormID() : 0, pos.x, pos.y, pos.z, a->IsDead() ? " (she is dead)" : "");
+		return name;
+	}
+
+	bool PlayerArrivedAt(RE::FormID a_id)
+	{
+		auto* player = RE::PlayerCharacter::GetSingleton();
+		auto* a = RE::TESForm::LookupByID<RE::Actor>(a_id);
+		auto* ui = RE::UI::GetSingleton();
+		if (!player || !a || (ui && ui->IsMenuOpen(RE::LoadingMenu::MENU_NAME))) {
+			return false;
+		}
+		return player->GetParentCell() && player->GetParentCell() == a->GetParentCell() && player->Is3DLoaded() &&
+		       player->GetPosition().GetDistance(a->GetPosition()) < 1500.0f;
+	}
+
 	void RestoreControls()
 	{
 		Console("EnablePlayerControls");

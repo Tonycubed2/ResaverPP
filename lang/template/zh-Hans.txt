@@ -388,7 +388,7 @@ tr ""
 
 # App.cpp:879  const float wLive = fit(tr("Work on the running game"), 220), wGather = fit(tr("Gather followers"), 220);
 # App.cpp:887  if (ImGui::Button(tr("Gather followers"), ImVec2(wGather, 0))) {
-# AppLiveGame.cpp:199  if (ImGui::Button(tr("Gather followers"), big)) {
+# AppLiveGame.cpp:201  if (ImGui::Button(tr("Gather followers"), big)) {
 en "Gather followers"
 tr ""
 
@@ -2660,7 +2660,7 @@ tr ""
 en "Skyrim saves only for now: this tool reads Skyrim's own data."
 tr ""
 
-# App.h:1203  std::string                    _status = N_("Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window).");
+# App.h:1204  std::string                    _status = N_("Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window).");
 en "Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window)."
 tr ""
 
@@ -3225,7 +3225,7 @@ tr ""
 
 # AppArchive.cpp:288  row(tr("Why"), e.reason);
 # AppExtras.cpp:202  ImGui::TableSetupColumn(tr("Why"), ImGuiTableColumnFlags_WidthStretch, 2.5f);
-# AppLiveGame.cpp:265  ImGui::TableSetupColumn(tr("Why"), ImGuiTableColumnFlags_WidthFixed, 140);
+# AppLiveGame.cpp:286  ImGui::TableSetupColumn(tr("Why"), ImGuiTableColumnFlags_WidthFixed, 140);
 en "Why"
 tr ""
 
@@ -5254,7 +5254,7 @@ tr ""
 
 # AppCheck.cpp:1375  v.error = tr("The game said: ") + LiveLink::Error(r);
 # AppCheck.cpp:1422  _ghostUi.error = tr("The game said: ") + LiveLink::Error(r);
-# AppLiveGame.cpp:121  _liveGameResult = tr("The game said: ") + LiveLink::Error(r);
+# AppLiveGame.cpp:123  _liveGameResult = tr("The game said: ") + LiveLink::Error(r);
 en "The game said: "
 tr ""
 
@@ -5283,12 +5283,12 @@ en "Save the game now (a new save)"
 tr ""
 
 # AppCheck.cpp:1420  _status = tr("The game was saved as ") + _ghostUi.savedAs + tr(" (a new save: nothing was overwritten).");
-# AppLiveGame.cpp:141  _liveGameResult = tr("The game was saved as ") + LiveLink::Field(r, 0) + tr(" (a new save: nothing was overwritten).");
+# AppLiveGame.cpp:143  _liveGameResult = tr("The game was saved as ") + LiveLink::Field(r, 0) + tr(" (a new save: nothing was overwritten).");
 en "The game was saved as "
 tr ""
 
 # AppCheck.cpp:1420  _status = tr("The game was saved as ") + _ghostUi.savedAs + tr(" (a new save: nothing was overwritten).");
-# AppLiveGame.cpp:141  _liveGameResult = tr("The game was saved as ") + LiveLink::Field(r, 0) + tr(" (a new save: nothing was overwritten).");
+# AppLiveGame.cpp:143  _liveGameResult = tr("The game was saved as ") + LiveLink::Field(r, 0) + tr(" (a new save: nothing was overwritten).");
 en " (a new save: nothing was overwritten)."
 tr ""
 
@@ -7141,7 +7141,7 @@ tr ""
 
 # AppF4Companions.cpp:361  ImGui::TableSetupColumn(tr("Where"));
 # AppF4World.cpp:355  ImGui::TableSetupColumn(tr("Where"), ImGuiTableColumnFlags_WidthStretch, 1.8f);
-# AppLiveGame.cpp:266  ImGui::TableSetupColumn(tr("Where"), ImGuiTableColumnFlags_WidthStretch);
+# AppLiveGame.cpp:287  ImGui::TableSetupColumn(tr("Where"), ImGuiTableColumnFlags_WidthStretch);
 en "Where"
 tr ""
 
@@ -8657,253 +8657,301 @@ en "Looking for your followers..."
 tr ""
 
 # AppLiveGame.cpp:77  liveGameAction("GATHER", tr("Bringing your followers"));
-# AppLiveGame.cpp:355  liveGameAction("GATHER", tr("Bringing your followers"), ids);
+# AppLiveGame.cpp:415  liveGameAction("GATHER", tr("Bringing your followers"), ids);
 en "Bringing your followers"
 tr ""
 
-# AppLiveGame.cpp:101  _liveGameResult = _liveFollowers.empty() ? tr("No followers found.") : tr("Tick the ones to bring, then press Bring.");
+# AppLiveGame.cpp:101  _liveGameResult = _liveFollowers.empty() ? tr("No followers found.")
 en "No followers found."
 tr ""
 
-# AppLiveGame.cpp:101  _liveGameResult = _liveFollowers.empty() ? tr("No followers found.") : tr("Tick the ones to bring, then press Bring.");
+# AppLiveGame.cpp:102  : _liveFollowersGoto ? tr("Pick the follower to go to. The ones ticked come along.")
+en "Pick the follower to go to. The ones ticked come along."
+tr ""
+
+# AppLiveGame.cpp:103  : tr("Tick the ones to bring, then press Bring.");
 en "Tick the ones to bring, then press Bring."
 tr ""
 
-# AppLiveGame.cpp:123  _liveGameResult = tr("Your companion and Dogmeat were called to you (if they are with you: Fallout 4 does not say who came).");
+# AppLiveGame.cpp:125  _liveGameResult = tr("Your companion and Dogmeat were called to you (if they are with you: Fallout 4 does not say who came).");
 en "Your companion and Dogmeat were called to you (if they are with you: Fallout 4 does not say who came)."
 tr ""
 
-# AppLiveGame.cpp:125  _liveGameResult = tr("Your controls are forced back on (ForceEnablePlayerControls). \"Give the controls back to the game\" undoes it.");
+# AppLiveGame.cpp:127  _liveGameResult = tr("Your controls are forced back on (ForceEnablePlayerControls). \"Give the controls back to the game\" undoes it.");
 en "Your controls are forced back on (ForceEnablePlayerControls). \"Give the controls back to the game\" undoes it."
 tr ""
 
-# AppLiveGame.cpp:127  _liveGameResult = tr("Your controls are back to what the game and its scripts set.");
+# AppLiveGame.cpp:129  _liveGameResult = tr("Your controls are back to what the game and its scripts set.");
 en "Your controls are back to what the game and its scripts set."
 tr ""
 
-# AppLiveGame.cpp:131  _liveGameResult = f0 == "0"   ? tr("The game did not move them: ") + LiveLink::Field(r, 1)
+# AppLiveGame.cpp:133  _liveGameResult = f0 == "0"   ? tr("The game did not move them: ") + LiveLink::Field(r, 1)
 en "The game did not move them: "
 tr ""
 
-# AppLiveGame.cpp:132  : f0 == "?" ? tr("Sent to the game (it was busy: they come when it gets to it): ") + _sfGatherNames
+# AppLiveGame.cpp:134  : f0 == "?" ? tr("Sent to the game (it was busy: they come when it gets to it): ") + _sfGatherNames
 en "Sent to the game (it was busy: they come when it gets to it): "
 tr ""
 
-# AppLiveGame.cpp:133  : tr("Brought next to you: ") + _sfGatherNames + tr(". Save in the game to keep it.");
+# AppLiveGame.cpp:135  : tr("Brought next to you: ") + _sfGatherNames + tr(". Save in the game to keep it.");
 en "Brought next to you: "
 tr ""
 
-# AppLiveGame.cpp:133  : tr("Brought next to you: ") + _sfGatherNames + tr(". Save in the game to keep it.");
+# AppLiveGame.cpp:135  : tr("Brought next to you: ") + _sfGatherNames + tr(". Save in the game to keep it.");
 # AppQuests.cpp:181  _status = f == "1" ? tr("Done in game: ") + a_what + tr(". Save in the game to keep it.") :
 # AppQuests.cpp:237  _status = f == "1" ? tr("Done in game: ") + what + tr(". Save in the game to keep it.") :
 en ". Save in the game to keep it."
 tr ""
 
-# AppLiveGame.cpp:136  _liveGameResult = n == 0 ? std::string(tr("No followers found to bring (nobody is following you right now)."))
+# AppLiveGame.cpp:138  _liveGameResult = n == 0 ? std::string(tr("No followers found to bring (nobody is following you right now)."))
 en "No followers found to bring (nobody is following you right now)."
 tr ""
 
-# AppLiveGame.cpp:137  : std::to_string(n) + tr(" follower(s) brought next to you: ") + LiveLink::Field(r, 1);
+# AppLiveGame.cpp:139  : std::to_string(n) + tr(" follower(s) brought next to you: ") + LiveLink::Field(r, 1);
 en " follower(s) brought next to you: "
 tr ""
 
-# AppLiveGame.cpp:139  _liveGameResult = tr("Your controls are switched back on.");
+# AppLiveGame.cpp:141  _liveGameResult = tr("Your controls are switched back on.");
 en "Your controls are switched back on."
 tr ""
 
-# AppLiveGame.cpp:162  ImGui::TextDisabled("%s", tr("No save needs to be open: these act in the game while it runs, through ReSaverHelper (the optional SKSE plugin "
+# AppLiveGame.cpp:164  ImGui::TextDisabled("%s", tr("No save needs to be open: these act in the game while it runs, through ReSaverHelper (the optional SKSE plugin "
 en "No save needs to be open: these act in the game while it runs, through ReSaverHelper (the optional SKSE plugin on the ReSaver Plus page; for Fallout 4 the F4SE one, for Starfield the SFSE one)."
 tr ""
 
-# AppLiveGame.cpp:171  Colored(theme::Caution(), tr("The link to the running game is switched off in Options > Settings."));
+# AppLiveGame.cpp:173  Colored(theme::Caution(), tr("The link to the running game is switched off in Options > Settings."));
 en "The link to the running game is switched off in Options > Settings."
 tr ""
 
-# AppLiveGame.cpp:172  if (ImGui::Button(tr("Switch it on"))) {
+# AppLiveGame.cpp:174  if (ImGui::Button(tr("Switch it on"))) {
 en "Switch it on"
 tr ""
 
-# AppLiveGame.cpp:177  Colored(theme::Caution(), tr("Not connected to the game. Start Skyrim (with SKSE) with ReSaverHelper.dll installed in Data\\SKSE\\Plugins, "
+# AppLiveGame.cpp:179  Colored(theme::Caution(), tr("Not connected to the game. Start Skyrim (with SKSE) with ReSaverHelper.dll installed in Data\\SKSE\\Plugins, "
 en "Not connected to the game. Start Skyrim (with SKSE) with ReSaverHelper.dll installed in Data\\SKSE\\Plugins, or Fallout 4 (with F4SE and the Address Library) with the Fallout 4 ReSaverHelper.dll in Data\\F4SE\\Plugins (or as a mod in Mod Organizer / Vortex), or Starfield (with SFSE and the Address Library) with the Starfield ReSaverHelper.dll in Data\\SFSE\\Plugins; this window connects by itself once the game runs."
 tr ""
 
-# AppLiveGame.cpp:182  Colored(theme::Caution(), tr("Connected, but the game has ReSaverHelper version ") + info.helperVersion +
+# AppLiveGame.cpp:184  Colored(theme::Caution(), tr("Connected, but the game has ReSaverHelper version ") + info.helperVersion +
 en "Connected, but the game has ReSaverHelper version "
 tr ""
 
-# AppLiveGame.cpp:183  tr(". These need version 12 or newer: update ReSaverHelper from the ReSaver Plus page") +
+# AppLiveGame.cpp:185  tr(". These need version 12 or newer: update ReSaverHelper from the ReSaver Plus page") +
 en ". These need version 12 or newer: update ReSaverHelper from the ReSaver Plus page"
 tr ""
 
-# AppLiveGame.cpp:184  (info.runtime == "LE" ? tr(" (the Legendary Edition one: ReSaverHelper LE).") : "."));
+# AppLiveGame.cpp:186  (info.runtime == "LE" ? tr(" (the Legendary Edition one: ReSaverHelper LE).") : "."));
 en " (the Legendary Edition one: ReSaverHelper LE)."
 tr ""
 
-# AppLiveGame.cpp:186  Colored(theme::Caution(), tr("Connected to the game (") + info.runtime + " " + info.gameVersion + tr("), but no save is loaded in it yet: load "
+# AppLiveGame.cpp:188  Colored(theme::Caution(), tr("Connected to the game (") + info.runtime + " " + info.gameVersion + tr("), but no save is loaded in it yet: load "
 en "Connected to the game ("
 tr ""
 
-# AppLiveGame.cpp:186  Colored(theme::Caution(), tr("Connected to the game (") + info.runtime + " " + info.gameVersion + tr("), but no save is loaded in it yet: load "
+# AppLiveGame.cpp:188  Colored(theme::Caution(), tr("Connected to the game (") + info.runtime + " " + info.gameVersion + tr("), but no save is loaded in it yet: load "
 en "), but no save is loaded in it yet: load your save in the game first."
 tr ""
 
-# AppLiveGame.cpp:189  Colored(theme::Good(), tr("Connected to the running game (") + info.runtime + " " + info.gameVersion + tr(", ReSaverHelper ") + info.helperVersion + "
+# AppLiveGame.cpp:191  Colored(theme::Good(), tr("Connected to the running game (") + info.runtime + " " + info.gameVersion + tr(", ReSaverHelper ") + info.helperVersion + "
 en "Connected to the running game ("
 tr ""
 
-# AppLiveGame.cpp:189  Colored(theme::Good(), tr("Connected to the running game (") + info.runtime + " " + info.gameVersion + tr(", ReSaverHelper ") + info.helperVersion + "
+# AppLiveGame.cpp:191  Colored(theme::Good(), tr("Connected to the running game (") + info.runtime + " " + info.gameVersion + tr(", ReSaverHelper ") + info.helperVersion + "
 en ", ReSaverHelper "
 tr ""
 
-# AppLiveGame.cpp:203  tips::Tip(v2 ? tr("Your followers (anyone following you in the open save: companions, crew you took along, followers from mods) are "
+# AppLiveGame.cpp:205  tips::Tip(v2 ? tr("Your followers (anyone following you in the open save: companions, crew you took along, followers from mods) are "
 en "Your followers (anyone following you in the open save: companions, crew you took along, followers from mods) are brought next to you in the running game, wherever they are. Open your latest save first: the list comes from it, and you untick anyone you do not want moved."
 tr ""
 
-# AppLiveGame.cpp:209  if (!sfg && !nvg && ImGui::Button(fo4 ? tr("Call my companion and Dogmeat") : tr("Gather followers"), big)) {
+# AppLiveGame.cpp:211  if (!sfg && !nvg && ImGui::Button(fo4 ? tr("Call my companion and Dogmeat") : tr("Gather followers"), big)) {
 en "Call my companion and Dogmeat"
 tr ""
 
-# AppLiveGame.cpp:213  tips::Tip(fo4 ? tr("Fallout 4: your current companion and Dogmeat are teleported to you by the game's own follower system (the same "
+# AppLiveGame.cpp:216  tips::Tip(fo4 ? tr("Fallout 4: your current companion and Dogmeat are teleported to you by the game's own follower system (the same "
 en "Fallout 4: your current companion and Dogmeat are teleported to you by the game's own follower system (the same teleport the game uses). Followers from mods that use their own system are not moved."
 tr ""
 
-# AppLiveGame.cpp:215  : tr("Every follower you have (vanilla, DLC, and follower mods: anyone following you or set as your teammate) is brought next "
+# AppLiveGame.cpp:218  : tr("Every follower you have (vanilla, DLC, and follower mods: anyone following you or set as your teammate) is brought next "
 en "Every follower you have (vanilla, DLC, and follower mods: anyone following you or set as your teammate) is brought next to you, wherever they are: lost, stuck, left in another city or cell. They are placed in a half circle behind you. You get the list first: untick anyone who is not with you (a follower you left at home), and they are remembered for the hold-Ctrl rescue too (sGatherSkip in ReSaverHelper.ini)."
 tr ""
 
-# AppLiveGame.cpp:224  if (ImGui::Button(tr("Get my controls back"), big)) {
+# AppLiveGame.cpp:232  if (ImGui::Button(tr("Take me to a follower"), big)) {
+en "Take me to a follower"
+tr ""
+
+# AppLiveGame.cpp:238  ? tr("Your followers, each with its own \"Take me to\" button: you are moved next to that one, wherever she is (another "
+en "Your followers, each with its own \"Take me to\" button: you are moved next to that one, wherever she is (another city or dungeon: the game shows a loading screen). The other followers ticked \"Comes along\" are brought to you there once you arrive, so the whole group meets at her."
+tr ""
+
+# AppLiveGame.cpp:241  : (info.runtime == "LE" ? tr("Needs ReSaverHelper LE 14 or newer: update it from the ReSaver Plus page.")
+en "Needs ReSaverHelper LE 14 or newer: update it from the ReSaver Plus page."
+tr ""
+
+# AppLiveGame.cpp:242  : tr("Needs ReSaverHelper 29 or newer: update it from the ReSaver Plus page.")));
+en "Needs ReSaverHelper 29 or newer: update it from the ReSaver Plus page."
+tr ""
+
+# AppLiveGame.cpp:245  if (ImGui::Button(tr("Get my controls back"), big)) {
 en "Get my controls back"
 tr ""
 
-# AppLiveGame.cpp:225  liveGameAction("CONTROLS", tr("Switching your controls back on"));
+# AppLiveGame.cpp:246  liveGameAction("CONTROLS", tr("Switching your controls back on"));
 en "Switching your controls back on"
 tr ""
 
-# AppLiveGame.cpp:227  tips::Tip(fo4 || sfg ? tr("ForceEnablePlayerControls - your controls are switched on whatever scripts or scenes disabled them. "
+# AppLiveGame.cpp:248  tips::Tip(fo4 || sfg ? tr("ForceEnablePlayerControls - your controls are switched on whatever scripts or scenes disabled them. "
 en "ForceEnablePlayerControls - your controls are switched on whatever scripts or scenes disabled them. Use \"Give the controls back to the game\" when the scene or mod that stuck them is over."
 tr ""
 
-# AppLiveGame.cpp:229  : tr("Switches the player's controls back on (EnablePlayerControls): moving, fighting, menus, activating, looking around, "
+# AppLiveGame.cpp:250  : tr("Switches the player's controls back on (EnablePlayerControls): moving, fighting, menus, activating, looking around, "
 en "Switches the player's controls back on (EnablePlayerControls): moving, fighting, menus, activating, looking around, sneaking, the journal. For a scene or a mod that left you unable to move."
 tr ""
 
-# AppLiveGame.cpp:231  if (ImGui::Button(tr("Save the game now"), big)) {
+# AppLiveGame.cpp:252  if (ImGui::Button(tr("Save the game now"), big)) {
 en "Save the game now"
 tr ""
 
-# AppLiveGame.cpp:232  liveGameAction("SAVEGAME", tr("Saving the game"));
+# AppLiveGame.cpp:253  liveGameAction("SAVEGAME", tr("Saving the game"));
 en "Saving the game"
 tr ""
 
-# AppLiveGame.cpp:234  tips::Tip(tr("Saves the game as a new save, ReSaverPP_Rescue_<date>_<time>: your other saves are not touched."));
+# AppLiveGame.cpp:255  tips::Tip(tr("Saves the game as a new save, ReSaverPP_Rescue_<date>_<time>: your other saves are not touched."));
 en "Saves the game as a new save, ReSaverPP_Rescue_<date>_<time>: your other saves are not touched."
 tr ""
 
-# AppLiveGame.cpp:237  if (ImGui::Button(tr("Both: save, then controls"), big)) {
+# AppLiveGame.cpp:258  if (ImGui::Button(tr("Both: save, then controls"), big)) {
 en "Both: save, then controls"
 tr ""
 
-# AppLiveGame.cpp:238  liveGameAction("RESCUE", tr("Saving and switching your controls on"));
+# AppLiveGame.cpp:259  liveGameAction("RESCUE", tr("Saving and switching your controls on"));
 en "Saving and switching your controls on"
 tr ""
 
-# AppLiveGame.cpp:240  tips::Tip(tr("Saves the game (a new save), then forces your controls back on: the same as holding Ctrl in the game."));
+# AppLiveGame.cpp:261  tips::Tip(tr("Saves the game (a new save), then forces your controls back on: the same as holding Ctrl in the game."));
 en "Saves the game (a new save), then forces your controls back on: the same as holding Ctrl in the game."
 tr ""
 
-# AppLiveGame.cpp:241  } else if (ImGui::Button(tr("All three: save, controls, followers"), big)) {
+# AppLiveGame.cpp:262  } else if (ImGui::Button(tr("All three: save, controls, followers"), big)) {
 en "All three: save, controls, followers"
 tr ""
 
-# AppLiveGame.cpp:242  liveGameAction("RESCUE", tr("Saving, switching your controls on and bringing your followers"));
+# AppLiveGame.cpp:263  liveGameAction("RESCUE", tr("Saving, switching your controls on and bringing your followers"));
 en "Saving, switching your controls on and bringing your followers"
 tr ""
 
-# AppLiveGame.cpp:245  tips::Tip(tr("Saves the game (a new save), switches your controls back on and brings every follower next to you: the same as holding "
+# AppLiveGame.cpp:266  tips::Tip(tr("Saves the game (a new save), switches your controls back on and brings every follower next to you: the same as holding "
 en "Saves the game (a new save), switches your controls back on and brings every follower next to you: the same as holding Ctrl in the game. The save is made first, so it is the game as it was before the followers moved."
 tr ""
 
-# AppLiveGame.cpp:249  if (ImGui::Button(tr("Give the controls back to the game"), big)) {
+# AppLiveGame.cpp:270  if (ImGui::Button(tr("Give the controls back to the game"), big)) {
 en "Give the controls back to the game"
 tr ""
 
-# AppLiveGame.cpp:250  liveGameAction("CONTROLSRESET", tr("Giving the controls back to the game"));
+# AppLiveGame.cpp:271  liveGameAction("CONTROLSRESET", tr("Giving the controls back to the game"));
 en "Giving the controls back to the game"
 tr ""
 
-# AppLiveGame.cpp:252  tips::Tip(tr("Undoes \"Get my controls back\" (ResetForceEnabledPlayerControls), so scenes and scripts can disable your "
+# AppLiveGame.cpp:273  tips::Tip(tr("Undoes \"Get my controls back\" (ResetForceEnabledPlayerControls), so scenes and scripts can disable your "
 en "Undoes \"Get my controls back\" (ResetForceEnabledPlayerControls), so scenes and scripts can disable your controls again as the game expects. Use it once the scene or mod that stuck them is over."
 tr ""
 
-# AppLiveGame.cpp:258  ImGui::SeparatorText(tr("Your followers"));
+# AppLiveGame.cpp:279  ImGui::SeparatorText(tr("Your followers"));
 en "Your followers"
 tr ""
 
-# AppLiveGame.cpp:260  ImGui::TextDisabled("%s", tr("Nobody is following you right now."));
+# AppLiveGame.cpp:281  ImGui::TextDisabled("%s", tr("Nobody is following you right now."));
 en "Nobody is following you right now."
 tr ""
 
-# AppLiveGame.cpp:263  ImGui::TableSetupColumn(tr("Bring"));
+# AppLiveGame.cpp:284  ImGui::TableSetupColumn(_liveFollowersGoto ? tr("Comes along") : tr("Bring"));
+en "Comes along"
+tr ""
+
+# AppLiveGame.cpp:284  ImGui::TableSetupColumn(_liveFollowersGoto ? tr("Comes along") : tr("Bring"));
 en "Bring"
 tr ""
 
-# AppLiveGame.cpp:284  ImGui::SetTooltip("%s", f.why == "teammate" ? tr("Marked as your teammate, but not in the follower faction: some follower mods keep "
+# AppLiveGame.cpp:301  if (ImGui::Button((tr("Take me to ") + f.name).c_str())) {
+en "Take me to "
+tr ""
+
+# AppLiveGame.cpp:312  _liveGameResult = tr("Taking you to ") + f.name + "...";
+en "Taking you to "
+tr ""
+
+# AppLiveGame.cpp:323  _liveGameResult = tr("Not moved: ") + LiveLink::Field(r, 1);
+en "Not moved: "
+tr ""
+
+# AppLiveGame.cpp:325  _liveGameResult = tr("Taken to ") + LiveLink::Field(r, 1) +
+en "Taken to "
+tr ""
+
+# AppLiveGame.cpp:326  (names.empty() ? std::string(".") : tr(". Coming along once you are there: ") + names + ".");
+en ". Coming along once you are there: "
+tr ""
+
+# AppLiveGame.cpp:341  ImGui::SetTooltip("%s", f.why == "teammate" ? tr("Marked as your teammate, but not in the follower faction: some follower mods keep "
 en "Marked as your teammate, but not in the follower faction: some follower mods keep this on while the follower waits at home."
 tr ""
 
-# AppLiveGame.cpp:286  : tr("In the game's follower faction or held by a follower quest."));
+# AppLiveGame.cpp:343  : tr("In the game's follower faction or held by a follower quest."));
 en "In the game's follower faction or held by a follower quest."
 tr ""
 
-# AppLiveGame.cpp:295  ImGui::Checkbox(tr("Remember the unticked ones (the hold-Ctrl rescue leaves them alone too)"), &_liveFollowersRemember);
+# AppLiveGame.cpp:352  ImGui::Checkbox(tr("Remember the unticked ones (the hold-Ctrl rescue leaves them alone too)"), &_liveFollowersRemember);
 en "Remember the unticked ones (the hold-Ctrl rescue leaves them alone too)"
 tr ""
 
-# AppLiveGame.cpp:302  if (ImGui::Button((tr("Bring ") + std::to_string(ticked) + tr(" follower(s)")).c_str())) {
+# AppLiveGame.cpp:359  ImGui::TextDisabled("%s", tr("Press \"Take me to\" on the one to go to. The others ticked \"Comes along\" are brought to you there."));
+en "Press \"Take me to\" on the one to go to. The others ticked \"Comes along\" are brought to you there."
+tr ""
+
+# AppLiveGame.cpp:362  if (!_liveFollowersGoto && ImGui::Button((tr("Bring ") + std::to_string(ticked) + tr(" follower(s)")).c_str())) {
 en "Bring "
 tr ""
 
-# AppLiveGame.cpp:302  if (ImGui::Button((tr("Bring ") + std::to_string(ticked) + tr(" follower(s)")).c_str())) {
+# AppLiveGame.cpp:362  if (!_liveFollowersGoto && ImGui::Button((tr("Bring ") + std::to_string(ticked) + tr(" follower(s)")).c_str())) {
 en " follower(s)"
 tr ""
 
-# AppLiveGame.cpp:353  _liveGameResult = tr("Nobody ticked: nobody moved.");
+# AppLiveGame.cpp:413  _liveGameResult = tr("Nobody ticked: nobody moved.");
 en "Nobody ticked: nobody moved."
 tr ""
 
-# AppLiveGame.cpp:372  ImGui::SeparatorText(tr("Hold Ctrl in the game"));
+# AppLiveGame.cpp:434  ImGui::SeparatorText(tr("Hold Ctrl in the game"));
 en "Hold Ctrl in the game"
 tr ""
 
-# AppLiveGame.cpp:390  ImGui::TextWrapped(tr("Holding Ctrl for %d seconds in the game saves it (a new save), switches your controls back on and brings your "
+# AppLiveGame.cpp:452  ImGui::TextWrapped(tr("Holding Ctrl for %d seconds in the game saves it (a new save), switches your controls back on and brings your "
 en "Holding Ctrl for %d seconds in the game saves it (a new save), switches your controls back on and brings your followers to you, even when ReSaver Plus is not running. It works while the game is the window in front; let go of Ctrl to do it again."
 tr ""
 
-# AppLiveGame.cpp:397  if (ImGui::Checkbox(tr("On"), &on)) {
+# AppLiveGame.cpp:459  if (ImGui::Checkbox(tr("On"), &on)) {
 en "On"
 tr ""
 
-# AppLiveGame.cpp:401  tips::Tip(tr("Saved in ReSaverHelper.ini (bRescueHotkey) next to the DLL."));
+# AppLiveGame.cpp:463  tips::Tip(tr("Saved in ReSaverHelper.ini (bRescueHotkey) next to the DLL."));
 en "Saved in ReSaverHelper.ini (bRescueHotkey) next to the DLL."
 tr ""
 
-# AppLiveGame.cpp:404  ImGui::SliderInt(tr("seconds to hold"), &_rescueSeconds, 3, 60);
+# AppLiveGame.cpp:466  ImGui::SliderInt(tr("seconds to hold"), &_rescueSeconds, 3, 60);
 en "seconds to hold"
 tr ""
 
-# AppLiveGame.cpp:408  tips::Tip(tr("How long Ctrl must be held (iRescueHoldSeconds in ReSaverHelper.ini). Ctrl is also Sneak, which is a press, not a hold, "
+# AppLiveGame.cpp:470  tips::Tip(tr("How long Ctrl must be held (iRescueHoldSeconds in ReSaverHelper.ini). Ctrl is also Sneak, which is a press, not a hold, "
 en "How long Ctrl must be held (iRescueHoldSeconds in ReSaverHelper.ini). Ctrl is also Sneak, which is a press, not a hold, so a long hold does not get in the way."
 tr ""
 
-# AppLiveGame.cpp:413  ImGui::SeparatorText(tr("More"));
+# AppLiveGame.cpp:475  ImGui::SeparatorText(tr("More"));
 en "More"
 tr ""
 
-# AppLiveGame.cpp:414  if (ImGui::Button(tr("Ask the AI about the running game"))) {
+# AppLiveGame.cpp:476  if (ImGui::Button(tr("Ask the AI about the running game"))) {
 en "Ask the AI about the running game"
 tr ""
 
-# AppLiveGame.cpp:417  tips::Tip(tr("The AI can also look at and fix quests in the running game (stage, complete, stop, reset, refresh the journal), and read "
+# AppLiveGame.cpp:479  tips::Tip(tr("The AI can also look at and fix quests in the running game (stage, complete, stop, reset, refresh the journal), and read "
 en "The AI can also look at and fix quests in the running game (stage, complete, stop, reset, refresh the journal), and read your logs, with no save open."
 tr ""
 

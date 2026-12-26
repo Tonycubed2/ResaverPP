@@ -142,6 +142,53 @@ namespace Server
 				Game::Notify(arg(0), "ReSaver++: game saved as " + st->save);
 				return { "OK", st->save };
 			}
+			// version 29: "Take me to" a follower (Rescue::GoToFollower); GOTO <notify> <id> [<others, comma separated>]:
+			// once the player has arrived (after the loading screen), the others are brought to the player there, so the
+			// whole group comes to her
+			if (cmd == "GOTO") {
+				const auto id = ParseHex(arg(1));
+				std::vector<RE::FormID> others;
+				for (std::size_t a = 0, b; a < arg(2).size(); a = b + 1) {
+					b = arg(2).find(',', a);
+					if (b == std::string::npos) {
+						b = arg(2).size();
+					}
+					if (const auto o = ParseHex(arg(2).substr(a, b - a)); o && o != id) {
+						others.push_back(o);
+					}
+				}
+				auto       st = std::make_shared<std::pair<std::string, std::string>>();  // name, why not
+				if (!Game::RunOnMain([st, id] { st->first = Rescue::GoToFollower(id, st->second); }, kWait)) {
+					return err("the game is busy (it did not answer within 30 seconds)");
+				}
+				if (st->first.empty()) {
+					Game::Notify(arg(0), "ReSaver++: " + st->second);
+					return { "OK", "0", st->second };
+				}
+				Game::Notify(arg(0), "ReSaver++: taken to " + st->first);
+				if (!others.empty()) {
+					std::thread([id, others, notify = arg(0), to = st->first] {
+						for (int i = 0; i < 120; ++i) {  // up to 60 s for the loading screen
+							std::this_thread::sleep_for(500ms);
+							auto there = std::make_shared<bool>(false);
+							if (!Game::RunOnMain([there, id] { *there = Rescue::PlayerArrivedAt(id); }, 2s) || !*there) {
+								continue;
+							}
+							std::this_thread::sleep_for(1s);  // the cell settles
+							auto names = std::make_shared<std::vector<std::string>>();
+							Game::RunOnMain([names, others] { *names = Rescue::GatherFollowers(&others); }, kWait);
+							std::string list;
+							for (const auto& n : *names) {
+								list += (list.empty() ? "" : ", ") + n;
+							}
+							Game::Notify(notify, list.empty() ? "ReSaver++: nobody else came with you" : "ReSaver++: " + list + " came with you to " + to);
+							return;
+						}
+						spdlog::warn("take me to: the player did not arrive within 60 s; the others were not brought");
+					}).detach();
+				}
+				return { "OK", "1", st->first, std::to_string(others.size()) };
+			}
 			// version 13: follower and beast form fixes, done by the game's own scripts (SkyFix.h)
 			if (cmd == "FOLLOWERSET" || cmd == "TEAMMATE" || cmd == "BEASTREVERT") {
 				auto       why = std::make_shared<std::string>("the game did not run it");

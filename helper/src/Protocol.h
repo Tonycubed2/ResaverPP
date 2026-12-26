@@ -29,6 +29,9 @@
 //   FOLLOWERS                             -> OK  <count>  <one field per follower: runtime id*Plugin.esp:localid*name*why*where*skip 0|1>
 //                                         (version 12.2; skip: listed in sGatherSkip, so the hold-Ctrl rescue leaves it alone)
 //   GATHER <notify> [<ids, comma separated>] -> OK  <followers moved>  <their names, comma separated>    (version 12)
+//   GOTO <notify> <runtime id hex> [<other followers' ids, comma separated>]
+//                                         -> OK  1  <her name>  <others> | OK  0  <why not>   (the player moved next to that
+//                                            follower; once there, the others are brought to the player; version 29)
 //                                         (every follower not in sGatherSkip - or only the ids given (12.2) - moved to its own
 //                                          spot in a half circle behind the player, loaded or not)
 //   CONTROLS <notify>                     -> OK                          (EnablePlayerControls; version 12)
@@ -61,7 +64,7 @@
 namespace proto
 {
 	inline constexpr const wchar_t* kPipeName = L"\\\\.\\pipe\\ReSaverHelper";
-	inline constexpr int            kHelperVersion = 28;
+	inline constexpr int            kHelperVersion = 29;
 
 	inline std::string Escape(const std::string& a_in)
 	{

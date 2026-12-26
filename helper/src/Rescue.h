@@ -12,6 +12,13 @@ namespace Rescue
 	// a_only: just these characters (picked in ReSaver Plus); nullptr: every follower not in sGatherSkip.
 	std::vector<std::string> GatherFollowers(const std::vector<RE::FormID>* a_only);
 
+	// (helper 29) "Take me to": the player moved (Papyrus MoveTo, as the console's player.moveto) next to this
+	// follower, wherever she is (another cell or worldspace: the game shows a loading screen), 120 units behind her
+	// so the two are never on one spot. Returns her name, or "" + a_why when not done. Main thread.
+	std::string GoToFollower(RE::FormID a_id, std::string& a_why);
+	// true once the player stands near that follower (same cell, within 1500, no loading screen). Main thread.
+	bool PlayerArrivedAt(RE::FormID a_id);
+
 	// every follower found, one record each: runtime id * Plugin.esp:localid * name * why * where * in sGatherSkip (0/1).
 	// Main thread.
 	std::vector<std::string> ListFollowers();

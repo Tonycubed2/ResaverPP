@@ -98,7 +98,9 @@ void App::liveListFollowers()
 			_liveFollowers.push_back(std::move(f));
 		}
 		_liveFollowersShown = true;
-		_liveGameResult = _liveFollowers.empty() ? tr("No followers found.") : tr("Tick the ones to bring, then press Bring.");
+		_liveGameResult = _liveFollowers.empty() ? tr("No followers found.")
+						  : _liveFollowersGoto ? tr("Pick the follower to go to. The ones ticked come along.")
+											   : tr("Tick the ones to bring, then press Bring.");
 	});
 }
 
@@ -207,6 +209,7 @@ void App::drawLiveGame()
 		ImGui::SameLine();
 	}
 	if (!sfg && !nvg && ImGui::Button(fo4 ? tr("Call my companion and Dogmeat") : tr("Gather followers"), big)) {
+		_liveFollowersGoto = false;
 		liveListFollowers();
 	}
 	if (!sfg && !nvg)
@@ -220,6 +223,24 @@ void App::drawLiveGame()
 		ImGui::SameLine();
 	} else if (sfg) {
 		ImGui::NewLine();
+	}
+	// (126) Skyrim: "Take me to a follower" - the player goes to the one picked, the others ticked come along
+	const bool skyrim = !sfg && !nvg && !fo4;
+	const int  gotoHelper = info.runtime == "LE" ? 14 : 29;
+	if (skyrim) {
+		ImGui::BeginDisabled(!helperAtLeast(gotoHelper));
+		if (ImGui::Button(tr("Take me to a follower"), big)) {
+			_liveFollowersGoto = true;
+			liveListFollowers();
+		}
+		ImGui::EndDisabled();
+		tips::Tip(helperAtLeast(gotoHelper)
+					  ? tr("Your followers, each with its own \"Take me to\" button: you are moved next to that one, wherever she is (another "
+						   "city or dungeon: the game shows a loading screen). The other followers ticked \"Comes along\" are brought to you "
+						   "there once you arrive, so the whole group meets at her.")
+					  : (info.runtime == "LE" ? tr("Needs ReSaverHelper LE 14 or newer: update it from the ReSaver Plus page.")
+											  : tr("Needs ReSaverHelper 29 or newer: update it from the ReSaver Plus page.")));
+		ImGui::SameLine();
 	}
 	if (ImGui::Button(tr("Get my controls back"), big)) {
 		liveGameAction("CONTROLS", tr("Switching your controls back on"));
@@ -260,7 +281,7 @@ void App::drawLiveGame()
 			ImGui::TextDisabled("%s", tr("Nobody is following you right now."));
 		} else if (ImGui::BeginTable("##followers", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingFixedFit,
 					   ImVec2(600, 0))) {
-			ImGui::TableSetupColumn(tr("Bring"));
+			ImGui::TableSetupColumn(_liveFollowersGoto ? tr("Comes along") : tr("Bring"));
 			ImGui::TableSetupColumn(tr("Name"), ImGuiTableColumnFlags_WidthStretch);
 			ImGui::TableSetupColumn(tr("Why"), ImGuiTableColumnFlags_WidthFixed, 140);
 			ImGui::TableSetupColumn(tr("Where"), ImGuiTableColumnFlags_WidthStretch);
@@ -274,7 +295,43 @@ void App::drawLiveGame()
 				ImGui::Checkbox("##bring", &f.bring);
 				ImGui::EndDisabled();
 				ImGui::TableNextColumn();
-				ImGui::TextUnformatted(f.name.c_str());
+				if (_liveFollowersGoto) {
+					// (126) one button per follower: go to her, the ticked others come along
+					ImGui::BeginDisabled(f.id.empty() || _liveGameBusy);
+					if (ImGui::Button((tr("Take me to ") + f.name).c_str())) {
+						std::string others, names;
+						for (const auto& o : _liveFollowers) {
+							if (&o != &f && o.bring && !o.id.empty()) {
+								others += (others.empty() ? "" : ",") + o.id;
+								names += (names.empty() ? "" : ", ") + o.name;
+							}
+						}
+						_liveFollowersShown = false;
+						_liveGameBusy = true;
+						_liveGameResultOk = true;
+						_liveGameResult = tr("Taking you to ") + f.name + "...";
+						std::vector<std::string> cmd{ "GOTO", liveNotifyMode(), f.id };
+						if (!others.empty()) {
+							cmd.push_back(others);
+						}
+						_live.request(cmd, [this, names](const LiveLink::Reply& r) {
+							_liveGameBusy = false;
+							_liveGameResultOk = LiveLink::Ok(r) && LiveLink::Field(r, 0) == "1";
+							if (!LiveLink::Ok(r)) {
+								_liveGameResult = tr("The game said: ") + LiveLink::Error(r);
+							} else if (!_liveGameResultOk) {
+								_liveGameResult = tr("Not moved: ") + LiveLink::Field(r, 1);
+							} else {
+								_liveGameResult = tr("Taken to ") + LiveLink::Field(r, 1) +
+												  (names.empty() ? std::string(".") : tr(". Coming along once you are there: ") + names + ".");
+							}
+							_status = _liveGameResult;
+						});
+					}
+					ImGui::EndDisabled();
+				} else {
+					ImGui::TextUnformatted(f.name.c_str());
+				}
 				if (ImGui::IsItemHovered()) {
 					ImGui::SetTooltip("%s (%s)", f.key.c_str(), f.id.c_str());
 				}
@@ -291,15 +348,18 @@ void App::drawLiveGame()
 			}
 			ImGui::EndTable();
 		}
-		if (!sfg) {  // (Starfield's helper has no list of its own to skip)
+		if (!sfg && !_liveFollowersGoto) {  // (Starfield's helper has no list of its own to skip)
 			ImGui::Checkbox(tr("Remember the unticked ones (the hold-Ctrl rescue leaves them alone too)"), &_liveFollowersRemember);
 		}
 		std::size_t ticked = 0;
 		for (const auto& f : _liveFollowers) {
 			ticked += f.bring ? 1 : 0;
 		}
+		if (_liveFollowersGoto) {
+			ImGui::TextDisabled("%s", tr("Press \"Take me to\" on the one to go to. The others ticked \"Comes along\" are brought to you there."));
+		}
 		ImGui::BeginDisabled(_liveGameBusy || _liveFollowers.empty());
-		if (ImGui::Button((tr("Bring ") + std::to_string(ticked) + tr(" follower(s)")).c_str())) {
+		if (!_liveFollowersGoto && ImGui::Button((tr("Bring ") + std::to_string(ticked) + tr(" follower(s)")).c_str())) {
 			if (_liveFollowersRemember && !sfg) {
 				// sGatherSkip: what it had for characters not in this list, plus the unticked ones
 				std::vector<std::string> keep;
@@ -356,7 +416,9 @@ void App::drawLiveGame()
 			}
 		}
 		ImGui::EndDisabled();
-		ImGui::SameLine();
+		if (!_liveFollowersGoto) {
+			ImGui::SameLine();
+		}
 		if (ImGui::Button(tr("Cancel"))) {
 			_liveFollowersShown = false;
 			_liveGameResult.clear();

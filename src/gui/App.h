@@ -1141,6 +1141,7 @@ private:
 	};
 	std::vector<LiveFollower> _liveFollowers;
 	bool                      _liveFollowersShown = false, _liveFollowersRemember = true;
+	bool                      _liveFollowersGoto = false;  // (126) the list is for "Take me to a follower", not Gather
 	std::string               _gatherSkipRaw;  // the helper's sGatherSkip
 	void                      liveListFollowers();  // Gather followers: the list to pick from (helper 12.2), else gathers at once
 	// Starfield: the followers in the open save (in CurrentFollowerFaction), each with its actor in the world; "" or why not

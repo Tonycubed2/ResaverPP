@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 
 # ReSaverHelper.dll for Skyrim Legendary Edition (TESV.exe 1.9.32.0, SKSE 1.7.3): 32-bit.
 # Build with Visual Studio 2022 for Win32 (see CMakePresets.json); nothing from vcpkg is needed.
-project(ReSaverHelperLE VERSION 13.0.0 LANGUAGES CXX)
+project(ReSaverHelperLE VERSION 14.0.0 LANGUAGES CXX)
 
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
 	message(FATAL_ERROR "The Legendary Edition helper is 32-bit: configure with -A Win32 (cmake --preset vs2022-win32)")

@@ -231,6 +231,41 @@ namespace Rescue
 		return names;
 	}
 
+	std::string GoToFollower(std::uint32_t a_id, std::string& a_why)
+	{
+		auto* player = le::Player();
+		auto* a = le::Cast<Actor>(le::Lookup(a_id), RTTI_TESForm, RTTI_Actor);
+		if (!player) {
+			a_why = "the game is not ready";
+			return {};
+		}
+		if (!a || a == player) {
+			a_why = "that follower is not in the game";
+			return {};
+		}
+		const float ang = a->rot.z + 3.14159265f;  // behind her
+		const bool  queued = papyrus::CallMethod(player, "ObjectReference", "MoveTo",
+			 { Arg::Form(a), Arg::Float(std::sin(ang) * 120.0f), Arg::Float(std::cos(ang) * 120.0f), Arg::Float(0.0f), Arg::Bool(true) });
+		if (!queued) {
+			a_why = "the game did not take the move";
+			return {};
+		}
+		const auto name = ActorName(a);
+		spdlog::info("take me to: player moved to follower {:08X} ({}) at {:.0f}, {:.0f}, {:.0f}", a_id, name, a->pos.x, a->pos.y, a->pos.z);
+		return name;
+	}
+
+	bool PlayerArrivedAt(std::uint32_t a_id)
+	{
+		auto* player = le::Player();
+		auto* a = le::Cast<Actor>(le::Lookup(a_id), RTTI_TESForm, RTTI_Actor);
+		if (!player || !a || !player->parentCell || player->parentCell != a->parentCell) {
+			return false;
+		}
+		const float dx = player->pos.x - a->pos.x, dy = player->pos.y - a->pos.y, dz = player->pos.z - a->pos.z;
+		return dx * dx + dy * dy + dz * dz < 1500.0f * 1500.0f;
+	}
+
 	void RestoreControls()
 	{
 		// EnablePlayerControls(movement, fighting, camSwitch, looking, sneaking, menu, activate, journalTabs, disablePOVType)
