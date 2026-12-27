@@ -57,6 +57,15 @@ namespace
 		if (!dir) {
 			return;
 		}
+		// version 30: the logs of the last 5 sessions are kept: ReSaverHelper-1.log (the previous session) .. -5.log
+		{
+			std::error_code ec;
+			std::filesystem::remove(*dir / "ReSaverHelper-5.log", ec);
+			for (int i = 4; i >= 1; --i) {
+				std::filesystem::rename(*dir / std::format("ReSaverHelper-{}.log", i), *dir / std::format("ReSaverHelper-{}.log", i + 1), ec);
+			}
+			std::filesystem::rename(*dir / "ReSaverHelper.log", *dir / "ReSaverHelper-1.log", ec);
+		}
 		auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>((*dir / "ReSaverHelper.log").string(), true);
 		auto log = std::make_shared<spdlog::logger>("ReSaverHelper", std::move(sink));
 		log->set_level(spdlog::level::info);
@@ -94,6 +103,15 @@ namespace
 			break;
 		case SKSE::MessagingInterface::kPreLoadGame:
 			Game::SetInGame(false);
+			break;
+		case SKSE::MessagingInterface::kSaveGame:  // version 30: confirms "Save now"
+			if (a_msg->data && a_msg->dataLen) {
+				std::string name(static_cast<const char*>(a_msg->data), strnlen(static_cast<const char*>(a_msg->data), a_msg->dataLen));
+				if (name.size() > 4 && _stricmp(name.c_str() + name.size() - 4, ".ess") == 0) {
+					name.resize(name.size() - 4);
+				}
+				Rescue::OnSaved(name);
+			}
 			break;
 		case SKSE::MessagingInterface::kPostLoadGame:
 			if (a_msg->data) {  // true when the load succeeded

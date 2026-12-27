@@ -312,11 +312,11 @@ namespace MenuPage
 			}
 			if (im::Button("Save now")) {
 				Queue([] {
-					const auto name = Rescue::SaveGame();
-					SetStatus("Saved as " + name + " (a new save).");
+					const auto name = Rescue::SaveGame("hud");
+					SetStatus("Saving as " + name + ". A message at the top of the screen says when it is written (the game may wait until this menu is closed).");
 				});
 			}
-			Tip("Saves the game as a new save, ReSaverPP_Rescue_<date>_<time>. Your other saves are not touched.");
+			Tip("Saves the game as a new save, ReSaverPP_Rescue_<date>_<time>. Your other saves are not touched. If the game cannot save while this menu is open, it saves as soon as you close it; a message says when the save is written.");
 			im::SameLine();
 			if (im::Button("Get my controls back")) {
 				Queue([] {

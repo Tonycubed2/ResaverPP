@@ -373,20 +373,95 @@ namespace Rescue
 		Console("EnablePlayerControls");
 	}
 
-	std::string SaveGame()
+	// (30) The save is asked of the game directly (BGSSaveLoadManager::Save_Impl, id 35727, what the console's "save"
+	// command calls with device 2 and no flags) so its answer is known: the game refuses a save when it cannot save
+	// right now (some menus open, loading, dying ...) and the console command never said so: "Save now" in the F1
+	// menu reported a save that was never written. Refused: tried again every half second for up to 60 s (it
+	// saves as soon as the F1 menu is closed). Done: confirmed when SKSE reports the save written (OnSaved).
+	namespace
+	{
+		std::mutex  g_saveLock;
+		std::string g_pendingSave;   // asked for, not yet reported written
+		std::string g_pendingNotify;
+
+		bool TrySave(const std::string& a_name)
+		{
+			auto* mgr = RE::BGSSaveLoadManager::GetSingleton();
+			if (!mgr) {
+				return false;
+			}
+			using Fn = bool(RE::BGSSaveLoadManager*, std::int32_t, std::uint32_t, const char*);
+			static REL::Relocation<Fn> saveImpl{ RELOCATION_ID(34818, 35727) };
+			return saveImpl(mgr, 2, 0, a_name.c_str());
+		}
+	}
+
+	std::string SaveGame(const std::string& a_notify)
 	{
 		const auto now = std::time(nullptr);
 		std::tm    tm{};
 		localtime_s(&tm, &now);
 		char name[64];
 		std::strftime(name, sizeof(name), "ReSaverPP_Rescue_%Y-%m-%d_%H%M%S", &tm);
-		Console(std::string("save ") + name);
+		{
+			std::scoped_lock lock(g_saveLock);
+			g_pendingSave = name;
+			g_pendingNotify = a_notify;
+		}
+		if (TrySave(name)) {
+			spdlog::info("rescue: save {} requested; the game accepted it", name);
+			return name;
+		}
+		spdlog::warn("rescue: the game refused to save {} right now (a menu open, loading, ...); trying again every 0.5 s for 60 s", name);
+		Game::Notify(a_notify, "ReSaver++: the game cannot save right now; it saves as soon as it can (close the menu)");
+		std::thread([n = std::string(name)] {
+			for (int i = 0; i < 120; ++i) {
+				std::this_thread::sleep_for(std::chrono::milliseconds(500));
+				{
+					std::scoped_lock lock(g_saveLock);
+					if (g_pendingSave != n) {
+						return;  // written, or a newer save asked for
+					}
+				}
+				auto ok = std::make_shared<bool>(false);
+				if (Game::RunOnMain([ok, n] { *ok = TrySave(n); }, std::chrono::seconds(2)) && *ok) {
+					spdlog::info("rescue: save {} accepted by the game after {:.1f} s", n, (i + 1) * 0.5);
+					return;
+				}
+			}
+			std::string notify;
+			{
+				std::scoped_lock lock(g_saveLock);
+				if (g_pendingSave != n) {
+					return;
+				}
+				g_pendingSave.clear();
+				notify = g_pendingNotify;
+			}
+			spdlog::error("rescue: save {} NOT made: the game refused it for 60 s", n);
+			Game::Notify(notify.empty() ? "hud" : notify, "ReSaver++: the save was NOT made (the game refused it for 60 seconds)");
+		}).detach();
 		return name;
+	}
+
+	void OnSaved(const std::string& a_name)
+	{
+		std::string notify;
+		{
+			std::scoped_lock lock(g_saveLock);
+			if (g_pendingSave.empty() || _stricmp(g_pendingSave.c_str(), a_name.c_str()) != 0) {
+				return;
+			}
+			g_pendingSave.clear();
+			notify = g_pendingNotify;
+		}
+		spdlog::info("rescue: save {} written (SKSE reports it saved)", a_name);
+		Game::Notify(notify.empty() ? "hud" : notify, "ReSaver++: saved as " + a_name);
 	}
 
 	std::string SaveAndControls()
 	{
-		const auto save = SaveGame();
+		const auto save = SaveGame("hud");
 		RestoreControls();
 		return save;
 	}

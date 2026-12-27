@@ -37,7 +37,12 @@ namespace Rescue
 
 	// Saves the game as ReSaverPP_Rescue_<date>_<time> (a new save, nothing overwritten). Returns its name.
 	// Main thread.
-	std::string SaveGame();
+	// (30) asks the game to save as a new save ReSaverPP_Rescue_<date>_<time> and returns that name. The game may refuse
+	// right now (then it is tried again for 60 s); a_notify ("hud", "box", "none", "ini") says how "saved" / "NOT made"
+	// is shown. Main thread.
+	std::string SaveGame(const std::string& a_notify = "hud");
+	// SKSE reports a save written (kSaveGame): confirms a pending SaveGame.
+	void OnSaved(const std::string& a_name);
 
 	// All three: the save and the controls first, then (3 seconds later, once the save is written) the
 	// followers. Returns one line saying what was done. NOT on the main thread: it waits for it.
