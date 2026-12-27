@@ -124,7 +124,9 @@ void App::freeGallery()
 	_gallery.reset();
 }
 
-void App::loadGallery(const std::filesystem::path& a_folder)
+// (128) a_folder is taken by value: "Refresh" passed _gallery->folder itself, and freeGallery() destroyed it before it was
+// read, so the next list came from freed memory (an error the first time, a crash the second, reported on Nexus).
+void App::loadGallery(std::filesystem::path a_folder)
 {
 	freeGallery();
 	auto g = std::make_unique<Gallery>();

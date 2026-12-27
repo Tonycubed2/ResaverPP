@@ -1161,7 +1161,7 @@ private:
 	bool                     _showGallery = false, _galleryList = false;
 	std::string              _galleryCharacter;
 	char                     _galleryFind[128] = "";
-	void                     loadGallery(const std::filesystem::path& a_folder);
+	void loadGallery(std::filesystem::path a_folder);  // by value: Refresh passes the current gallery's own folder, which freeGallery destroys
 	void                     freeGallery();
 	void                     drawGallery();
 	void                     openWithFileDialog();
