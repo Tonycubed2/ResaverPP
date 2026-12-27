@@ -1,5 +1,11 @@
 // ReSaver++ - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
 #include "ScriptSources.h"
+
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+#endif
 #include "Text.h"
 
 #include "Bsa.h"
@@ -26,6 +32,18 @@ namespace ess
 				c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
 			}
 			return s;
+		}
+
+		// a folder that is a link (junction or symbolic link): not entered, it can point back up and never end
+		bool IsLinkFolder(const std::filesystem::path& a_dir)
+		{
+#ifdef _WIN32
+			const DWORD a = GetFileAttributesW(a_dir.wstring().c_str());
+			return a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_REPARSE_POINT) != 0;
+#else
+			std::error_code ec;
+			return std::filesystem::is_symlink(std::filesystem::symlink_status(a_dir, ec));
+#endif
 		}
 
 		std::string U8(const std::filesystem::path& p)
@@ -122,7 +140,9 @@ namespace ess
 				// Source\Scripts\*.psc (SE layout) or Scripts\Source\*.psc (LE layout)
 				const char* sub = Lower(U8(e.path().filename())) == "source" ? "scripts" : "source";
 				for (const auto& d : std::filesystem::directory_iterator(e.path(), ec)) {
-					if (d.is_directory(ec) && Lower(U8(d.path().filename())) == sub) {
+					// v129: the name first: is_directory asks the file system about every file in Scripts (slow in
+					// Mod Organizer's virtual Data folder, where Scripts holds every enabled mod's scripts)
+					if (Lower(U8(d.path().filename())) == sub && d.is_directory(ec)) {
 						bool any = false;
 						for (const auto& s : std::filesystem::directory_iterator(d.path(), ec)) {
 							if (s.is_regular_file(ec) && Lower(U8(s.path().extension())) == ".psc") {
@@ -149,24 +169,39 @@ namespace ess
 			if (!e.is_directory(ec) || Lower(U8(e.path().filename())) != "scripts") {
 				continue;
 			}
-			// Scripts\*.pex, and Fallout 4's namespaced scripts: Scripts\DLC01\Foo.pex is the script "DLC01:Foo"
-			for (auto it = std::filesystem::recursive_directory_iterator(e.path(), ec); it != std::filesystem::recursive_directory_iterator();
-				 it.increment(ec)) {
-				if (it->is_directory(ec) && Lower(U8(it->path().filename())) == "source") {
-					it.disable_recursion_pending();
-					continue;
-				}
-				if (cancelled()) {
-					return;
-				}
-				if (it->is_regular_file(ec) && Lower(U8(it->path().extension())) == ".pex") {
-					auto rel = U8(std::filesystem::relative(it->path(), e.path(), ec).replace_extension());
-					for (auto& c : rel) {
-						if (c == '/' || c == '\\') {
-							c = ':';
-						}
+			// Scripts\*.pex, and Fallout 4's namespaced scripts: Scripts\DLC01\Foo.pex is the script "DLC01:Foo".
+			// v129: walked by hand. A .pex is taken by its name alone and only entries without an extension are asked
+			// whether they are folders, so the file system is not asked about each of the (often 100,000+) scripts:
+			// in Mod Organizer's virtual Data folder every such question is slow, and the old walk asked several per file
+			// (and relative() asked again for each), which can make "the game's Data folder: loose scripts" seem to hang. Folders that are links (junctions) are not
+			// entered, sub-folders only 4 deep, and an error ends that folder instead of being tried again.
+			std::vector<std::pair<std::filesystem::path, int>> todo{ { e.path(), 0 } };
+			std::size_t looked = 0;
+			while (!todo.empty()) {
+				const auto [dir, depth] = todo.back();
+				todo.pop_back();
+				std::error_code dec;
+				std::filesystem::directory_iterator it(dir, dec), end;
+				for (; !dec && it != end; it.increment(dec)) {
+					if (cancelled()) {
+						return;
 					}
-					add(Lower(rel), false, {}, rel);
+					const auto& p = it->path();
+					const auto  ext = Lower(U8(p.extension()));
+					if (ext == ".pex") {
+						auto rel = U8(p.lexically_relative(e.path()).replace_extension());
+						for (auto& c : rel) {
+							if (c == '/' || c == '\\') {
+								c = ':';
+							}
+						}
+						add(Lower(rel), false, {}, rel);
+					} else if (ext.empty() && depth < 4 && Lower(U8(p.filename())) != "source" && it->is_directory(ec) && !IsLinkFolder(p)) {
+						todo.push_back({ p, depth + 1 });
+					}
+					if (++looked % 2000 == 0 && _gameDataProgress) {
+						_gameDataProgress->setCurrent("the game's Data folder: loose scripts (" + std::to_string(looked) + " files read)");
+					}
 				}
 			}
 		}
