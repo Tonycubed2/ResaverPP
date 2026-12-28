@@ -3,6 +3,7 @@
 // 12) in the game: bring every follower to the player, switch the player's controls back on, save the game, or
 // all three at once - the same as holding Ctrl in the game for 8 seconds (that one works without ReSaver Plus).
 #include "App.h"
+#include "Ui.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -150,7 +151,7 @@ void App::liveGameAction(const std::string& a_command, const std::string& a_what
 
 void App::drawLiveGame()
 {
-	ImGui::SetNextWindowSize(ImVec2(640, 0), ImGuiCond_Appearing);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(640), 0), ImGuiCond_Appearing);
 	const auto* vp = ImGui::GetMainViewport();
 	ImGui::SetNextWindowPos(ImVec2(vp->WorkPos.x + vp->WorkSize.x * 0.5f, vp->WorkPos.y + vp->WorkSize.y * 0.4f), ImGuiCond_Appearing,
 		ImVec2(0.5f, 0.5f));
@@ -160,7 +161,7 @@ void App::drawLiveGame()
 	}
 	const bool fo4 = liveFO4();
 	const bool sfg = liveSF();
-	ImGui::PushTextWrapPos(600);
+	ImGui::PushTextWrapPos(ui::S(600));
 	ImGui::TextDisabled("%s", tr("No save needs to be open: these act in the game while it runs, through ReSaverHelper (the optional SKSE plugin "
 						"on the ReSaver Plus page; for Fallout 4 the F4SE one, for Starfield the SFSE one)."));
 	ImGui::PopTextWrapPos();
@@ -193,7 +194,7 @@ void App::drawLiveGame()
 	ImGui::Spacing();
 
 	ImGui::BeginDisabled(!ready || _liveGameBusy);
-	const ImVec2 big(296, 0);
+	const ImVec2 big(ui::S(296), 0);
 	if (sfg) {
 		std::string why;
 		const bool  v2 = sfHelperReady(2, why);
@@ -280,10 +281,10 @@ void App::drawLiveGame()
 		if (_liveFollowers.empty()) {
 			ImGui::TextDisabled("%s", tr("Nobody is following you right now."));
 		} else if (ImGui::BeginTable("##followers", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingFixedFit,
-					   ImVec2(600, 0))) {
+					   ImVec2(ui::S(600), 0))) {
 			ImGui::TableSetupColumn(_liveFollowersGoto ? tr("Comes along") : tr("Bring"));
 			ImGui::TableSetupColumn(tr("Name"), ImGuiTableColumnFlags_WidthStretch);
-			ImGui::TableSetupColumn(tr("Why"), ImGuiTableColumnFlags_WidthFixed, 140);
+			ImGui::TableSetupColumn(tr("Why"), ImGuiTableColumnFlags_WidthFixed, ui::S(140));
 			ImGui::TableSetupColumn(tr("Where"), ImGuiTableColumnFlags_WidthStretch);
 			ImGui::TableHeadersRow();
 			for (std::size_t i = 0; i < _liveFollowers.size(); ++i) {
@@ -448,7 +449,7 @@ void App::drawLiveGame()
 	if (!info.connected) {
 		_rescueOptsAsked = false;  // asked again on the next connection
 	}
-	ImGui::PushTextWrapPos(600);
+	ImGui::PushTextWrapPos(ui::S(600));
 	ImGui::TextWrapped(tr("Holding Ctrl for %d seconds in the game saves it (a new save), switches your controls back on and brings your "
 					   "followers to you, even when ReSaver Plus is not running. It works while the game is the window in front; let go of "
 					   "Ctrl to do it again."),
@@ -462,7 +463,7 @@ void App::drawLiveGame()
 	}
 	tips::Tip(tr("Saved in ReSaverHelper.ini (bRescueHotkey) next to the DLL."));
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(220);
+	ImGui::SetNextItemWidth(ui::S(220));
 	ImGui::SliderInt(tr("seconds to hold"), &_rescueSeconds, 3, 60);
 	if (ImGui::IsItemDeactivatedAfterEdit()) {
 		_live.request({ "SETOPTION", "iRescueHoldSeconds", std::to_string(_rescueSeconds) }, [](const LiveLink::Reply&) {});

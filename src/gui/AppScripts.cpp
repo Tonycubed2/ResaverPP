@@ -3,6 +3,7 @@
 // matching block keywords, folding, find and an outline; compile it with the game's Papyrus
 // compiler. Modelled on the npp-papyrus Notepad++ plugin (blu3mania/npp-papyrus).
 #include "App.h"
+#include "Ui.h"
 #include "core/Text.h"
 
 #include "Platform.h"
@@ -748,7 +749,7 @@ void App::drawDoc(ScriptDoc& d)
 	ImGui::SameLine();
 	ImGui::TextDisabled("|");
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(180);
+	ImGui::SetNextItemWidth(ui::S(180));
 	if (_findFocus || (keys && io.KeyCtrl && ImGui::IsKeyPressed(ImGuiKey_F, false))) {
 		ImGui::SetKeyboardFocusHere();
 		_findFocus = false;
@@ -776,7 +777,7 @@ void App::drawDoc(ScriptDoc& d)
 	}
 	tips::Tip(tr("Jump to a line number (Ctrl+G)."));
 	if (ImGui::BeginPopup("gotoline")) {
-		ImGui::SetNextItemWidth(120);
+		ImGui::SetNextItemWidth(ui::S(120));
 		if (_gotoOpen) {
 			ImGui::SetKeyboardFocusHere();
 			_gotoOpen = false;
@@ -841,7 +842,7 @@ void App::drawDoc(ScriptDoc& d)
 
 		// outline
 		if (d.showOutline) {
-			ImGui::BeginChild("outline", ImVec2(230, h), ImGuiChildFlags_Borders | ImGuiChildFlags_ResizeX);
+			ImGui::BeginChild("outline", ImVec2(ui::S(230), h), ImGuiChildFlags_Borders | ImGuiChildFlags_ResizeX);
 			const auto cur = ed.GetCursorPosition().mLine;
 			const char* kinds[] = { "P", "F", "E", "S", "V" };
 			const ImU32 kcDark[] = { IM_COL32(86, 200, 180, 255), IM_COL32(255, 207, 175, 255), IM_COL32(223, 196, 125, 255), IM_COL32(206, 223, 153, 255),
@@ -1527,7 +1528,7 @@ bool App::compileKeyPressed() const
 
 void App::drawCompileSettings()
 {
-	ImGui::SetNextWindowSize(ImVec2(760, 0), ImGuiCond_FirstUseEver);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(760), 0), ImGuiCond_FirstUseEver);
 	if (!ImGui::Begin(trId("Compile settings"), &_showCompileSettings, ImGuiWindowFlags_AlwaysAutoResize)) {
 		ImGui::End();
 		return;
@@ -1536,7 +1537,7 @@ void App::drawCompileSettings()
 	auto pathInput = [&](const char* label, std::string& value, const char* hint) {
 		char buf[1024];
 		std::snprintf(buf, sizeof(buf), "%s", value.c_str());
-		ImGui::SetNextItemWidth(560);
+		ImGui::SetNextItemWidth(ui::S(560));
 		if (ImGui::InputTextWithHint(label, hint, buf, sizeof(buf))) {
 			value = buf;
 			changed = true;
@@ -1563,7 +1564,7 @@ void App::drawCompileSettings()
 	}
 	char flags[128];
 	std::snprintf(flags, sizeof(flags), "%s", _compileFlags.c_str());
-	ImGui::SetNextItemWidth(260);
+	ImGui::SetNextItemWidth(ui::S(260));
 	if (ImGui::InputText(tr("Flags file"), flags, sizeof(flags))) {
 		_compileFlags = flags;
 		changed = true;
@@ -1577,7 +1578,7 @@ void App::drawCompileSettings()
 	{
 		static const char* kKeys[] = { "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12" };
 		int                k = _compileKey - 1;
-		ImGui::SetNextItemWidth(90);
+		ImGui::SetNextItemWidth(ui::S(90));
 		if (ImGui::Combo(tr("Compile key"), &k, kKeys, IM_ARRAYSIZE(kKeys))) {
 			_compileKey = k + 1;
 			changed = true;
@@ -1618,7 +1619,7 @@ void App::drawCompileSettings()
 	ImGui::SeparatorText(tr("Extra import folders (searched first; one per line)"));
 	char imports[4096];
 	std::snprintf(imports, sizeof(imports), "%s", _compileImports.c_str());
-	if (ImGui::InputTextMultiline("##imports", imports, sizeof(imports), ImVec2(700, 70))) {
+	if (ImGui::InputTextMultiline("##imports", imports, sizeof(imports), ImVec2(ui::S(700), ui::S(70)))) {
 		_compileImports = imports;
 		changed = true;
 	}
@@ -1642,7 +1643,7 @@ void App::drawDecompilePrompt()
 		ImGui::OpenPopup(trId("Decompile script?"));
 		_decompileAsk = false;
 	}
-	ImGui::SetNextWindowSize(ImVec2(620, 0));
+	ImGui::SetNextWindowSize(ImVec2(ui::S(620), 0));
 	if (!ImGui::BeginPopupModal(trId("Decompile script?"), nullptr, ImGuiWindowFlags_NoResize | ImGuiWindowFlags_AlwaysAutoResize)) {
 		return;
 	}
@@ -1657,13 +1658,13 @@ void App::drawDecompilePrompt()
 	}
 	tips::Tip(tr("Decompile scripts without a source right away from now on, without this question."));
 	ImGui::Spacing();
-	if (ImGui::Button(tr("Decompile"), ImVec2(140, 0))) {
+	if (ImGui::Button(tr("Decompile"), ImVec2(ui::S(140), 0))) {
 		ImGui::CloseCurrentPopup();
 		openDoc(_decompileScript, {}, true, _decompileFn, _decompileState, _decompileInstr);
 	}
 	tips::Tip(tr("Turn the compiled script back into readable source with the built-in decompiler. Comments and original layout are not recoverable."));
 	ImGui::SameLine();
-	if (ImGui::Button(tr("Cancel"), ImVec2(120, 0)) || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
+	if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0)) || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
 		ImGui::CloseCurrentPopup();
 	}
 	tips::Tip(tr("Close without opening the script."));

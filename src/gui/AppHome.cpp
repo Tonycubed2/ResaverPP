@@ -3,6 +3,7 @@
 // the overview, so players do not have to dig through the menus. Choosing one (or anything from the top
 // menu) hides them and the tool opens as usual; "Main menu" on the menu bar brings them back.
 #include "App.h"
+#include "Ui.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -42,7 +43,7 @@ namespace
 		}
 		float r, g, b;
 		ImGui::ColorConvertHSVtoRGB(hh, ss, vv, r, g, b);
-		const float pad = 2.0f;
+		const float pad = ui::S(2);
 		dl->AddRect(ImVec2(a_min.x - pad, a_min.y - pad), ImVec2(a_max.x + pad, a_max.y + pad),
 			ImGui::ColorConvertFloat4ToU32(ImVec4(r, g, b, 1.0f)), ImGui::GetStyle().FrameRounding + pad, 0, 2.0f);
 	}
@@ -538,9 +539,9 @@ void App::drawHome()
 			const ImVec2 at = ImGui::GetCursorScreenPos();
 			const float  h = ImGui::GetFrameHeight();
 			if (col) {
-				ImGui::GetWindowDrawList()->AddRectFilled(at, ImVec2(at.x + 5, at.y + h), col, 2.0f);
+				ImGui::GetWindowDrawList()->AddRectFilled(at, ImVec2(at.x + ui::S(5), at.y + h), col, 2.0f);
 			}
-			ImGui::SetCursorScreenPos(ImVec2(at.x + 8, at.y));
+			ImGui::SetCursorScreenPos(ImVec2(at.x + ui::S(8), at.y));
 			const bool click = ImGui::Button(label.c_str(), ImVec2(-FLT_MIN, 0));
 			if (major.contains(b.which) && !nothing) {
 				DrawMarquee(ImGui::GetItemRectMin(), ImGui::GetItemRectMax());
@@ -553,7 +554,7 @@ void App::drawHome()
 			} else {
 				tips::Tip(b.tip);
 			}
-			ImGui::SetCursorPosX(ImGui::GetCursorPosX() + 8);
+			ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ui::S(8));
 			ImGui::TextDisabled("%s", b.line);
 			ImGui::Spacing();
 			if (click) {

@@ -5,6 +5,7 @@
 // running game by ReSaverHelper for Starfield (version 2, APPLY): the game makes a save first, its load order gives the
 // form ids, then one APPLY record per perk rank or quest step.
 #include "App.h"
+#include "Ui.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -344,7 +345,7 @@ void App::drawTransplantSF()
 	const bool  helperOk = sfHelperReady(kTransplantHelperSF, helperWhy);
 	const bool  busy = _tsfRunning || !_tsfWaitSave.empty();
 
-	ImGui::PushTextWrapPos(ImGui::GetContentRegionMax().x - 140);
+	ImGui::PushTextWrapPos(ImGui::GetContentRegionMax().x - ui::S(140));
 	ImGui::TextWrapped("%s", tr("Bring your character's progress from an old save (one that crashes or will not load) into a good one: the save open in "
 							  "ReSaver Plus. Both are read from their files, so the old save never has to load. The level and experience, the "
 							  "credits and the items are written into the open save; perks, skills and quests are put into the running game by "
@@ -448,21 +449,21 @@ void App::drawTransplantSF()
 	ImGui::SeparatorText(Fmt(tr("3. What the old save has on top (%zu)"), _tsfChanges.size()).c_str());
 	Dot(theme::Good());
 	ImGui::TextUnformatted(tr("Safe"));
-	ImGui::SameLine(0, 18);
+	ImGui::SameLine(0, ui::S(18));
 	Dot(theme::Caution());
 	ImGui::TextUnformatted(tr("Caution (hover to read why)"));
-	ImGui::SameLine(0, 18);
+	ImGui::SameLine(0, ui::S(18));
 	Dot(theme::Bad());
 	ImGui::TextUnformatted(tr("Risky or cannot"));
-	ImGui::SameLine(0, 30);
+	ImGui::SameLine(0, ui::S(30));
 	TextColored(theme::Good(), tr("[save file]"));
 	ImGui::SameLine();
 	ImGui::TextDisabled("%s", tr("written into the open save"));
-	ImGui::SameLine(0, 18);
+	ImGui::SameLine(0, ui::S(18));
 	TextColored(theme::Caution(), tr("[game]"));
 	ImGui::SameLine();
 	ImGui::TextDisabled("%s", tr("put into the running game"));
-	ImGui::SameLine(0, 30);
+	ImGui::SameLine(0, ui::S(30));
 	ImGui::BeginDisabled(busy);
 	if (ImGui::SmallButton(tr("Tick everything"))) {
 		for (auto& c : _tsfChanges) {
@@ -476,7 +477,7 @@ void App::drawTransplantSF()
 		}
 	}
 	ImGui::EndDisabled();
-	ImGui::SameLine(0, 20);
+	ImGui::SameLine(0, ui::S(20));
 	ImGui::SetNextItemWidth(-1);
 	ImGui::InputTextWithHint("##tsffilter", tr("search"), _tsfFilter, sizeof(_tsfFilter));
 	const auto needle = Lower(_tsfFilter);
@@ -575,7 +576,7 @@ void App::drawTransplantSF()
 	ImGui::EndDisabled();
 	tips::Tip(tr("The level and experience, the credits and the items are written into the save open here. Nothing is on disk until\n"
 			  "you use File > Save (a backup of the file is kept). Then load that save in the game for step B."));
-	ImGui::SameLine(0, 20);
+	ImGui::SameLine(0, ui::S(20));
 	ImGui::BeginDisabled(busy || gameRun.empty() || !helperOk);
 	const bool goBtn = ImGui::Button(Fmt(tr("B. Put %zu ticked thing(s) into the running game"), gameRun.size()).c_str());
 	ImGui::EndDisabled();
@@ -596,7 +597,7 @@ void App::drawTransplantSF()
 		if (!_tsfWaitSave.empty()) {
 			TextColored(theme::Caution(), Fmt(tr("Waiting for the game's save (%.0f s): switch to Starfield for a moment..."), ImGui::GetTime() - _tsfWaitStart));
 		} else {
-			ImGui::ProgressBar(_tsfRun.empty() ? 0.0f : static_cast<float>(_tsfPos) / static_cast<float>(_tsfRun.size()), ImVec2(260, 0),
+			ImGui::ProgressBar(_tsfRun.empty() ? 0.0f : static_cast<float>(_tsfPos) / static_cast<float>(_tsfRun.size()), ImVec2(ui::S(260), 0),
 				Fmt(tr("%zu of %zu"), _tsfPos, _tsfRun.size()).c_str());
 		}
 	}

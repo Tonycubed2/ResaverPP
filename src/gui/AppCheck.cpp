@@ -6,6 +6,7 @@
 //   yellow = caution: safe in the normal case, read why before doing it
 //   red    = risky: likely to break a mod or quest, or ReSaver++ cannot be sure; better not
 #include "App.h"
+#include "Ui.h"
 #include "Watchdog.h"
 
 #include "Platform.h"
@@ -143,7 +144,7 @@ namespace
 		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, mix(light ? 1.0f : 0.7f, light ? 0.38f : 0.75f));
 		ImGui::PushStyleColor(ImGuiCol_ButtonActive, mix(light ? 1.0f : 0.85f, light ? 0.55f : 0.9f));
 		ImGui::BeginDisabled(!a_enabled);
-		const bool pressed = ImGui::Button(a_label.c_str(), ImVec2(330, 0));
+		const bool pressed = ImGui::Button(a_label.c_str(), ImVec2(ui::S(330), 0));
 		ImGui::EndDisabled();
 		ImGui::PopStyleColor(3);
 		return pressed && a_enabled;
@@ -1172,10 +1173,10 @@ void App::drawSaveCheck()
 	// legend
 	Dot(Risk::kSafe);
 	ImGui::TextUnformatted(tr("Safe"));
-	ImGui::SameLine(0, 24);
+	ImGui::SameLine(0, ui::S(24));
 	Dot(Risk::kCaution);
 	ImGui::TextUnformatted(tr("Caution: read why first"));
-	ImGui::SameLine(0, 24);
+	ImGui::SameLine(0, ui::S(24));
 	Dot(Risk::kRisky);
 	ImGui::TextUnformatted(tr("Risky: can break a mod or quest"));
 	ImGui::TextDisabled("%s", tr("Nothing here changes your save file until you use File > Save or Save As (the previous file is kept as .bak).\n"
@@ -1232,8 +1233,8 @@ void App::drawSaveCheck()
 	}
 	tips::Tip(tr("Open this save check window by itself every time you open a save."));
 	ImGui::SameLine();
-	ImGui::SetCursorPosX(ImGui::GetWindowWidth() - 140);
-	if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
+	ImGui::SetCursorPosX(ImGui::GetWindowWidth() - ui::S(140));
+	if (ImGui::Button(tr("Close"), ImVec2(ui::S(120), 0))) {
 		_showCheck = false;
 	}
 	tips::Tip(tr("Close the save check. Open it again with Tools > Save check (F2) or the button on the Overview page."));

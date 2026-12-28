@@ -2,6 +2,7 @@
 // The rest of ReSaver's features: filters, plugin actions, array editing, arrays analysis,
 // plugin list export, log, settings, support links, script (.pex) viewer.
 #include "App.h"
+#include "Ui.h"
 #include <algorithm>
 
 #include "Fonts.h"
@@ -15,6 +16,7 @@
 #include "imgui.h"
 
 #include <cctype>
+#include <cfloat>
 #include <cinttypes>
 #include <cstdio>
 #include <ctime>
@@ -53,7 +55,7 @@ namespace
 	{
 		char buf[16];
 		std::snprintf(buf, sizeof(buf), "%08X", v);
-		ImGui::SetNextItemWidth(90);
+		ImGui::SetNextItemWidth(ui::S(90));
 		if (ImGui::InputText(label, buf, sizeof(buf), ImGuiInputTextFlags_CharsHexadecimal | ImGuiInputTextFlags_CharsUppercase)) {
 			v = static_cast<std::uint32_t>(std::strtoul(buf, nullptr, 16));
 			return true;
@@ -104,7 +106,7 @@ bool App::drawFiltersButton()
 		ch |= ImGui::Checkbox(tr("Empty REFR (no changes but empty initial data)"), &F.emptyRef);
 		tips::Tip(tr("Object references with no changes saved, just empty initial data: harmless leftovers."));
 		const char* levels[] = { tr("Ignore"), tr("Fully decoded"), tr("Partly decoded"), tr("Not decoded") };
-		ImGui::SetNextItemWidth(160);
+		ImGui::SetNextItemWidth(ui::S(160));
 		ch |= ImGui::Combo(tr("Decoding"), &F.parseLevel, levels, 4);
 		tips::Tip(tr("Show only change forms ReSaver++ could fully, partly or not decode. Partly or not decoded ones are left alone by edits."));
 		ImGui::TextUnformatted(tr("Change flags: mask"));
@@ -126,7 +128,7 @@ bool App::drawFiltersButton()
 		ch |= HexInput("##ffv", F.formFlagValue);
 		tips::Tip(tr("Form flags value: the bits the masked form flags must equal (hex)."));
 		ImGui::TextDisabled("%s", tr("Rows pass when (flags & mask) == (value & mask). Mask 0 = off."));
-		ImGui::SetNextItemWidth(420);
+		ImGui::SetNextItemWidth(ui::S(420));
 		ch |= ImGui::InputTextWithHint("##content", tr("content: e.g. EXTRADATA/Ownership; INITIAL/CELL/0000003C"), F.content, sizeof(F.content));
 		tips::Tip(tr("Search inside decoded change forms by a path of fields, e.g. EXTRADATA/Ownership. \";\" = and, \",\" = or, \"!\" = not."));
 		ImGui::TextDisabled("%s", tr("Content: \";\" = and, \",\" = or, \"!\" = not; path of fields ending in a value or a field name."));
@@ -389,7 +391,7 @@ std::set<std::string> App::selectedPlugins() const
 // also differ in shape everywhere (circle, triangle, square), so the colours are a help, not the only cue.
 void App::drawRiskColors()
 {
-	ImGui::SetNextWindowSize(ImVec2(520, 0), ImGuiCond_FirstUseEver);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(520), 0), ImGuiCond_FirstUseEver);
 	if (!ImGui::Begin(trId("Safe and risky colours"), &_showRiskColors, ImGuiWindowFlags_NoCollapse)) {
 		ImGui::End();
 		return;
@@ -437,10 +439,10 @@ void App::drawRiskColors()
 	ImGui::TextUnformatted(tr("Preview:"));
 	theme::RiskMark(0);
 	TextColored(theme::Good(), tr("Safe"));
-	ImGui::SameLine(0, 24);
+	ImGui::SameLine(0, ui::S(24));
 	theme::RiskMark(1);
 	TextColored(theme::Caution(), tr("Caution"));
-	ImGui::SameLine(0, 24);
+	ImGui::SameLine(0, ui::S(24));
 	theme::RiskMark(2);
 	TextColored(theme::Bad(), tr("Risky"));
 	if (changed) {
@@ -501,7 +503,7 @@ void App::arrayEditor(ArrayInfo& a)
 	if (_arrayIndex >= n) {
 		_arrayIndex = n ? n - 1 : 0;
 	}
-	ImGui::SetNextItemWidth(110);
+	ImGui::SetNextItemWidth(ui::S(110));
 	ImGui::InputInt(tr("element #"), &_arrayIndex);
 	tips::Tip(tr("Which element of the array the buttons act on (counting from 0)."));
 	_arrayIndex = std::clamp(_arrayIndex, 0, std::max(0, n - 1));
@@ -666,8 +668,8 @@ void App::drawArraysAnalysis()
 		if (ImGui::BeginTabItem(trId("By element type"))) {
 			if (ImGui::BeginTable("as", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersInnerV)) {
 				ImGui::TableSetupColumn(tr("Type"));
-				ImGui::TableSetupColumn(tr("Arrays"), ImGuiTableColumnFlags_WidthFixed, 90);
-				ImGui::TableSetupColumn(tr("Elements"), ImGuiTableColumnFlags_WidthFixed, 90);
+				ImGui::TableSetupColumn(tr("Arrays"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+				ImGui::TableSetupColumn(tr("Elements"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
 				ImGui::TableHeadersRow();
 				for (const auto& [t, n, e] : _arrStats) {
 					ImGui::TableNextRow();
@@ -805,12 +807,142 @@ void App::drawLanguageMenu()
 	tips::Tip(tr("The language of ReSaver Plus. It changes at once and is kept in resaverpp.ini (language=)."));
 }
 
+// (131) the text size (a slider with - and + buttons, applied when the slider is let go so it does not grow under the
+// mouse while dragged) with a preview line at the size being picked, and the interface font (any installed font)
+void App::drawFontControls()
+{
+	const auto apply = [this](float a_size, const std::string& a_file, int a_no) {
+		fonts::Configure(a_size, a_file, a_no);
+		saveSettings();
+	};
+	const float size = fonts::Size();
+	if (!ImGui::IsAnyItemActive() || _fontSizeEdit == 0) {
+		_fontSizeEdit = static_cast<int>(size);
+	}
+	ImGui::AlignTextToFramePadding();
+	ImGui::TextUnformatted(tr("Text size"));
+	ImGui::SameLine();
+	ImGui::BeginDisabled(size <= fonts::kMinSize);
+	if (ImGui::Button(" - ##textsmaller")) {
+		_fontSizeEdit = static_cast<int>(size) - 1;
+		apply(static_cast<float>(_fontSizeEdit), fonts::FaceFile(), fonts::FaceNo());
+	}
+	ImGui::EndDisabled();
+	tips::Tip(tr("Smaller text."));
+	ImGui::SameLine();
+	ImGui::SetNextItemWidth(ui::S(200));
+	ImGui::SliderInt("##textsize", &_fontSizeEdit, static_cast<int>(fonts::kMinSize), static_cast<int>(fonts::kMaxSize), tr("%d px"),
+		ImGuiSliderFlags_AlwaysClamp);
+	if (ImGui::IsItemDeactivatedAfterEdit()) {
+		apply(static_cast<float>(_fontSizeEdit), fonts::FaceFile(), fonts::FaceNo());
+	}
+	tips::Tip(tr("Drag to choose the text size; it changes when you let go. 17 px is the normal size. Kept in resaverpp.ini (font_size=)."));
+	ImGui::SameLine();
+	ImGui::BeginDisabled(size >= fonts::kMaxSize);
+	if (ImGui::Button(" + ##textbigger")) {
+		_fontSizeEdit = static_cast<int>(size) + 1;
+		apply(static_cast<float>(_fontSizeEdit), fonts::FaceFile(), fonts::FaceNo());
+	}
+	ImGui::EndDisabled();
+	tips::Tip(tr("Bigger text."));
+	ImGui::SameLine();
+	ImGui::BeginDisabled(size == fonts::kDefaultSize);
+	if (ImGui::Button(tr("Normal size"))) {
+		_fontSizeEdit = static_cast<int>(fonts::kDefaultSize);
+		apply(fonts::kDefaultSize, fonts::FaceFile(), fonts::FaceNo());
+	}
+	ImGui::EndDisabled();
+	// preview: the size the slider is on, drawn with the interface font (scaled from the built size while dragging)
+	{
+		const char*  text = tr("Preview: this is how big the text will be.");
+		ImFont*      font = fonts::Main() ? fonts::Main() : ImGui::GetFont();
+		const float  px = static_cast<float>(_fontSizeEdit) * ui::Scale() / (size / fonts::kDefaultSize);
+		const ImVec2 ts = font->CalcTextSizeA(px, FLT_MAX, 0.0f, text);
+		const ImVec2 at = ImGui::GetCursorScreenPos();
+		ImGui::GetWindowDrawList()->AddText(font, px, at, ImGui::GetColorU32(ImGuiCol_Text), text);
+		ImGui::Dummy(ts);
+	}
+	ImGui::AlignTextToFramePadding();
+	ImGui::TextUnformatted(tr("Font"));
+	ImGui::SameLine();
+	const auto* list = fonts::Installed();  // (the first call starts reading them in the background)
+	std::string current = tr("Default (built-in)");
+	if (!fonts::FaceFile().empty()) {
+		current = platform::ToUtf8(platform::FromUtf8(fonts::FaceFile()).filename());
+		if (list) {
+			for (const auto& f : *list) {
+				if (f.file == fonts::FaceFile() && f.fontNo == fonts::FaceNo()) {
+					current = f.name;
+				}
+			}
+		}
+	}
+	ImGui::SetNextItemWidth(ui::S(320));
+	const bool open = ImGui::BeginCombo("##uifont", current.c_str(), ImGuiComboFlags_HeightLarge);
+	tips::Tip(tr("The font of ReSaver++: any font installed in Windows. Letters the font does not have (Russian, Chinese...) come from the "
+				 "default fonts. Kept in resaverpp.ini (font_file=)."));
+	if (open) {
+		if (ImGui::Selectable(tr("Default (built-in)"), fonts::FaceFile().empty())) {
+			apply(size, "", 0);
+		}
+		if (!list) {
+			ImGui::TextDisabled("%s", tr("Reading the installed fonts..."));
+		} else {
+			ImGui::SetNextItemWidth(-FLT_MIN);
+			if (ImGui::IsWindowAppearing()) {
+				ImGui::SetKeyboardFocusHere();
+			}
+			ImGui::InputTextWithHint("##fontfilter", tr("Search the fonts"), _fontFilter, sizeof(_fontFilter));
+			std::string filter = _fontFilter;
+			for (auto& c : filter) {
+				c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+			}
+			for (std::size_t i = 0; i < list->size(); ++i) {
+				const auto& f = (*list)[i];
+				if (!filter.empty()) {
+					std::string n = f.name;
+					for (auto& c : n) {
+						c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+					}
+					if (n.find(filter) == std::string::npos) {
+						continue;
+					}
+				}
+				ImGui::PushID(static_cast<int>(i));
+				if (ImGui::Selectable(f.name.c_str(), f.file == fonts::FaceFile() && f.fontNo == fonts::FaceNo())) {
+					apply(size, f.file, f.fontNo);
+				}
+				ImGui::PopID();
+				if (ImGui::IsItemHovered()) {
+					ImGui::SetTooltip("%s", f.file.c_str());
+				}
+			}
+		}
+		ImGui::EndCombo();
+	}
+	if (fonts::FaceFailed()) {
+		TextColored(theme::Warn(), tr("That font could not be used, so the default font is shown. Choose another one."));
+	}
+}
+
 void App::drawSettings()
 {
-	ImGui::SetNextWindowSize(ImVec2(680, 0), ImGuiCond_Appearing);
-	if (!ImGui::Begin(trId("Settings"), &_showSettings, ImGuiWindowFlags_AlwaysAutoResize)) {
+	ImGui::SetNextWindowSize(ImVec2(ui::S(680), 0), ImGuiCond_Appearing);
+	// (131) never bigger than the ReSaver++ window (big text): scroll bars then
+	ImGui::SetNextWindowSizeConstraints(ImVec2(0, 0), ImGui::GetMainViewport()->WorkSize);
+	if (!ImGui::Begin(trId("Settings"), &_showSettings, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_HorizontalScrollbar)) {
 		ImGui::End();
 		return;
+	}
+	{
+		// (and moved back inside it when it grew past its right or bottom edge)
+		const auto* vp = ImGui::GetMainViewport();
+		const ImVec2 pos = ImGui::GetWindowPos(), size = ImGui::GetWindowSize();
+		const ImVec2 fit(std::max(vp->WorkPos.x, std::min(pos.x, vp->WorkPos.x + vp->WorkSize.x - size.x)),
+			std::max(vp->WorkPos.y, std::min(pos.y, vp->WorkPos.y + vp->WorkSize.y - size.y)));
+		if (fit.x != pos.x || fit.y != pos.y) {
+			ImGui::SetWindowPos(fit);
+		}
 	}
 	bool ch = false;
 	ImGui::SeparatorText(tr("Language"));
@@ -822,7 +954,7 @@ void App::drawSettings()
 				current = l.name;
 			}
 		}
-		ImGui::SetNextItemWidth(220);
+		ImGui::SetNextItemWidth(ui::S(220));
 		const bool open = ImGui::BeginCombo("##language", current.c_str());
 		tips::Tip(tr("The language of ReSaver Plus. It changes at once and is kept in resaverpp.ini (language=)."));
 		if (open) {
@@ -864,11 +996,13 @@ void App::drawSettings()
 			}
 		}
 	}
+	ImGui::SeparatorText(tr("Text size and font"));
+	drawFontControls();
 	ImGui::SeparatorText(tr("Game"));
 	{
 		int g = _game;
 		const char* games[] = { "Skyrim Special Edition / Anniversary Edition", "Skyrim VR", "Fallout 4", "Starfield", "Fallout New Vegas" };
-		ImGui::SetNextItemWidth(380);
+		ImGui::SetNextItemWidth(ui::S(380));
 		if (ImGui::Combo("##game", &g, games, 5)) {
 			setGame(g);
 		}
@@ -1040,7 +1174,7 @@ void App::drawSettings()
 		} else if (current.empty()) {
 			current = text::CodePageName(text::CodePage());
 		}
-		ImGui::SetNextItemWidth(420);
+		ImGui::SetNextItemWidth(ui::S(420));
 		const bool tipOpen805 = ImGui::BeginCombo(tr("Text encoding of plugins and saves"), current.c_str());
 		tips::Tip(tr("How names, places and texts that are not UTF-8 are read: older mods made on a Chinese, Japanese, Russian... Windows. "
 					 "Automatic uses your Windows code page, or the game's language when Windows uses UTF-8."));
@@ -1076,7 +1210,7 @@ void App::drawSettings()
 	tips::Tip(tr("Talk to ReSaverHelper.dll in the running game to complete quests, set stages and refresh the journal from here."));
 	{
 		const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
-		ImGui::SetNextItemWidth(260);
+		ImGui::SetNextItemWidth(ui::S(260));
 		if (ImGui::Combo(tr("How the game confirms what it did"), &_liveNotify, modes, 3)) {
 			ch = true;
 		}
@@ -1089,7 +1223,7 @@ void App::drawSettings()
 	{
 		int k = static_cast<int>(theme::Current());
 		const char* names[] = { tr("Light"), tr("Grey"), tr("Dark") };
-		ImGui::SetNextItemWidth(160);
+		ImGui::SetNextItemWidth(ui::S(160));
 		if (ImGui::Combo(tr("Theme"), &k, names, 3)) {
 			setTheme(k);
 		}
@@ -1116,7 +1250,7 @@ void App::drawSettings()
 
 void App::drawSupport()
 {
-	ImGui::SetNextWindowSize(ImVec2(560, 0), ImGuiCond_Appearing);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(560), 0), ImGuiCond_Appearing);
 	if (!ImGui::Begin(trId("Support"), &_showSupport, ImGuiWindowFlags_AlwaysAutoResize)) {
 		ImGui::End();
 		return;
@@ -1127,7 +1261,7 @@ void App::drawSupport()
 	const char* links[][2] = { { "Patreon", "https://www.patreon.com/user?u=18285974" }, { "PayPal", "https://www.paypal.me/MarkDFSoftware" },
 		{ "Nexus Mods", "https://www.nexusmods.com/users/723902" } };
 	for (const auto& l : links) {
-		if (ImGui::Button(l[0], ImVec2(120, 0))) {
+		if (ImGui::Button(l[0], ImVec2(ui::S(120), 0))) {
 			platform::OpenWithDefaultApp(platform::FromUtf8(l[1]));
 		}
 		tips::Tip(tr("Open this support link in your browser."));

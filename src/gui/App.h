@@ -109,6 +109,8 @@ public:
 	{
 		if (w == "report") {
 			_reportOpen = true;
+		} else if (w == "settings") {  // (131) Options > Settings (the text size and font controls)
+			_showSettings = true;
 		} else if (w == "check") {
 			_showCheck = true;
 		} else if (w == "batch") {
@@ -251,6 +253,9 @@ public:
 	void viewScript(const std::string& a_script, const std::string& a_function = {}, const std::string& a_state = {}, int a_instruction = -1);
 	void viewScriptFile(const std::filesystem::path& a_path);  // a .psc or .pex file
 	ImFont* monoFont = nullptr;  // set by main.cpp: fixed-width font for the editor
+	// (131) only the text size and font from resaverpp.ini (font_size=, font_file=, font_index=): main.cpp, before the
+	// first font build, so the first frame already has them
+	void loadFontSettings();
 	// an error the frame loop caught (shown in the error box; the window keeps running)
 	void    reportError(const std::string& a_text) { _error = a_text; }
 	ImFont* titleFont = nullptr; // set by main.cpp: the big bold font of the start page logo (letters only)
@@ -1099,6 +1104,9 @@ private:
 	const std::vector<i18n::Language>& languages(bool a_rescan = false);
 	void                                drawLanguageMenu();
 	std::vector<i18n::Language>         _languages;
+	void drawFontControls();  // (131) Options > Text size and font, and the same in Settings
+	int  _fontSizeEdit = 0;   // the slider's value while it is dragged (applied when let go)
+	char _fontFilter[64] = {};
 	void setTheme(int a_kind);  // 0 light, 1 grey, 2 dark  // false while the mods are being scanned (in the background)
 	void pollScan();
 	// progress of the background work (scan of the mods, then plugin names) as a bar; false if idle.

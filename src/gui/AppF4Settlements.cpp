@@ -2,6 +2,7 @@
 // and the settlement findings of the Save check (see core/WorkshopFO4.h for where the game keeps all this).
 // The settlements are read on a thread of their own from a copy of the save (big saves take a second or two).
 #include "App.h"
+#include "Ui.h"
 #include "Theme.h"
 #include "Tips.h"
 #include "imgui.h"
@@ -305,14 +306,14 @@ void App::drawSettlementsF4()
 
 	const float tableH = ImGui::GetContentRegionAvail().y - ImGui::GetFrameHeightWithSpacing() * 1.6f;
 	if (ImGui::BeginTable("ws", 9, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable,
-			ImVec2(0, std::max(120.0f, tableH)))) {
+			ImVec2(0, std::max(ui::S(120), tableH)))) {
 		ImGui::TableSetupScrollFreeze(0, 1);
 		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed);
 		ImGui::TableSetupColumn(tr("Settlement"));
 		ImGui::TableSetupColumn(tr("Workbench"), ImGuiTableColumnFlags_WidthFixed);
 		ImGui::TableSetupColumn(tr("Draws used / max"), ImGuiTableColumnFlags_WidthFixed);
 		ImGui::TableSetupColumn(tr("Triangles used / max"), ImGuiTableColumnFlags_WidthFixed);
-		ImGui::TableSetupColumn(tr("Build meter"), ImGuiTableColumnFlags_WidthFixed, 140);
+		ImGui::TableSetupColumn(tr("Build meter"), ImGuiTableColumnFlags_WidthFixed, ui::S(140));
 		ImGui::TableSetupColumn(tr("Population"), ImGuiTableColumnFlags_WidthFixed);
 		ImGui::TableSetupColumn(tr("Happiness"), ImGuiTableColumnFlags_WidthFixed);
 		ImGui::TableSetupColumn(tr("Linked"), ImGuiTableColumnFlags_WidthFixed);
@@ -376,10 +377,10 @@ void App::drawSettlementsF4()
 	if (cur) {
 		ImGui::TextUnformatted(settlementName(*cur).c_str());
 		ImGui::SameLine();
-		ImGui::SetNextItemWidth(140);
+		ImGui::SetNextItemWidth(ui::S(140));
 		ImGui::InputInt(tr("draws##ed"), &w.editDraws, 10, 100);
 		ImGui::SameLine();
-		ImGui::SetNextItemWidth(160);
+		ImGui::SetNextItemWidth(ui::S(160));
 		ImGui::InputInt(tr("triangles##ed"), &w.editTriangles, 1000, 100000);
 		w.editDraws = std::max(0, w.editDraws);
 		w.editTriangles = std::max(0, w.editTriangles);

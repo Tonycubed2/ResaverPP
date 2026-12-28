@@ -7,6 +7,7 @@
 #endif
 
 #include "TextCopy.h"
+#include "Ui.h"
 #include "App.h"
 #include "Fonts.h"
 #include "Watchdog.h"
@@ -34,6 +35,8 @@
 #endif
 
 #include <algorithm>
+#include <cmath>
+#include <iterator>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
@@ -351,6 +354,50 @@ namespace
 		}
 	}
 
+	// (131) the style as made for 100 % / 17 px: every size of it is scaled from this one (ScaleAllSizes rounds, so
+	// scaling the scaled style again would drift)
+	ImGuiStyle g_baseStyle;
+
+	// (131) the interface scale (Windows display scaling x the chosen text size / 17), between frames only: the style's
+	// sizes, ui::S for the sizes the code gives in pixels, and - when it changed while running - the open windows
+	// and the tables' column widths, so they grow or shrink with the text
+	void ApplyUiScale(float a_scale)
+	{
+		const float old = ui::g_scale;
+		ui::g_scale = a_scale;
+		ImGuiStyle& s = ImGui::GetStyle();
+		ImGuiStyle  n = g_baseStyle;
+		n.ScaleAllSizes(a_scale);
+		std::copy(std::begin(s.Colors), std::end(s.Colors), std::begin(n.Colors));  // (the theme's colours stay)
+		n.HoverDelayNormal = s.HoverDelayNormal;                                      // (the hover tips' delay, Tips.cpp)
+		n.HoverDelayShort = s.HoverDelayShort;
+		s = n;
+		const float r = old > 0 ? a_scale / old : 1.0f;
+		if (std::abs(r - 1.0f) < 0.001f || !GImGui) {
+			return;
+		}
+		ImGuiContext& g = *GImGui;
+		// tables take their column widths again (TableSetupColumn's widths are only read when a table starts)
+		for (int i = 0; i < g.Tables.GetMapSize(); ++i) {
+			if (ImGuiTable* tb = g.Tables.TryGetMapData(i)) {
+				tb->IsResetAllRequest = true;
+			}
+		}
+		// the tool windows the player can size: the same share of the text as before, kept inside the window
+		const ImGuiViewport* vp = ImGui::GetMainViewport();
+		for (ImGuiWindow* w : g.Windows) {
+			if (w->Flags & (ImGuiWindowFlags_ChildWindow | ImGuiWindowFlags_Tooltip | ImGuiWindowFlags_Popup | ImGuiWindowFlags_AlwaysAutoResize |
+							   ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoTitleBar)) {
+				continue;
+			}
+			const ImVec2 size(std::min(w->SizeFull.x * r, vp->WorkSize.x), std::min(w->SizeFull.y * r, vp->WorkSize.y));
+			const ImVec2 pos(std::clamp(w->Pos.x, vp->WorkPos.x, vp->WorkPos.x + vp->WorkSize.x - size.x),
+				std::clamp(w->Pos.y, vp->WorkPos.y, vp->WorkPos.y + vp->WorkSize.y - size.y));
+			ImGui::SetWindowSize(w, size, ImGuiCond_Always);
+			ImGui::SetWindowPos(w, pos, ImGuiCond_Always);
+		}
+	}
+
 	void Style()
 	{
 		theme::Apply(theme::Kind::kLight);  // the default; the saved theme is applied with the settings
@@ -428,7 +475,7 @@ int RunApp(int argc, char** argv)
 	textcopy::Install();  // right-click or Ctrl+C copies the text under the mouse
 	ImGui::GetIO().IniFilename = nullptr;
 	Style();
-	ImGui::GetStyle().ScaleAllSizes(xs);
+	g_baseStyle = ImGui::GetStyle();  // (131) scaled with the fonts below
 	ImGui_ImplGlfw_InitForOpenGL(window, true);
 	ImGui_ImplOpenGL3_Init("#version 130");
 
@@ -439,12 +486,14 @@ int RunApp(int argc, char** argv)
 	std::string fontLanguage = i18n::Current();
 	fonts::SetPreference(fontLanguage, ess::text::EffectiveCodePage(), ess::text::GameLanguage());
 	fonts::Want(i18n::AllTranslations());
+	app.loadFontSettings();  // (131) the text size and font from resaverpp.ini, so the first frame has them
 	{
 		GLint maxTexture = 0;
 		glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxTexture);
 		fonts::Init(xs, maxTexture);
 		Log("fonts: " + fonts::Status() + " (largest texture the driver takes: " + std::to_string(maxTexture) + ")");
 	}
+	ApplyUiScale(fonts::UiScale());
 	app.monoFont = fonts::Mono();
 	app.titleFont = fonts::Title();
 	app.uploadTexture = [](const std::uint8_t* px, int w, int h) -> std::uint64_t {
@@ -490,6 +539,9 @@ int RunApp(int argc, char** argv)
 	}
 	if (std::getenv("RESAVERPP_TEST_ARCHIVE")) {
 		app.testShowArchive();
+	}
+	if (std::getenv("RESAVERPP_TEST_SETTINGS")) {  // (131) the Settings window
+		app.testOpen("settings");
 	}
 	if (const char* gview = std::getenv("RESAVERPP_TEST_GALLERY")) {
 		app.testOpen(std::string(gview) == "list" ? "gallerylist" : "gallery");
@@ -587,6 +639,9 @@ int RunApp(int argc, char** argv)
 			ImGui_ImplOpenGL3_DestroyFontsTexture();  // (made again from the new atlas by ImGui_ImplOpenGL3_NewFrame)
 			app.monoFont = fonts::Mono();
 			app.titleFont = fonts::Title();
+			if (fonts::UiScale() != ui::g_scale) {  // (131) Options > Text size changed
+				ApplyUiScale(fonts::UiScale());
+			}
 			static int logged = 0;
 			if (++logged <= 20) {
 				Log("fonts: " + fonts::Status());
@@ -632,6 +687,12 @@ int RunApp(int argc, char** argv)
 						nextAt = glfwGetTime() + 5.0;
 					}
 				}
+				// (131) test: the text size changed while running, as the Options slider does ("size" or "size;font file")
+				if (const char* fl = std::getenv("RESAVERPP_TEST_FONT_LATER"); fl && drawn == 10) {
+					const std::string s = fl;
+					const auto        semi = s.find(';');
+					fonts::Configure(static_cast<float>(std::atof(s.c_str())), semi == std::string::npos ? fonts::FaceFile() : s.substr(semi + 1), 0);
+				}
 				app.draw();
 				watchdog::Section("drawing the frame (ImGui / OpenGL)");
 			} catch (const std::exception& e) {
@@ -650,7 +711,7 @@ int RunApp(int argc, char** argv)
 				// the app's own error box may be past the point that failed: say it here too
 				const ImGuiViewport* vp = ImGui::GetMainViewport();
 				ImGui::SetNextWindowPos(ImVec2(vp->WorkPos.x + vp->WorkSize.x * 0.5f, vp->WorkPos.y + 60), ImGuiCond_Always, ImVec2(0.5f, 0));
-				ImGui::SetNextWindowSize(ImVec2(std::min(760.0f, vp->WorkSize.x - 40), 0));
+				ImGui::SetNextWindowSize(ImVec2(std::min(ui::S(760), vp->WorkSize.x - 40), 0));
 				ImGui::Begin(trId("ReSaver++ hit an error"), nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings);
 				ImGui::TextWrapped(tr("While %s: %s"), g_step.c_str(), failed.c_str());
 				ImGui::Spacing();

@@ -1,6 +1,7 @@
 // Edit player for Fallout 4 saves: level, experience, caps, S.P.E.C.I.A.L., perks and the active effects (read from
 // the player's ACHR change form; see core/ChangeFormFO4.h).
 #include "App.h"
+#include "Ui.h"
 #include "Theme.h"
 #include "Tips.h"
 #include "imgui.h"
@@ -108,12 +109,12 @@ void App::drawPlayerFO4()
 	tips::Tip(tr("Level, experience and the bottle caps your character carries."));
 	if (hChar) {
 		ImGui::TextUnformatted(tr("Level"));
-		ImGui::SameLine(120);
+		ImGui::SameLine(ui::S(120));
 		if (_f4Level < 0) {
 			ImGui::TextDisabled(tr("%u (this save keeps the game's starting level: it can be changed once the character has levelled up)"),
 				static_cast<unsigned>(_save->header.playerLevel));
 		} else {
-			ImGui::SetNextItemWidth(150);
+			ImGui::SetNextItemWidth(ui::S(150));
 			ImGui::InputInt("##level", &_f4LevelEdit, 1, 10);
 			_f4LevelEdit = std::clamp(_f4LevelEdit, 1, 65535);
 			tips::Tip(tr("The character level. Type a new level, then press Set. The save's header (the load menu) is changed too."));
@@ -127,11 +128,11 @@ void App::drawPlayerFO4()
 			ImGui::TextDisabled(tr("now %d"), _f4Level);
 		}
 		ImGui::TextUnformatted(tr("Experience"));
-		ImGui::SameLine(120);
+		ImGui::SameLine(ui::S(120));
 		if (_f4XP < 0) {
 			ImGui::TextDisabled("%s", tr("not saved for this character yet"));
 		} else {
-			ImGui::SetNextItemWidth(150);
+			ImGui::SetNextItemWidth(ui::S(150));
 			ImGui::InputFloat("##xp", &_f4XPEdit, 100.0f, 1000.0f, "%.0f");
 			_f4XPEdit = std::max(0.0f, _f4XPEdit);
 			tips::Tip(tr("The experience points earned so far. Type a new amount, then press Set."));
@@ -145,11 +146,11 @@ void App::drawPlayerFO4()
 			ImGui::TextDisabled(tr("now %.0f"), _f4XP);
 		}
 		ImGui::TextUnformatted(tr("Caps"));
-		ImGui::SameLine(120);
+		ImGui::SameLine(ui::S(120));
 		if (_f4Caps < 0) {
 			ImGui::TextDisabled("%s", tr("The player carries no caps in this save, so there is no caps entry to change."));
 		} else {
-			ImGui::SetNextItemWidth(150);
+			ImGui::SetNextItemWidth(ui::S(150));
 			ImGui::InputInt("##caps", &_f4CapsEdit, 100, 1000);
 			_f4CapsEdit = std::max(0, _f4CapsEdit);
 			tips::Tip(tr("Type a new amount, then press Set."));
@@ -182,7 +183,7 @@ void App::drawPlayerFO4()
 				ImGui::PopID();
 				continue;
 			}
-			ImGui::SetNextItemWidth(120);
+			ImGui::SetNextItemWidth(ui::S(120));
 			ImGui::InputInt("##v", &_f4SpecialEdit[i], 1, 1);
 			_f4SpecialEdit[i] = std::clamp(_f4SpecialEdit[i], 1, 100);
 			ImGui::TableNextColumn();
@@ -214,13 +215,13 @@ void App::drawPlayerFO4()
 		if (!_f4Actor.hasPerks) {
 			ImGui::TextDisabled(tr("The perks could not be read in this save: %s"), _f4Actor.error.empty() ? tr("no perk list") : _f4Actor.error.c_str());
 		} else if (pcf) {
-			ImGui::SetNextItemWidth(250);
+			ImGui::SetNextItemWidth(ui::S(250));
 			ImGui::InputTextWithHint("##perkf", tr("filter (e.g. gun nut, local leader)"), _f4PerkFilter, sizeof(_f4PerkFilter));
 			std::string f = _f4PerkFilter;
 			std::transform(f.begin(), f.end(), f.begin(), [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
 			std::uint32_t removeId = 0;
 			if (ImGui::BeginTable("f4perks", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable,
-					ImVec2(0, 300))) {
+					ImVec2(0, ui::S(300)))) {
 				ImGui::TableSetupScrollFreeze(0, 1);
 				ImGui::TableSetupColumn(tr("Perk"));
 				ImGui::TableSetupColumn(tr("Form id"), ImGuiTableColumnFlags_WidthFixed);
@@ -248,7 +249,7 @@ void App::drawPlayerFO4()
 					ImGui::TextUnformatted(plugin.c_str());
 					ImGui::TableNextColumn();
 					auto& r = _f4PerkEdit[k.formID];
-					ImGui::SetNextItemWidth(100);
+					ImGui::SetNextItemWidth(ui::S(100));
 					ImGui::InputInt("##r", &r, 1, 1);
 					r = std::clamp(r, 1, 255);
 					ImGui::TableNextColumn();
@@ -271,13 +272,13 @@ void App::drawPlayerFO4()
 			}
 			ImGui::TextUnformatted(tr("Add a perk (form id, hex):"));
 			ImGui::SameLine();
-			ImGui::SetNextItemWidth(120);
+			ImGui::SetNextItemWidth(ui::S(120));
 			ImGui::InputTextWithHint("##addperk", "e.g. 0004D88B", _f4AddPerk, sizeof(_f4AddPerk), ImGuiInputTextFlags_CharsHexadecimal);
 			tips::Tip(tr("The perk's form id, as Find form by name (Tools menu) shows it. Only perks this save already refers to can be added."));
 			ImGui::SameLine();
 			ImGui::TextUnformatted(tr("rank"));
 			ImGui::SameLine();
-			ImGui::SetNextItemWidth(100);
+			ImGui::SetNextItemWidth(ui::S(100));
 			ImGui::InputInt("##addrank", &_f4AddRank, 1, 1);
 			_f4AddRank = std::clamp(_f4AddRank, 1, 255);
 			ImGui::SameLine();
@@ -323,14 +324,14 @@ void App::drawPlayerFO4()
 			_f4FxSources = fo4cf::EffectSources(*_save, _f4Actor, _db.get());
 			_f4FxSourcesDb = _db.get();
 		}
-		ImGui::SetNextItemWidth(250);
+		ImGui::SetNextItemWidth(ui::S(250));
 		ImGui::InputTextWithHint("##f4fxf", tr("filter (e.g. jet, rad, buffout)"), _pvFxFilter, sizeof(_pvFxFilter));
 		std::string f = _pvFxFilter;
 		std::transform(f.begin(), f.end(), f.begin(), [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
 		std::vector<std::size_t> remove;
 		std::string              removeWhat;
 		if (ImGui::BeginTable("f4fx", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable,
-				ImVec2(0, 340))) {
+				ImVec2(0, ui::S(340)))) {
 			ImGui::TableSetupScrollFreeze(0, 1);
 			ImGui::TableSetupColumn(tr("From"));
 			ImGui::TableSetupColumn(tr("Form id"), ImGuiTableColumnFlags_WidthFixed);

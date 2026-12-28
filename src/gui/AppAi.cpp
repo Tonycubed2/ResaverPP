@@ -6,6 +6,7 @@
 // LE or Fallout 4) plus the command line's own help text (core/CliHelp.h), so it always matches the program;
 // "ReSaverPP AI notes.txt" next to the program is added to it when it exists (the user's own notes for the AI).
 #include "App.h"
+#include "Ui.h"
 
 #include "Net.h"
 #include "Platform.h"
@@ -424,7 +425,7 @@ void App::drawSkyrimLogs()
 	ImGui::AlignTextToFramePadding();
 	ImGui::TextUnformatted(tr("Logs written in"));
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(160);
+	ImGui::SetNextItemWidth(ui::S(160));
 	const char* dayNames[5];
 	for (int i = 0; i < 5; ++i) {
 		dayNames[i] = tr(kDayNames[i]);
@@ -518,8 +519,8 @@ void App::drawSkyrimLogs()
 		                                                             : theme::Dim();
 		const ImVec2 at = ImGui::GetCursorScreenPos();
 		const float  h = ImGui::GetFrameHeight();
-		ImGui::GetWindowDrawList()->AddRectFilled(at, ImVec2(at.x + 5, at.y + h), col, 2.0f);
-		ImGui::SetCursorScreenPos(ImVec2(at.x + 10, at.y));
+		ImGui::GetWindowDrawList()->AddRectFilled(at, ImVec2(at.x + ui::S(5), at.y + h), col, 2.0f);
+		ImGui::SetCursorScreenPos(ImVec2(at.x + ui::S(10), at.y));
 		const bool open = ImGui::TreeNodeEx("##f", ImGuiTreeNodeFlags_SpanAvailWidth |
 		                                               (f.severity == ess::logs::Severity::kBad ? ImGuiTreeNodeFlags_DefaultOpen : 0),
 			"%s", f.title.c_str());
@@ -1845,16 +1846,16 @@ namespace
 	// the text as a read-only box the mouse can select in; Ctrl+C (or right-click > Copy) copies the selection
 	void SelectableText(const std::string& a_id, const std::string& a_text, ImU32 a_color = 0)
 	{
-		const float width = std::max(50.0f, ImGui::GetContentRegionAvail().x - 8);
-		auto&       w = WrapFor(a_id, a_text, width - 4);
+		const float width = std::max(ui::S(50), ImGui::GetContentRegionAvail().x - ui::S(8));
+		auto&       w = WrapFor(a_id, a_text, width - ui::S(4));
 		const int   lines = 1 + static_cast<int>(std::count(w.text.begin(), w.text.end(), '\n'));
 		ImGui::PushStyleColor(ImGuiCol_FrameBg, IM_COL32(0, 0, 0, 0));
 		if (a_color) {
 			ImGui::PushStyleColor(ImGuiCol_Text, a_color);
 		}
-		ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(2, 1));
+		ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(ui::S(2), 1));
 		ImGui::InputTextMultiline(("##" + a_id).c_str(), w.text.data(), w.text.size() + 1,
-			ImVec2(width, lines * ImGui::GetTextLineHeight() + 4),
+			ImVec2(width, lines * ImGui::GetTextLineHeight() + ui::S(4)),
 			ImGuiInputTextFlags_ReadOnly | ImGuiInputTextFlags_NoHorizontalScroll | ImGuiInputTextFlags_CallbackAlways, OnSelection, &w);
 		ImGui::PopStyleVar();
 		if (a_color) {
@@ -1901,7 +1902,7 @@ void App::drawAiSettings()
 	auto& s = _ai.settings();
 	bool  changed = false;
 	const auto& presets = ai::Presets();
-	ImGui::SetNextItemWidth(260);
+	ImGui::SetNextItemWidth(ui::S(260));
 	if (ImGui::BeginCombo(tr("Engine"), tr(presets[static_cast<std::size_t>(s.preset)].name))) {
 		for (int i = 0; i < static_cast<int>(presets.size()); ++i) {
 			if (ImGui::Selectable(tr(presets[static_cast<std::size_t>(i)].name), i == s.preset) && i != s.preset) {
@@ -1934,14 +1935,14 @@ void App::drawAiSettings()
 	}
 	char buf[1024];
 	std::snprintf(buf, sizeof(buf), "%s", s.baseUrl.c_str());
-	ImGui::SetNextItemWidth(420);
+	ImGui::SetNextItemWidth(ui::S(420));
 	if (ImGui::InputText(tr("Address"), buf, sizeof(buf))) {
 		s.baseUrl = buf;
 	}
 	changed |= ImGui::IsItemDeactivatedAfterEdit();
 	static bool showKey = false;
 	std::snprintf(buf, sizeof(buf), "%s", s.apiKey.c_str());
-	ImGui::SetNextItemWidth(420);
+	ImGui::SetNextItemWidth(ui::S(420));
 	if (ImGui::InputText(tr("API key"), buf, sizeof(buf), showKey ? 0 : ImGuiInputTextFlags_Password)) {
 		s.apiKey = buf;
 	}
@@ -1956,7 +1957,7 @@ void App::drawAiSettings()
 		ImGui::TextDisabled("%s", tr("(not needed for an engine on this PC)"));
 	}
 	std::snprintf(buf, sizeof(buf), "%s", s.model.c_str());
-	ImGui::SetNextItemWidth(420);
+	ImGui::SetNextItemWidth(ui::S(420));
 	if (ImGui::InputText(tr("Model"), buf, sizeof(buf))) {
 		s.model = buf;
 	}
@@ -2002,11 +2003,11 @@ void App::drawAiSettings()
 		}
 	}
 	if (s.api == ai::Api::kAnthropic) {
-		ImGui::SetNextItemWidth(120);
+		ImGui::SetNextItemWidth(ui::S(120));
 		changed |= ImGui::InputInt(tr("Longest answer (tokens)"), &s.maxTokens, 1024);
 		s.maxTokens = std::clamp(s.maxTokens, 256, 128000);
 	}
-	ImGui::SetNextItemWidth(120);
+	ImGui::SetNextItemWidth(ui::S(120));
 	changed |= ImGui::InputInt(tr("Wait for an answer (seconds)"), &s.timeoutSeconds, 30);
 	s.timeoutSeconds = std::clamp(s.timeoutSeconds, 30, 3600);
 	tips::Tip(tr("Engines on your own PC can be slow: give them more time."));
@@ -2113,7 +2114,7 @@ void App::drawAiChat()
 					ImGui::PopStyleColor();
 					if (open) {
 						const float lines = static_cast<float>(std::count(m.text.begin(), m.text.end(), '\n') + 1);
-						const float h = std::min(lines, 18.0f) * ImGui::GetTextLineHeight() + ImGui::GetStyle().FramePadding.y * 2 + 4;
+						const float h = std::min(lines, 18.0f) * ImGui::GetTextLineHeight() + ImGui::GetStyle().FramePadding.y * 2 + ui::S(4);
 						ImGui::InputTextMultiline("##out", const_cast<char*>(m.text.c_str()), m.text.size() + 1, ImVec2(-FLT_MIN, h),
 							ImGuiInputTextFlags_ReadOnly);
 						ImGui::TreePop();
@@ -2198,7 +2199,7 @@ void App::drawAiChat()
 		_aiFocusInput = false;
 	}
 	// v111: as wide as the Send label in the chosen language (it was 90 pixels, too narrow for Russian "Отправить")
-	const float sendW = std::max(90.0f, ImGui::CalcTextSize(tr("Send")).x + ImGui::GetStyle().FramePadding.x * 4);
+	const float sendW = std::max(ui::S(90), ImGui::CalcTextSize(tr("Send")).x + ImGui::GetStyle().FramePadding.x * 4);
 	bool send = ImGui::InputTextMultiline("##input", _aiInput, sizeof(_aiInput),
 		ImVec2(ImGui::GetContentRegionAvail().x - sendW - ImGui::GetStyle().ItemSpacing.x, inputH),
 		ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_CtrlEnterForNewLine);

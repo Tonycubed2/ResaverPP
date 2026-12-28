@@ -3,6 +3,7 @@
 // opened, and their leftovers removed after the player confirms (each through the same safety checks
 // as "Remove mod from save"), into a new save file.
 #include "App.h"
+#include "Ui.h"
 #include "Watchdog.h"
 
 #include "Platform.h"
@@ -568,7 +569,7 @@ void App::drawMissingModal()
 		ImGui::OpenPopup(trId("Mods no longer in your load order"));
 		_missingOpen = false;
 	}
-	ImGui::SetNextWindowSize(ImVec2(980, 640), ImGuiCond_Appearing);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(980), ui::S(640)), ImGuiCond_Appearing);
 	if (!ImGui::BeginPopupModal(trId("Mods no longer in your load order"))) {
 		return;
 	}
@@ -786,7 +787,7 @@ void App::drawMissingModal()
 	}
 	const bool scriptsToo = !scriptList.empty();
 	ImGui::BeginDisabled(ticked == refused && !scriptsToo);
-	if (ImGui::Button(tr("Remove and write new save"), ImVec2(280, 0))) {
+	if (ImGui::Button(tr("Remove and write new save"), ImVec2(ui::S(280), 0))) {
 		// one after the other: each plan is made on the save as the previous removal left it
 		std::size_t                    done = 0;
 		std::string                    skipped;
@@ -844,7 +845,7 @@ void App::drawMissingModal()
 	ImGui::EndDisabled();
 	tips::Tip(tr("Remove the ticked leftovers and write the result as a NEW save file next to the original (the original is kept). Load the new save in the game and check it before playing on."));
 	ImGui::SameLine();
-	if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+	if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0))) {
 		ImGui::CloseCurrentPopup();
 	}
 	tips::Tip(tr("Close without changing anything."));

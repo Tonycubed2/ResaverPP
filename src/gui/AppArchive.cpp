@@ -2,6 +2,7 @@
 // File > Restore an archived save: the last 10 saves ReSaver Plus wrote over or edited, with their
 // screenshots, and putting one back.
 #include "App.h"
+#include "Ui.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -206,7 +207,7 @@ void App::drawArchive()
 		}
 	}
 
-	const float listW = std::max(ImGui::GetContentRegionAvail().x * 0.38f, 320.0f);
+	const float listW = std::max(ImGui::GetContentRegionAvail().x * 0.38f, ui::S(320));
 	ImGui::BeginChild("##archlist", ImVec2(listW, 0), ImGuiChildFlags_Borders);
 	const float thumbW = ImGui::GetFontSize() * 7.5f;
 	for (int i = 0; i < static_cast<int>(_archive.size()); ++i) {
@@ -214,7 +215,7 @@ void App::drawArchive()
 		const auto& s = _archiveShots[i];
 		ImGui::PushID(i);
 		const float thumbH = s.tex ? thumbW * s.h / std::max(1, s.w) : thumbW * 0.56f;
-		const float rowH = std::max(thumbH, ImGui::GetTextLineHeightWithSpacing() * 4) + 6;
+		const float rowH = std::max(thumbH, ImGui::GetTextLineHeightWithSpacing() * 4) + ui::S(6);
 		const ImVec2 at = ImGui::GetCursorPos();
 		if (ImGui::Selectable("##row", _archiveSel == i, ImGuiSelectableFlags_None, ImVec2(0, rowH))) {
 			_archiveSel = i;
@@ -222,13 +223,13 @@ void App::drawArchive()
 		if (_archiveSel == i && ImGui::IsWindowAppearing()) {
 			ImGui::SetScrollHereY();
 		}
-		ImGui::SetCursorPos(ImVec2(at.x + 3, at.y + 3));
+		ImGui::SetCursorPos(ImVec2(at.x + ui::S(3), at.y + ui::S(3)));
 		if (s.tex) {
 			ImGui::Image(static_cast<ImTextureID>(s.tex), ImVec2(thumbW, thumbH));
 		} else {
 			ImGui::Dummy(ImVec2(thumbW, thumbH));
 		}
-		ImGui::SetCursorPos(ImVec2(at.x + thumbW + 12, at.y + 3));
+		ImGui::SetCursorPos(ImVec2(at.x + thumbW + ui::S(12), at.y + ui::S(3)));
 		ImGui::BeginGroup();
 		ImGui::Text(tr("%d.  %s, level %u"), i + 1, e.character.empty() ? tr("(unreadable)") : e.character.c_str(), e.level);
 		ImGui::TextDisabled("%s", e.location.c_str());
@@ -259,7 +260,7 @@ void App::drawArchive()
 	ImGui::TextDisabled("%s", tr("  newest first"));
 	if (s.tex) {
 		// as wide as there is room, but no taller than half the window, so the buttons and details stay in view
-		float w = std::min(ImGui::GetContentRegionAvail().x, static_cast<float>(s.w) * 2.0f);
+		float w = std::min(ImGui::GetContentRegionAvail().x, static_cast<float>(s.w) * 2.0f * ui::Scale());
 		const float maxH = ImGui::GetWindowHeight() * 0.5f;
 		if (w * s.h / std::max(1, s.w) > maxH) {
 			w = maxH * s.w / std::max(1, s.h);
@@ -272,7 +273,7 @@ void App::drawArchive()
 	drawArchiveButtons(e);
 	ImGui::Spacing();
 	if (ImGui::BeginTable("##archinfo", 2, ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_RowBg)) {
-		ImGui::TableSetupColumn("k", ImGuiTableColumnFlags_WidthFixed, ImGui::CalcTextSize(tr("File's own date")).x + 12);
+		ImGui::TableSetupColumn("k", ImGuiTableColumnFlags_WidthFixed, ImGui::CalcTextSize(tr("File's own date")).x + ui::S(12));
 		ImGui::TableSetupColumn("v", ImGuiTableColumnFlags_WidthStretch);
 		auto row = [](const char* a_k, const std::string& a_v) {
 			ImGui::TableNextRow();

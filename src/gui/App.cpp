@@ -1,5 +1,7 @@
 // ReSaver++ - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
 #include "App.h"
+#include "Ui.h"
+#include "Fonts.h"
 #include "Watchdog.h"
 
 #include "Platform.h"
@@ -88,7 +90,7 @@ namespace
 	bool BeginKV(const char* id)
 	{
 		if (ImGui::BeginTable(id, 2, ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
-			ImGui::TableSetupColumn("k", ImGuiTableColumnFlags_WidthFixed, 170.0f);
+			ImGui::TableSetupColumn("k", ImGuiTableColumnFlags_WidthFixed, ui::S(170.0f));
 			ImGui::TableSetupColumn("v", ImGuiTableColumnFlags_WidthStretch);
 			return true;
 		}
@@ -440,8 +442,8 @@ void App::varsTable(const char* a_id, std::vector<Variable>& a_vars, const std::
 		return;
 	}
 	if (ImGui::BeginTable(a_id, 3, ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
-		ImGui::TableSetupColumn("#", ImGuiTableColumnFlags_WidthFixed, 40.0f);
-		ImGui::TableSetupColumn(tr("Name"), ImGuiTableColumnFlags_WidthFixed, 230.0f);
+		ImGui::TableSetupColumn("#", ImGuiTableColumnFlags_WidthFixed, ui::S(40.0f));
+		ImGui::TableSetupColumn(tr("Name"), ImGuiTableColumnFlags_WidthFixed, ui::S(230.0f));
 		ImGui::TableSetupColumn(tr("Value"), ImGuiTableColumnFlags_WidthStretch);
 		ImGui::TableHeadersRow();
 		ImGuiListClipper clip;
@@ -848,7 +850,7 @@ void App::draw()
 		auto fit = [](const char* a_label, float a_min) {
 			return std::max(a_min, ImGui::CalcTextSize(a_label, nullptr, true).x + ImGui::GetStyle().FramePadding.x * 2.0f);
 		};
-		const float wOpen = fit(tr("Open save..."), 180);
+		const float wOpen = fit(tr("Open save..."), ui::S(180));
 		ImGui::SetCursorPosX((ImGui::GetWindowWidth() - wOpen) * 0.5f);
 		if (ImGui::Button(tr("Open save..."), ImVec2(wOpen, 0))) {
 			startOpenDialog();
@@ -859,8 +861,8 @@ void App::draw()
 		ImGui::Spacing();
 		ImGui::Spacing();
 		const char* logsLabel = fo4Game() ? tr("Analyze Fallout 4 logs") : tr("Analyze Skyrim logs");
-		const float wLogs = fit(logsLabel, 180), wAi = fit(tr("Ask the AI"), 180);
-		ImGui::SetCursorPosX((ImGui::GetWindowWidth() - (wLogs + 8 + wAi)) * 0.5f);
+		const float wLogs = fit(logsLabel, ui::S(180)), wAi = fit(tr("Ask the AI"), ui::S(180));
+		ImGui::SetCursorPosX((ImGui::GetWindowWidth() - (wLogs + ui::S(8) + wAi)) * 0.5f);
 		if (ImGui::Button(logsLabel, ImVec2(wLogs, 0))) {
 			openSkyrimLogs();
 		}
@@ -868,7 +870,7 @@ void App::draw()
 		                      "found. No save needed.")
 		                    : tr("Read your SKSE logs, crash logs, the Papyrus log and the mods' own logs, and list the problems found. "
 		                      "No save needed."));
-		ImGui::SameLine(0, 8);
+		ImGui::SameLine(0, ui::S(8));
 		if (ImGui::Button(tr("Ask the AI"), ImVec2(wAi, 0))) {
 			_showAi = true;
 		}
@@ -876,14 +878,14 @@ void App::draw()
 		ImGui::Spacing();
 		ImGui::Spacing();
 		centered(tr("No save needed: work on the game while it runs"), true);
-		const float wLive = fit(tr("Work on the running game"), 220), wGather = fit(tr("Gather followers"), 220);
-		ImGui::SetCursorPosX((ImGui::GetWindowWidth() - (wLive + 8 + wGather)) * 0.5f);
+		const float wLive = fit(tr("Work on the running game"), ui::S(220)), wGather = fit(tr("Gather followers"), ui::S(220));
+		ImGui::SetCursorPosX((ImGui::GetWindowWidth() - (wLive + ui::S(8) + wGather)) * 0.5f);
 		if (ImGui::Button(tr("Work on the running game"), ImVec2(wLive, 0))) {
 			_showLiveGame = true;
 		}
 		tips::Tip(tr("Act in the game while it runs, with no save open (needs ReSaverHelper, the optional SKSE plugin): gather your "
 		          "followers, get your controls back, save the game."));
-		ImGui::SameLine(0, 8);
+		ImGui::SameLine(0, ui::S(8));
 		if (ImGui::Button(tr("Gather followers"), ImVec2(wGather, 0))) {
 			shortcut(Sc::kGather);
 		}
@@ -903,7 +905,7 @@ void App::draw()
 			}
 			if (_homePanel) {
 				ImGui::BeginGroup();  // both halves in the right-hand column
-				const float topH = std::max(ImGui::GetContentRegionAvail().y * 0.5f, 200.0f);
+				const float topH = std::max(ImGui::GetContentRegionAvail().y * 0.5f, ui::S(200));
 				ImGui::BeginChild("##overview", ImVec2(0, topH), ImGuiChildFlags_Borders);
 				watchdog::Section("drawOverview");
 				sf() ? drawOverviewSF() : drawOverview();
@@ -1483,6 +1485,11 @@ void App::drawMenu()
 		}
 		tips::Tip(tr("Which game ReSaver++ starts with."));
 		drawLanguageMenu();
+		if (ImGui::BeginMenu(trId("Text size and font"))) {
+			drawFontControls();
+			ImGui::EndMenu();
+		}
+		tips::Tip(tr("Make all the text of ReSaver++ bigger or smaller, and choose its font. Windows, buttons and lists grow with it."));
 		if (ImGui::MenuItem(tr("Show hover tips"), nullptr, &tips::g_enabled)) {
 			saveSettings();
 		}
@@ -1509,7 +1516,7 @@ void App::drawMenu()
 		{
 			const char*  label = tr("MAIN MENU");
 			const ImVec2 ts = ImGui::CalcTextSize(label);
-			const ImVec2 pad(ImGui::GetFontSize() * 1.1f, 2.0f);
+			const ImVec2 pad(ImGui::GetFontSize() * 1.1f, ui::S(2));
 			const ImVec2 size(ts.x + pad.x * 2 + 1, ImGui::GetFrameHeight() - 2);
 			ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ImGui::GetFontSize() * 0.5f);
 			const ImVec2 at = ImGui::GetCursorScreenPos();
@@ -1559,7 +1566,7 @@ void App::drawMenu()
 
 void App::drawCategories()
 {
-	ImGui::BeginChild("##cats", ImVec2(250, 0), ImGuiChildFlags_Borders);
+	ImGui::BeginChild("##cats", ImVec2(ui::S(250), 0), ImGuiChildFlags_Borders);
 	auto& p = *_save->papyrus();
 	auto  item = [&](Cat c, std::size_t n, bool warn = false) {
         std::string label = tr(CatName(c));
@@ -1630,7 +1637,7 @@ void App::drawList()
 	if (_rowsDirty || _rowsCat != _cat || _lastFilter != _filter) {
 		rebuildRows();
 	}
-	ImGui::SetNextItemWidth(-330);
+	ImGui::SetNextItemWidth(ui::S(-330));
 	if (ImGui::InputTextWithHint("##filter", tr("filter (case-insensitive)"), _filter, sizeof(_filter))) {
 		_rowsDirty = true;
 	}
@@ -1650,7 +1657,7 @@ void App::drawList()
 		filtersActive = drawFiltersButton();
 	}
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(110);
+	ImGui::SetNextItemWidth(ui::S(110));
 	const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
 	if (ImGui::Combo("##sort", &_sortMode, sorts, 4)) {
 		_rowsDirty = true;
@@ -2538,7 +2545,7 @@ void App::drawOverview()
 	drawCheckSummary();
 	ImGui::Spacing();
 	if (_shotTex) {
-		const float w = std::min(ImGui::GetContentRegionAvail().x * 0.45f, 480.0f);
+		const float w = std::min(ImGui::GetContentRegionAvail().x * 0.45f, ui::S(480));
 		ImGui::Image(static_cast<ImTextureID>(_shotTex), ImVec2(w, w * _shotH / std::max(1, _shotW)));
 		ImGui::SameLine();
 	}
@@ -2623,16 +2630,16 @@ void App::drawModals()
 	}
 	if (ImGui::BeginPopupModal(trId("Script sources folder"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 		ImGui::TextUnformatted(tr("Mod Organizer mods folder (or the game's Data folder):"));
-		ImGui::SetNextItemWidth(700);
+		ImGui::SetNextItemWidth(ui::S(700));
 		ImGui::InputText("##scanpath", _scanPathBuf, sizeof(_scanPathBuf));
 		tips::Tip(tr("Your Mod Organizer 'mods' folder, or the game's Data folder. ReSaver++ reads which mod ships which script from here."));
-		if (ImGui::Button(tr("Scan"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Scan"), ImVec2(ui::S(120), 0))) {
 			ImGui::CloseCurrentPopup();
 			scanSources(platform::FromUtf8(_scanPathBuf));
 		}
 		tips::Tip(tr("Read every mod in this folder (nothing is changed)."));
 		ImGui::SameLine();
-		if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0))) {
 			ImGui::CloseCurrentPopup();
 		}
 		tips::Tip(tr("Close this without changing anything."));
@@ -2642,13 +2649,13 @@ void App::drawModals()
 		ImGui::OpenPopup("##confirm");
 		_confirmOpen = false;
 	}
-	ImGui::SetNextWindowSize(ImVec2(520, 0));
+	ImGui::SetNextWindowSize(ImVec2(ui::S(520), 0));
 	if (ImGui::BeginPopupModal("##confirm", nullptr, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoTitleBar)) {
 		ImGui::TextUnformatted(_confirmTitle.c_str());
 		ImGui::Separator();
 		ImGui::TextWrapped("%s", _confirmText.c_str());
 		ImGui::Spacing();
-		if (ImGui::Button(tr("OK"), ImVec2(120, 0)) || ImGui::IsKeyPressed(ImGuiKey_Enter)) {
+		if (ImGui::Button(tr("OK"), ImVec2(ui::S(120), 0)) || ImGui::IsKeyPressed(ImGuiKey_Enter)) {
 			auto act = std::move(_confirmAction);
 			_confirmAction = nullptr;
 			ImGui::CloseCurrentPopup();
@@ -2658,7 +2665,7 @@ void App::drawModals()
 		}
 		tips::Tip(tr("Go ahead (Enter). Nothing is written to disk until you save."));
 		ImGui::SameLine();
-		if (ImGui::Button(tr("Cancel"), ImVec2(120, 0)) || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
+		if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0)) || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
 			_confirmAction = nullptr;
 			ImGui::CloseCurrentPopup();
 		}
@@ -2669,12 +2676,12 @@ void App::drawModals()
 	if (!_error.empty()) {
 		ImGui::OpenPopup(tr("Error##err"));
 	}
-	ImGui::SetNextWindowSize(ImVec2(560, 0));
+	ImGui::SetNextWindowSize(ImVec2(ui::S(560), 0));
 	if (ImGui::BeginPopupModal(tr("Error##err"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 		// the save could not be opened and was looked at the forgiving way: a glowing stop sign above the report
 		if (_error.find(tr("What is wrong with this save:")) != std::string::npos) {
-			const float  size = 110.0f;  // the sign's width, corner to corner
-			const float  glowPad = 26.0f;
+			const float  size = ui::S(110);  // the sign's width, corner to corner
+			const float  glowPad = ui::S(26);
 			const float  availW = ImGui::GetContentRegionAvail().x;
 			const ImVec2 top = ImGui::GetCursorScreenPos();
 			const ImVec2 c(top.x + availW * 0.5f, top.y + glowPad + size * 0.5f);
@@ -2716,19 +2723,19 @@ void App::drawModals()
 		// a long message (what is wrong with a save that cannot be opened) scrolls, and can be copied for a support request
 		const bool longText = std::count(_error.begin(), _error.end(), '\n') > 12;
 		if (longText) {
-			ImGui::BeginChild("##errtext", ImVec2(ImGui::GetContentRegionAvail().x, 420), ImGuiChildFlags_Borders);
+			ImGui::BeginChild("##errtext", ImVec2(ImGui::GetContentRegionAvail().x, ui::S(420)), ImGuiChildFlags_Borders);
 		}
 		ImGui::TextWrapped("%s", _error.c_str());
 		if (longText) {
 			ImGui::EndChild();
 		}
-		if (ImGui::Button(tr("OK"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("OK"), ImVec2(ui::S(120), 0))) {
 			_error.clear();
 			ImGui::CloseCurrentPopup();
 		}
 		tips::Tip(tr("Close this message."));
 		ImGui::SameLine();
-		if (ImGui::Button(tr("Copy##err"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Copy##err"), ImVec2(ui::S(120), 0))) {
 			ImGui::SetClipboardText(_error.c_str());
 		}
 		tips::Tip(tr("Copy this message, to paste it in a bug report or a post."));
@@ -2746,7 +2753,7 @@ void App::drawModals()
 		ImGui::OpenPopup(trId("Purge a script"));
 		_purgeOpen = false;
 	}
-	ImGui::SetNextWindowSize(ImVec2(520, 0));
+	ImGui::SetNextWindowSize(ImVec2(ui::S(520), 0));
 	if (ImGui::BeginPopupModal(trId("Purge a script"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 		ImGui::TextWrapped("%s", tr("Removes every thread, suspended stack, function message and instance of the script. The script itself stays defined."));
 		ImGui::InputTextWithHint("##pname", tr("script name, e.g. Firefly"), _purgeName, sizeof(_purgeName));
@@ -2758,7 +2765,7 @@ void App::drawModals()
 		ImGui::Checkbox(tr("Also delete the spawned (FF......) objects its instances sit on"), &_purgeForms);
 		ImGui::EndDisabled();
 		tips::Tip(tr("Also delete in-game-created objects its instances sit on. Objects from plugins are never deleted."));
-		if (ImGui::Button(tr("Purge"), ImVec2(120, 0)) && _purgeName[0]) {
+		if (ImGui::Button(tr("Purge"), ImVec2(ui::S(120), 0)) && _purgeName[0]) {
 			auto x = ops::PurgeScript(*_save, _purgeName, _purgeForms && !_purgeKeep, _purgeKeep);
 			ImGui::CloseCurrentPopup();
 			markEdited(Fmt(tr("Purged %s: %zu threads, %zu stacks, %zu messages, %zu instances, %zu spawned objects"), _purgeName, x.threads, x.stacks,
@@ -2767,7 +2774,7 @@ void App::drawModals()
 		}
 		tips::Tip(tr("Remove it now. Nothing is written to disk until you save."));
 		ImGui::SameLine();
-		if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0))) {
 			ImGui::CloseCurrentPopup();
 		}
 		tips::Tip(tr("Close this without changing anything."));
@@ -2779,16 +2786,16 @@ void App::drawModals()
 		_openPathPopup = false;
 	}
 	if (ImGui::BeginPopupModal(trId("Open save"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-		ImGui::SetNextItemWidth(700);
+		ImGui::SetNextItemWidth(ui::S(700));
 		ImGui::InputText("##path", _pathBuf, sizeof(_pathBuf));
 		tips::Tip(tr("Full path of the save file to open."));
-		if (ImGui::Button(tr("Open"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Open"), ImVec2(ui::S(120), 0))) {
 			ImGui::CloseCurrentPopup();
 			open(platform::FromUtf8(_pathBuf));
 		}
 		tips::Tip(tr("Open this save."));
 		ImGui::SameLine();
-		if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0))) {
 			ImGui::CloseCurrentPopup();
 		}
 		tips::Tip(tr("Close this without changing anything."));
@@ -2799,16 +2806,16 @@ void App::drawModals()
 		_savePathPopup = false;
 	}
 	if (ImGui::BeginPopupModal(trId("Save as"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-		ImGui::SetNextItemWidth(700);
+		ImGui::SetNextItemWidth(ui::S(700));
 		ImGui::InputText("##spath", _pathBuf, sizeof(_pathBuf));
 		tips::Tip(tr("Full path of the new save file."));
-		if (ImGui::Button(tr("Save"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Save"), ImVec2(ui::S(120), 0))) {
 			ImGui::CloseCurrentPopup();
 			doSave(platform::FromUtf8(_pathBuf));
 		}
 		tips::Tip(tr("Write the save to this path."));
 		ImGui::SameLine();
-		if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0))) {
 			ImGui::CloseCurrentPopup();
 		}
 		tips::Tip(tr("Close this without changing anything."));
@@ -2826,7 +2833,7 @@ void App::drawModals()
 		ImGui::TextUnformatted(tr("Licensed under the Apache License 2.0, like the original."));
 		ImGui::Spacing();
 		ImGui::TextDisabled("%s", tr("Uses Dear ImGui (MIT), GLFW (zlib), LZ4 (BSD-2), miniz (MIT), ImGuiColorTextEdit (MIT)."));
-		if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Close"), ImVec2(ui::S(120), 0))) {
 			ImGui::CloseCurrentPopup();
 		}
 		tips::Tip(tr("Close this window."));
@@ -2841,7 +2848,7 @@ void App::drawStatus()
 	// tooltip) instead of running into each other.
 	ImGui::Separator();
 	const float pad = ImGui::GetStyle().WindowPadding.x;
-	const float gap = 24.0f;
+	const float gap = ui::S(24);
 	const float winW = ImGui::GetWindowWidth();
 	if (static std::string last; std::getenv("RESAVERPP_TIMING") && last != _status && startupLog) {  // (measuring: each status line in the log)
 		last = _status;
@@ -2849,7 +2856,7 @@ void App::drawStatus()
 	}
 	const auto  jobs = runningJobs();  // (atomic reads only)
 	const bool  progress = !jobs.empty();
-	const float rightW = progress ? std::min(560.0f, winW * 0.40f) : (_watch ? 160.0f : 0.0f) + 330.0f;
+	const float rightW = progress ? std::min(ui::S(560), winW * 0.40f) : (_watch ? ui::S(160) : 0.0f) + ui::S(330);
 	const float rightX = winW - rightW - pad;
 	auto fitEnd = [](std::string t, float a_w) {  // cut at the end
 		if (ImGui::CalcTextSize(t.c_str()).x <= a_w) {
@@ -2863,12 +2870,12 @@ void App::drawStatus()
 
 	// left: unsaved edits and the status, at most 45% of the room before the right part
 	float x = ImGui::GetCursorPosX();
-	const float leftMax = std::max(80.0f, (rightX - x) * 0.45f);
+	const float leftMax = std::max(ui::S(80), (rightX - x) * 0.45f);
 	if (_dirty) {
 		TextColored(theme::Warn(), tr("UNSAVED EDITS"));
 		ImGui::SameLine();
 	}
-	const float statusW = std::max(40.0f, leftMax - (ImGui::GetCursorPosX() - x));
+	const float statusW = std::max(ui::S(40), leftMax - (ImGui::GetCursorPosX() - x));
 	const auto  status = fitEnd(_status, statusW);
 	ImGui::TextUnformatted(status.c_str());
 	if (status != _status && ImGui::IsItemHovered()) {
@@ -2890,7 +2897,7 @@ void App::drawStatus()
 			name = fitEnd(name, avail);
 		}
 		const float w = width();
-		if (avail > 60 && w <= avail) {
+		if (avail > ui::S(60) && w <= avail) {
 			const float cx = std::max(afterStatus, std::min((winW - w) * 0.5f, rightX - gap - w));
 			ImGui::SameLine(cx);
 			ImGui::TextUnformatted(name.c_str());
@@ -2915,7 +2922,7 @@ void App::drawStatus()
 		ImGui::SameLine(rightX);
 		drawLiveStatus();
 		if (_watch) {
-			ImGui::SameLine(winW - pad - 150.0f);
+			ImGui::SameLine(winW - pad - ui::S(150));
 			TextColored(theme::Good(), tr("watching saves"));
 		}
 	}
@@ -2964,7 +2971,7 @@ void App::editPopup()
 		ImGui::OpenPopup(trId("Edit value"));
 		_editOpen = false;
 	}
-	ImGui::SetNextWindowSize(ImVec2(_editType.empty() ? 520.0f : ImGui::GetFontSize() * 44, 0));  // object properties: room for the form picker
+	ImGui::SetNextWindowSize(ImVec2(_editType.empty() ? ui::S(520) : ImGui::GetFontSize() * 44, 0));  // object properties: room for the form picker
 	if (!ImGui::BeginPopupModal(trId("Edit value"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 		return;
 	}
@@ -3005,7 +3012,7 @@ void App::editPopup()
 	case VType::kInt:
 		ImGui::InputInt("##int", &_editInt);
 		tips::Tip(tr("The new whole-number value."));
-		apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
+		apply = ImGui::Button(tr("Apply"), ImVec2(ui::S(120), 0));
 		tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
 		if (apply) {
 			v->value = static_cast<std::uint32_t>(_editInt);
@@ -3014,7 +3021,7 @@ void App::editPopup()
 	case VType::kFloat:
 		ImGui::InputFloat("##flt", &_editFloat, 0, 0, "%.6g");
 		tips::Tip(tr("The new decimal value."));
-		apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
+		apply = ImGui::Button(tr("Apply"), ImVec2(ui::S(120), 0));
 		tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
 		if (apply) {
 			std::uint32_t bits;
@@ -3025,17 +3032,17 @@ void App::editPopup()
 	case VType::kBool:
 		ImGui::Checkbox(tr("True"), &_editBool);
 		tips::Tip(tr("Ticked = True, unticked = False."));
-		apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
+		apply = ImGui::Button(tr("Apply"), ImVec2(ui::S(120), 0));
 		tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
 		if (apply) {
 			v->value = _editBool ? 1 : 0;
 		}
 		break;
 	case VType::kString:
-		ImGui::SetNextItemWidth(480);
+		ImGui::SetNextItemWidth(ui::S(480));
 		ImGui::InputText("##str", _editStr, sizeof(_editStr));
 		tips::Tip(tr("The new text."));
-		apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
+		apply = ImGui::Button(tr("Apply"), ImVec2(ui::S(120), 0));
 		tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
 		if (apply) {
 			// back in the encoding the old text had; for a new text after plain English, the encoding the save's other
@@ -3064,7 +3071,7 @@ void App::editPopup()
 		[[fallthrough]];
 	default:
 		ImGui::TextWrapped("%s", tr("Array and struct links can only be cleared. Clearing makes the script see None here."));
-		apply = v->value != 0 && ImGui::Button(tr("Set to None"), ImVec2(160, 0));
+		apply = v->value != 0 && ImGui::Button(tr("Set to None"), ImVec2(ui::S(160), 0));
 		if (v->value != 0) {
 			tips::Tip(tr("Clear the link: the script will see None here. Scripts not expecting None may log errors."));
 		}
@@ -3093,7 +3100,7 @@ void App::editPopup()
 		}
 	}
 	ImGui::SameLine();
-	if (ImGui::Button(tr("Cancel"), ImVec2(120, 0)) || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
+	if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0)) || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
 		_editVar = nullptr;
 		_editAllTargets.clear();
 		ImGui::CloseCurrentPopup();
@@ -3210,6 +3217,8 @@ void App::loadSettings()
 			_liveNotify = std::clamp(std::atoi(line.substr(12).c_str()), 0, 2);
 		} else if (line.rfind("language=", 0) == 0) {
 			i18n::SetLanguage(line.substr(9));
+		} else if (line.rfind("font_size=", 0) == 0 || line.rfind("font_file=", 0) == 0 || line.rfind("font_index=", 0) == 0) {
+			// (131) read by loadFontSettings (before the first frame)
 		} else if (line.rfind("theme=", 0) == 0) {
 			const int k = std::clamp(std::atoi(line.c_str() + 6), 0, 2);
 			theme::Apply(static_cast<theme::Kind>(k));
@@ -3297,6 +3306,30 @@ void App::loadSettings()
 	}
 }
 
+void App::loadFontSettings()
+{
+	std::ifstream f(platform::SettingsFile());
+	float         size = fonts::kDefaultSize;
+	std::string   file;
+	int           no = 0;
+	for (std::string line; std::getline(f, line);) {
+		if (!line.empty() && line.back() == '\r') {
+			line.pop_back();
+		}
+		if (line.rfind("font_size=", 0) == 0) {
+			size = static_cast<float>(std::atoi(line.c_str() + 10));
+			if (size <= 0) {
+				size = fonts::kDefaultSize;
+			}
+		} else if (line.rfind("font_file=", 0) == 0) {
+			file = line.substr(10);
+		} else if (line.rfind("font_index=", 0) == 0) {
+			no = std::atoi(line.c_str() + 11);
+		}
+	}
+	fonts::Configure(size, file, no);
+}
+
 void App::saveSettings()
 {
 	std::ofstream f(platform::SettingsFile(), std::ios::trunc);
@@ -3358,6 +3391,9 @@ void App::saveSettings()
 	f << "last_dir_vr=" << _lastDir[1] << "\n";
 	f << "codepage=" << text::CodePage() << "\n";
 	f << "theme=" << static_cast<int>(theme::Current()) << "\n";
+	f << "font_size=" << static_cast<int>(fonts::Size()) << "\n";  // (131) Options > Text size and font
+	f << "font_file=" << fonts::FaceFile() << "\n";
+	f << "font_index=" << fonts::FaceNo() << "\n";
 	{
 		const auto& rc = theme::CustomRisk();
 		f << Fmt("risk_colors=%d,%08X,%08X,%08X,%d\n", rc.on ? 1 : 0, rc.good, rc.caution, rc.bad, rc.preset ? 1 : 0);
@@ -3604,7 +3640,7 @@ void App::drawModsList()
 	if (scanning() || _analysisJob || _openJob) {
 		drawBackgroundProgress(0);  // the lists fill in when the scan (and the work after it) is done
 	}
-	ImGui::SetNextItemWidth(-260);
+	ImGui::SetNextItemWidth(ui::S(-260));
 	bool changed = ImGui::InputTextWithHint("##modfilter", tr("filter mods"), _filter, sizeof(_filter));
 	tips::Tip(tr("Show only mods whose name contains this text."));
 	ImGui::SameLine();
@@ -3652,7 +3688,7 @@ void App::drawModsList()
 		if (_mo2 && !_mo2->profiles.empty()) {
 			ImGui::TextDisabled("%s", tr("MO2 profile:"));
 			ImGui::SameLine();
-			ImGui::SetNextItemWidth(260);
+			ImGui::SetNextItemWidth(ui::S(260));
 			const bool profOpen = ImGui::BeginCombo("##profile", _profile.c_str());
 			tips::Tip(tr("The Mod Organizer profile whose mod order decides which mod gets credit for a script several mods ship."));
 			if (profOpen) {
@@ -3717,13 +3753,13 @@ void App::drawModsList()
 		return;
 	}
 	ImGui::TableSetupScrollFreeze(0, 1);
-	ImGui::TableSetupColumn(tr("Load"), ImGuiTableColumnFlags_DefaultSort, 60);
+	ImGui::TableSetupColumn(tr("Load"), ImGuiTableColumnFlags_DefaultSort, ui::S(60));
 	ImGui::TableSetupColumn(tr("Mod"), ImGuiTableColumnFlags_WidthStretch);
-	ImGui::TableSetupColumn(tr("Scripts"), ImGuiTableColumnFlags_PreferSortDescending, 70);
-	ImGui::TableSetupColumn(tr("Instances"), ImGuiTableColumnFlags_PreferSortDescending, 80);
-	ImGui::TableSetupColumn(tr("Running"), ImGuiTableColumnFlags_PreferSortDescending, 70);
+	ImGui::TableSetupColumn(tr("Scripts"), ImGuiTableColumnFlags_PreferSortDescending, ui::S(70));
+	ImGui::TableSetupColumn(tr("Instances"), ImGuiTableColumnFlags_PreferSortDescending, ui::S(80));
+	ImGui::TableSetupColumn(tr("Running"), ImGuiTableColumnFlags_PreferSortDescending, ui::S(70));
 	if (_mods->hasSources) {
-		ImGui::TableSetupColumn(tr("Provides"), ImGuiTableColumnFlags_PreferSortDescending, 75);
+		ImGui::TableSetupColumn(tr("Provides"), ImGuiTableColumnFlags_PreferSortDescending, ui::S(75));
 	}
 	ImGui::TableHeadersRow();
 
@@ -3792,7 +3828,7 @@ void App::drawModsList()
 				ImGui::TableSetColumnIndex(5);
 				if (r.shipped.size() > r.providedInSave) {
 					ImGui::Text(tr("%zu"), r.providedInSave);
-					ImGui::SameLine(0, 2);
+					ImGui::SameLine(0, ui::S(2));
 					ImGui::TextDisabled(tr("of %zu"), r.shipped.size());
 					tips::Tipf(tr("%zu of the %zu scripts this mod ships are in this save."), r.providedInSave, r.shipped.size());
 				} else {
@@ -3940,17 +3976,17 @@ void App::detailMod(std::uint64_t k)
 					   ImGuiTableFlags_Resizable | ImGuiTableFlags_SizingFixedFit)) {
 		// click a header to sort; click again to reverse
 		ImGui::TableSetupColumn(tr("Script"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortAscending, 1.0f, 0);
-		ImGui::TableSetupColumn(tr("Instances"), ImGuiTableColumnFlags_PreferSortDescending, 75, 1);
-		ImGui::TableSetupColumn(tr("Running"), ImGuiTableColumnFlags_DefaultSort | ImGuiTableColumnFlags_PreferSortDescending, 65, 2);
+		ImGui::TableSetupColumn(tr("Instances"), ImGuiTableColumnFlags_PreferSortDescending, ui::S(75), 1);
+		ImGui::TableSetupColumn(tr("Running"), ImGuiTableColumnFlags_DefaultSort | ImGuiTableColumnFlags_PreferSortDescending, ui::S(65), 2);
 		if (_mods->hasSources) {
 			ImGui::TableSetupColumn(tr(".pex from"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortAscending, 0.6f, 3);
 		}
 		// the four buttons of a row fit whatever language they are in
-		float actW = ImGui::GetStyle().ItemSpacing.x * 3 + 8;
+		float actW = ImGui::GetStyle().ItemSpacing.x * 3 + ui::S(8);
 		for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
 			actW += ImGui::CalcTextSize(l).x + ImGui::GetStyle().FramePadding.x * 2;
 		}
-		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_NoSort, std::max(280.0f, actW), 4);
+		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_NoSort, std::max(ui::S(280), actW), 4);
 		ImGui::TableHeadersRow();
 
 		std::vector<const mods::ScriptRow*> list;
@@ -4067,9 +4103,9 @@ void App::detailMod(std::uint64_t k)
 			ImGui::TextDisabled("%s", tr("(none)"));
 		} else if (ImGui::BeginTable("provided", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingFixedFit)) {
 			ImGui::TableSetupColumn(tr("Script"), ImGuiTableColumnFlags_WidthStretch);
-			ImGui::TableSetupColumn(tr("Instances (all mods)"), 0, 140);
-			ImGui::TableSetupColumn(tr("Running (all mods)"), 0, 130);
-			ImGui::TableSetupColumn("", 0, 140);
+			ImGui::TableSetupColumn(tr("Instances (all mods)"), 0, ui::S(140));
+			ImGui::TableSetupColumn(tr("Running (all mods)"), 0, ui::S(130));
+			ImGui::TableSetupColumn("", 0, ui::S(140));
 			ImGui::TableHeadersRow();
 			for (const auto& name : r.provided) {
 				const auto it = _scriptTotals.find(Lower(name));
@@ -4151,7 +4187,7 @@ void App::drawRemoveModModal()
 		ImGui::OpenPopup(trId("Remove mod from save"));
 		_removeOpen = false;
 	}
-	ImGui::SetNextWindowSize(ImVec2(820, 620), ImGuiCond_Appearing);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(820), ui::S(620)), ImGuiCond_Appearing);
 	if (!ImGui::BeginPopupModal(trId("Remove mod from save"))) {
 		return;
 	}
@@ -4202,7 +4238,7 @@ void App::drawRemoveModModal()
 	}
 	ImGui::TextDisabled(tr("New file: %s"), platform::ToUtf8(target.filename()).c_str());
 	ImGui::BeginDisabled(!plan.canApply());
-	if (ImGui::Button(tr("Remove and write new save"), ImVec2(240, 0))) {
+	if (ImGui::Button(tr("Remove and write new save"), ImVec2(ui::S(240), 0))) {
 		const auto res = modremove::Apply(*_save, plan);
 		const auto what = _removeMod;
 		_removePlan.reset();
@@ -4218,7 +4254,7 @@ void App::drawRemoveModModal()
 	ImGui::EndDisabled();
 	tips::Tip(tr("Apply the plan and write a NEW save file (named below). Your current save is not overwritten."));
 	ImGui::SameLine();
-	if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+	if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0))) {
 		_removePlan.reset();
 		ImGui::CloseCurrentPopup();
 	}
@@ -4276,22 +4312,22 @@ void App::drawLogo()
 	const auto  ts = font->CalcTextSizeA(size, FLT_MAX, 0.0f, text);
 	const float avail = ImGui::GetContentRegionAvail().x;
 	const auto  origin = ImGui::GetCursorScreenPos();
-	const float top = origin.y + std::max(40.0f, ImGui::GetContentRegionAvail().y * 0.12f);
+	const float top = origin.y + std::max(ui::S(40), ImGui::GetContentRegionAvail().y * 0.12f);
 	const float x0 = origin.x + (avail - ts.x) * 0.5f;
 	auto*       dl = ImGui::GetWindowDrawList();
 
 	// the scanner: a red line a little wider than the logo, a light going back and forth on it
 	const float lineY = top;
 	const float lx0 = x0 - ts.x * 0.05f, lx1 = x0 + ts.x * 1.05f;
-	dl->AddLine(ImVec2(lx0, lineY), ImVec2(lx1, lineY), IM_COL32(90, 0, 0, 255), 6.0f);
-	dl->AddLine(ImVec2(lx0, lineY), ImVec2(lx1, lineY), IM_COL32(150, 10, 10, 255), 2.0f);
+	dl->AddLine(ImVec2(lx0, lineY), ImVec2(lx1, lineY), IM_COL32(90, 0, 0, 255), ui::S(6));
+	dl->AddLine(ImVec2(lx0, lineY), ImVec2(lx1, lineY), IM_COL32(150, 10, 10, 255), ui::S(2));
 	const double t = ImGui::GetTime();
 	auto         at = [&](double a_t) {
         // smooth back and forth, a little slower at the ends like the real thing
         const double p = 0.5 - 0.5 * std::cos(a_t * 2.4);
         return lx0 + static_cast<float>(p) * (lx1 - lx0);
 	};
-	const float r = 7.0f;
+	const float r = ui::S(7);
 	constexpr int kTrail = 60;  // the trail: earlier positions, fading, close enough together to read as a streak
 	for (int k = kTrail; k >= 1; --k) {
 		const float x = at(t - k * 0.006);
@@ -4305,7 +4341,7 @@ void App::drawLogo()
 	dl->AddCircleFilled(ImVec2(x, lineY), r * 0.45f, IM_COL32(255, 200, 180, 255));
 
 	// the words, with a soft red glow behind them
-	const float ty = lineY + 16.0f;
+	const float ty = lineY + ui::S(16);
 	for (int g = 3; g >= 1; --g) {
 		const float o = g * 2.0f;
 		const auto  col = IM_COL32(255, 0, 0, 22);
@@ -4315,6 +4351,6 @@ void App::drawLogo()
 	}
 	dl->AddText(font, size, ImVec2(x0, ty), IM_COL32(215, 18, 18, 255), text);
 
-	ImGui::SetCursorScreenPos(ImVec2(origin.x, ty + ts.y + 18.0f));
+	ImGui::SetCursorScreenPos(ImVec2(origin.x, ty + ts.y + ui::S(18)));
 	ImGui::Dummy(ImVec2(0, 0));
 }

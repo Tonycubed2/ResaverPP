@@ -4,6 +4,7 @@
 // order). Skyrim and Fallout 4; the reading and the rules are in core/CharEffects.h, removal goes through the game's
 // verified removal code (cf::RemovePlayerActiveEffects / fo4cf::RemoveActiveEffects).
 #include "App.h"
+#include "Ui.h"
 #include "Watchdog.h"
 
 #include "Theme.h"
@@ -204,7 +205,7 @@ void App::drawPlayerEquipped()
 		TextColored(theme::Warn(), tr("Plugin names are not loaded, so items show by form ID and an item whose enchantment changes a stat cannot "
 									  "be unequipped. Load them (Tools > Read plugin names)."));
 	}
-	ImGui::SetNextItemWidth(250);
+	ImGui::SetNextItemWidth(ui::S(250));
 	ImGui::InputTextWithHint("##eqf", tr("filter by name, plugin or form ID"), _pvEquipFilter, sizeof(_pvEquipFilter));
 	tips::Tip(tr("Show only equipped items whose name, plugin or form ID contains this text."));
 
@@ -240,7 +241,7 @@ void App::drawPlayerEquipped()
 	};
 
 	if (ImGui::BeginTable("equipped", 7, ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY,
-			ImVec2(0, std::min(380.0f, 34.0f + 28.0f * static_cast<float>(_pv.equipped.size()))))) {
+			ImVec2(0, std::min(ui::S(380), ImGui::GetFrameHeightWithSpacing() * (1.3f + static_cast<float>(_pv.equipped.size())))))) {
 		ImGui::TableSetupScrollFreeze(0, 1);
 		for (const char* h : { tr("Item"), tr("Form"), tr("Equipped as"), tr("This stack"), tr("Count"), "", "" }) {
 			ImGui::TableSetupColumn(h);
@@ -278,7 +279,7 @@ void App::drawPlayerEquipped()
 			const auto carried = std::find_if(_pv.items.begin(), _pv.items.end(), [&](const auto& a_it) { return a_it.item == e.item; });
 			if (carried != _pv.items.end()) {
 				auto& c = _pvItemEdit[e.item];
-				ImGui::SetNextItemWidth(110);
+				ImGui::SetNextItemWidth(ui::S(110));
 				ImGui::InputInt("##c", &c, 1, 10);
 				tips::Tip(tr("How many the save adds to your starting inventory. Type a new count, then press Set."));
 				c = std::max(c, 0);
@@ -607,7 +608,7 @@ void App::drawCharEffects()
 	ImGui::Separator();
 
 	// ---- left: doll + screenshot + worn list; right: the cards ----
-	const float leftW = 430.0f + (_shotTex ? 260.0f : 0.0f);
+	const float leftW = ui::S(430.0f + (_shotTex ? 260.0f : 0.0f));
 	ImGui::BeginChild("##cfxleft", ImVec2(std::min(leftW, ImGui::GetContentRegionAvail().x * 0.55f), 0), ImGuiChildFlags_ResizeX);
 	{
 		const auto& places = Places(v.fo4);
@@ -616,15 +617,16 @@ void App::drawCharEffects()
 		auto* dl = ImGui::GetWindowDrawList();
 		const auto lineCol = ImGui::GetColorU32(ImGuiCol_TextDisabled);
 		const auto bodyCol = ImGui::GetColorU32(ImGuiCol_FrameBgHovered);
-		auto P = [&](float x, float y) { return ImVec2(o.x + x, o.y + y); };
+		// (the doll is laid out in pixels of the 100 % / 17 px interface: P scales them, as do the sizes below)
+		auto P = [&](float x, float y) { return ImVec2(o.x + ui::S(x), o.y + ui::S(y)); };
 		// a plain figure: head, neck, torso, arms, legs
-		dl->AddCircleFilled(P(210, 48), 24, bodyCol, 32);
+		dl->AddCircleFilled(P(210, 48), ui::S(24), bodyCol, 32);
 		dl->AddRectFilled(P(203, 70), P(217, 92), bodyCol);
-		dl->AddRectFilled(P(176, 90), P(244, 210), bodyCol, 14.0f);
+		dl->AddRectFilled(P(176, 90), P(244, 210), bodyCol, ui::S(14));
 		auto limb = [&](float x1, float y1, float x2, float y2, float w) {
-			dl->AddLine(P(x1, y1), P(x2, y2), bodyCol, w);
-			dl->AddCircleFilled(P(x1, y1), w * 0.5f, bodyCol);
-			dl->AddCircleFilled(P(x2, y2), w * 0.5f, bodyCol);
+			dl->AddLine(P(x1, y1), P(x2, y2), bodyCol, ui::S(w));
+			dl->AddCircleFilled(P(x1, y1), ui::S(w * 0.5f), bodyCol);
+			dl->AddCircleFilled(P(x2, y2), ui::S(w * 0.5f), bodyCol);
 		};
 		limb(182, 100, 155, 172, 16);
 		limb(155, 172, 150, 236, 13);
@@ -660,10 +662,10 @@ void App::drawCharEffects()
 			const ImVec2 a = P(bx, by), b = P(bx + boxW, by + boxH);
 			const ImVec2 edge = pl.column == 0 ? P(bx + boxW, by + boxH * 0.5f) : P(bx, by + boxH * 0.5f);
 			dl->AddLine(edge, P(pl.ax, pl.ay), items.empty() ? lineCol : ImGui::GetColorU32(ImGuiCol_Text), 1.0f);
-			dl->AddCircleFilled(P(pl.ax, pl.ay), 3.0f, items.empty() ? lineCol : ImGui::GetColorU32(ImGuiCol_Text));
+			dl->AddCircleFilled(P(pl.ax, pl.ay), ui::S(3), items.empty() ? lineCol : ImGui::GetColorU32(ImGuiCol_Text));
 			ImGui::SetCursorScreenPos(a);
 			ImGui::PushID(static_cast<int>(pl.slot) + 800);
-			if (ImGui::InvisibleButton("##slot", ImVec2(boxW, boxH))) {
+			if (ImGui::InvisibleButton("##slot", ui::S(boxW, boxH))) {
 				c.slot = sel ? -1 : static_cast<int>(pl.slot);
 				c.item = 0;
 			}
@@ -672,14 +674,14 @@ void App::drawCharEffects()
 			dl->AddRectFilled(a, b, ImGui::GetColorU32(sel ? ImGuiCol_HeaderActive : hov ? ImGuiCol_HeaderHovered : ImGuiCol_FrameBg), 5.0f);
 			dl->AddRect(a, b, fx ? theme::Good() : ImGui::GetColorU32(ImGuiCol_Border), 5.0f, 0, fx ? 2.0f : 1.0f);
 			dl->PushClipRect(a, b, true);
-			dl->AddText(ImVec2(a.x + 6, a.y + 3), ImGui::GetColorU32(ImGuiCol_TextDisabled), SlotText(pl.slot));
+			dl->AddText(ImVec2(a.x + ui::S(6), a.y + ui::S(3)), ImGui::GetColorU32(ImGuiCol_TextDisabled), SlotText(pl.slot));
 			std::string line1 = !items.empty() ? v.name(items[0]->item) : unknownWorn ? tr("(not known)") : tr("(nothing)");
 			if (items.size() > 1) {
 				line1 += Fmt(tr(" +%zu more"), items.size() - 1);
 			}
-			dl->AddText(ImVec2(a.x + 6, a.y + 20), ImGui::GetColorU32(items.empty() ? ImGuiCol_TextDisabled : ImGuiCol_Text), line1.c_str());
+			dl->AddText(ImVec2(a.x + ui::S(6), a.y + ui::S(20)), ImGui::GetColorU32(items.empty() ? ImGuiCol_TextDisabled : ImGuiCol_Text), line1.c_str());
 			if (!items.empty()) {
-				dl->AddText(ImVec2(a.x + 6, a.y + 37), fx ? theme::Good() : ImGui::GetColorU32(ImGuiCol_TextDisabled),
+				dl->AddText(ImVec2(a.x + ui::S(6), a.y + ui::S(37)), fx ? theme::Good() : ImGui::GetColorU32(ImGuiCol_TextDisabled),
 					Fmt(tr("%zu effect(s)"), fx).c_str());
 			}
 			dl->PopClipRect();
@@ -695,10 +697,10 @@ void App::drawCharEffects()
 		if (_shotTex) {
 			const float sw = 250.0f, sh = sw * static_cast<float>(_shotH) / static_cast<float>(std::max(1, _shotW));
 			ImGui::SetCursorScreenPos(P(W + 10, 10));
-			ImGui::Image(static_cast<ImTextureID>(_shotTex), ImVec2(sw, sh));
+			ImGui::Image(static_cast<ImTextureID>(_shotTex), ui::S(sw, sh));
 			tips::Tip(tr("The picture the game took when it made this save."));
 			ImGui::SetCursorScreenPos(P(W + 10, 18 + sh));
-			ImGui::PushTextWrapPos(o.x + W + 10 + sw);
+			ImGui::PushTextWrapPos(o.x + ui::S(W + 10 + sw));
 			ImGui::TextDisabled("%s", Fmt(tr("%s, level %u, %s"), _save->header.playerName.c_str(), _save->header.playerLevel, _save->header.location.c_str()).c_str());
 			ImGui::PopTextWrapPos();
 		}
@@ -717,7 +719,7 @@ void App::drawCharEffects()
 			}
 			const bool sel = c.slot == static_cast<int>(s);
 			ImGui::PushID(static_cast<int>(s) + 850);
-			if (ImGui::Selectable(Fmt(tr("%s: %zu worn item(s), %zu effect(s)"), SlotText(s), n, fx).c_str(), sel, 0, ImVec2(W, 0))) {
+			if (ImGui::Selectable(Fmt(tr("%s: %zu worn item(s), %zu effect(s)"), SlotText(s), n, fx).c_str(), sel, 0, ImVec2(ui::S(W), 0))) {
 				c.slot = sel ? -1 : static_cast<int>(s);
 				c.item = 0;
 			}
@@ -725,7 +727,7 @@ void App::drawCharEffects()
 			tips::Tip(s == chfx::Slot::kUnknown ? tr("Worn items whose plugin was not read here, so which slot they take is not known. Click to show their effects.")
 												: tr("Worn items in slots the doll has no place for (tail, mod slots). Click to show their effects."));
 		}
-		ImGui::Dummy(ImVec2(W, 0));
+		ImGui::Dummy(ImVec2(ui::S(W), 0));
 		if (v.fo4) {
 			ImGui::TextDisabled("%s", tr("Power armor is not shown: its pieces are in the frame's inventory, not the character's."));
 		}
@@ -765,7 +767,7 @@ void App::drawCharEffects()
 	// ---- the cards ----
 	ImGui::BeginChild("##cfxcards", ImVec2(0, 0));
 	{
-		ImGui::SetNextItemWidth(260);
+		ImGui::SetNextItemWidth(ui::S(260));
 		ImGui::InputTextWithHint("##cfxf", tr("filter (name, plugin, form ID)"), c.filter, sizeof(c.filter));
 		tips::Tip(tr("Show only sources whose name, effect, plugin or form ID contains this text."));
 		const bool hasSel = c.slot >= 0;

@@ -3,6 +3,7 @@
 // of plugins, change forms and global data, and the Save check. Everything built on Skyrim's or Fallout 4's data (their
 // change form contents, plugin records, mods, logs, the running game) is left out for these saves.
 #include "App.h"
+#include "Ui.h"
 
 #include <cstdlib>
 #include <cctype>
@@ -49,7 +50,7 @@ namespace
 	bool BeginKV(const char* id)
 	{
 		if (ImGui::BeginTable(id, 2, ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
-			ImGui::TableSetupColumn("k", ImGuiTableColumnFlags_WidthFixed, 170.0f);
+			ImGui::TableSetupColumn("k", ImGuiTableColumnFlags_WidthFixed, ui::S(170.0f));
 			ImGui::TableSetupColumn("v", ImGuiTableColumnFlags_WidthStretch);
 			return true;
 		}
@@ -246,7 +247,7 @@ void App::openMissingSF()
 
 void App::drawCategoriesSF()
 {
-	ImGui::BeginChild("##cats", ImVec2(250, 0), ImGuiChildFlags_Borders);
+	ImGui::BeginChild("##cats", ImVec2(ui::S(250), 0), ImGuiChildFlags_Borders);
 	auto item = [&](Cat c, std::size_t n, const char* a_name, bool warn = false) {
 		std::string label = tr(a_name);
 		if (c != Cat::kOverview) {
@@ -530,9 +531,9 @@ void App::detailChangeFormSF(std::uint64_t k)
 				ImGui::BeginDisabled(_readOnly);
 				if (ImGui::BeginTable("##inv", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchProp)) {
 					ImGui::TableSetupColumn(tr("Item"), ImGuiTableColumnFlags_WidthStretch);
-					ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthFixed, 80);
-					ImGui::TableSetupColumn(tr("Stack"), ImGuiTableColumnFlags_WidthFixed, 50);
-					ImGui::TableSetupColumn(tr("Count"), ImGuiTableColumnFlags_WidthFixed, 130);
+					ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthFixed, ui::S(80));
+					ImGui::TableSetupColumn(tr("Stack"), ImGuiTableColumnFlags_WidthFixed, ui::S(50));
+					ImGui::TableSetupColumn(tr("Count"), ImGuiTableColumnFlags_WidthFixed, ui::S(130));
 					ImGui::TableHeadersRow();
 					for (std::size_t i = 0; i < r.items.size(); ++i) {
 						const auto& it = r.items[i];
@@ -599,7 +600,7 @@ void App::detailChangeFormSF(std::uint64_t k)
 					std::snprintf(buf, sizeof(buf), "%s", cur.c_str());
 				}
 				ImGui::BeginDisabled(_readOnly);
-				ImGui::SetNextItemWidth(260);
+				ImGui::SetNextItemWidth(ui::S(260));
 				ImGui::InputText("##name", buf, sizeof(buf));
 				ImGui::SameLine();
 				if (ImGui::Button(tr("Rename")) && buf[0] && cur != buf) {
@@ -623,11 +624,11 @@ void App::detailChangeFormSF(std::uint64_t k)
 				ImGui::PopTextWrapPos();
 				ImGui::BeginDisabled(_readOnly);
 				if (ImGui::BeginTable("##face", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersInnerV,
-						ImVec2(0, 320))) {
+						ImVec2(0, ui::S(320)))) {
 					ImGui::TableSetupScrollFreeze(0, 1);
-					ImGui::TableSetupColumn(tr("Kind"), ImGuiTableColumnFlags_WidthFixed, 110);
+					ImGui::TableSetupColumn(tr("Kind"), ImGuiTableColumnFlags_WidthFixed, ui::S(110));
 					ImGui::TableSetupColumn(tr("Name"), ImGuiTableColumnFlags_WidthStretch);
-					ImGui::TableSetupColumn(tr("Value"), ImGuiTableColumnFlags_WidthFixed, 130);
+					ImGui::TableSetupColumn(tr("Value"), ImGuiTableColumnFlags_WidthFixed, ui::S(130));
 					ImGui::TableHeadersRow();
 					for (std::size_t i = 0; i < n.face.size(); ++i) {
 						const auto& v = n.face[i];
@@ -765,7 +766,7 @@ void App::detailChangeFormSF(std::uint64_t k)
 			if (ImGui::SmallButton(tr("Read it from the game"))) {
 				liveQuestSF("QUEST", fid, 0);
 			}
-			ImGui::SetNextItemWidth(90);
+			ImGui::SetNextItemWidth(ui::S(90));
 			ImGui::InputInt(tr("stage"), &_liveQuestSFStage, 0, 0);
 			_liveQuestSFStage = std::clamp(_liveQuestSFStage, 0, 65535);
 			ImGui::SameLine();
@@ -1048,7 +1049,7 @@ void App::drawAddItemSF(const RefID& a_ref)
 		result.clear();
 	}
 	ImGui::BeginDisabled(_readOnly);
-	ImGui::SetNextItemWidth(300);
+	ImGui::SetNextItemWidth(ui::S(300));
 	if (ImGui::InputTextWithHint("##find", tr("name, editor ID or form ID"), text, sizeof(text))) {
 		found.clear();
 		pick = 0;
@@ -1064,7 +1065,7 @@ void App::drawAddItemSF(const RefID& a_ref)
 			}
 		}
 	}
-	if (!found.empty() && ImGui::BeginListBox("##found", ImVec2(-1, 160))) {
+	if (!found.empty() && ImGui::BeginListBox("##found", ImVec2(-1, ui::S(160)))) {
 		for (const auto id : found) {
 			const auto label = Fmt("%08X  %s", id, _db->describe(id).c_str());
 			if (ImGui::Selectable(label.c_str(), pick == id)) {
@@ -1075,7 +1076,7 @@ void App::drawAddItemSF(const RefID& a_ref)
 	} else if (std::strlen(text) >= 2 && found.empty()) {
 		ImGui::TextDisabled("%s", tr("No item found with that text."));
 	}
-	ImGui::SetNextItemWidth(130);
+	ImGui::SetNextItemWidth(ui::S(130));
 	ImGui::InputScalar(tr("count"), ImGuiDataType_U32, &count);
 	count = std::clamp<std::uint32_t>(count, 1, 1000000000u);
 	ImGui::SameLine();
@@ -1149,7 +1150,7 @@ void App::drawQuestsSF()
 	static std::vector<Row>     rows;
 	static char                 filter[128] = "";
 	static int                  show = 1;  // 0 all, 1 running, 2 completed, 3 not running
-	ImGui::SetNextWindowSize(ImVec2(860, 560), ImGuiCond_FirstUseEver);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(860), ui::S(560)), ImGuiCond_FirstUseEver);
 	if (!ImGui::Begin(trId("Quests"), &_showQuestsSF, ImGuiWindowFlags_NoCollapse)) {
 		ImGui::End();
 		return;
@@ -1194,7 +1195,7 @@ void App::drawQuestsSF()
 								  : !info.inGame  ? tr("Running game: connected, at the main menu. Load a save in the game to use its quest commands.")
 												  : tr("Running game: connected, a save is loaded. Open a quest for its commands."));
 	}
-	ImGui::SetNextItemWidth(260);
+	ImGui::SetNextItemWidth(ui::S(260));
 	ImGui::InputTextWithHint("##qf", tr("filter (name or form ID)"), filter, sizeof(filter));
 	ImGui::SameLine();
 	ImGui::RadioButton(tr("Running"), &show, 1);
@@ -1224,10 +1225,10 @@ void App::drawQuestsSF()
 			ImVec2(0, -1))) {
 		ImGui::TableSetupScrollFreeze(0, 1);
 		ImGui::TableSetupColumn(tr("Quest"), ImGuiTableColumnFlags_WidthStretch);
-		ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthFixed, 80);
-		ImGui::TableSetupColumn(tr("State"), ImGuiTableColumnFlags_WidthFixed, 100);
-		ImGui::TableSetupColumn(tr("Stages done"), ImGuiTableColumnFlags_WidthFixed, 90);
-		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 70);
+		ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthFixed, ui::S(80));
+		ImGui::TableSetupColumn(tr("State"), ImGuiTableColumnFlags_WidthFixed, ui::S(100));
+		ImGui::TableSetupColumn(tr("Stages done"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, ui::S(70));
 		ImGui::TableHeadersRow();
 		ImGuiListClipper clip;
 		clip.Begin(static_cast<int>(shown.size()));
@@ -1270,7 +1271,7 @@ void App::drawShipsSF()
 	static const ess::SaveFile* rowsFor = nullptr;
 	static std::uint64_t        rowsGen = UINT64_MAX;
 	static std::vector<Row>     rows;
-	ImGui::SetNextWindowSize(ImVec2(820, 520), ImGuiCond_FirstUseEver);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(820), ui::S(520)), ImGuiCond_FirstUseEver);
 	if (!ImGui::Begin(trId("Ships"), &_showShipsSF, ImGuiWindowFlags_NoCollapse)) {
 		ImGui::End();
 		return;
@@ -1340,10 +1341,10 @@ void App::drawShipsSF()
 			ImVec2(0, -1))) {
 		ImGui::TableSetupScrollFreeze(0, 1);
 		ImGui::TableSetupColumn(tr("Ship"), ImGuiTableColumnFlags_WidthStretch);
-		ImGui::TableSetupColumn(tr("Reference"), ImGuiTableColumnFlags_WidthFixed, 80);
-		ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, 90);
-		ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, 90);
-		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 70);
+		ImGui::TableSetupColumn(tr("Reference"), ImGuiTableColumnFlags_WidthFixed, ui::S(80));
+		ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+		ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, ui::S(70));
 		ImGui::TableHeadersRow();
 		for (std::size_t i = 0; i < rows.size(); ++i) {
 			const auto& r = rows[i];
@@ -1378,7 +1379,7 @@ void App::drawOutpostsSF()
 	static const ess::SaveFile*   rowsFor = nullptr;
 	static std::uint64_t          rowsGen = UINT64_MAX;
 	static std::vector<SfOutpost> rows;
-	ImGui::SetNextWindowSize(ImVec2(820, 480), ImGuiCond_FirstUseEver);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(820), ui::S(480)), ImGuiCond_FirstUseEver);
 	if (!ImGui::Begin(trId("Outposts"), &_showOutpostsSF, ImGuiWindowFlags_NoCollapse)) {
 		ImGui::End();
 		return;
@@ -1395,12 +1396,12 @@ void App::drawOutpostsSF()
 			ImVec2(0, -1))) {
 		ImGui::TableSetupScrollFreeze(0, 1);
 		ImGui::TableSetupColumn(tr("Outpost"), ImGuiTableColumnFlags_WidthStretch);
-		ImGui::TableSetupColumn(tr("Reference"), ImGuiTableColumnFlags_WidthFixed, 80);
-		ImGui::TableSetupColumn(tr("Cell"), ImGuiTableColumnFlags_WidthFixed, 80);
-		ImGui::TableSetupColumn(tr("Position"), ImGuiTableColumnFlags_WidthFixed, 150);
-		ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, 90);
-		ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, 90);
-		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 110);
+		ImGui::TableSetupColumn(tr("Reference"), ImGuiTableColumnFlags_WidthFixed, ui::S(80));
+		ImGui::TableSetupColumn(tr("Cell"), ImGuiTableColumnFlags_WidthFixed, ui::S(80));
+		ImGui::TableSetupColumn(tr("Position"), ImGuiTableColumnFlags_WidthFixed, ui::S(150));
+		ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+		ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, ui::S(110));
 		ImGui::TableHeadersRow();
 		for (std::size_t i = 0; i < rows.size(); ++i) {
 			const auto& r = rows[i];
@@ -1505,12 +1506,12 @@ void App::drawPlayerLevelSF()
 	}
 	ImGui::TextDisabled(tr("Total experience saved: %.0f"), xp.experience);
 	ImGui::BeginDisabled(_readOnly);
-	ImGui::SetNextItemWidth(120);
+	ImGui::SetNextItemWidth(ui::S(120));
 	ImGui::InputInt(tr("level"), &wantLevel);
 	wantLevel = std::clamp(wantLevel, 1, 1000);
 	const float need = XPForLevelSF(static_cast<unsigned>(wantLevel) + 1) - XPForLevelSF(static_cast<unsigned>(wantLevel));
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(140);
+	ImGui::SetNextItemWidth(ui::S(140));
 	ImGui::InputFloat(tr("XP into it"), &wantXP, 0, 0, "%.0f");
 	wantXP = std::clamp(wantXP, 0.0f, std::max(0.0f, need - 1.0f));
 	ImGui::SameLine();
@@ -1573,7 +1574,7 @@ void App::drawActorValuesSF(const RefID& a_ref)
 								 "only when not 0: Permanent (scripts and perks, ModValue), Temporary (equipment and active effects) and Damage "
 								 "(DamageValue; 0 = fully restored). Saved numbers can be changed (press Enter). Use with care: keep the original save."));
 	ImGui::PopTextWrapPos();
-	ImGui::SetNextItemWidth(240);
+	ImGui::SetNextItemWidth(ui::S(240));
 	ImGui::InputTextWithHint("##avf", tr("filter"), filter, sizeof(filter));
 	auto name = [&](std::size_t refIndex) {
 		const auto f = _save->formIDOf(c->sfRefs[refIndex]);
@@ -1597,13 +1598,13 @@ void App::drawActorValuesSF(const RefID& a_ref)
 		std::memcpy(&v, c->data.data() + off, 4);
 		return v;
 	};
-	if (ImGui::BeginTable("##av", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollY, ImVec2(0, 360))) {
+	if (ImGui::BeginTable("##av", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollY, ImVec2(0, ui::S(360)))) {
 		ImGui::TableSetupScrollFreeze(0, 1);
 		ImGui::TableSetupColumn(tr("Actor value"), ImGuiTableColumnFlags_WidthStretch);
-		ImGui::TableSetupColumn(tr("Base"), ImGuiTableColumnFlags_WidthFixed, 110);
-		ImGui::TableSetupColumn(tr("Permanent"), ImGuiTableColumnFlags_WidthFixed, 90);
-		ImGui::TableSetupColumn(tr("Temporary"), ImGuiTableColumnFlags_WidthFixed, 90);
-		ImGui::TableSetupColumn(tr("Damage"), ImGuiTableColumnFlags_WidthFixed, 90);
+		ImGui::TableSetupColumn(tr("Base"), ImGuiTableColumnFlags_WidthFixed, ui::S(110));
+		ImGui::TableSetupColumn(tr("Permanent"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+		ImGui::TableSetupColumn(tr("Temporary"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+		ImGui::TableSetupColumn(tr("Damage"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
 		ImGui::TableHeadersRow();
 		// one row per actor value: its base (list 1) and its modifiers (list 2), matched by form
 		std::map<std::uint32_t, std::pair<const SfActorValue*, const SfActorValue*>> rows;
@@ -1783,7 +1784,7 @@ std::string App::followersSF(std::vector<LiveFollower>& a_out) const
 // game switching them is a real outfit change.
 void App::drawOutfitSF()
 {
-	ImGui::SetNextWindowSize(ImVec2(620, 520), ImGuiCond_FirstUseEver);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(620), ui::S(520)), ImGuiCond_FirstUseEver);
 	if (!ImGui::Begin(trId("Change outfit"), &_showOutfitSF)) {
 		ImGui::End();
 		return;
@@ -1808,7 +1809,7 @@ void App::drawOutfitSF()
 		all = _db->ofType("OTFT");
 		std::sort(all.begin(), all.end(), [&](std::uint32_t a, std::uint32_t b) { return _db->describe(a) < _db->describe(b); });
 	}
-	ImGui::SetNextItemWidth(320);
+	ImGui::SetNextItemWidth(ui::S(320));
 	ImGui::InputTextWithHint("##outfitfind", tr("filter (editor ID or form ID)"), _outfitFind, sizeof(_outfitFind));
 	ImGui::SameLine();
 	auto lower = [](std::string a_s) {

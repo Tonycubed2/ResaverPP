@@ -1,6 +1,7 @@
 // Fallout 4 companions window and the Fallout 4 findings of the Save check (companions, quests whose stage script
 // stopped early). The data comes from core/CompanionsFO4.h and core/QuestChecksFO4.h; this file only shows it.
 #include "App.h"
+#include "Ui.h"
 #include "Theme.h"
 #include "Tips.h"
 #include "imgui.h"
@@ -294,9 +295,9 @@ void App::drawCompanionsF4()
 		Wrapped(theme::Caution(), tr("The follower quest's script (FollowersScript) is not in this save."));
 	} else {
 		ImGui::Text("%s %s", tr("Companion:"), sys.companionFill ? label(sys.companionFill).c_str() : tr("nobody"));
-		ImGui::SameLine(0, 30);
+		ImGui::SameLine(0, ui::S(30));
 		ImGui::Text("%s %s", tr("Dogmeat slot:"), sys.dogmeatFill ? label(sys.dogmeatFill).c_str() : tr("nobody"));
-		ImGui::SameLine(0, 30);
+		ImGui::SameLine(0, ui::S(30));
 		ImGui::Text(tr("Have been companions: %zu"), sys.active.size());
 	}
 	for (const auto& n : r.notes) {
@@ -431,11 +432,11 @@ void App::drawCompanionsF4()
 				ImGui::TextDisabled("%s", tr("No affinity saved yet: the plugin's value applies until the companion's script first changes it."));
 			}
 			if (c->hasThreshold) {
-				ImGui::SameLine(0, 20);
+				ImGui::SameLine(0, ui::S(20));
 				ImGui::Text(tr("threshold reached %.0f"), c->threshold);
 			}
 			if (c->hasRange) {
-				ImGui::SameLine(0, 20);
+				ImGui::SameLine(0, ui::S(20));
 				ImGui::TextDisabled(tr("(script range %.0f to %.0f)"), c->minAffinity, c->maxAffinity);
 			}
 			std::string flags;
@@ -460,7 +461,7 @@ void App::drawCompanionsF4()
 		ImGui::Separator();
 		if (!c->dogmeat) {
 			auto& v = st.affinityEdit.try_emplace(c->ref, c->hasAffinity ? c->affinity : 0.0f).first->second;
-			ImGui::SetNextItemWidth(160);
+			ImGui::SetNextItemWidth(ui::S(160));
 			ImGui::InputFloat(tr("New affinity"), &v, 50, 250, "%.0f");
 			ImGui::SameLine();
 			ImGui::BeginDisabled(!c->hasAffinity || !c->actorRead || _readOnly);

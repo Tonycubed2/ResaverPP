@@ -3,6 +3,7 @@
 // plugins and the save), what its completion stage's script does, and - with ReSaverHelper.dll in the
 // running game - completing a quest, setting a stage and refreshing the journal in game.
 #include "App.h"
+#include "Ui.h"
 #include "Watchdog.h"
 
 #include "Theme.h"
@@ -408,7 +409,7 @@ void App::runChain()
 void App::drawQuestNotifyChoice()
 {
 	const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
-	ImGui::SetNextItemWidth(200);
+	ImGui::SetNextItemWidth(ui::S(200));
 	if (ImGui::Combo("##qnotify", &_liveNotify, modes, 3)) {
 		saveSettings();
 	}
@@ -483,7 +484,7 @@ void App::drawRefreshJournal(bool a_compact)
 	if (_liveRefresh.running) {
 		ImGui::SameLine();
 		const float frac = _liveRefresh.total ? float(_liveRefresh.done) / float(_liveRefresh.total) : 0.0f;
-		ImGui::ProgressBar(frac, ImVec2(a_compact ? 160.0f : 240.0f, 0), Fmt(tr("%zu / %zu"), _liveRefresh.done, _liveRefresh.total).c_str());
+		ImGui::ProgressBar(frac, ImVec2(ui::S(a_compact ? 160.0f : 240.0f), 0), Fmt(tr("%zu / %zu"), _liveRefresh.done, _liveRefresh.total).c_str());
 	}
 	// the helper's own option: refresh after every save load
 	if (info.connected && !_liveOptionAsked) {
@@ -566,7 +567,7 @@ void App::drawQuestsList()
 	ImGui::AlignTextToFramePadding();
 	ImGui::TextUnformatted(tr("Search"));
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(_questFilter[0] ? -60.0f : -1.0f);
+	ImGui::SetNextItemWidth(_questFilter[0] ? -ui::S(60) : -1.0f);
 	ImGui::InputTextWithHint("##qfilter", tr("any word of the quest name, its editor ID or form ID"), _questFilter, sizeof(_questFilter));
 	tips::Tip(tr("Type any word of a quest's name, its editor ID or its form ID to find it."));
 	if (_questFilter[0]) {
@@ -1022,7 +1023,7 @@ void App::drawQuestDetail()
 		}
 	}
 	_setStageIdx = std::clamp(_setStageIdx, 0, std::max(0, static_cast<int>(stageList.size()) - 1));
-	ImGui::SetNextItemWidth(110);
+	ImGui::SetNextItemWidth(ui::S(110));
 	ImGui::BeginDisabled(stageList.empty());
 	const bool tipOpen722 = ImGui::BeginCombo("##stage", stageList.empty() ? tr("stage") : Fmt(tr("stage %u"), stageList[_setStageIdx]).c_str());
 	tips::Tip(tr("The stage \"Set stage in game\" and \"Copy console command\" use. Stages come from the quest's plugin."));
@@ -1301,7 +1302,7 @@ void App::drawQuestActionsFNV(const quests::QuestState& a_q)
 	ImGui::BeginDisabled(!live);
 	ImGui::TextUnformatted(tr("Set stage:"));
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(120);
+	ImGui::SetNextItemWidth(ui::S(120));
 	ImGui::InputInt("##nvstage", &_nvStageEdit, 1, 10);
 	_nvStageEdit = std::clamp(_nvStageEdit, 0, 255);
 	ImGui::SameLine();

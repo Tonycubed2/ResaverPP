@@ -4,6 +4,7 @@
 // The value is set on the object the script was opened from (or, opened from the script itself, on every
 // object that has it).
 #include "App.h"
+#include "Ui.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -250,7 +251,7 @@ bool App::formPicker(Variable& a_var)
 	const bool hasValue = cur->type == VType::kRef && cur->value != 0;
 
 	ImGui::BeginDisabled(_editPick == 0);
-	if (ImGui::Button(tr("OK"), ImVec2(120, 0)) || (choose && _editPick)) {
+	if (ImGui::Button(tr("OK"), ImVec2(ui::S(120), 0)) || (choose && _editPick)) {
 		auto apply = [&](Variable& v) { return props::PointAt(*_save, v, _editType, _editPick); };
 		if (_editAllTargets.empty()) {
 			const auto o = apply(a_var);
@@ -287,7 +288,7 @@ bool App::formPicker(Variable& a_var)
 	tips::Tip(tr("Set the property to the picked form (or double-click it in the list). Nothing is written to disk until you save."));
 	if (!changed && hasValue) {
 		ImGui::SameLine();
-		if (ImGui::Button(tr("Clear (None)"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Clear (None)"), ImVec2(ui::S(120), 0))) {
 			auto clear = [](Variable& v) {
 				Variable* x = &v;
 				if (x->type == VType::kVariant && x->inner) {
@@ -504,7 +505,7 @@ bool App::pluginAskPopupBody()
 		ImGui::TextWrapped(tr("It cannot also be set in the plugin: %s"), a.why.c_str());
 		ImGui::PopTextWrapPos();
 		ImGui::Spacing();
-		return ImGui::Button(tr("OK"), ImVec2(120, 0)) || ImGui::IsKeyPressed(ImGuiKey_Escape);
+		return ImGui::Button(tr("OK"), ImVec2(ui::S(120), 0)) || ImGui::IsKeyPressed(ImGuiKey_Escape);
 	}
 	ImGui::TextWrapped("%s", tr("Also set it in the plugin, like the Creation Kit does?"));
 	ImGui::Spacing();

@@ -11,6 +11,7 @@
 //   working it out itself (as before).
 // - Every background job is listed in the status bar with its progress (runningJobs / drawJobsBar).
 #include "App.h"
+#include "Ui.h"
 #include "Watchdog.h"
 
 #include "Platform.h"
@@ -713,8 +714,8 @@ bool App::drawJobProgress(const JobRow& a_job, float a_width, bool a_withCancel)
 	const std::string label = a_job.total ? Fmt(tr("%s: %zu of %zu%s%s"), a_job.name.c_str(), a_job.done, a_job.total, a_job.current.empty() ? "" : "  -  ",
 												 a_job.current.c_str())
 										  : a_job.name + (a_job.current.empty() ? std::string("...") : "  -  " + a_job.current);
-	const float cancelW = a_withCancel && a_job.cancel ? ImGui::CalcTextSize(tr("Cancel")).x + ImGui::GetStyle().FramePadding.x * 2 + 6 : 0.0f;
-	const float barW = a_width > 0 ? std::max(40.0f, a_width - cancelW) : -std::max(1.0f, cancelW);
+	const float cancelW = a_withCancel && a_job.cancel ? ImGui::CalcTextSize(tr("Cancel")).x + ImGui::GetStyle().FramePadding.x * 2 + ui::S(6) : 0.0f;
+	const float barW = a_width > 0 ? std::max(ui::S(40), a_width - cancelW) : -std::max(1.0f, cancelW);
 	ImGui::ProgressBar(a_job.total ? f : -1.0f * static_cast<float>(ImGui::GetTime()), ImVec2(barW, 0), "");
 	// the text inside the bar, from its left edge (cut at the right end when it does not fit)
 	const ImVec2 a = ImGui::GetItemRectMin(), b = ImGui::GetItemRectMax();
@@ -727,7 +728,7 @@ bool App::drawJobProgress(const JobRow& a_job, float a_width, bool a_withCancel)
 		ImGui::SetTooltip("%s", label.c_str());
 	}
 	if (cancelW > 0) {
-		ImGui::SameLine(0, 6);
+		ImGui::SameLine(0, ui::S(6));
 		ImGui::PushID(a_job.name.c_str());
 		if (ImGui::SmallButton(tr("Cancel"))) {
 			a_job.cancel();
@@ -745,10 +746,10 @@ void App::drawJobsBar(float a_width)
 		return;
 	}
 	// the first job in the bar; with more, a button lists them all (each with its own bar and Cancel)
-	const float moreW = jobs.size() > 1 ? ImGui::CalcTextSize(Fmt(tr("+%zu more"), jobs.size() - 1).c_str()).x + ImGui::GetStyle().FramePadding.x * 2 + 6 : 0.0f;
+	const float moreW = jobs.size() > 1 ? ImGui::CalcTextSize(Fmt(tr("+%zu more"), jobs.size() - 1).c_str()).x + ImGui::GetStyle().FramePadding.x * 2 + ui::S(6) : 0.0f;
 	drawJobProgress(jobs.front(), a_width - moreW, true);
 	if (jobs.size() > 1) {
-		ImGui::SameLine(0, 6);
+		ImGui::SameLine(0, ui::S(6));
 		if (ImGui::SmallButton(Fmt(tr("+%zu more"), jobs.size() - 1).c_str())) {
 			_jobsPopup = !_jobsPopup;
 		}
@@ -756,7 +757,7 @@ void App::drawJobsBar(float a_width)
 	}
 	if (_jobsPopup && jobs.size() > 1) {
 		const ImGuiViewport* vp = ImGui::GetMainViewport();
-		const float          w = std::min(620.0f, vp->WorkSize.x - 40);
+		const float          w = std::min(ui::S(620), vp->WorkSize.x - 40);
 		ImGui::SetNextWindowPos(ImVec2(vp->WorkPos.x + vp->WorkSize.x - 20, vp->WorkPos.y + vp->WorkSize.y - ImGui::GetFrameHeightWithSpacing() * 1.5f),
 			ImGuiCond_Always, ImVec2(1, 1));
 		ImGui::SetNextWindowSize(ImVec2(w, 0));

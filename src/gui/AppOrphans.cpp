@@ -3,6 +3,7 @@
 // their script (not installed / disabled / installed), with how many something else still points to,
 // so the player removes the leftovers of mods that are gone and keeps what an installed mod may use.
 #include "App.h"
+#include "Ui.h"
 
 #include "Theme.h"
 #include "Tips.h"
@@ -80,7 +81,7 @@ void App::drawOrphansModal()
 		ImGui::OpenPopup(trId("Instances on missing spawned objects"));
 		_orphansOpen = false;
 	}
-	ImGui::SetNextWindowSize(ImVec2(1000, 660), ImGuiCond_Appearing);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(1000), ui::S(660)), ImGuiCond_Appearing);
 	if (!ImGui::BeginPopupModal(trId("Instances on missing spawned objects"))) {
 		return;
 	}
@@ -214,7 +215,7 @@ void App::drawOrphansModal()
 		}
 	}
 	ImGui::BeginDisabled(ids.empty());
-	if (ImGui::Button(Fmt(tr("Remove %zu instance(s)"), ids.size()).c_str(), ImVec2(220, 0))) {
+	if (ImGui::Button(Fmt(tr("Remove %zu instance(s)"), ids.size()).c_str(), ImVec2(ui::S(220), 0))) {
 		const auto n = orphans::Remove(*_save, ids);
 		ImGui::CloseCurrentPopup();
 		_orphans.clear();
@@ -224,7 +225,7 @@ void App::drawOrphansModal()
 	ImGui::EndDisabled();
 	tips::Tip(tr("Delete the ticked script instances from the loaded save. Nothing is written until File > Save As; keep the original."));
 	ImGui::SameLine();
-	if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+	if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0))) {
 		ImGui::CloseCurrentPopup();
 	}
 	tips::Tip(tr("Close without changing anything."));

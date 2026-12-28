@@ -2,6 +2,7 @@
 // Tools > World items and areas. Two tabs: the created objects lying in the world, by place or by mod, with removal of the
 // selected ones; the cells the save knows, each with a Reset button that does what the console's ResetInterior does.
 #include "App.h"
+#include "Ui.h"
 #include "Theme.h"
 #include "Tips.h"
 #include "imgui.h"
@@ -147,7 +148,7 @@ void App::drawF4World()
 			ImGui::SameLine();
 			ImGui::Checkbox(tr("Only removable"), &s.onlyRemovable);
 			ImGui::SameLine();
-			ImGui::SetNextItemWidth(220);
+			ImGui::SetNextItemWidth(ui::S(220));
 			ImGui::InputTextWithHint("##wfilter", tr("filter: name, place, mod, ID"), s.filter, sizeof(s.filter));
 
 			// groups
@@ -206,12 +207,12 @@ void App::drawF4World()
 			                           ImGuiTableFlags_SizingStretchProp;
 			if (ImGui::BeginTable("##witems", 7, tf)) {
 				ImGui::TableSetupScrollFreeze(0, 1);
-				ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 26);
+				ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, ui::S(26));
 				ImGui::TableSetupColumn(tr("Object"), ImGuiTableColumnFlags_WidthStretch, 3.0f);
 				ImGui::TableSetupColumn(tr("Kind"), ImGuiTableColumnFlags_WidthStretch, 1.6f);
-				ImGui::TableSetupColumn(tr("Count"), ImGuiTableColumnFlags_WidthFixed, 60);
+				ImGui::TableSetupColumn(tr("Count"), ImGuiTableColumnFlags_WidthFixed, ui::S(60));
 				ImGui::TableSetupColumn(s.byMod ? tr("Place") : tr("Mod"), ImGuiTableColumnFlags_WidthStretch, 2.0f);
-				ImGui::TableSetupColumn(tr("ID"), ImGuiTableColumnFlags_WidthFixed, 80);
+				ImGui::TableSetupColumn(tr("ID"), ImGuiTableColumnFlags_WidthFixed, ui::S(80));
 				ImGui::TableSetupColumn(tr("Can remove"), ImGuiTableColumnFlags_WidthStretch, 2.6f);
 				ImGui::TableHeadersRow();
 				int gi = 0;
@@ -299,7 +300,7 @@ void App::drawF4World()
 			ImGui::PopStyleColor();
 			// any cell of the plugins, also one the save has nothing about
 			ImGui::BeginDisabled(!s.db);
-			ImGui::SetNextItemWidth(260);
+			ImGui::SetNextItemWidth(ui::S(260));
 			ImGui::InputTextWithHint("##findcell", tr("Reset any cell: name, editor ID or form ID"), s.findCell, sizeof(s.findCell));
 			ImGui::EndDisabled();
 			if (!s.db) {
@@ -345,7 +346,7 @@ void App::drawF4World()
 			}
 			ImGui::Checkbox(tr("Only cells with saved changes in them"), &s.cellsChangedOnly);
 			ImGui::SameLine();
-			ImGui::SetNextItemWidth(220);
+			ImGui::SetNextItemWidth(ui::S(220));
 			ImGui::InputTextWithHint("##cfilter", tr("filter: name or ID"), s.cellFilter, sizeof(s.cellFilter));
 			const ImGuiTableFlags tf = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable |
 			                           ImGuiTableFlags_SizingStretchProp;
@@ -353,9 +354,9 @@ void App::drawF4World()
 				ImGui::TableSetupScrollFreeze(0, 1);
 				ImGui::TableSetupColumn(tr("Cell"), ImGuiTableColumnFlags_WidthStretch, 2.6f);
 				ImGui::TableSetupColumn(tr("Where"), ImGuiTableColumnFlags_WidthStretch, 1.8f);
-				ImGui::TableSetupColumn(tr("Dropped items"), ImGuiTableColumnFlags_WidthFixed, 110);
-				ImGui::TableSetupColumn(tr("Changed objects"), ImGuiTableColumnFlags_WidthFixed, 120);
-				ImGui::TableSetupColumn(tr("ID"), ImGuiTableColumnFlags_WidthFixed, 80);
+				ImGui::TableSetupColumn(tr("Dropped items"), ImGuiTableColumnFlags_WidthFixed, ui::S(110));
+				ImGui::TableSetupColumn(tr("Changed objects"), ImGuiTableColumnFlags_WidthFixed, ui::S(120));
+				ImGui::TableSetupColumn(tr("ID"), ImGuiTableColumnFlags_WidthFixed, ui::S(80));
 				ImGui::TableSetupColumn(tr("Reset"), ImGuiTableColumnFlags_WidthStretch, 2.4f);
 				ImGui::TableHeadersRow();
 				for (const auto& c : s.cells) {

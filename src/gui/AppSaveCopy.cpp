@@ -2,6 +2,7 @@
 // v105: Compare saves > "Copy between saves" (misc stats, global variables, changed records: this save's, the other
 // save's or a new game's) and the Misc Stats part of Edit player. The work is in core/SaveCopy.
 #include "App.h"
+#include "Ui.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -246,7 +247,7 @@ void App::drawCompareCopy()
 	}
 	ImGui::Checkbox(tr("Only show what differs"), &_cmpOnlyDiff);
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(260);
+	ImGui::SetNextItemWidth(ui::S(260));
 	ImGui::InputTextWithHint("##cmpfilter", tr("Filter"), _cmpFilter, sizeof(_cmpFilter));
 	const auto filter = Lower(_cmpFilter);
 	auto       shown = [&](const std::string& a_text) { return filter.empty() || Lower(a_text).find(filter) != std::string::npos; };
@@ -444,7 +445,7 @@ void App::drawMiscStats()
 		TextColored(theme::Warn(), tr("Could not read the Misc Stats: ") + _msError);
 		return;
 	}
-	ImGui::SetNextItemWidth(260);
+	ImGui::SetNextItemWidth(ui::S(260));
 	ImGui::InputTextWithHint("##msfilter", tr("Filter"), _msFilter, sizeof(_msFilter));
 	const auto filter = Lower(_msFilter);
 	if (ImGui::BeginTable("miscstats", 4, ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_RowBg)) {
@@ -464,7 +465,7 @@ void App::drawMiscStats()
 			ImGui::TableNextColumn();
 			ImGui::TextUnformatted(savecopy::MiscCategoryName(_msStats[i].category));
 			ImGui::TableNextColumn();
-			ImGui::SetNextItemWidth(130);
+			ImGui::SetNextItemWidth(ui::S(130));
 			ImGui::InputInt("##v", &_msEdit[i]);
 			ImGui::TableNextColumn();
 			auto write = [&](int a_value, const std::string& a_what) {

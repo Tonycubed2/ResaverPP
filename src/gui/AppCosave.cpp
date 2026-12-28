@@ -4,6 +4,7 @@
 // plugin, key and object, and removing the data of plugins that are gone. The cleaned co-save is written next to the
 // new save with File > Save As (core/Cosave.h).
 #include "App.h"
+#include "Ui.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -473,11 +474,11 @@ void App::drawCosave()
 	if (ImGui::BeginTable("cosave", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY,
 			ImVec2(0, tableH))) {
 		ImGui::TableSetupScrollFreeze(0, 1);
-		ImGui::TableSetupColumn(tr("Remove"), ImGuiTableColumnFlags_WidthFixed, 60);
+		ImGui::TableSetupColumn(tr("Remove"), ImGuiTableColumnFlags_WidthFixed, ui::S(60));
 		ImGui::TableSetupColumn(tr("Plugin"), ImGuiTableColumnFlags_WidthStretch, 3);
 		ImGui::TableSetupColumn(tr("Id"), ImGuiTableColumnFlags_WidthStretch, 1.6f);
-		ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, 90);
-		ImGui::TableSetupColumn(tr("Chunks"), ImGuiTableColumnFlags_WidthFixed, 60);
+		ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+		ImGui::TableSetupColumn(tr("Chunks"), ImGuiTableColumnFlags_WidthFixed, ui::S(60));
 		ImGui::TableSetupColumn(tr("Installed"), ImGuiTableColumnFlags_WidthStretch, 2.5f);
 		ImGui::TableHeadersRow();
 		int id = 0;
@@ -584,10 +585,10 @@ void App::drawCosave()
 			if (ImGui::BeginTable("cosavefrom", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY,
 					ImVec2(0, ImGui::GetTextLineHeightWithSpacing() * 10))) {
 				ImGui::TableSetupScrollFreeze(0, 1);
-				ImGui::TableSetupColumn(tr("Copy"), ImGuiTableColumnFlags_WidthFixed, 50);
+				ImGui::TableSetupColumn(tr("Copy"), ImGuiTableColumnFlags_WidthFixed, ui::S(50));
 				ImGui::TableSetupColumn(tr("Plugin"), ImGuiTableColumnFlags_WidthStretch, 3);
-				ImGui::TableSetupColumn(tr("In that save"), ImGuiTableColumnFlags_WidthFixed, 100);
-				ImGui::TableSetupColumn(tr("In this save"), ImGuiTableColumnFlags_WidthFixed, 100);
+				ImGui::TableSetupColumn(tr("In that save"), ImGuiTableColumnFlags_WidthFixed, ui::S(100));
+				ImGui::TableSetupColumn(tr("In this save"), ImGuiTableColumnFlags_WidthFixed, ui::S(100));
 				ImGui::TableHeadersRow();
 				int fid = 0;
 				for (const auto& p : c.fromFile.plugins) {
@@ -670,9 +671,9 @@ void App::drawCosave()
 								"the usual reason this grows. By the plugin of the form the data is on:"));
 		if (ImGui::BeginTable("papumods", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_Resizable)) {
 			ImGui::TableSetupColumn(tr("Plugin"));
-			ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, 90);
-			ImGui::TableSetupColumn(tr("Objects"), ImGuiTableColumnFlags_WidthFixed, 70);
-			ImGui::TableSetupColumn(tr("Keys"), ImGuiTableColumnFlags_WidthFixed, 70);
+			ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+			ImGui::TableSetupColumn(tr("Objects"), ImGuiTableColumnFlags_WidthFixed, ui::S(70));
+			ImGui::TableSetupColumn(tr("Keys"), ImGuiTableColumnFlags_WidthFixed, ui::S(70));
 			ImGui::TableHeadersRow();
 			for (std::size_t i = 0; i < c.papu.mods.size() && i < 40; ++i) {
 				const auto& m = c.papu.mods[i];
@@ -698,9 +699,9 @@ void App::drawCosave()
 		ImGui::TextUnformatted(tr("Biggest keys (the key names usually tell which mod):"));
 		if (ImGui::BeginTable("papukeys", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_Resizable)) {
 			ImGui::TableSetupColumn(tr("Key"));
-			ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, 90);
-			ImGui::TableSetupColumn(tr("Objects"), ImGuiTableColumnFlags_WidthFixed, 70);
-			ImGui::TableSetupColumn(tr("Values"), ImGuiTableColumnFlags_WidthFixed, 70);
+			ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+			ImGui::TableSetupColumn(tr("Objects"), ImGuiTableColumnFlags_WidthFixed, ui::S(70));
+			ImGui::TableSetupColumn(tr("Values"), ImGuiTableColumnFlags_WidthFixed, ui::S(70));
 			ImGui::TableHeadersRow();
 			for (std::size_t i = 0; i < c.papu.keys.size() && i < 30; ++i) {
 				const auto& k = c.papu.keys[i];
@@ -721,8 +722,8 @@ void App::drawCosave()
 			ImGui::TableSetupColumn(tr("Form"));
 			ImGui::TableSetupColumn(tr("Plugin"));
 			ImGui::TableSetupColumn(tr("Kind"));
-			ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, 90);
-			ImGui::TableSetupColumn(tr("Keys"), ImGuiTableColumnFlags_WidthFixed, 70);
+			ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+			ImGui::TableSetupColumn(tr("Keys"), ImGuiTableColumnFlags_WidthFixed, ui::S(70));
 			ImGui::TableHeadersRow();
 			for (std::size_t i = 0; i < c.papu.objects.size() && i < 30; ++i) {
 				const auto& o = c.papu.objects[i];
@@ -762,10 +763,10 @@ void App::drawCosave()
 			}
 			ImGui::TextUnformatted(tr("Biggest objects (the keys usually tell which mod):"));
 			if (ImGui::BeginTable("jcobj", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_Resizable)) {
-				ImGui::TableSetupColumn(tr("Kind"), ImGuiTableColumnFlags_WidthFixed, 100);
-				ImGui::TableSetupColumn(tr("Id / tag"), ImGuiTableColumnFlags_WidthFixed, 140);
-				ImGui::TableSetupColumn(tr("Entries"), ImGuiTableColumnFlags_WidthFixed, 70);
-				ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, 90);
+				ImGui::TableSetupColumn(tr("Kind"), ImGuiTableColumnFlags_WidthFixed, ui::S(100));
+				ImGui::TableSetupColumn(tr("Id / tag"), ImGuiTableColumnFlags_WidthFixed, ui::S(140));
+				ImGui::TableSetupColumn(tr("Entries"), ImGuiTableColumnFlags_WidthFixed, ui::S(70));
+				ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
 				ImGui::TableSetupColumn(tr("Keys"));
 				ImGui::TableHeadersRow();
 				for (std::size_t i = 0; i < b.objects.size() && i < 30; ++i) {

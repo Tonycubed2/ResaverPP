@@ -18,6 +18,7 @@
 //     factions, load order and SKSE plugins, read from the running game
 // A file over 200 MB is left out (and listed as left out); the zip is written by a background thread.
 #include "App.h"
+#include "Ui.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -380,9 +381,9 @@ void App::appendCollectJob(std::vector<JobRow>& a_jobs)
 void App::drawCollectLogs()
 {
 	if (_collectAsking) {
-		ImGui::SetNextWindowSize(ImVec2(620, 0), ImGuiCond_Appearing);
+		ImGui::SetNextWindowSize(ImVec2(ui::S(620), 0), ImGuiCond_Appearing);
 		if (ImGui::Begin(trId("Collect all logs"), &_showCollect, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize)) {
-			ImGui::PushTextWrapPos(580);
+			ImGui::PushTextWrapPos(ui::S(580));
 			ImGui::TextUnformatted(Fmt(tr("Asking the game for its game state report (%.0f s): switch to Skyrim for a moment (it pauses when it is not "
 										  "the active window), then come back."),
 				ImGui::GetTime() - _collectAskStart)
@@ -396,7 +397,7 @@ void App::drawCollectLogs()
 		_showCollect = false;
 		return;
 	}
-	ImGui::SetNextWindowSize(ImVec2(620, 0), ImGuiCond_Appearing);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(620), 0), ImGuiCond_Appearing);
 	const auto* vp = ImGui::GetMainViewport();
 	ImGui::SetNextWindowPos(ImVec2(vp->WorkPos.x + vp->WorkSize.x * 0.5f, vp->WorkPos.y + vp->WorkSize.y * 0.4f), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
 	if (!ImGui::Begin(trId("Collect all logs"), &_showCollect, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize)) {
@@ -406,11 +407,11 @@ void App::drawCollectLogs()
 	auto& j = *_collectJob;
 	if (!j.finished) {
 		ImGui::TextUnformatted(tr("Putting your game logs, load order, INI files and PC details into one zip..."));
-		ImGui::ProgressBar(j.items.empty() ? 0.0f : static_cast<float>(j.done) / static_cast<float>(j.items.size()), ImVec2(580, 0),
+		ImGui::ProgressBar(j.items.empty() ? 0.0f : static_cast<float>(j.done) / static_cast<float>(j.items.size()), ImVec2(ui::S(580), 0),
 			(std::to_string(j.done.load()) + tr(" of ") + std::to_string(j.items.size()) + tr(" files")).c_str());
 	} else if (!j.error.empty()) {
 		ImGui::PushStyleColor(ImGuiCol_Text, theme::Bad());
-		ImGui::PushTextWrapPos(580);
+		ImGui::PushTextWrapPos(ui::S(580));
 		ImGui::TextUnformatted((tr("The zip could not be made: ") + j.error).c_str());
 		ImGui::PopTextWrapPos();
 		ImGui::PopStyleColor();
@@ -422,7 +423,7 @@ void App::drawCollectLogs()
 		char b[128];
 		std::snprintf(b, sizeof(b), tr("%zu files, %.1f MB"), j.files, j.bytes / 1048576.0);
 		ImGui::TextDisabled("%s", b);
-		ImGui::PushTextWrapPos(580);
+		ImGui::PushTextWrapPos(ui::S(580));
 		ImGui::TextDisabled("%s", tr("Inside: the game state report (when the game was running with the helper: player, followers, nearby NPCs "
 		                    "and their AI packages, running quests, every NPC's factions), the last 3 saves, the SKSE / F4SE folder with all "
 		                    "its logs and crash logs, the Papyrus logs, your INI files and load order, Mod Organizer's logs and profile lists, "

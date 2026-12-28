@@ -6,6 +6,7 @@
 // the running game by the Fallout 4 ReSaverHelper (13+, objectives 14+): the game makes a save first, its load
 // order gives the form ids, then one APPLY record per change.
 #include "App.h"
+#include "Ui.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -311,7 +312,7 @@ void App::drawTransplantF4()
 	const bool helperOk = live && helperAtLeast(kTransplantHelper);
 	const bool busy = _tf4Running || !_tf4WaitSave.empty();
 
-	ImGui::PushTextWrapPos(ImGui::GetContentRegionMax().x - 140);
+	ImGui::PushTextWrapPos(ImGui::GetContentRegionMax().x - ui::S(140));
 	if (fnv()) {
 		ImGui::TextWrapped("%s", tr("Bring your character's progress from an old save (one that crashes or will not load) into a good one: the save "
 								 "open in ReSaver Plus. Both are read from their files, so the old save never has to load. Level, experience, "
@@ -446,21 +447,21 @@ void App::drawTransplantF4()
 	ImGui::SeparatorText(Fmt(tr("3. What the old save has on top (%zu)"), _tf4Changes.size()).c_str());
 	Dot(0);
 	ImGui::TextUnformatted(tr("Safe"));
-	ImGui::SameLine(0, 18);
+	ImGui::SameLine(0, ui::S(18));
 	Dot(1);
 	ImGui::TextUnformatted(tr("Caution (hover to read why)"));
-	ImGui::SameLine(0, 18);
+	ImGui::SameLine(0, ui::S(18));
 	Dot(2);
 	ImGui::TextUnformatted(tr("Risky or cannot"));
-	ImGui::SameLine(0, 30);
+	ImGui::SameLine(0, ui::S(30));
 	TextColored(theme::Good(), tr("[save file]"));
 	ImGui::SameLine();
 	ImGui::TextDisabled("%s", tr("written into the open save"));
-	ImGui::SameLine(0, 18);
+	ImGui::SameLine(0, ui::S(18));
 	TextColored(theme::Caution(), tr("[game]"));
 	ImGui::SameLine();
 	ImGui::TextDisabled("%s", tr("put into the running game"));
-	ImGui::SameLine(0, 30);
+	ImGui::SameLine(0, ui::S(30));
 	ImGui::BeginDisabled(busy);
 	if (ImGui::SmallButton(tr("Tick everything"))) {
 		for (auto& c : _tf4Changes) {
@@ -474,7 +475,7 @@ void App::drawTransplantF4()
 		}
 	}
 	ImGui::EndDisabled();
-	ImGui::SameLine(0, 20);
+	ImGui::SameLine(0, ui::S(20));
 	ImGui::SetNextItemWidth(-1);
 	ImGui::InputTextWithHint("##tf4filter", tr("search"), _tf4Filter, sizeof(_tf4Filter));
 	const auto needle = Lower(_tf4Filter);
@@ -591,7 +592,7 @@ void App::drawTransplantF4()
 						 "File > Save (a backup of the file is kept). Then load that save in the game for step B.")
 	                : tr("Level, experience, S.P.E.C.I.A.L., caps, perk ranks and items (with their mods, names and condition) are written into the\n"
 			  "save open here. Nothing is on disk until you use File > Save (a backup of the file is kept). Then load that save in the game for step B."));
-	ImGui::SameLine(0, 20);
+	ImGui::SameLine(0, ui::S(20));
 	ImGui::BeginDisabled(busy || gameRun.empty() || !helperOk);
 	const bool goBtn = ImGui::Button(Fmt(tr("B. Put %zu ticked thing(s) into the running game"), gameRun.size()).c_str());
 	ImGui::EndDisabled();
@@ -620,7 +621,7 @@ void App::drawTransplantF4()
 			TextColored(theme::Caution(), Fmt(fnv() ? tr("Waiting for the game's save (%.0f s): switch to New Vegas for a moment...")
 			                                        : tr("Waiting for the game's save (%.0f s): switch to Fallout 4 for a moment..."), ImGui::GetTime() - _tf4WaitStart));
 		} else {
-			ImGui::ProgressBar(_tf4Run.empty() ? 0.0f : static_cast<float>(_tf4Pos) / static_cast<float>(_tf4Run.size()), ImVec2(260, 0),
+			ImGui::ProgressBar(_tf4Run.empty() ? 0.0f : static_cast<float>(_tf4Pos) / static_cast<float>(_tf4Run.size()), ImVec2(ui::S(260), 0),
 				Fmt(tr("%zu of %zu"), _tf4Pos, _tf4Run.size()).c_str());
 		}
 	}
@@ -640,7 +641,7 @@ void App::drawTransplantF4()
 	ImGui::Checkbox(tr("Mark quests completed in the old save as completed"), &_tf4MarkCompleted);
 	tips::Tip(tr("After setting a quest's last stage, CompleteQuest marks it completed, as it was in the old save (also when the game\n"
 			  "refuses the stage). Untick to only set the stage."));
-	ImGui::SameLine(0, 30);
+	ImGui::SameLine(0, ui::S(30));
 	if (!live && fnv()) {
 		ImGui::TextDisabled("%s", tr("B needs New Vegas running with ReSaverHelper for New Vegas (xNVSE plugin) and a save loaded."));
 	} else if (!live) {

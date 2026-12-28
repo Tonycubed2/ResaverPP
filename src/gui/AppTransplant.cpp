@@ -5,6 +5,7 @@
 // coloured by risk; the ticked things are put into the running game one by one by ReSaverHelper, and
 // the player saves in the game.
 #include "App.h"
+#include "Ui.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -87,7 +88,7 @@ namespace
 	// a moving dashed frame around the last item: "do this next"
 	void Marquee()
 	{
-		const float pad = 4.0f;
+		const float pad = ui::S(4);
 		const auto  mn = ImVec2(ImGui::GetItemRectMin().x - pad, ImGui::GetItemRectMin().y - pad);
 		const auto  mx = ImVec2(ImGui::GetItemRectMax().x + pad, ImGui::GetItemRectMax().y + pad);
 		const float w = mx.x - mn.x, h = mx.y - mn.y, per = 2 * (w + h);
@@ -111,7 +112,7 @@ namespace
 		const auto  col = IM_COL32(255, 196, 40, alpha);
 		auto*       dl = ImGui::GetWindowDrawList();
 		dl->AddRectFilled(mn, mx, IM_COL32(255, 196, 40, 22 + static_cast<int>(18 * std::sin(t * 5.0f))), 4.0f);
-		const float dash = 12.0f, gap = 7.0f, offset = std::fmod(t * 60.0f, dash + gap);
+		const float dash = ui::S(12), gap = ui::S(7), offset = std::fmod(t * 60.0f, dash + gap);
 		for (float d = offset - (dash + gap); d < per; d += dash + gap) {
 			ImVec2 pts[7];
 			for (int k = 0; k < 7; ++k) {
@@ -698,7 +699,7 @@ void App::drawTransplant()
 	const bool helperOk = helperAtLeast(5);
 	const bool busy = _tpRunning || _tpWaiting;
 
-	ImGui::PushTextWrapPos(ImGui::GetContentRegionMax().x - 140);
+	ImGui::PushTextWrapPos(ImGui::GetContentRegionMax().x - ui::S(140));
 	ImGui::TextWrapped("%s", tr("Bring your character's progress from a bad save into a good one from before. ReSaver++ lists what the bad save has and "
 					   "the good one does not; you tick what to bring; the game itself puts it into the good save the normal way, so the result "
 					   "is a clean save written by the game. Needs Skyrim running with ReSaverHelper.dll 5 or newer."));
@@ -883,13 +884,13 @@ void App::drawTransplant()
 	ImGui::SeparatorText(Fmt(tr("3. What to bring over (%zu)"), _tpChanges.size()).c_str());
 	Dot(theme::Good());
 	ImGui::TextUnformatted(tr("Safe"));
-	ImGui::SameLine(0, 18);
+	ImGui::SameLine(0, ui::S(18));
 	Dot(theme::Caution());
 	ImGui::TextUnformatted(tr("Caution (hover to read why)"));
-	ImGui::SameLine(0, 18);
+	ImGui::SameLine(0, ui::S(18));
 	Dot(theme::Bad());
 	ImGui::TextUnformatted(tr("Cannot: its mod is not in the game"));
-	ImGui::SameLine(0, 30);
+	ImGui::SameLine(0, ui::S(30));
 	int openAll = -1;
 	if (ImGui::SmallButton(tr("Expand all"))) {
 		openAll = 1;
@@ -917,7 +918,7 @@ void App::drawTransplant()
 	}
 	tips::Tip(tr("Untick everything, e.g. to then tick only the few things you want."));
 	ImGui::EndDisabled();
-	ImGui::SameLine(0, 20);
+	ImGui::SameLine(0, ui::S(20));
 	ImGui::SetNextItemWidth(-1);
 	ImGui::InputTextWithHint("##tpfilter", tr("search (opens the groups that match)"), _tpFilter, sizeof(_tpFilter));
 	tips::Tip(tr("Show only the things whose name contains this text; the groups that match open."));
@@ -948,7 +949,7 @@ void App::drawTransplant()
 			ImGui::TextDisabled("%s", ch.detail.c_str());
 		}
 		if (ch.stageCheck == tp::Change::StageCheck::kUnsafe && ch.complete) {
-			ImGui::SameLine(0, 16);
+			ImGui::SameLine(0, ui::S(16));
 			ImGui::BeginDisabled(!ch.available || _tpRunning);
 			if (ImGui::Checkbox(tr("run its last stage anyway (risky)"), &ch.runStage)) {
 				tp::RelabelStageCheck(ch);
@@ -1188,7 +1189,7 @@ void App::drawTransplant()
 						  "completed instead, and the list says so (\"refused stage 10, marked as done\"). Marked quests give no rewards\n"
 						  "and do not start the quests that normally follow them. This applies to quests that were only further along in\n"
 						  "the bad save too. Untick to leave refused quests as they are."));
-	ImGui::SameLine(0, 30);
+	ImGui::SameLine(0, ui::S(30));
 	ImGui::BeginDisabled(!live || !helperOk || run.empty() || busy);
 	const bool goBtn = ImGui::Button(Fmt(tr("Transplant %zu ticked thing(s) into the game"), run.size()).c_str());
 	tips::Tip(tr("Put the ticked things into the game the normal way (the good save must be loaded). Make a save in the game first; then save in the game when it is done for a clean save."));
@@ -1219,7 +1220,7 @@ void App::drawTransplant()
 	ImGui::EndDisabled();
 	if (_tpRunning) {
 		ImGui::SameLine();
-		ImGui::ProgressBar(_tpRun.empty() ? 0.0f : static_cast<float>(_tpPos) / static_cast<float>(_tpRun.size()), ImVec2(260, 0),
+		ImGui::ProgressBar(_tpRun.empty() ? 0.0f : static_cast<float>(_tpPos) / static_cast<float>(_tpRun.size()), ImVec2(ui::S(260), 0),
 			Fmt(tr("%zu of %zu"), _tpPos, _tpRun.size()).c_str());
 	} else if (!_tpResults.empty()) {
 		std::size_t failed = 0;

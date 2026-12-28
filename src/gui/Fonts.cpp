@@ -1,6 +1,7 @@
 // ReSaver++ - fonts, with Chinese / Japanese / Korean / Thai characters loaded when first needed (see Fonts.h)
 #include "Fonts.h"
 
+#include "Platform.h"
 #include "core/Text.h"
 
 #include "imgui.h"
@@ -13,11 +14,16 @@
 #include <algorithm>
 #include <cctype>
 #include <chrono>
+#include <cstdint>
+#include <cstring>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <map>
+#include <memory>
+#include <mutex>
 #include <set>
+#include <thread>
 #include <vector>
 
 namespace fonts
@@ -212,6 +218,30 @@ namespace fonts
 		float g_scale = 1;
 		int   g_maxTexture = 16384;
 
+		// (131) Options > Text size and font
+		float       g_size = kDefaultSize;
+		std::string g_faceFile;  // "" = the default interface font
+		int         g_faceNo = 0;
+		bool        g_faceFailed = false;
+		float       g_builtScale = 1;  // g_scale * g_size / 17 of the atlas built last
+
+		// a font file ImGui (stb_truetype) can draw text with: it reads, has a Unicode character map (symbol fonts such as
+		// Wingdings have none) and has the Latin letters. Checked before it goes into the atlas: a file stb_truetype cannot
+		// read would make the whole atlas build fail.
+		bool Usable(const std::vector<char>& a_data, int a_fontNo)
+		{
+			const auto* d = reinterpret_cast<const unsigned char*>(a_data.data());
+			const int   off = stbtt_GetFontOffsetForIndex(d, a_fontNo);
+			if (off < 0 || static_cast<std::size_t>(off) + 12 > a_data.size()) {
+				return false;
+			}
+			stbtt_fontinfo info;
+			if (!stbtt_InitFont(&info, d, off)) {
+				return false;
+			}
+			return stbtt_FindGlyphIndex(&info, 'A') > 0 && stbtt_FindGlyphIndex(&info, 'a') > 0 && stbtt_FindGlyphIndex(&info, '0') > 0;
+		}
+
 		ImFont* g_main = nullptr;
 		ImFont* g_mono = nullptr;
 		ImFont* g_title = nullptr;
@@ -296,7 +326,7 @@ namespace fonts
 		}
 
 		// the wanted characters merged into the font just added
-		void MergeExtras(float a_size, const std::vector<char>* a_mainData)
+		void MergeExtras(float a_size, const std::vector<char>* a_mainData, int a_mainNo = 0)
 		{
 			static const std::vector<char> none;
 			if (!a_mainData) {
@@ -317,7 +347,7 @@ namespace fonts
 					cfg.FontNo = c.fontNo;
 					// the same em size as the interface font (see EmPixels)
 					float size = a_size;
-					if (const float mainEm = EmPixels(*a_mainData, 0, a_size), em1 = EmPixels(*data, c.fontNo, 1.0f); mainEm > 0 && em1 > 0) {
+					if (const float mainEm = EmPixels(*a_mainData, a_mainNo, a_size), em1 = EmPixels(*data, c.fontNo, 1.0f); mainEm > 0 && em1 > 0) {
 						size = mainEm / em1;
 					}
 					cfg.OversampleH = 1;  // (ImGui's advice for CJK: half the texture, no visible difference)
@@ -328,7 +358,7 @@ namespace fonts
 			}
 		}
 
-		void BuildOnce()
+		bool BuildOnce()
 		{
 			for (int g = 0; g < kGroups; ++g) {
 				g_ranges[g].clear();
@@ -348,23 +378,64 @@ namespace fonts
 			ImGuiIO& io = ImGui::GetIO();
 			io.Fonts->Clear();
 			const std::vector<char>* mainData = nullptr;
-			g_main = AddFirst({ "C:\\Windows\\Fonts\\segoeui.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/TTF/DejaVuSans.ttf" },
-				17.0f * g_scale, WideRanges(), true, &mainData);
-			MergeExtras(17.0f * g_scale, mainData);
+			const float              k = g_size / kDefaultSize;  // (131) the chosen text size
+			const float              mainSize = g_size * g_scale;
+			const std::vector<const char*> defaultFiles = { "C:\\Windows\\Fonts\\segoeui.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+				"/usr/share/fonts/TTF/DejaVuSans.ttf" };
+			// (131) the chosen interface font first, then the default one merged in for the characters it lacks
+			g_main = nullptr;
+			int mainNo = 0;
+			if (!g_faceFile.empty() && !g_faceFailed) {
+				const auto* data = FileData(platform::FromUtf8(g_faceFile));
+				if (data && Usable(*data, g_faceNo)) {
+					ImFontConfig cfg;
+					cfg.FontDataOwnedByAtlas = false;
+					cfg.FontNo = g_faceNo;
+					g_main = io.Fonts->AddFontFromMemoryTTF(const_cast<char*>(data->data()), static_cast<int>(data->size()), mainSize, &cfg, WideRanges());
+				}
+				if (g_main) {
+					mainData = data;
+					mainNo = g_faceNo;
+					for (const char* f : defaultFiles) {
+						std::error_code ec;
+						const auto*     def = fs::exists(f, ec) ? FileData(f) : nullptr;
+						if (!def || !Usable(*def, 0)) {
+							continue;
+						}
+						ImFontConfig cfg;
+						cfg.MergeMode = true;
+						cfg.FontDataOwnedByAtlas = false;
+						float size = mainSize;  // (the same em size as the chosen font, see EmPixels)
+						if (const float mainEm = EmPixels(*data, g_faceNo, mainSize), em1 = EmPixels(*def, 0, 1.0f); mainEm > 0 && em1 > 0) {
+							size = mainEm / em1;
+						}
+						io.Fonts->AddFontFromMemoryTTF(const_cast<char*>(def->data()), static_cast<int>(def->size()), size, &cfg, WideRanges());
+						break;
+					}
+				} else {
+					g_faceFailed = true;
+				}
+			}
+			if (!g_main) {
+				g_main = AddFirst(defaultFiles, mainSize, WideRanges(), true, &mainData);
+				mainNo = 0;
+			}
+			MergeExtras(mainSize, mainData, mainNo);
 			// fixed-width font for the script viewer
 			g_mono = AddFirst({ "C:\\Windows\\Fonts\\consola.ttf", "C:\\Windows\\Fonts\\cour.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
 								  "/usr/share/fonts/TTF/DejaVuSansMono.ttf" },
-				16.0f * g_scale, WideRanges(), true, &mainData);
+				16.0f * k * g_scale, WideRanges(), true, &mainData);
 			if (g_monoExtras) {
-				MergeExtras(16.0f * g_scale, mainData);
+				MergeExtras(16.0f * k * g_scale, mainData);
 			}
 			// the start page logo: a big bold font with only the characters it needs (a big font with every character
 			// would take a lot of texture memory): space to Z, capitals, digits, +
 			static const ImWchar titleRanges[] = { 0x0020, 0x005A, 0 };
 			g_title = AddFirst({ "C:\\Windows\\Fonts\\segoeuib.ttf", "C:\\Windows\\Fonts\\arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 								   "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf" },
-				110.0f * g_scale, titleRanges, false);
-			io.Fonts->Build();
+				110.0f * k * g_scale, titleRanges, false);
+			g_builtScale = g_scale * k;
+			return io.Fonts->Build();
 		}
 
 		void Build()
@@ -382,7 +453,11 @@ namespace fonts
 						}
 					}
 				}
-				BuildOnce();
+				if (!BuildOnce() && !g_faceFile.empty() && !g_faceFailed) {
+					// (131) the chosen font made the build fail after all: the default one
+					g_faceFailed = true;
+					BuildOnce();
+				}
 				for (int g = 0; g < kGroups && g_main; ++g) {
 					std::size_t missing = 0;
 					for (unsigned c : g_shown[g]) {
@@ -436,7 +511,239 @@ namespace fonts
 			std::snprintf(buf, sizeof(buf), "%sfont atlas %d x %d%s", s.empty() ? "" : "; ", atlas->TexWidth, atlas->TexHeight,
 				g_monoExtras ? "" : " (fixed-width font without them: too big)");
 			g_status = (s.empty() ? std::string("no extra characters") + "; " : s) + buf;
+			char sz[96];
+			std::snprintf(sz, sizeof(sz), "; text size %.0f px (interface scale %.2f)", g_size, g_builtScale);
+			g_status += sz;
+			if (!g_faceFile.empty()) {
+				g_status += (g_faceFailed ? "; chosen font NOT usable, default used: " : "; font: ") + g_faceFile +
+							(g_faceNo ? " #" + std::to_string(g_faceNo) : std::string());
+			}
 		}
+
+		// ---- (131) the installed fonts, for Options > Text size and font ----------------------------------------
+		std::uint32_t U32(const unsigned char* p) { return (std::uint32_t(p[0]) << 24) | (std::uint32_t(p[1]) << 16) | (std::uint32_t(p[2]) << 8) | p[3]; }
+		std::uint16_t U16(const unsigned char* p) { return static_cast<std::uint16_t>((p[0] << 8) | p[1]); }
+
+		bool ReadAt(std::ifstream& a_f, std::uint64_t a_at, std::size_t a_n, std::vector<unsigned char>& a_out)
+		{
+			a_out.resize(a_n);
+			a_f.clear();
+			a_f.seekg(static_cast<std::streamoff>(a_at));
+			return a_n == 0 || (a_f.read(reinterpret_cast<char*>(a_out.data()), static_cast<std::streamsize>(a_n)) && a_f.gcount() == static_cast<std::streamsize>(a_n));
+		}
+
+		void AppendUtf8(std::string& a_s, unsigned a_c)
+		{
+			if (a_c < 0x80) {
+				a_s.push_back(static_cast<char>(a_c));
+			} else if (a_c < 0x800) {
+				a_s.push_back(static_cast<char>(0xC0 | (a_c >> 6)));
+				a_s.push_back(static_cast<char>(0x80 | (a_c & 0x3F)));
+			} else if (a_c < 0x10000) {
+				a_s.push_back(static_cast<char>(0xE0 | (a_c >> 12)));
+				a_s.push_back(static_cast<char>(0x80 | ((a_c >> 6) & 0x3F)));
+				a_s.push_back(static_cast<char>(0x80 | (a_c & 0x3F)));
+			} else {
+				a_s.push_back(static_cast<char>(0xF0 | (a_c >> 18)));
+				a_s.push_back(static_cast<char>(0x80 | ((a_c >> 12) & 0x3F)));
+				a_s.push_back(static_cast<char>(0x80 | ((a_c >> 6) & 0x3F)));
+				a_s.push_back(static_cast<char>(0x80 | (a_c & 0x3F)));
+			}
+		}
+
+		// one font of a file (a_off: its table directory): its name from the 'name' table ("" when it has no usable
+		// character map, as symbol fonts, or cannot be read). Only the table directory, 'cmap' header and 'name' table
+		// are read, not the whole file (CJK fonts are 10-30 MB).
+		std::string FaceName(std::ifstream& a_f, std::uint64_t a_off, std::uint64_t a_fileSize)
+		{
+			std::vector<unsigned char> b;
+			if (!ReadAt(a_f, a_off, 12, b)) {
+				return {};
+			}
+			const unsigned numTables = U16(&b[4]);
+			if (numTables == 0 || numTables > 512 || !ReadAt(a_f, a_off + 12, numTables * 16u, b)) {
+				return {};
+			}
+			std::uint64_t nameAt = 0, nameLen = 0, cmapAt = 0, cmapLen = 0;
+			for (unsigned i = 0; i < numTables; ++i) {
+				const unsigned char* r = &b[i * 16u];
+				if (std::memcmp(r, "name", 4) == 0) {
+					nameAt = U32(r + 8), nameLen = U32(r + 12);
+				} else if (std::memcmp(r, "cmap", 4) == 0) {
+					cmapAt = U32(r + 8), cmapLen = U32(r + 12);
+				}
+			}
+			if (!nameAt || !cmapAt || nameAt + nameLen > a_fileSize || cmapAt + cmapLen > a_fileSize || nameLen < 6 || cmapLen < 4) {
+				return {};
+			}
+			// a Unicode character map, as stb_truetype needs: Windows Unicode (3,1) / (3,10), or any Unicode (0,x)
+			if (!ReadAt(a_f, cmapAt, 4, b)) {
+				return {};
+			}
+			const unsigned subtables = std::min<unsigned>(U16(&b[2]), static_cast<unsigned>((cmapLen - 4) / 8));
+			if (!ReadAt(a_f, cmapAt + 4, subtables * 8u, b)) {
+				return {};
+			}
+			bool unicode = false;
+			for (unsigned i = 0; i < subtables; ++i) {
+				const unsigned pl = U16(&b[i * 8u]), enc = U16(&b[i * 8u + 2]);
+				unicode |= pl == 0 || (pl == 3 && (enc == 1 || enc == 10));
+			}
+			if (!unicode || !ReadAt(a_f, nameAt, static_cast<std::size_t>(std::min<std::uint64_t>(nameLen, 4u << 20)), b)) {
+				return {};
+			}
+			const unsigned count = U16(&b[2]), strings = U16(&b[4]);
+			// the best record for a name id: Windows English (US), Windows any language, Unicode, Mac Roman English
+			auto find = [&](unsigned a_id) -> std::string {
+				int best = -1, bestRank = 99;
+				for (unsigned i = 0; i < count && 6 + (i + 1) * 12u <= b.size(); ++i) {
+					const unsigned char* r = &b[6 + i * 12u];
+					if (U16(r + 6) != a_id) {
+						continue;
+					}
+					const unsigned pl = U16(r), enc = U16(r + 2), lang = U16(r + 4);
+					const int      rank = pl == 3 && lang == 0x409 ? 0 : pl == 3 && (enc == 1 || enc == 10) ? 1 : pl == 0 ? 2 : pl == 1 && enc == 0 && lang == 0 ? 3 : 99;
+					if (rank < bestRank) {
+						best = static_cast<int>(i), bestRank = rank;
+					}
+				}
+				if (best < 0) {
+					return {};
+				}
+				const unsigned char* r = &b[6 + static_cast<unsigned>(best) * 12u];
+				const std::size_t    len = U16(r + 8), at = strings + static_cast<std::size_t>(U16(r + 10));
+				if (at + len > b.size()) {
+					return {};
+				}
+				std::string s;
+				if (bestRank == 3) {  // Mac Roman: the ASCII part is enough for a name
+					for (std::size_t k = 0; k < len; ++k) {
+						const unsigned char c = b[at + k];
+						s.push_back(c < 0x80 ? static_cast<char>(c) : '?');
+					}
+					return s;
+				}
+				for (std::size_t k = 0; k + 1 < len; k += 2) {  // UTF-16 big-endian
+					unsigned c = U16(&b[at + k]);
+					if (c >= 0xD800 && c <= 0xDBFF && k + 3 < len) {
+						const unsigned lo = U16(&b[at + k + 2]);
+						c = 0x10000 + ((c - 0xD800) << 10) + (lo - 0xDC00);
+						k += 2;
+					}
+					if (c) {
+						AppendUtf8(s, c);
+					}
+				}
+				return s;
+			};
+			std::string family = find(16), sub = find(17);
+			if (family.empty()) {
+				family = find(1);
+			}
+			if (sub.empty()) {
+				sub = find(2);
+			}
+			if (family.empty()) {
+				return {};
+			}
+			return sub.empty() || sub == "Regular" || sub == "Normal" || sub == "Book" || sub == "Roman" ? family : family + " " + sub;
+		}
+
+		std::vector<Face> ListFaces()
+		{
+			std::vector<fs::path> dirs = WindowsFontDirs();
+#ifdef _WIN32
+			if (const auto l = ess::text::EnvPath("LOCALAPPDATA"); !l.empty()) {
+				dirs.push_back(l / "Microsoft" / "Windows" / "Fonts");  // fonts installed for this user only (Windows 10 1809 and later)
+			}
+#else
+			dirs.emplace_back("/usr/share/fonts");  // (Linux test runs)
+#endif
+			std::vector<Face>     out;
+			std::set<std::string> seenFiles, seenNames;
+			for (const auto& dir : dirs) {
+				std::error_code ec;
+				if (!fs::is_directory(dir, ec)) {
+					continue;
+				}
+				std::vector<fs::path> files;
+				for (fs::recursive_directory_iterator it(dir, fs::directory_options::skip_permission_denied, ec), end; it != end; it.increment(ec)) {
+					if (ec || it.depth() > 3) {
+						if (it.depth() > 3) {
+							it.disable_recursion_pending();
+						}
+						continue;
+					}
+					std::string ext = platform::ToUtf8(it->path().extension());
+					for (auto& c : ext) {
+						c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+					}
+					if ((ext == ".ttf" || ext == ".otf" || ext == ".ttc") && it->is_regular_file(ec)) {
+						files.push_back(it->path());
+					}
+				}
+				for (const auto& file : files) {
+					std::error_code e2;
+					const auto      canon = fs::weakly_canonical(file, e2);
+					std::string     key = platform::ToUtf8(e2 ? file : canon);
+					for (auto& c : key) {
+						c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+					}
+					if (!seenFiles.insert(key).second) {
+						continue;  // (%WINDIR%\Fonts and C:\Windows\Fonts are the same folder)
+					}
+					const auto size = fs::file_size(file, e2);
+					if (e2 || size < 1024) {
+						continue;
+					}
+					std::ifstream              f(file, std::ios::binary);
+					std::vector<unsigned char> h;
+					if (!f || !ReadAt(f, 0, 12, h)) {
+						continue;
+					}
+					std::vector<std::uint64_t> offsets;
+					if (std::memcmp(h.data(), "ttcf", 4) == 0) {
+						const unsigned n = std::min<unsigned>(U32(&h[8]), 64);
+						std::vector<unsigned char> o;
+						if (ReadAt(f, 12, n * 4u, o)) {
+							for (unsigned i = 0; i < n; ++i) {
+								offsets.push_back(U32(&o[i * 4u]));
+							}
+						}
+					} else {
+						offsets.push_back(0);
+					}
+					for (std::size_t i = 0; i < offsets.size(); ++i) {
+						if (offsets[i] + 12 > size) {
+							continue;
+						}
+						std::string name = FaceName(f, offsets[i], size);
+						if (name.empty()) {
+							continue;  // no Unicode character map (symbol font), or not readable
+						}
+						if (!seenNames.insert(name).second) {
+							continue;  // the same font twice (also in the user's folder): the first one
+						}
+						out.push_back({ name, platform::ToUtf8(file), static_cast<int>(i) });
+					}
+				}
+			}
+			std::sort(out.begin(), out.end(), [](const Face& a, const Face& b) {
+				std::string x = a.name, y = b.name;
+				for (auto& c : x) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+				for (auto& c : y) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+				return x < y;
+			});
+			return out;
+		}
+
+		struct FaceList
+		{
+			std::mutex        m;
+			bool              done = false;
+			std::vector<Face> faces;
+		};
+		std::shared_ptr<FaceList> g_faceList;
 	}
 
 	void Init(float a_scale, int a_maxTexture)
@@ -515,6 +822,46 @@ namespace fonts
 		return true;
 	}
 
+	void Configure(float a_size, const std::string& a_file, int a_fontNo)
+	{
+		const float size = std::clamp(a_size, kMinSize, kMaxSize);
+		const int   no = std::max(0, a_fontNo);
+		if (size == g_size && a_file == g_faceFile && (a_file.empty() || no == g_faceNo)) {
+			return;
+		}
+		if (a_file != g_faceFile || no != g_faceNo) {
+			g_faceFailed = false;  // (a new choice gets a new try)
+		}
+		g_size = size;
+		g_faceFile = a_file;
+		g_faceNo = a_file.empty() ? 0 : no;
+		g_pending = true;
+		g_lastBuild = {};  // (no 150 ms wait: the player is waiting for it)
+	}
+
+	float       Size() { return g_size; }
+	std::string FaceFile() { return g_faceFile; }
+	int         FaceNo() { return g_faceNo; }
+	bool        FaceFailed() { return g_faceFailed; }
+	float       UiScale() { return g_builtScale; }
+
+	const std::vector<Face>* Installed()
+	{
+		if (!g_faceList) {
+			g_faceList = std::make_shared<FaceList>();
+			std::thread([list = g_faceList] {
+				auto faces = ListFaces();
+				std::lock_guard l(list->m);
+				list->faces = std::move(faces);
+				list->done = true;
+			}).detach();
+			return nullptr;
+		}
+		std::lock_guard l(g_faceList->m);
+		return g_faceList->done ? &g_faceList->faces : nullptr;  // (not changed once done: safe to read without the lock)
+	}
+
+	ImFont*     Main() { return g_main; }
 	ImFont*     Mono() { return g_mono; }
 	ImFont*     Title() { return g_title; }
 	std::string Status() { return g_status; }

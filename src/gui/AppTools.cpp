@@ -2,6 +2,7 @@
 // App features: plugin names, form lookup, decoded change forms, Reset Havok / Purify
 // FormLists, batch clean, compare, reports and the save-folder watcher.
 #include "App.h"
+#include "Ui.h"
 #include "Watchdog.h"
 #include "core/Text.h"
 #include <mutex>
@@ -330,12 +331,12 @@ void App::drawLookup()
 		return;
 	}
 	ImGui::TextDisabled("%s", tr("Editor ID, name, or hex form ID. Placed references show their base object after \"->\"."));
-	ImGui::SetNextItemWidth(-120);
+	ImGui::SetNextItemWidth(ui::S(-120));
 	bool go = ImGui::InputTextWithHint("##look", fo4() ? tr("e.g. Piper, CompanionPiper, 0001D162") : tr("e.g. Nazeem, WhiterunGuard, 00013BBF"), _lookupBuf,
 		sizeof(_lookupBuf), ImGuiInputTextFlags_EnterReturnsTrue);
 	tips::Tip(tr("Type part of an editor ID (e.g. WhiterunGuard), a name shown in game (e.g. Nazeem) or a hex form ID, then press Enter. Searches every plugin of this save's load order."));
 	ImGui::SameLine();
-	go |= ImGui::Button(tr("Search"), ImVec2(110, 0));
+	go |= ImGui::Button(tr("Search"), ImVec2(ui::S(110), 0));
 	tips::Tip(tr("Search the plugins for forms matching the text. Each result shows whether the save changed it and how many scripts sit on it."));
 	if (_lookupAuto) {
 		go = true;
@@ -400,12 +401,12 @@ void App::drawLookup()
 	}
 	if (ImGui::BeginTable("look", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable)) {
 		ImGui::TableSetupScrollFreeze(0, 1);
-		ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthFixed, 80);
-		ImGui::TableSetupColumn(tr("Type"), ImGuiTableColumnFlags_WidthFixed, 45);
+		ImGui::TableSetupColumn(tr("Form ID"), ImGuiTableColumnFlags_WidthFixed, ui::S(80));
+		ImGui::TableSetupColumn(tr("Type"), ImGuiTableColumnFlags_WidthFixed, ui::S(45));
 		ImGui::TableSetupColumn(tr("Editor ID / name"), ImGuiTableColumnFlags_WidthStretch);
-		ImGui::TableSetupColumn(tr("Defined last by"), ImGuiTableColumnFlags_WidthFixed, 200);
-		ImGui::TableSetupColumn(tr("In save"), ImGuiTableColumnFlags_WidthFixed, 140);
-		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 120);
+		ImGui::TableSetupColumn(tr("Defined last by"), ImGuiTableColumnFlags_WidthFixed, ui::S(200));
+		ImGui::TableSetupColumn(tr("In save"), ImGuiTableColumnFlags_WidthFixed, ui::S(140));
+		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, ui::S(120));
 		ImGui::TableHeadersRow();
 		ImGuiListClipper clip;
 		clip.Begin(static_cast<int>(_lookupResults.size()));
@@ -833,7 +834,7 @@ void App::drawBatchModal()
 		_batchOpen = false;
 		_batchResolved = false;
 	}
-	ImGui::SetNextWindowSize(ImVec2(760, 600), ImGuiCond_Appearing);
+	ImGui::SetNextWindowSize(ImVec2(ui::S(760), ui::S(600)), ImGuiCond_Appearing);
 	if (!ImGui::BeginPopupModal(trId("Batch Clean"))) {
 		return;
 	}
@@ -847,13 +848,13 @@ void App::drawBatchModal()
 						   "\"Name @@ reason\" asks first; lines starting with ; or # are ignored."));
 		ImGui::InputTextMultiline("##batch", _batchBuf, sizeof(_batchBuf), ImVec2(-1, -ImGui::GetFrameHeightWithSpacing() * 1.5f));
 		tips::Tip(tr("One script name per line. Name* matches every script starting with Name; \"Name @@ reason\" asks before purging; lines starting with ; or # are comments."));
-		if (ImGui::Button(tr("Find these scripts"), ImVec2(180, 0))) {
+		if (ImGui::Button(tr("Find these scripts"), ImVec2(ui::S(180), 0))) {
 			_batchMatches = batch::Resolve(*_save, _batchBuf);
 			_batchResolved = true;
 		}
 		tips::Tip(tr("Look up which of the listed scripts are in this save. Nothing is changed yet: you get a list to review first."));
 		ImGui::SameLine();
-		if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0))) {
 			ImGui::CloseCurrentPopup();
 		}
 		tips::Tip(tr("Close without changing anything."));
@@ -873,7 +874,7 @@ void App::drawBatchModal()
 		ImGui::EndChild();
 		const auto n = std::count_if(_batchMatches.begin(), _batchMatches.end(), [](const auto& m) { return m.selected; });
 		ImGui::BeginDisabled(n == 0);
-		if (ImGui::Button(Fmt(tr("Purge %zu script(s)"), static_cast<std::size_t>(n)).c_str(), ImVec2(180, 0))) {
+		if (ImGui::Button(Fmt(tr("Purge %zu script(s)"), static_cast<std::size_t>(n)).c_str(), ImVec2(ui::S(180), 0))) {
 			const auto r = batch::Apply(*_save, _batchMatches);
 			ImGui::CloseCurrentPopup();
 			markEdited(Fmt(tr("Batch clean: %zu scripts purged (%zu threads, %zu stacks, %zu queued calls, %zu instances)"), r.scripts, r.threads,
@@ -884,12 +885,12 @@ void App::drawBatchModal()
 		tips::Tip(tr("Delete everything the ticked scripts left in the save: threads, suspended stacks, queued calls and instances. Only for "
 				  "mods you uninstalled; save as a new file and keep the original."));
 		ImGui::SameLine();
-		if (ImGui::Button(tr("Back"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Back"), ImVec2(ui::S(120), 0))) {
 			_batchResolved = false;
 		}
 		tips::Tip(tr("Go back and edit the list of scripts."));
 		ImGui::SameLine();
-		if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+		if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0))) {
 			ImGui::CloseCurrentPopup();
 		}
 	}
@@ -967,7 +968,7 @@ void App::drawReportModal()
 		ImGui::OpenPopup(trId("Report"));
 		_reportOpen = false;
 	}
-	ImGui::SetNextWindowSize(ImVec2(640, 0));
+	ImGui::SetNextWindowSize(ImVec2(ui::S(640), 0));
 	if (!ImGui::BeginPopupModal(trId("Report"), nullptr, ImGuiWindowFlags_NoResize)) {
 		return;
 	}
@@ -975,19 +976,19 @@ void App::drawReportModal()
 	ImGui::Spacing();
 	ImGui::Checkbox(tr("Mods and plugins with their scripts and instances"), &_reportOpt.mods);
 	tips::Tip(tr("Include every mod with its scripts, instances and running threads."));
-	ImGui::Indent(32);
+	ImGui::Indent(ui::S(32));
 	ImGui::PushTextWrapPos(0);
 	ImGui::TextDisabled("%s", tr("Every mod, every script on its objects, its instances and running threads (like the Mods view)."));
 	ImGui::PopTextWrapPos();
-	ImGui::Unindent(32);
+	ImGui::Unindent(ui::S(32));
 	ImGui::Checkbox(tr("Anomalies found"), &_reportOpt.anomalies);
 	tips::Tip(tr("Include problems ReSaver++ found: undefined or unattached scripts, stuck threads, MCM jams, null form list entries and more."));
-	ImGui::Indent(32);
+	ImGui::Indent(ui::S(32));
 	ImGui::PushTextWrapPos(0);
 	ImGui::TextDisabled("%s", tr("Analysis findings, undefined / unattached / looping scripts, terminated threads, MCM jam, form lists with null "
 						"entries, the busiest scripts."));
 	ImGui::PopTextWrapPos();
-	ImGui::Unindent(32);
+	ImGui::Unindent(ui::S(32));
 	ImGui::Separator();
 	ImGui::Checkbox(tr("Export the report as a PDF (otherwise a .txt file)"), &_reportOpt.pdf);
 	tips::Tip(tr("Ticked: a PDF you can open in any viewer. Unticked: a plain text file, easy to paste into a forum post."));
@@ -996,7 +997,7 @@ void App::drawReportModal()
 	}
 	ImGui::Spacing();
 	ImGui::BeginDisabled(!_reportOpt.mods && !_reportOpt.anomalies);
-	if (ImGui::Button(tr("Write report..."), ImVec2(160, 0))) {
+	if (ImGui::Button(tr("Write report..."), ImVec2(ui::S(160), 0))) {
 		const char* ext = _reportOpt.pdf ? "pdf" : "txt";
 		auto        suggested = _path;
 		suggested.replace_filename(_path.stem().u8string() + u8"_report." + std::u8string(reinterpret_cast<const char8_t*>(ext)));
@@ -1014,7 +1015,7 @@ void App::drawReportModal()
 	ImGui::EndDisabled();
 	tips::Tip(tr("Choose where to save the report and write it. The save itself is not changed."));
 	ImGui::SameLine();
-	if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+	if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0))) {
 		ImGui::CloseCurrentPopup();
 	}
 	ImGui::EndPopup();
@@ -1354,7 +1355,7 @@ void App::drawPlayer()
 				ImGui::TableNextColumn();
 				ImGui::TextUnformatted(a_name);
 				ImGui::TableNextColumn();
-				ImGui::SetNextItemWidth(150);
+				ImGui::SetNextItemWidth(ui::S(150));
 			};
 			row(tr("Gold"));
 			ImGui::InputInt("##gold", &_pvGold, 100, 1000);
@@ -1439,7 +1440,7 @@ void App::drawPlayer()
 				ImGui::TextUnformatted(cf::kSkillNames[i]);
 				ImGui::TableNextColumn();
 				ImGui::BeginDisabled(!_pv.hasSkill[i]);
-				ImGui::SetNextItemWidth(120);
+				ImGui::SetNextItemWidth(ui::S(120));
 				ImGui::InputFloat("##lvl", &_pvSkills[i], 1.0f, 10.0f, "%.0f");
 				tips::Tipf(tr("Your %s skill level. Raising skills normally also counts toward your character level; setting it here does not."), cf::kSkillNames[i]);
 				_pvSkills[i] = std::clamp(_pvSkills[i], 0.0f, 1000.0f);
@@ -1451,7 +1452,7 @@ void App::drawPlayer()
 				ImGui::EndDisabled();
 				if (_pv.hasLegendary) {
 					ImGui::TableNextColumn();
-					ImGui::SetNextItemWidth(100);
+					ImGui::SetNextItemWidth(ui::S(100));
 					ImGui::InputInt("##leg", &_pvLegend[i], 1, 1);
 					tips::Tip(tr("How many times this skill was made legendary (reset to 15 for its perk points back)."));
 					_pvLegend[i] = std::max(_pvLegend[i], 0);
@@ -1476,10 +1477,10 @@ void App::drawPlayer()
 						   "value and its permanent and damage changes, so your race and plugins give it again (for odd values left by "
 						   "mods). Health, Magicka, Stamina, skills and dragon souls hold your progress, so they can be set but not reset. "
 						   "Temporary changes usually come from active effects: clear them only when nothing should be affecting you."));
-		ImGui::SetNextItemWidth(250);
+		ImGui::SetNextItemWidth(ui::S(250));
 		ImGui::InputTextWithHint("##avf", tr("filter (e.g. rate, resist, carry)"), _pvAVFilter, sizeof(_pvAVFilter));
 		tips::Tip(tr("Show only actor values whose name contains this text."));
-		if (ImGui::BeginTable("avs", 7, ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY, ImVec2(0, 380))) {
+		if (ImGui::BeginTable("avs", 7, ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY, ImVec2(0, ui::S(380)))) {
 			ImGui::TableSetupScrollFreeze(0, 1);
 			for (const char* h : { tr("Actor value"), tr("Base"), "", tr("Permanent"), tr("Temporary"), tr("Damage"), tr("Now") }) {
 				ImGui::TableSetupColumn(h);
@@ -1500,7 +1501,7 @@ void App::drawPlayer()
 				ImGui::TableNextColumn();
 				if (a.hasBase) {
 					auto& e = _pvAVEdit[a.id];
-					ImGui::SetNextItemWidth(110);
+					ImGui::SetNextItemWidth(ui::S(110));
 					ImGui::InputFloat("##b", &e, 0, 0, "%.2f");
 					tips::Tip(tips::Explain(name) ? tips::Explain(name) : tr("The saved base value of this actor value. Type a new value, then press Set."));
 					ImGui::TableNextColumn();
@@ -1565,10 +1566,10 @@ void App::drawPlayer()
 		ImGui::TextWrapped("%s", tr("Counts are what the save adds to the character's starting inventory. Set changes the plain stack (enchanted, "
 						   "tempered or worn stacks keep their own); Remove takes every stack of the item. Removing a quest item can "
 						   "break its quest."));
-		ImGui::SetNextItemWidth(250);
+		ImGui::SetNextItemWidth(ui::S(250));
 		ImGui::InputTextWithHint("##itf", tr("filter by name or form ID"), _pvItemFilter, sizeof(_pvItemFilter));
 		tips::Tip(tr("Show only items whose name or form ID contains this text."));
-		if (ImGui::BeginTable("items", 4, ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY, ImVec2(0, 380))) {
+		if (ImGui::BeginTable("items", 4, ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY, ImVec2(0, ui::S(380)))) {
 			ImGui::TableSetupScrollFreeze(0, 1);
 			for (const char* h : { tr("Item"), tr("Count"), "", "" }) {
 				ImGui::TableSetupColumn(h);
@@ -1589,7 +1590,7 @@ void App::drawPlayer()
 				}
 				ImGui::TableNextColumn();
 				auto& e = _pvItemEdit[it.item];
-				ImGui::SetNextItemWidth(110);
+				ImGui::SetNextItemWidth(ui::S(110));
 				ImGui::InputInt("##c", &e, 1, 10);
 				tips::Tip(tr("How many the save adds to your starting inventory. Type a new count, then press Set."));
 				e = std::max(e, 0);
@@ -1674,7 +1675,7 @@ void App::drawPlayer()
 				tr("Plugin names are not loaded, so spells cannot be told apart from powers or shown by name. Load them (Tools > Read plugin "
 				"names) to split the list."));
 		}
-		ImGui::SetNextItemWidth(250);
+		ImGui::SetNextItemWidth(ui::S(250));
 		ImGui::InputTextWithHint("##spf", tr("filter spells, powers and abilities"), _pvSpellFilter, sizeof(_pvSpellFilter));
 		tips::Tip(tr("Show only spells, powers and abilities whose name, editor ID or form ID contains this text."));
 		int gi = 0;
@@ -1689,7 +1690,7 @@ void App::drawPlayer()
 			if (hSp) {
 				ImGui::TextDisabled("%s", g.note);
 				if (ImGui::BeginTable("sp", 4, ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY,
-						ImVec2(0, std::min(360.0f, 30.0f + 26.0f * static_cast<float>(g.rows.size()))))) {
+						ImVec2(0, std::min(ui::S(360), ImGui::GetFrameHeightWithSpacing() * (1.2f + static_cast<float>(g.rows.size())))))) {
 					ImGui::TableSetupScrollFreeze(0, 1);
 					for (const char* h : { "", tr("Name in game"), tr("Editor ID"), tr("Form") }) {
 						ImGui::TableSetupColumn(h);
@@ -1788,7 +1789,7 @@ void App::drawPlayer()
 			const auto n = _db->name(*f);
 			return n.empty() ? _db->edid(*f) : n;
 		};
-		ImGui::SetNextItemWidth(250);
+		ImGui::SetNextItemWidth(ui::S(250));
 		ImGui::InputTextWithHint("##fxf", tr("filter (e.g. ring, fortify, carry)"), _pvFxFilter, sizeof(_pvFxFilter));
 		tips::Tip(tr("Show only effects whose source, effect, editor ID, plugin or stat contains this text."));
 		ImGui::SameLine();
@@ -1832,7 +1833,7 @@ void App::drawPlayer()
 			_pvFxPick.clear();
 		}
 		if (ImGui::BeginTable("fx", 6, ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable,
-				ImVec2(0, 380))) {
+				ImVec2(0, ui::S(380)))) {
 			ImGui::TableSetupScrollFreeze(0, 1);
 			for (const char* h : { "", tr("From"), tr("Effect"), tr("Strength"), tr("Changes"), tr("Time") }) {
 				ImGui::TableSetupColumn(h);
@@ -1930,11 +1931,11 @@ void App::drawPlayer()
 				ImGui::TableNextColumn();
 				ImGui::TextUnformatted(formText(b.faction).c_str());
 				ImGui::TableNextColumn();
-				ImGui::SetNextItemWidth(110);
+				ImGui::SetNextItemWidth(ui::S(110));
 				ImGui::InputInt("##v", &_pvBounty[i][0], 100, 1000);
 				tips::Tip(tr("Bounty for violent crimes (assault, murder). Guards attack on sight above 1000."));
 				ImGui::TableNextColumn();
-				ImGui::SetNextItemWidth(110);
+				ImGui::SetNextItemWidth(ui::S(110));
 				ImGui::InputInt("##n", &_pvBounty[i][1], 100, 1000);
 				tips::Tip(tr("Bounty for non-violent crimes (theft, trespassing, pickpocketing)."));
 				_pvBounty[i][0] = std::max(_pvBounty[i][0], 0);
@@ -2016,7 +2017,7 @@ void App::drawBatchFNV()
 	const auto r = fnv::CleanScriptsWhere(*_save, dead, true);
 	ImGui::Text(tr("Matches in this save: %zu script(s) on %zu record(s), %zu variable(s) holding their forms."), r.deadScripts, r.forms, r.deadVars);
 	ImGui::BeginDisabled(r.deadScripts + r.deadVars == 0);
-	if (ImGui::Button(tr("Clean them"), ImVec2(180, 0))) {
+	if (ImGui::Button(tr("Clean them"), ImVec2(ui::S(180), 0))) {
 		const auto w = fnv::CleanScriptsWhere(*_save, dead, false);
 		ImGui::CloseCurrentPopup();
 		markEdited(Fmt(tr("Batch clean: %zu script(s) removed, %zu variable(s) cleared, %zu record(s) changed"), w.deadScripts, w.deadVars, w.forms));
@@ -2024,7 +2025,7 @@ void App::drawBatchFNV()
 	ImGui::EndDisabled();
 	tips::Tip(tr("Only for mods you uninstalled: their script data on the references and quests is deleted. Save as a new file and keep the original."));
 	ImGui::SameLine();
-	if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+	if (ImGui::Button(tr("Cancel"), ImVec2(ui::S(120), 0))) {
 		ImGui::CloseCurrentPopup();
 	}
 }

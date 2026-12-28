@@ -1,5 +1,6 @@
 // Fallout New Vegas saves: Edit player and the .nvse co-save (core/FNVTools.h, core/CosaveNVSE.h).
 #include "App.h"
+#include "Ui.h"
 #include "Platform.h"
 #include "Theme.h"
 #include "Tips.h"
@@ -72,18 +73,18 @@ void App::drawPlayerFNV()
 
 	if (ImGui::CollapsingHeader(trId("Character"), ImGuiTreeNodeFlags_DefaultOpen)) {
 		ImGui::TextUnformatted(tr("Name"));
-		ImGui::SameLine(140);
+		ImGui::SameLine(ui::S(140));
 		ImGui::TextUnformatted(text::ToUtf8(_save->header.playerName).c_str());
 		ImGui::TextUnformatted(tr("Karma"));
-		ImGui::SameLine(140);
+		ImGui::SameLine(ui::S(140));
 		ImGui::TextUnformatted(text::ToUtf8(_save->header.fnvKarma).c_str());
 		ImGui::TextUnformatted(tr("Level"));
-		ImGui::SameLine(140);
+		ImGui::SameLine(ui::S(140));
 		if (!P.hasLevel) {
 			ImGui::TextDisabled(tr("%u (this save keeps the game's starting level: it can be changed once the character has levelled up)"),
 				static_cast<unsigned>(_save->header.playerLevel));
 		} else {
-			ImGui::SetNextItemWidth(150);
+			ImGui::SetNextItemWidth(ui::S(150));
 			ImGui::InputInt("##level", &_fnvLevelEdit, 1, 10);
 			_fnvLevelEdit = std::clamp(_fnvLevelEdit, 1, 32767);
 			tips::Tip(tr("The character level. Type a new level, then press Set. The save's header (the load menu) is changed too."));
@@ -97,8 +98,8 @@ void App::drawPlayerFNV()
 			ImGui::TextDisabled(tr("now %d"), P.level);
 		}
 		ImGui::TextUnformatted(tr("Experience"));
-		ImGui::SameLine(140);
-		ImGui::SetNextItemWidth(150);
+		ImGui::SameLine(ui::S(140));
+		ImGui::SetNextItemWidth(ui::S(150));
 		ImGui::InputFloat("##xp", &_fnvAVEdit[24], 100.0f, 1000.0f, "%.0f");
 		_fnvAVEdit[24] = std::max(0.0f, _fnvAVEdit[24]);
 		tips::Tip(tr("The experience points earned so far. Type a new amount, then press Set."));
@@ -111,11 +112,11 @@ void App::drawPlayerFNV()
 		ImGui::SameLine();
 		ImGui::TextDisabled(tr("now %.0f"), P.scriptAV[24]);
 		ImGui::TextUnformatted(tr("Caps"));
-		ImGui::SameLine(140);
+		ImGui::SameLine(ui::S(140));
 		if (!P.hasCaps) {
 			ImGui::TextDisabled("%s", tr("The player carries no caps in this save, so there is no caps entry to change."));
 		} else {
-			ImGui::SetNextItemWidth(150);
+			ImGui::SetNextItemWidth(ui::S(150));
 			ImGui::InputInt("##caps", &_fnvCapsEdit, 100, 1000);
 			_fnvCapsEdit = std::max(0, _fnvCapsEdit);
 			tips::Tip(tr("Type a new amount, then press Set."));
@@ -140,7 +141,7 @@ void App::drawPlayerFNV()
 				ImGui::TableNextColumn();
 				ImGui::TextUnformatted(tr(kSpecial[i]));
 				ImGui::TableNextColumn();
-				ImGui::SetNextItemWidth(120);
+				ImGui::SetNextItemWidth(ui::S(120));
 				ImGui::InputInt("##v", &_fnvSpecialEdit[i], 1, 1);
 				_fnvSpecialEdit[i] = std::clamp(_fnvSpecialEdit[i], 1, 10);
 				ImGui::TableNextColumn();
@@ -170,7 +171,7 @@ void App::drawPlayerFNV()
 				ImGui::TableNextColumn();
 				ImGui::TextUnformatted(tr(kSkills[i]));
 				ImGui::TableNextColumn();
-				ImGui::SetNextItemWidth(120);
+				ImGui::SetNextItemWidth(ui::S(120));
 				ImGui::InputFloat("##v", &_fnvAVEdit[av], 1.0f, 5.0f, "%.0f");
 				_fnvAVEdit[av] = std::clamp(_fnvAVEdit[av], -100.0f, 100.0f);
 				ImGui::TableNextColumn();
@@ -210,7 +211,7 @@ void App::drawPlayerFNV()
 				ImGui::TextUnformatted(formText(id).c_str());
 				ImGui::TableNextColumn();
 				auto& e = _fnvPerkEdit.try_emplace(id, rank).first->second;
-				ImGui::SetNextItemWidth(110);
+				ImGui::SetNextItemWidth(ui::S(110));
 				ImGui::InputInt("##rank", &e, 1, 1);
 				e = std::clamp(e, 1, 255);
 				ImGui::TableNextColumn();
@@ -234,10 +235,10 @@ void App::drawPlayerFNV()
 		}
 		ImGui::TextUnformatted(tr("Add a perk:"));
 		ImGui::SameLine();
-		ImGui::SetNextItemWidth(120);
+		ImGui::SetNextItemWidth(ui::S(120));
 		ImGui::InputTextWithHint("##addperk", tr("form ID"), _fnvAddPerk, sizeof(_fnvAddPerk), ImGuiInputTextFlags_CharsHexadecimal);
 		ImGui::SameLine();
-		ImGui::SetNextItemWidth(110);
+		ImGui::SetNextItemWidth(ui::S(110));
 		ImGui::InputInt(tr("rank##addperk"), &_fnvAddPerkRank, 1, 1);
 		_fnvAddPerkRank = std::clamp(_fnvAddPerkRank, 1, 255);
 		ImGui::SameLine();
@@ -282,7 +283,7 @@ void App::drawPlayerFNV()
 	if (ImGui::CollapsingHeader(Fmt(tr("Inventory (%zu)###inv"), P.items.size()).c_str())) {
 		ImGui::TextWrapped("%s", tr("Each item's count is how many more (or fewer) the player has than the base record gives. Change it, "
 						   "remove the item, or add a new one by its form ID (a plain item, as the game adds one)."));
-		if (ImGui::BeginTable("inv", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollY, ImVec2(0, 320))) {
+		if (ImGui::BeginTable("inv", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollY, ImVec2(0, ui::S(320)))) {
 			for (const auto& [id, n] : P.items) {
 				if (id == 0xF) {
 					continue;  // caps: Character above
@@ -293,7 +294,7 @@ void App::drawPlayerFNV()
 				ImGui::TextUnformatted(formText(id).c_str());
 				ImGui::TableNextColumn();
 				auto& e = _fnvItemEdit.try_emplace(id, n).first->second;
-				ImGui::SetNextItemWidth(130);
+				ImGui::SetNextItemWidth(ui::S(130));
 				ImGui::InputInt("##count", &e, 1, 10);
 				ImGui::TableNextColumn();
 				ImGui::BeginDisabled(e == n || e == 0);
@@ -313,10 +314,10 @@ void App::drawPlayerFNV()
 		}
 		ImGui::TextUnformatted(tr("Add an item:"));
 		ImGui::SameLine();
-		ImGui::SetNextItemWidth(120);
+		ImGui::SetNextItemWidth(ui::S(120));
 		ImGui::InputTextWithHint("##additem", tr("form ID"), _fnvAddItem, sizeof(_fnvAddItem), ImGuiInputTextFlags_CharsHexadecimal);
 		ImGui::SameLine();
-		ImGui::SetNextItemWidth(130);
+		ImGui::SetNextItemWidth(ui::S(130));
 		ImGui::InputInt(tr("count##additem"), &_fnvAddItemCount, 1, 10);
 		_fnvAddItemCount = std::clamp(_fnvAddItemCount, 1, 1000000);
 		ImGui::SameLine();
@@ -346,7 +347,7 @@ void App::drawPlayerFNV()
 		ImGui::TextWrapped("%s", tr("The effects on the player right now: abilities from perks and traits, chems, food, radiation, diseases, "
 						   "addictions, effects from mods. Tick an effect that should not be there (a mod you removed, an effect stuck on you) "
 						   "and remove it. The game adds a perk's or ability's effects again if the perk or ability is still there."));
-		if (ImGui::BeginTable("fx", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollY, ImVec2(0, 260))) {
+		if (ImGui::BeginTable("fx", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollY, ImVec2(0, ui::S(260)))) {
 			ImGui::TableSetupColumn("");
 			ImGui::TableSetupColumn(tr("From (magic item)"));
 			ImGui::TableSetupColumn(tr("Effect"));
@@ -424,7 +425,7 @@ void App::drawCosaveNVSE()
 					   "from the GECK wiki's list of ranges. Tick the data of plugins you removed, then press Remove: the save keeps it "
 					   "until then, and the original files are only changed when you save."));
 	if (ImGui::BeginTable("nvse", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_SizingStretchProp)) {
-		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 30);
+		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, ui::S(30));
 		ImGui::TableSetupColumn(tr("Plugin"));
 		ImGui::TableSetupColumn(tr("Opcode base"));
 		ImGui::TableSetupColumn(tr("Records"));

@@ -4,6 +4,7 @@
 // the save, on that one item, so xEdit never shows them. An item with an enchantment but max charge 0
 // can never be recharged with soul gems; it can be fixed here.
 #include "App.h"
+#include "Ui.h"
 #include "Watchdog.h"
 
 #include <atomic>
@@ -276,7 +277,7 @@ void App::drawModCharged(const std::string& a_plugin)
 	}
 
 	if (broken) {
-		ImGui::SetNextItemWidth(120);
+		ImGui::SetNextItemWidth(ui::S(120));
 		ImGui::InputInt(tr("Max charge to give them"), &_chargeFixValue, 100, 500);
 		tips::Tip(tr("The maximum enchantment charge given to the broken items. A grand or black soul gem holds 3000."));
 		_chargeFixValue = std::clamp(_chargeFixValue, 1, 65535);

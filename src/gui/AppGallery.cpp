@@ -4,6 +4,7 @@
 // made is easy to find. Headers and pictures are read on a background thread, newest first; "Browse..."
 // still opens the Windows file dialog for a save anywhere else.
 #include "App.h"
+#include "Ui.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -281,7 +282,7 @@ void App::drawGallery()
 		// whose saves: the folder of each game is found by itself (Settings: Saves folder)
 		int         gi = _game;
 		const char* names[] = { "Skyrim", "Skyrim VR", "Fallout 4", "Starfield", "New Vegas" };
-		ImGui::SetNextItemWidth(130);
+		ImGui::SetNextItemWidth(ui::S(130));
 		if (ImGui::Combo("##gallerygame", &gi, names, 5) && gi != _game) {
 			setGame(gi);
 			loadGallery(savesFolder());
@@ -347,8 +348,8 @@ void App::drawGallery()
 		}
 	}
 	std::sort(chars.begin(), chars.end());
-	ImGui::SameLine(0, 24);
-	ImGui::SetNextItemWidth(220);
+	ImGui::SameLine(0, ui::S(24));
+	ImGui::SetNextItemWidth(ui::S(220));
 	if (ImGui::BeginCombo(tr("Character"), _galleryCharacter.empty() ? tr("All characters") : _galleryCharacter.c_str())) {
 		if (ImGui::Selectable(tr("All characters"), _galleryCharacter.empty())) {
 			_galleryCharacter.clear();
@@ -360,14 +361,14 @@ void App::drawGallery()
 		}
 		ImGui::EndCombo();
 	}
-	ImGui::SameLine(0, 24);
-	ImGui::SetNextItemWidth(220);
+	ImGui::SameLine(0, ui::S(24));
+	ImGui::SetNextItemWidth(ui::S(220));
 	ImGui::InputTextWithHint("##gfind", tr("find (name, place, file)"), _galleryFind, sizeof(_galleryFind));
 	if (read < total) {
-		ImGui::SameLine(0, 24);
+		ImGui::SameLine(0, ui::S(24));
 		ImGui::TextDisabled(tr("reading %zu of %zu saves..."), read, total);
 	} else {
-		ImGui::SameLine(0, 24);
+		ImGui::SameLine(0, ui::S(24));
 		ImGui::TextDisabled(tr("%zu saves"), total);
 	}
 	ImGui::Separator();
@@ -392,7 +393,7 @@ void App::drawGallery()
 	} else if (!_galleryList) {
 		// pictures, newest first
 		ImGui::BeginChild("##gallery", ImVec2(0, 0));
-		const float cardW = 250, picH = cardW * 0.6f, spacing = ImGui::GetStyle().ItemSpacing.x;
+		const float cardW = ui::S(250), picH = cardW * 0.6f, spacing = ImGui::GetStyle().ItemSpacing.x;
 		const int   perRow = std::max(1, static_cast<int>((ImGui::GetContentRegionAvail().x + spacing) / (cardW + spacing)));
 		int         col = 0;
 		std::lock_guard l(g.m);
@@ -420,7 +421,7 @@ void App::drawGallery()
 				auto*      dl = ImGui::GetWindowDrawList();
 				const bool hov = ImGui::IsItemHovered();
 				dl->AddRectFilled(at, ImVec2(at.x + cardW, at.y + picH), ImGui::GetColorU32(hov ? ImGuiCol_ButtonHovered : ImGuiCol_Button), 4.0f);
-				const float pad = 10.0f, wrap = cardW - 2 * pad;
+				const float pad = ui::S(10), wrap = cardW - 2 * pad;
 				float       y = at.y + pad;
 				auto line = [&](const std::string& a_t, ImU32 a_col, float a_scale) {
 					if (a_t.empty() || y > at.y + picH - pad) {
@@ -432,7 +433,7 @@ void App::drawGallery()
 					dl->PushClipRect(at, ImVec2(at.x + cardW, at.y + picH), true);
 					dl->AddText(f, sz, ImVec2(at.x + pad, y), a_col, a_t.c_str(), nullptr, wrap);
 					dl->PopClipRect();
-					y += ts.y + 4.0f;
+					y += ts.y + ui::S(4);
 				};
 				line(e.name, ImGui::GetColorU32(ImGuiCol_Text), 1.35f);
 				line(Fmtg(tr("Level %u"), e.level), ImGui::GetColorU32(ImGuiCol_Text), 1.0f);
@@ -443,7 +444,7 @@ void App::drawGallery()
 				click = ImGui::Button(e.read ? (e.ok ? tr("(no picture)") : tr("(not a save)")) : "...", ImVec2(cardW, picH));
 			}
 			if (current) {
-				ImGui::GetWindowDrawList()->AddRect(at, ImVec2(at.x + cardW, at.y + picH), theme::Good(), 0, 0, 3.0f);
+				ImGui::GetWindowDrawList()->AddRect(at, ImVec2(at.x + cardW, at.y + picH), theme::Good(), 0, 0, ui::S(3));
 			}
 			if (ImGui::IsItemHovered()) {
 				ImGui::SetTooltip("%s\n%s, %s", platform::ToUtf8(e.path.filename()).c_str(), WhenG(e.time).c_str(),
@@ -529,7 +530,7 @@ void App::drawGallery()
 					}
 					if (ImGui::IsItemHovered() && e.tex) {
 						ImGui::BeginTooltip();
-						ImGui::Image(static_cast<ImTextureID>(e.tex), ImVec2(320, 192));
+						ImGui::Image(static_cast<ImTextureID>(e.tex), ImVec2(ui::S(320), ui::S(192)));
 						ImGui::TextDisabled("%s", AgoG(e.time).c_str());
 						ImGui::EndTooltip();
 					}

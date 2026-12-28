@@ -3,6 +3,7 @@
 // name, unpacked into a folder of your choice (all of them or the ones shown); double-click a script to read
 // its decompiled code, any other file to open it with its program.
 #include "App.h"
+#include "Ui.h"
 
 #include "Platform.h"
 #include "Theme.h"
@@ -142,7 +143,7 @@ void App::drawBsa()
 		}
 	}
 
-	ImGui::SetNextItemWidth(460);
+	ImGui::SetNextItemWidth(ui::S(460));
 	ImGui::InputTextWithHint("##bsafilter", tr("show only paths containing... (e.g. scripts\\ or a name)"), v.filter, sizeof(v.filter));
 	ImGui::SameLine();
 	ImGui::TextDisabled(tr("%zu shown"), shown.size());
@@ -150,7 +151,7 @@ void App::drawBsa()
 	ImGui::AlignTextToFramePadding();
 	ImGui::TextUnformatted(tr("Unpack into:"));
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(std::max(200.0f, ImGui::GetContentRegionAvail().x - 120));
+	ImGui::SetNextItemWidth(std::max(ui::S(200), ImGui::GetContentRegionAvail().x - ui::S(120)));
 	ImGui::InputText("##bsadest", v.dest, sizeof(v.dest));
 	ImGui::SameLine();
 	if (ImGui::Button(tr("Choose..."))) {
@@ -198,7 +199,7 @@ void App::drawBsa()
 	ImGui::EndDisabled();
 	if (running) {
 		ImGui::SameLine();
-		ImGui::ProgressBar(v.total ? static_cast<float>(v.done) / static_cast<float>(v.total) : 0.0f, ImVec2(220, 0),
+		ImGui::ProgressBar(v.total ? static_cast<float>(v.done) / static_cast<float>(v.total) : 0.0f, ImVec2(ui::S(220), 0),
 			Fmt(tr("%zu of %zu"), v.done.load(), v.total.load()).c_str());
 		ImGui::SameLine();
 		if (ImGui::Button(tr("Stop"))) {
@@ -227,8 +228,8 @@ void App::drawBsa()
 	if (ImGui::BeginTable("##bsafiles", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable | ImGuiTableFlags_BordersInnerV)) {
 		ImGui::TableSetupScrollFreeze(0, 1);
 		ImGui::TableSetupColumn(tr("File (double-click a script to read it, any other file to open it)"), ImGuiTableColumnFlags_WidthStretch);
-		ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, 90);
-		ImGui::TableSetupColumn(tr("Packed"), ImGuiTableColumnFlags_WidthFixed, 70);
+		ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
+		ImGui::TableSetupColumn(tr("Packed"), ImGuiTableColumnFlags_WidthFixed, ui::S(70));
 		ImGui::TableHeadersRow();
 		ImGuiListClipper clip;
 		clip.Begin(static_cast<int>(shown.size()));
