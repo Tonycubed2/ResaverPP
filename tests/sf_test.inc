@@ -115,6 +115,34 @@ void TestStarfield()
 			}
 		}
 		{
+			// the player's fleet (SQ_PlayerShip's aliases) reads: the home ship is one of the fleet's ships, every fleet ship is
+			// a reference the save keeps, and (version 153) most of them name the player as their owner
+			const auto fl = PlayerFleetSF(*s);
+			if (!fl.ok) {
+				fail("the player's fleet does not read: " + fl.why);
+			} else if (fl.ships.empty() || !fl.homeShip || !fl.has(fl.homeShip)) {
+				fail("the player's fleet: no ships, or the home ship is not one of them");
+			} else {
+				std::size_t found = 0, owned = 0;
+				for (const auto& c : s->changeForms) {
+					const auto fid = s->formIDOf(c.refID);
+					if (c.typeCode() != 0 || !fl.has(fid)) {
+						continue;
+					}
+					++found;
+					if (c.version == 153) {
+						owned += OwnedByPlayerSF(*s, c, DecodeReferenceSF(fid, c));
+					} else {
+						++owned;
+					}
+				}
+				if (found != fl.ships.size() || owned + 1 < found) {
+					fail("the player's fleet: " + std::to_string(found) + " of " + std::to_string(fl.ships.size()) + " ships found, " +
+						 std::to_string(owned) + " owned by the player");
+				}
+			}
+		}
+		{
 			// every reference's data (version 153) reads to its last byte with its reference list count; actors to the end
 			// of their reference part, the player's inventory included
 			std::size_t rn = 0, rbad = 0, an = 0, aok = 0, sbad = 0;
@@ -1436,6 +1464,45 @@ void TestStarfieldQuest()
 	Check(q.ok && q.flagsOffset == 6 && q.stages.size() == 2 && q.stages[1].offset == 20, "sf quest: after the form flags and +0x110");
 	c.data.resize(18);
 	Check(!DecodeQuestSF(c).ok, "sf quest: data too short");
+
+	// the filled aliases (running data 0x10000000), laid out as SQ_PlayerShip saves them: quest flags, 1 stage, u8, u16 0,
+	// u32 5 entries; PlayerShip (0) and HomeShip (0x10) the Frontier, PlayerShips (0x12) two ships, PreviousHomeShip (0x13)
+	auto s = MakeSave();
+	s->header.magic = "SFS_SAVEGAME";
+	ChangeForm qc;
+	qc.typeField = 8;
+	qc.version = 153;
+	qc.refID.data = 0x4174A2;
+	qc.changeFlags = 0x90000002u;
+	qc.data = { 0x11, 0x80, 0, 0, 1 << 2, 10, 0, 1, 0, 0, 0, 5, 0, 0, 0 };
+	for (std::uint8_t id : { 0x00, 0x10, 0x12, 0x12, 0x13 }) {
+		qc.data.insert(qc.data.end(), { id, 0, 0, 0, 0 });
+	}
+	for (std::uint32_t r : { 0x4174A2u, 0x43F7E8u, 0x43F7E8u, 0x43F7E8u, 0x85AE95u, 0x83B046u }) {
+		RefID id;
+		id.data = r;
+		qc.sfRefs.push_back(id);
+	}
+	std::string why;
+	const auto  fills = DecodeQuestAliasesSF(*s, qc, &why);
+	Check(why.empty() && fills.size() == 5 && fills[0].alias == 0 && fills[0].ref == 0x0003F7E8 && fills[3].alias == 0x12 &&
+			  fills[3].ref == 0xFF05AE95 && fills[4].ref == 0xFF03B046,
+		"sf quest aliases: each entry's alias id and its reference, in order");
+	s->changeForms.push_back(qc);
+	auto fl = PlayerFleetSF(*s);
+	Check(fl.ok && fl.homeShip == 0x0003F7E8 && fl.playerShip == 0x0003F7E8 && fl.previousHomeShip == 0xFF03B046 && fl.ships.size() == 2 &&
+			  fl.has(0x0003F7E8) && fl.has(0xFF05AE95) && !fl.has(0xFF03B046),
+		"sf fleet: home ship, player ship, previous home ship and the PlayerShips list");
+	s->changeForms.back().data[15 + 4 * 5 + 4] = 1;  // the last entry saved another way: not read
+	fl = PlayerFleetSF(*s);
+	Check(!fl.ok && !fl.why.empty() && fl.ships.empty(), "sf fleet: an entry saved another way is refused, not guessed");
+	s->changeForms.back().data[15 + 4 * 5 + 4] = 0;
+	s->changeForms.back().sfRefs.pop_back();
+	Check(!PlayerFleetSF(*s).ok, "sf fleet: fewer forms than entries is refused");
+	s->changeForms.back().changeFlags = 0x80000002u;
+	Check(!PlayerFleetSF(*s).ok, "sf fleet: no running data, nothing read");
+	s->changeForms.clear();
+	Check(!PlayerFleetSF(*s).ok, "sf fleet: no SQ_PlayerShip change form");
 }
 
 void TestStarfieldXP()

@@ -31,6 +31,7 @@ namespace ess
 			std::size_t                      refs = 0;
 			std::size_t                      strs = 0;  // strings the data writes (the string list), counted like refs
 			std::string*                     why = nullptr;
+			std::size_t*                     ownerSink = nullptr;  // set while the reference's own extra data is read
 
 			void need(std::size_t n)
 			{
@@ -315,7 +316,13 @@ namespace ess
 			case 0x61:
 				r.skip(32);
 				return;
-			case 0x1f: r.fid(2); r.skip(1); return;
+			case 0x1f:  // ExtraOwnership (type byte 0x1f: its constructor 0x14050cff0): 2 forms, u8
+				if (r.ownerSink && *r.ownerSink == SIZE_MAX) {
+					*r.ownerSink = r.refs;
+				}
+				r.fid(2);
+				r.skip(1);
+				return;
 			case 0x9b: r.fid(); r.skip(2); return;
 			case 0xa8: r.fid(); r.skip(0x40); return;
 			case 0x28: r.fid(); r.skip(6); return;
@@ -733,7 +740,9 @@ namespace ess
 				r.skip(4);
 			}
 			if (f & (actor ? 0xa6071b40u : 0xa6031f40u)) {
+				r.ownerSink = &out.ownerRef;
 				Extras(r);
+				r.ownerSink = nullptr;
 			}
 			out.hasInventory = (f & 0x8000020u) != 0;
 			out.inventoryBegin = r.p;

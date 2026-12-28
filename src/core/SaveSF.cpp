@@ -125,6 +125,117 @@ namespace ess
 		return q;
 	}
 
+	std::vector<SfAliasFill> DecodeQuestAliasesSF(const SaveFile& a_save, const ChangeForm& a_cf, std::string* a_why)
+	{
+		std::vector<SfAliasFill> out;
+		auto                     fail = [&](const char* a_what) {
+			if (a_why) {
+				*a_why = a_what;
+			}
+			out.clear();
+			return out;
+		};
+		const auto& d = a_cf.data;
+		const auto  f = a_cf.changeFlags;
+		if (a_cf.typeCode() != 8) {
+			return fail("not a quest");
+		}
+		if (!(f & 0x10000000u)) {
+			return fail("the quest's running data is not saved (change flag 0x10000000)");
+		}
+		if (f & 0x20000000u) {
+			return fail("the quest saves objectives before its aliases (not read)");
+		}
+		const auto q = DecodeQuestSF(a_cf);
+		if (!q.ok) {
+			return fail("the quest's data is too short");
+		}
+		// where DecodeQuestSF stopped: after the flags, +0x110 and the stages
+		std::size_t p = ((f & 0x1) ? 6 : 0) + ((f & 0x2) ? 4 : 0) + ((f & 0x4) ? 4 : 0);
+		if (f & 0x80000000u) {
+			if (p >= d.size()) {
+				return fail("the quest's data is too short");
+			}
+			const unsigned w = d[p] & 3;
+			const std::size_t len = w == 0 ? 1 : w == 1 ? 2 : 4;
+			std::uint32_t v = 0;
+			for (std::size_t k = 0; k < len && p + k < d.size(); ++k) {
+				v |= static_cast<std::uint32_t>(d[p + k]) << (8 * k);
+			}
+			p += len + 3 * static_cast<std::size_t>(v >> 2);
+		}
+		// u8, u16 n and n forms, u32 alias entries, then per entry u32 alias id and u8 (0: one form follows)
+		if (p + 7 > d.size()) {
+			return fail("the quest's data is too short");
+		}
+		const std::size_t n = d[p + 1] | (d[p + 2] << 8);
+		p += 3;
+		std::uint32_t count = 0;
+		std::memcpy(&count, d.data() + p, 4);
+		p += 4;
+		std::size_t ref = 1 + n;  // [0] is the quest itself (TESForm::SaveGame)
+		if (p + 5 * static_cast<std::size_t>(count) > d.size() || ref + count > a_cf.sfRefs.size()) {
+			return fail("the alias list does not fit the quest's data");
+		}
+		for (std::uint32_t i = 0; i < count; ++i, p += 5) {
+			SfAliasFill a;
+			std::memcpy(&a.alias, d.data() + p, 4);
+			if (d[p + 4] != 0) {
+				return fail("an alias holds a reference saved another way (not read)");
+			}
+			a.ref = a_save.formIDOf(a_cf.sfRefs[ref++]);
+			out.push_back(a);
+		}
+		if (a_why) {
+			a_why->clear();
+		}
+		return out;
+	}
+
+	SfPlayerFleet PlayerFleetSF(const SaveFile& a_save)
+	{
+		SfPlayerFleet fl;
+		const ChangeForm* quest = nullptr;
+		for (const auto& c : a_save.changeForms) {
+			if (c.typeCode() == 8 && a_save.formIDOf(c.refID) == kPlayerShipQuestSF) {
+				quest = &c;
+				break;
+			}
+		}
+		if (!quest) {
+			fl.why = "the save has no change form for SQ_PlayerShip (000174A2)";
+			return fl;
+		}
+		const auto fills = DecodeQuestAliasesSF(a_save, *quest, &fl.why);
+		if (!fl.why.empty()) {
+			return fl;
+		}
+		for (const auto& a : fills) {
+			switch (a.alias) {
+			case kPlayerShipAliasSF: fl.playerShip = a.ref; break;
+			case kHomeShipAliasSF: fl.homeShip = a.ref; break;
+			case kPreviousHomeShipAliasSF: fl.previousHomeShip = a.ref; break;
+			case kPlayerShipsAliasSF:
+				if (a.ref && std::find(fl.ships.begin(), fl.ships.end(), a.ref) == fl.ships.end()) {
+					fl.ships.push_back(a.ref);
+				}
+				break;
+			default: break;
+			}
+		}
+		fl.ok = true;
+		return fl;
+	}
+
+	bool OwnedByPlayerSF(const SaveFile& a_save, const ChangeForm& a_cf, const SfReferenceData& a_ref)
+	{
+		if (!a_ref.ok || a_ref.ownerRef == SIZE_MAX || a_ref.ownerRef + 1 >= a_cf.sfRefs.size()) {
+			return false;
+		}
+		const auto a = a_save.formIDOf(a_cf.sfRefs[a_ref.ownerRef]), b = a_save.formIDOf(a_cf.sfRefs[a_ref.ownerRef + 1]);
+		return a == 0x14 || b == 0x14 || a == 0x7 || b == 0x7;
+	}
+
 	const char* ChangeFormTypeNameSF(std::uint8_t a_code)
 	{
 		// exe 1.16.244: change form type table 0x144a53290 mapped through the form type table 0x1458ceb00

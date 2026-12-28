@@ -14103,6 +14103,58 @@ tr "需要插件中的名称才能区分飞船和其他对象：工具 > 读取�
 en "(built or changed in the ship builder)"
 tr "（在飞船建造器中建造或修改）"
 
+# AppStarfield.cpp:1363  const char* howTip = tr("How this is known: the game keeps the ships you own in the PlayerShips list of its quest SQ_PlayerShip (000174A2), "
+en "How this is known: the game keeps the ships you own in the PlayerShips list of its quest SQ_PlayerShip (000174A2), and your home ship in that quest's HomeShip alias; this reads both from the save. 'Owner: you' means the ship's own ownership data names the player (the game sets it when a ship joins your fleet)."
+tr "判断方法：游戏把你拥有的飞船保存在其任务 SQ_PlayerShip（000174A2）的 PlayerShips 列表中，把你的母舰保存在该任务的 HomeShip 别名中；本工具从存档中读取这两者。“所有者：你”表示飞船自身的所有权数据指向玩家（飞船加入你的舰队时游戏会设置它）。"
+
+# AppStarfield.cpp:1377  ImGui::TextWrapped(tr("Your fleet: %zu ships. Home ship: %s."), fleet.ships.size(), home.c_str());
+en "Your fleet: %zu ships. Home ship: %s."
+tr "你的舰队：%zu 艘飞船。母舰：%s。"
+
+# AppStarfield.cpp:1382  ImGui::TextDisabled(tr("(%zu of them are not in this list: their data is not in this save's format)"), fleet.ships.size() - fleetShown);
+en "(%zu of them are not in this list: their data is not in this save's format)"
+tr "（其中 %zu 艘不在此列表中：它们的数据不是此存档的格式）"
+
+# AppStarfield.cpp:1385  ImGui::TextDisabled(tr("Your fleet could not be read from this save: %s"), fleet.why.c_str());
+en "Your fleet could not be read from this save: %s"
+tr "无法从此存档读取你的舰队：%s"
+
+# AppStarfield.cpp:1388  ImGui::Checkbox(tr("Only my fleet"), &onlyFleet);
+en "Only my fleet"
+tr "只显示我的舰队"
+
+# AppStarfield.cpp:1391  ImGui::SetTooltip("%s", tr("Show only the ships in your fleet (the ones you own). The other ships in the list are real ships the game "
+en "Show only the ships in your fleet (the ones you own). The other ships in the list are real ships the game keeps in the save: ones you have met, seen or fought, and ships of quests and vendors."
+tr "只显示你舰队中的飞船（你拥有的飞船）。列表中的其他飞船是游戏保存在存档中的真实飞船：你遇到过、见过或交战过的飞船，以及任务和商人的飞船。"
+
+# AppStarfield.cpp:1401  ImGui::TableSetupColumn(tr("Fleet"), ImGuiTableColumnFlags_WidthFixed, ui::S(170));
+en "Fleet"
+tr "舰队"
+
+# AppStarfield.cpp:1430  GoodText(tr("Home ship"));
+en "Home ship"
+tr "母舰"
+
+# AppStarfield.cpp:1432  GoodText(tr("In your fleet"));
+en "In your fleet"
+tr "在你的舰队中"
+
+# AppStarfield.cpp:1434  ImGui::TextDisabled("%s", tr("Owner: you (not in the fleet list)"));
+en "Owner: you (not in the fleet list)"
+tr "所有者：你（不在舰队列表中）"
+
+# AppStarfield.cpp:1439  ImGui::SetTooltip("%s\n\n%s", r.fleet && !r.owned ? tr("In the fleet list, but the ship's own ownership data does not name you.")
+en "In the fleet list, but the ship's own ownership data does not name you."
+tr "在舰队列表中，但飞船自身的所有权数据没有指向你。"
+
+# AppStarfield.cpp:1434  ImGui::TextDisabled("%s", tr("Owner: you (not in the fleet list)"));
+en "Owner: you"
+tr "所有者：你"
+
+# AppStarfield.cpp:1441  : tr("Not in your fleet."),
+en "Not in your fleet."
+tr "不在你的舰队中。"
+
 # AppStarfield.cpp:1339  ImGui::TextWrapped(tr("%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."), rows.size());
 en "%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."
 tr "%zu 艘飞船和空间站。打开一个即可查看和修改其货物（物品栏），或向其中添加。"

@@ -1257,6 +1257,16 @@ void App::drawQuestsSF()
 	ImGui::End();
 }
 
+namespace
+{
+	void GoodText(const char* a_text)
+	{
+		ImGui::PushStyleColor(ImGuiCol_Text, theme::Good());
+		ImGui::TextUnformatted(a_text);
+		ImGui::PopStyleColor();
+	}
+}
+
 void App::drawShipsSF()
 {
 	struct Row
@@ -1267,11 +1277,15 @@ void App::drawShipsSF()
 		std::size_t   items = 0;
 		std::uint64_t total = 0;
 		bool          built = false, readable = false;
+		int           fleet = 0;  // 0 not in the player's fleet, 1 in it, 2 the home ship
+		bool          owned = false;  // its owner (extra 0x1f) is the player
 	};
 	static const ess::SaveFile* rowsFor = nullptr;
 	static std::uint64_t        rowsGen = UINT64_MAX;
 	static std::vector<Row>     rows;
-	ImGui::SetNextWindowSize(ImVec2(ui::S(820), ui::S(520)), ImGuiCond_FirstUseEver);
+	static ess::SfPlayerFleet   fleet;
+	static bool                 onlyFleet = false;
+	ImGui::SetNextWindowSize(ImVec2(ui::S(900), ui::S(520)), ImGuiCond_FirstUseEver);
 	if (!ImGui::Begin(trId("Ships"), &_showShipsSF, ImGuiWindowFlags_NoCollapse)) {
 		ImGui::End();
 		return;
@@ -1289,12 +1303,14 @@ void App::drawShipsSF()
 		rowsFor = _save.get();
 		rowsGen = static_cast<std::uint64_t>(_editGen);
 		rows.clear();
+		fleet = PlayerFleetSF(s);
 		const auto shipNames = ShipNamesSF(s);
 		for (const auto& c : s.changeForms) {
 			if (c.typeCode() != 0 || c.version != 153) {
 				continue;
 			}
 			const auto fid = s.formIDOf(c.refID);
+			const bool inFleet = fleet.has(fid);
 			std::uint32_t base = 0;
 			if (const auto* f = _db->find(fid); f && f->base) {
 				base = f->base;
@@ -1307,11 +1323,11 @@ void App::drawShipsSF()
 			const auto* bf = base ? _db->find(base) : nullptr;
 			const bool  gbfm = bf && _db->type(*bf) == "GBFM";
 			const bool  maybeBuilt = !bf && (base >> 24) == 0xFF;
-			if (!gbfm && !maybeBuilt) {
+			if (!gbfm && !maybeBuilt && !inFleet) {
 				continue;
 			}
 			const auto d = DecodeReferenceSF(fid, c);
-			if (!gbfm && !d.components) {
+			if (!gbfm && !d.components && !inFleet) {
 				continue;  // (a made-in-play base without component data: not a ship)
 			}
 			Row r;
@@ -1321,6 +1337,8 @@ void App::drawShipsSF()
 			r.built = !gbfm;
 			r.readable = d.ok;
 			r.items = d.items.size();
+			r.fleet = !inFleet ? 0 : fid == fleet.homeShip ? 2 : 1;
+			r.owned = OwnedByPlayerSF(s, c, d);
 			for (const auto& it : d.items) {
 				r.total += it.total();
 			}
@@ -1334,23 +1352,95 @@ void App::drawShipsSF()
 			}
 			rows.push_back(std::move(r));
 		}
-		std::stable_sort(rows.begin(), rows.end(), [](const Row& a, const Row& b) { return a.items > b.items; });
+		// the player's ships first (the home ship on top), then the others by cargo
+		std::stable_sort(rows.begin(), rows.end(), [](const Row& a, const Row& b) {
+			if (a.fleet != b.fleet) {
+				return a.fleet > b.fleet;
+			}
+			return a.items > b.items;
+		});
 	}
-	ImGui::TextWrapped(tr("%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."), rows.size());
-	if (ImGui::BeginTable("##ships", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable,
+	const char* howTip = tr("How this is known: the game keeps the ships you own in the PlayerShips list of its quest SQ_PlayerShip (000174A2), "
+							"and your home ship in that quest's HomeShip alias; this reads both from the save. "
+							"'Owner: you' means the ship's own ownership data names the player (the game sets it when a ship joins your fleet).");
+	std::size_t fleetShown = 0;
+	for (const auto& r : rows) {
+		fleetShown += r.fleet != 0;
+	}
+	if (fleet.ok) {
+		std::string home = fleet.homeShip ? Fmt("%08X", fleet.homeShip) : std::string(tr("none"));
+		for (const auto& r : rows) {
+			if (r.fleet == 2) {
+				home = r.name;
+			}
+		}
+		ImGui::TextWrapped(tr("Your fleet: %zu ships. Home ship: %s."), fleet.ships.size(), home.c_str());
+		if (ImGui::IsItemHovered()) {
+			ImGui::SetTooltip("%s", howTip);
+		}
+		if (fleetShown < fleet.ships.size()) {
+			ImGui::TextDisabled(tr("(%zu of them are not in this list: their data is not in this save's format)"), fleet.ships.size() - fleetShown);
+		}
+	} else {
+		ImGui::TextDisabled(tr("Your fleet could not be read from this save: %s"), fleet.why.c_str());
+	}
+	ImGui::BeginDisabled(!fleet.ok);
+	ImGui::Checkbox(tr("Only my fleet"), &onlyFleet);
+	ImGui::EndDisabled();
+	if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+		ImGui::SetTooltip("%s", tr("Show only the ships in your fleet (the ones you own). The other ships in the list are real ships the game "
+								   "keeps in the save: ones you have met, seen or fought, and ships of quests and vendors."));
+	}
+	const bool filter = onlyFleet && fleet.ok;
+	ImGui::SameLine();
+	ImGui::TextWrapped(tr("%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."), filter ? fleetShown : rows.size());
+	if (ImGui::BeginTable("##ships", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable,
 			ImVec2(0, -1))) {
 		ImGui::TableSetupScrollFreeze(0, 1);
 		ImGui::TableSetupColumn(tr("Ship"), ImGuiTableColumnFlags_WidthStretch);
+		ImGui::TableSetupColumn(tr("Fleet"), ImGuiTableColumnFlags_WidthFixed, ui::S(170));
 		ImGui::TableSetupColumn(tr("Reference"), ImGuiTableColumnFlags_WidthFixed, ui::S(80));
 		ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
 		ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
 		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, ui::S(70));
-		ImGui::TableHeadersRow();
+		ImGui::TableNextRow(ImGuiTableRowFlags_Headers);
+		for (int col = 0; col < 6; ++col) {
+			ImGui::TableSetColumnIndex(col);
+			ImGui::PushID(col);
+			ImGui::TableHeader(ImGui::TableGetColumnName(col));
+			ImGui::PopID();
+			if (col == 1 && ImGui::IsItemHovered()) {
+				ImGui::SetTooltip("%s", howTip);
+			}
+		}
 		for (std::size_t i = 0; i < rows.size(); ++i) {
 			const auto& r = rows[i];
+			if (filter && !r.fleet) {
+				continue;
+			}
 			ImGui::TableNextRow();
 			ImGui::TableNextColumn();
-			ImGui::TextUnformatted(r.name.c_str());
+			if (r.fleet) {
+				GoodText(r.name.c_str());
+			} else {
+				ImGui::TextUnformatted(r.name.c_str());
+			}
+			ImGui::TableNextColumn();
+			if (r.fleet == 2) {
+				GoodText(tr("Home ship"));
+			} else if (r.fleet == 1) {
+				GoodText(tr("In your fleet"));
+			} else if (r.owned) {
+				ImGui::TextDisabled("%s", tr("Owner: you (not in the fleet list)"));
+			} else {
+				ImGui::TextDisabled("%s", "-");
+			}
+			if (ImGui::IsItemHovered()) {
+				ImGui::SetTooltip("%s\n\n%s", r.fleet && !r.owned ? tr("In the fleet list, but the ship's own ownership data does not name you.")
+											  : r.owned          ? tr("Owner: you")
+																 : tr("Not in your fleet."),
+					howTip);
+			}
 			ImGui::TableNextColumn();
 			ImGui::Text("%08X", r.fid);
 			ImGui::TableNextColumn();

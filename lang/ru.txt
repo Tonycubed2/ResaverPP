@@ -14098,6 +14098,58 @@ tr "Чтобы отличить корабли от других объекто�
 en "(built or changed in the ship builder)"
 tr "(построен или изменён в конструкторе кораблей)"
 
+# AppStarfield.cpp:1363  const char* howTip = tr("How this is known: the game keeps the ships you own in the PlayerShips list of its quest SQ_PlayerShip (000174A2), "
+en "How this is known: the game keeps the ships you own in the PlayerShips list of its quest SQ_PlayerShip (000174A2), and your home ship in that quest's HomeShip alias; this reads both from the save. 'Owner: you' means the ship's own ownership data names the player (the game sets it when a ship joins your fleet)."
+tr "Как это определено: игра хранит ваши корабли в списке PlayerShips своего квеста SQ_PlayerShip (000174A2), а ваш основной корабль — в псевдониме HomeShip этого квеста; оба читаются из сохранения. «Владелец: вы» значит, что собственные данные о владельце корабля указывают на игрока (игра ставит их, когда корабль входит в ваш флот)."
+
+# AppStarfield.cpp:1377  ImGui::TextWrapped(tr("Your fleet: %zu ships. Home ship: %s."), fleet.ships.size(), home.c_str());
+en "Your fleet: %zu ships. Home ship: %s."
+tr "Ваш флот: кораблей — %zu. Основной корабль: %s."
+
+# AppStarfield.cpp:1382  ImGui::TextDisabled(tr("(%zu of them are not in this list: their data is not in this save's format)"), fleet.ships.size() - fleetShown);
+en "(%zu of them are not in this list: their data is not in this save's format)"
+tr "(%zu из них нет в этом списке: их данные не в формате этого сохранения)"
+
+# AppStarfield.cpp:1385  ImGui::TextDisabled(tr("Your fleet could not be read from this save: %s"), fleet.why.c_str());
+en "Your fleet could not be read from this save: %s"
+tr "Не удалось прочитать ваш флот из этого сохранения: %s"
+
+# AppStarfield.cpp:1388  ImGui::Checkbox(tr("Only my fleet"), &onlyFleet);
+en "Only my fleet"
+tr "Только мой флот"
+
+# AppStarfield.cpp:1391  ImGui::SetTooltip("%s", tr("Show only the ships in your fleet (the ones you own). The other ships in the list are real ships the game "
+en "Show only the ships in your fleet (the ones you own). The other ships in the list are real ships the game keeps in the save: ones you have met, seen or fought, and ships of quests and vendors."
+tr "Показывать только корабли вашего флота (те, которыми вы владеете). Остальные корабли в списке — настоящие корабли, которые игра хранит в сохранении: те, что вы встречали, видели или с которыми сражались, а также корабли квестов и торговцев."
+
+# AppStarfield.cpp:1401  ImGui::TableSetupColumn(tr("Fleet"), ImGuiTableColumnFlags_WidthFixed, ui::S(170));
+en "Fleet"
+tr "Флот"
+
+# AppStarfield.cpp:1430  GoodText(tr("Home ship"));
+en "Home ship"
+tr "Основной корабль"
+
+# AppStarfield.cpp:1432  GoodText(tr("In your fleet"));
+en "In your fleet"
+tr "В вашем флоте"
+
+# AppStarfield.cpp:1434  ImGui::TextDisabled("%s", tr("Owner: you (not in the fleet list)"));
+en "Owner: you (not in the fleet list)"
+tr "Владелец: вы (нет в списке флота)"
+
+# AppStarfield.cpp:1439  ImGui::SetTooltip("%s\n\n%s", r.fleet && !r.owned ? tr("In the fleet list, but the ship's own ownership data does not name you.")
+en "In the fleet list, but the ship's own ownership data does not name you."
+tr "В списке флота, но собственные данные о владельце корабля не указывают на вас."
+
+# AppStarfield.cpp:1434  ImGui::TextDisabled("%s", tr("Owner: you (not in the fleet list)"));
+en "Owner: you"
+tr "Владелец: вы"
+
+# AppStarfield.cpp:1441  : tr("Not in your fleet."),
+en "Not in your fleet."
+tr "Не в вашем флоте."
+
 # AppStarfield.cpp:1339  ImGui::TextWrapped(tr("%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."), rows.size());
 en "%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."
 tr "Кораблей и станций: %zu. Откройте любой, чтобы посмотреть и изменить его груз (инвентарь) или добавить в него."
