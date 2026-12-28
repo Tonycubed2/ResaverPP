@@ -4,6 +4,7 @@
 
 #include "Papyrus.h"
 
+#include <algorithm>
 #include <filesystem>
 #include <functional>
 #include <map>
@@ -184,6 +185,37 @@ namespace ess
 	};
 	SfQuestData DecodeQuestSF(const ChangeForm& a_cf);  // a QUST change form (type code 8)
 
+	class SaveFile;
+	// Starfield: the aliases a quest's change form says are filled. In the running data (change flag 0x10000000, written by
+	// TESQuest::SaveGame 0x140d0f2e0 after the stages; Starfield.exe 1.16.244): u8, u16 n and n forms, u32 entries (+0x324),
+	// then per filled reference (0x140d24c80) u32 alias id and u8 (0: the reference's form follows, in the form list). Read
+	// only when nothing before it is unknown (no objectives, 0x20000000) and every entry is a form (u8 0); else empty and
+	// a_why says why. Checked on 5 saves of 2 players: the entries end exactly where the next block starts.
+	struct SfAliasFill
+	{
+		std::uint32_t alias = 0;  // the alias id (ALST / ALLS in the quest's record)
+		std::uint32_t ref = 0;    // the form id of the reference in it
+	};
+	std::vector<SfAliasFill> DecodeQuestAliasesSF(const SaveFile& a_save, const ChangeForm& a_cf, std::string* a_why = nullptr);
+	// Starfield: the player's ships, as the game keeps them. Quest SQ_PlayerShip (Starfield.esm 000174A2, script
+	// SQ_PlayerShipScript) has the aliases PlayerShip (0), HomeShip (0x10), PlayerShips (0x12, a collection) and
+	// PreviousHomeShip (0x13). Its script keeps PlayerShips as the list of owned ships (AddPlayerOwnedShip /
+	// RemovePlayerOwnedShip, Game.GetPlayerOwnedShips, the 'ownedShips' / 'playerOwnedShips' arrays); the game's own
+	// AddPlayerOwnedShip (native callback 0x142008640) also makes the player the ship's owner (0x140ba5260: extra 0x1f).
+	// Checked: one save with 9 ships in PlayerShips, all 9 owned by the player and no other ship; another with 8, 7 of
+	// them owned by the player (the 8th, a quest's prototype ship, has no owner saved).
+	inline constexpr std::uint32_t kPlayerShipQuestSF = 0x000174A2;
+	inline constexpr std::uint32_t kPlayerShipAliasSF = 0x00, kHomeShipAliasSF = 0x10, kPlayerShipsAliasSF = 0x12, kPreviousHomeShipAliasSF = 0x13;
+	struct SfPlayerFleet
+	{
+		bool                       ok = false;
+		std::string                why;  // when not ok
+		std::uint32_t              homeShip = 0, playerShip = 0, previousHomeShip = 0;  // 0: the alias is empty
+		std::vector<std::uint32_t> ships;  // PlayerShips, in the game's order
+		bool has(std::uint32_t a_ref) const { return std::find(ships.begin(), ships.end(), a_ref) != ships.end(); }
+	};
+	SfPlayerFleet PlayerFleetSF(const SaveFile& a_save);
+
 	// Starfield: a reference's change form data (version 153), read by SaveSFRefr.cpp from the start to the end of its
 	// reference part: initial data, havok (0x4), the actor's head (ACHR), TESObjectREFR::SaveGame (form, extra data,
 	// inventory, 0x10000000 block, component data). For a REFR family record that is the whole data; an actor's AI
@@ -231,9 +263,15 @@ namespace ess
 		float         pos[3]{}, rot[3]{};
 		std::size_t   havokOffset = SIZE_MAX, havokEnd = SIZE_MAX;  // change flag 0x4: the havok block (0x140b75360)
 		std::uint32_t components = 0;  // component data (0x1421592f0): its component count; 0 none; 0xFFFFFFFF present, no component
+		// its own extra 0x1f (ExtraOwnership): sfRefs[ownerRef] and sfRefs[ownerRef + 1] are its two forms; SIZE_MAX when it
+		// has none. A ship the player owns names the player (0x00000014) there: every ship the game's fleet list holds in two
+		// saves checked, and no other ship. Items the player owns name the player's base (0x00000007) in the first form.
+		std::size_t   ownerRef = SIZE_MAX;
 		std::vector<SfInventoryItem> items;
 	};
 	SfReferenceData DecodeReferenceSF(std::uint32_t a_formID, const ChangeForm& a_cf);
+	// the reference's own owner (extra 0x1f) is the player (0x14) or the player's base (0x7)
+	bool OwnedByPlayerSF(const SaveFile& a_save, const ChangeForm& a_cf, const SfReferenceData& a_ref);
 	// Starfield: an NPC_ change form (TESNPC::SaveGame 0x140cdf140, version 153), read to its end; the same layout is
 	// inside an actor's extra 0x2b (a leveled actor's base). Offsets of the parts a later editor needs.
 	struct SfNpcData

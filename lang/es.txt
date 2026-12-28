@@ -13583,6 +13583,58 @@ tr "Necesita los nombres de tus plugins para distinguir naves de otros objetos: 
 en "(built or changed in the ship builder)"
 tr "(hecha o cambiada en el constructor de naves)"
 
+# AppStarfield.cpp:1363  const char* howTip = tr("How this is known: the game keeps the ships you own in the PlayerShips list of its quest SQ_PlayerShip (000174A2), "
+en "How this is known: the game keeps the ships you own in the PlayerShips list of its quest SQ_PlayerShip (000174A2), and your home ship in that quest's HomeShip alias; this reads both from the save. 'Owner: you' means the ship's own ownership data names the player (the game sets it when a ship joins your fleet)."
+tr "Cómo se sabe: el juego guarda las naves que posees en la lista PlayerShips de su misión SQ_PlayerShip (000174A2), y tu nave principal en el alias HomeShip de esa misión; esto lee ambos de la partida. «Dueño: tú» significa que los datos de propiedad de la propia nave nombran al jugador (el juego los pone cuando una nave entra en tu flota)."
+
+# AppStarfield.cpp:1377  ImGui::TextWrapped(tr("Your fleet: %zu ships. Home ship: %s."), fleet.ships.size(), home.c_str());
+en "Your fleet: %zu ships. Home ship: %s."
+tr "Tu flota: %zu naves. Nave principal: %s."
+
+# AppStarfield.cpp:1382  ImGui::TextDisabled(tr("(%zu of them are not in this list: their data is not in this save's format)"), fleet.ships.size() - fleetShown);
+en "(%zu of them are not in this list: their data is not in this save's format)"
+tr "(%zu de ellas no están en esta lista: sus datos no están en el formato de esta partida)"
+
+# AppStarfield.cpp:1385  ImGui::TextDisabled(tr("Your fleet could not be read from this save: %s"), fleet.why.c_str());
+en "Your fleet could not be read from this save: %s"
+tr "No se pudo leer tu flota de esta partida: %s"
+
+# AppStarfield.cpp:1388  ImGui::Checkbox(tr("Only my fleet"), &onlyFleet);
+en "Only my fleet"
+tr "Solo mi flota"
+
+# AppStarfield.cpp:1391  ImGui::SetTooltip("%s", tr("Show only the ships in your fleet (the ones you own). The other ships in the list are real ships the game "
+en "Show only the ships in your fleet (the ones you own). The other ships in the list are real ships the game keeps in the save: ones you have met, seen or fought, and ships of quests and vendors."
+tr "Muestra solo las naves de tu flota (las que posees). Las demás naves de la lista son naves reales que el juego guarda en la partida: las que has encontrado, visto o combatido, y naves de misiones y vendedores."
+
+# AppStarfield.cpp:1401  ImGui::TableSetupColumn(tr("Fleet"), ImGuiTableColumnFlags_WidthFixed, ui::S(170));
+en "Fleet"
+tr "Flota"
+
+# AppStarfield.cpp:1430  GoodText(tr("Home ship"));
+en "Home ship"
+tr "Nave principal"
+
+# AppStarfield.cpp:1432  GoodText(tr("In your fleet"));
+en "In your fleet"
+tr "En tu flota"
+
+# AppStarfield.cpp:1434  ImGui::TextDisabled("%s", tr("Owner: you (not in the fleet list)"));
+en "Owner: you (not in the fleet list)"
+tr "Dueño: tú (no está en la lista de la flota)"
+
+# AppStarfield.cpp:1439  ImGui::SetTooltip("%s\n\n%s", r.fleet && !r.owned ? tr("In the fleet list, but the ship's own ownership data does not name you.")
+en "In the fleet list, but the ship's own ownership data does not name you."
+tr "En la lista de la flota, pero los datos de propiedad de la propia nave no te nombran."
+
+# AppStarfield.cpp:1434  ImGui::TextDisabled("%s", tr("Owner: you (not in the fleet list)"));
+en "Owner: you"
+tr "Dueño: tú"
+
+# AppStarfield.cpp:1441  : tr("Not in your fleet."),
+en "Not in your fleet."
+tr "No está en tu flota."
+
 # AppStarfield.cpp:1339  ImGui::TextWrapped(tr("%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."), rows.size());
 en "%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."
 tr "%zu naves y estaciones. Abre una para ver y cambiar su carga (su inventario), o añadirle cosas."
