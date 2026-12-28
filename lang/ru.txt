@@ -204,8 +204,8 @@ en "Queued Unbinds"
 tr "Отложенные отвязки"
 
 # App.cpp:51  case App::Cat::kQuests: return N_("Quests");
+# AppGallery.cpp:805  { "followers", N_("Followers") }, { "quests", N_("Quests") }, { "animation", N_("Animation") }, { "armor", N_("Armor and clothing") },
 # AppHome.cpp:419  { Sc::kQuests, tr("Quests"), tr("running, completed, the journal"),
-# AppStarfield.cpp:1154  if (!ImGui::Begin(trId("Quests"), &_showQuestsSF, ImGuiWindowFlags_NoCollapse)) {
 en "Quests"
 tr "Квесты"
 
@@ -401,7 +401,7 @@ tr "Нажмите на мод, чтобы увидеть его скрипты.
 
 # App.cpp:1159  if (ImGui::BeginMenu(trId("File"))) {
 # App.cpp:2562  KV(tr("File"), platform::ToUtf8(_path.filename()));
-# AppGallery.cpp:491  ImGui::TableSetupColumn(tr("File"), 0, 3.0f);
+# AppGallery.cpp:700  ImGui::TableSetupColumn(tr("File"), 0, 3.0f);
 en "File"
 tr "Файл"
 
@@ -418,7 +418,7 @@ en "Open with the file dialog..."
 tr "Открыть через диалог выбора файла..."
 
 # App.cpp:1168  tips::Tip(tr("Pick a save anywhere with the Windows file dialog."));
-# AppGallery.cpp:316  tips::Tip(tr("Pick a save anywhere with the Windows file dialog."));
+# AppGallery.cpp:467  tips::Tip(tr("Pick a save anywhere with the Windows file dialog."));
 en "Pick a save anywhere with the Windows file dialog."
 tr "Выбрать сохранение в любой папке через окно выбора файла Windows."
 
@@ -482,7 +482,7 @@ en "Compare this save with another one (e.g. an older, healthy save) to see whic
 tr "Сравнить это сохранение с другим (например, со старым, исправным), чтобы увидеть, какие скрипты, потоки и изменённые формы выросли или появились."
 
 # App.cpp:1195  if (ImGui::MenuItem(tr("Watch saves folder (open new saves automatically)"), nullptr, &watch)) {
-# AppMore.cpp:1218  if (ImGui::Checkbox(tr("Watch saves folder (open new saves automatically)"), &watch)) {
+# AppMore.cpp:1232  if (ImGui::Checkbox(tr("Watch saves folder (open new saves automatically)"), &watch)) {
 en "Watch saves folder (open new saves automatically)"
 tr "Следить за папкой сохранений (открывать новые автоматически)"
 
@@ -495,17 +495,17 @@ en "Compression when saving"
 tr "Сжатие при сохранении"
 
 # App.cpp:1200  const char* comp[] = { tr("Keep the save's compression"), tr("LZ4 (game default)"), "zlib", tr("Uncompressed") };
-# AppMore.cpp:1183  const char* comp[] = { tr("Keep the save's compression"), tr("LZ4 (game default)"), "zlib", tr("Uncompressed") };
+# AppMore.cpp:1197  const char* comp[] = { tr("Keep the save's compression"), tr("LZ4 (game default)"), "zlib", tr("Uncompressed") };
 en "Keep the save's compression"
 tr "Как в сохранении"
 
 # App.cpp:1200  const char* comp[] = { tr("Keep the save's compression"), tr("LZ4 (game default)"), "zlib", tr("Uncompressed") };
-# AppMore.cpp:1183  const char* comp[] = { tr("Keep the save's compression"), tr("LZ4 (game default)"), "zlib", tr("Uncompressed") };
+# AppMore.cpp:1197  const char* comp[] = { tr("Keep the save's compression"), tr("LZ4 (game default)"), "zlib", tr("Uncompressed") };
 en "LZ4 (game default)"
 tr "LZ4 (по умолчанию в игре)"
 
 # App.cpp:1200  const char* comp[] = { tr("Keep the save's compression"), tr("LZ4 (game default)"), "zlib", tr("Uncompressed") };
-# AppMore.cpp:1183  const char* comp[] = { tr("Keep the save's compression"), tr("LZ4 (game default)"), "zlib", tr("Uncompressed") };
+# AppMore.cpp:1197  const char* comp[] = { tr("Keep the save's compression"), tr("LZ4 (game default)"), "zlib", tr("Uncompressed") };
 en "Uncompressed"
 tr "Без сжатия"
 
@@ -894,7 +894,7 @@ en "Read your installed plugins so forms show their in-game names and editor IDs
 tr "Прочитать установленные плагины, чтобы формы показывали свои игровые имена и Editor ID, а не просто номера."
 
 # App.cpp:1400  if (ImGui::MenuItem(tr("Read plugin names automatically"), nullptr, &_autoNames)) {
-# AppMore.cpp:1138  ch |= ImGui::Checkbox(tr("Read plugin names automatically"), &_autoNames);
+# AppMore.cpp:1152  ch |= ImGui::Checkbox(tr("Read plugin names automatically"), &_autoNames);
 en "Read plugin names automatically"
 tr "Читать имена из плагинов автоматически"
 
@@ -998,7 +998,7 @@ en "Game folder, saves folders, live-game options and more."
 tr "Папка игры, папки сохранений, параметры работы с запущенной игрой и другое."
 
 # App.cpp:1458  if (ImGui::BeginMenu(trId("Theme"))) {
-# AppMore.cpp:1213  if (ImGui::Combo(tr("Theme"), &k, names, 3)) {
+# AppMore.cpp:1227  if (ImGui::Combo(tr("Theme"), &k, names, 3)) {
 en "Theme"
 tr "Тема"
 
@@ -1035,7 +1035,7 @@ en "Which game ReSaver++ starts with."
 tr "С какой игрой запускается ReSaver++."
 
 # App.cpp:1488  if (ImGui::BeginMenu(trId("Text size and font"))) {
-# AppMore.cpp:985  ImGui::SeparatorText(tr("Text size and font"));
+# AppMore.cpp:999  ImGui::SeparatorText(tr("Text size and font"));
 en "Text size and font"
 tr "Размер текста и шрифт"
 
@@ -1136,12 +1136,12 @@ en "Show only elements ReSaver++ flagged: undefined (mod removed), unattached, o
 tr "Показывать только элементы, отмеченные ReSaver++: неопределённые (мод удалён), непривязанные или подозрительные по другим причинам."
 
 # App.cpp:1661  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
-# AppMore.cpp:1224  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
+# AppMore.cpp:1238  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
 en "Save order"
 tr "Порядок в сохранении"
 
 # App.cpp:1661  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
-# AppMore.cpp:1224  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
+# AppMore.cpp:1238  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
 en "Alphabetical"
 tr "По алфавиту"
 
@@ -1152,7 +1152,7 @@ en "Size"
 tr "Размер"
 
 # App.cpp:1661  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
-# AppMore.cpp:1224  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
+# AppMore.cpp:1238  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
 en "Mass"
 tr "Масса"
 
@@ -1773,7 +1773,7 @@ en "The instance it refers to is not in the save."
 tr "Экземпляра, на который она указывает, нет в сохранении."
 
 # App.cpp:2553  ImGui::Text(tr("%s, level %u"), text::ToUtf8(h.playerName).c_str(), h.playerLevel);
-# AppGallery.cpp:455  ImGui::Text(tr("%s, level %u"), e.name.c_str(), e.level);
+# AppGallery.cpp:663  ImGui::Text(tr("%s, level %u"), e.name.c_str(), e.level);
 # AppStarfield.cpp:306  ImGui::Text(tr("%s, level %u"), text::ToUtf8(h.playerName).c_str(), h.playerLevel);
 en "%s, level %u"
 tr "%s, уровень %u"
@@ -1786,7 +1786,7 @@ tr "Номер сохранения"
 
 # App.cpp:2565  KV(tr("Game"), "Fallout 4" + (_save->gameVersion.empty() ? std::string() : " " + _save->gameVersion) +
 # App.cpp:2569  KV(tr("Game"), std::string("Fallout New Vegas") + tr("  (no Papyrus section in these saves: the scripts keep their variables in the change forms)"));
-# AppMore.cpp:987  ImGui::SeparatorText(tr("Game"));
+# AppMore.cpp:1001  ImGui::SeparatorText(tr("Game"));
 en "Game"
 tr "Игра"
 
@@ -2266,7 +2266,7 @@ en "Rescan script sources..."
 tr "Пересканировать исходники скриптов..."
 
 # App.cpp:3671  if (auto p = platform::PickFolderDialog(tr("Pick your Mod Organizer \"mods\" folder (or the game's Data folder)"))) {
-# AppMore.cpp:1005  if (auto p = platform::PickFolderDialog(tr("Pick your Mod Organizer \"mods\" folder (or the game's Data folder)"))) {
+# AppMore.cpp:1019  if (auto p = platform::PickFolderDialog(tr("Pick your Mod Organizer \"mods\" folder (or the game's Data folder)"))) {
 en "Pick your Mod Organizer \"mods\" folder (or the game's Data folder)"
 tr "Выберите свою папку «mods» в Mod Organizer (или папку Data игры)"
 
@@ -2672,19 +2672,19 @@ tr "Подсчёт результатов для ваших модов"
 en "Reading plugin names"
 tr "Чтение имён из плагинов"
 
-# App.h:266  std::string                                                 statusLine() const { return _error.empty() ? _status : _status + tr("  |  error: ") + _err
+# App.h:268  std::string                                                 statusLine() const { return _error.empty() ? _status : _status + tr("  |  error: ") + _err
 en "  |  error: "
 tr "  |  ошибка: "
 
-# App.h:890  static constexpr const char* kFnvNotYet = N_("Not for Fallout New Vegas saves yet: this tool reads Skyrim's or Fallout 4's own data.");
+# App.h:892  static constexpr const char* kFnvNotYet = N_("Not for Fallout New Vegas saves yet: this tool reads Skyrim's or Fallout 4's own data.");
 en "Not for Fallout New Vegas saves yet: this tool reads Skyrim's or Fallout 4's own data."
 tr ""
 
-# App.h:906  static constexpr const char* kSkyrimOnlyTip = N_("Skyrim saves only for now: this tool reads Skyrim's own data.");
+# App.h:908  static constexpr const char* kSkyrimOnlyTip = N_("Skyrim saves only for now: this tool reads Skyrim's own data.");
 en "Skyrim saves only for now: this tool reads Skyrim's own data."
 tr "Пока только для сохранений Skyrim: этот инструмент читает данные самого Skyrim."
 
-# App.h:1210  std::string                    _status = N_("Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window).");
+# App.h:1219  std::string                    _status = N_("Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window).");
 en "Open a Skyrim or Fallout 4 save (File > Open, or drop a .ess or .fos onto this window)."
 tr "Откройте сохранение Skyrim или Fallout 4 (Файл > Открыть или перетащите .ess или .fos в это окно)."
 
@@ -3140,22 +3140,22 @@ en "Send"
 tr "Отправить"
 
 # AppArchive.cpp:50  return tr("just now");
-# AppGallery.cpp:69  return tr("just now");
+# AppGallery.cpp:110  return tr("just now");
 en "just now"
 tr "только что"
 
 # AppArchive.cpp:53  return Fmt(tr("%lld minutes ago"), static_cast<long long>(d / 60));
-# AppGallery.cpp:72  return Fmtg(tr("%lld minutes ago"), static_cast<long long>(d / 60));
+# AppGallery.cpp:113  return Fmtg(tr("%lld minutes ago"), static_cast<long long>(d / 60));
 en "%lld minutes ago"
 tr "%lld мин. назад"
 
 # AppArchive.cpp:56  return Fmt(tr("%lld hours ago"), static_cast<long long>(d / 3600));
-# AppGallery.cpp:75  return Fmtg(tr("%lld hours ago"), static_cast<long long>(d / 3600));
+# AppGallery.cpp:116  return Fmtg(tr("%lld hours ago"), static_cast<long long>(d / 3600));
 en "%lld hours ago"
 tr "%lld ч. назад"
 
 # AppArchive.cpp:58  return Fmt(tr("%lld days ago"), static_cast<long long>(d / 86400));
-# AppGallery.cpp:77  return Fmtg(tr("%lld days ago"), static_cast<long long>(d / 86400));
+# AppGallery.cpp:118  return Fmtg(tr("%lld days ago"), static_cast<long long>(d / 86400));
 en "%lld days ago"
 tr "%lld дн. назад"
 
@@ -3361,17 +3361,17 @@ en "matching the Mod Organizer profile"
 tr "подбор профиля Mod Organizer"
 
 # AppBackground.cpp:297  tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") + platform::ToUtf8(job->path.filename()) +
-# AppGallery.cpp:242  confirm(tr("Unsaved changes"), tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") +
+# AppGallery.cpp:393  confirm(tr("Unsaved changes"), tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") +
 en "The edits to "
 tr "Изменения в "
 
 # AppBackground.cpp:297  tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") + platform::ToUtf8(job->path.filename()) +
-# AppGallery.cpp:242  confirm(tr("Unsaved changes"), tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") +
+# AppGallery.cpp:393  confirm(tr("Unsaved changes"), tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") +
 en " have not been saved. Open "
 tr " не сохранены. Всё равно открыть "
 
 # AppBackground.cpp:298  tr(" anyway (the edits are lost)?"),
-# AppGallery.cpp:243  platform::ToUtf8(a_path.filename()) + tr(" anyway (the edits are lost)?"),
+# AppGallery.cpp:394  platform::ToUtf8(a_path.filename()) + tr(" anyway (the edits are lost)?"),
 en " anyway (the edits are lost)?"
 tr " (изменения будут потеряны)?"
 
@@ -3754,8 +3754,8 @@ en "Pip-Boy"
 tr "Пип-Бой"
 
 # AppCharEffects.cpp:97  case chfx::Slot::kWeapons: return tr("Weapons");
+# AppGallery.cpp:806  { "weapons", N_("Weapons") }, { "items", N_("Items") }, { "ui", N_("User interface") }, { "sex", N_("Adult") },
 # AppTransplant.cpp:593  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Arrows and bolts") : t == "BOOK" ? tr("Books and spell
-# AppTransplantF4.cpp:147  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Ammunition") : t == "ALCH" ? tr("Aid: food, drink, che
 en "Weapons"
 tr "Оружие"
 
@@ -5869,8 +5869,8 @@ en "Mod (plugin)"
 tr "Мод (плагин)"
 
 # AppExtras.cpp:203  ImGui::TableSetupColumn(tr("Items"), ImGuiTableColumnFlags_WidthStretch, 1.0f);
+# AppGallery.cpp:806  { "weapons", N_("Weapons") }, { "items", N_("Items") }, { "ui", N_("User interface") }, { "sex", N_("Adult") },
 # AppTransplant.cpp:181  const auto kind = it.record.size() > 12 && !it.record[12].empty() ? it.record[12] : std::string(tr("Items"));
-# AppTransplantF4.cpp:90  case tf4::Kind::kItem: return tr("Items");
 en "Items"
 tr "Предметы"
 
@@ -5932,7 +5932,7 @@ en "Open every save of this character in the saves folder (one by one, in the ba
 tr "Открыть все сохранения этого персонажа в папке сохранений (по одному, в фоне) и записать их числа, чтобы история сразу была полной, а не заполнялась по ходу игры."
 
 # AppExtras.cpp:396  ImGui::Text(tr("reading %zu of %zu saves..."), _historyDone.load(), _historyTotal.load());
-# AppGallery.cpp:369  ImGui::TextDisabled(tr("reading %zu of %zu saves..."), read, total);
+# AppGallery.cpp:517  ImGui::TextDisabled(tr("reading %zu of %zu saves..."), read, total);
 en "reading %zu of %zu saves..."
 tr "читаю сохранения: %zu из %zu..."
 
@@ -5977,7 +5977,7 @@ en "column|Save"
 tr "Сохранение"
 
 # AppExtras.cpp:454  for (const char* h : { trc("column", "Save"), tr("Date"), tr("Size"), tr("Script instances"), tr("Threads"), tr("Spawned objects"), tr("Change forms")
-# AppGallery.cpp:485  ImGui::TableSetupColumn(tr("Date"), ImGuiTableColumnFlags_DefaultSort | ImGuiTableColumnFlags_PreferSortDescending, 1.3f);
+# AppGallery.cpp:693  ImGui::TableSetupColumn(tr("Date"), ImGuiTableColumnFlags_DefaultSort | ImGuiTableColumnFlags_PreferSortDescending, 1.3f);
 en "Date"
 tr "Дата"
 
@@ -6430,7 +6430,7 @@ en "Manage saves folder"
 tr "Управление папкой сохранений"
 
 # AppExtras.cpp:1338  ImGui::TextWrapped(tr("Saves folder: %s"), platform::ToUtf8(folder).c_str());
-# AppMore.cpp:1053  ImGui::TextWrapped(tr("Saves folder: %s"), platform::ToUtf8(savesFolder()).c_str());
+# AppMore.cpp:1067  ImGui::TextWrapped(tr("Saves folder: %s"), platform::ToUtf8(savesFolder()).c_str());
 en "Saves folder: %s"
 tr "Папка сохранений: %s"
 
@@ -7596,7 +7596,7 @@ en "Object"
 tr "Объект"
 
 # AppF4World.cpp:214  ImGui::TableSetupColumn(s.byMod ? tr("Place") : tr("Mod"), ImGuiTableColumnFlags_WidthStretch, 2.0f);
-# AppGallery.cpp:488  ImGui::TableSetupColumn(tr("Place"), 0, 1.6f);
+# AppGallery.cpp:696  ImGui::TableSetupColumn(tr("Place"), 0, 1.6f);
 en "Place"
 tr "Место"
 
@@ -7819,7 +7819,7 @@ en "Changes are made in the loaded save; nothing is written until you use File >
 tr "Изменения вносятся в загруженное сохранение; на диск ничего не пишется, пока вы не нажмёте «Файл > Сохранить» или «Сохранить как». Сохраните оригинал и проверьте новое сохранение, прежде чем играть на нём дальше."
 
 # AppFNV.cpp:81  ImGui::TextUnformatted(tr("Level"));
-# AppGallery.cpp:487  ImGui::TableSetupColumn(tr("Level"), ImGuiTableColumnFlags_PreferSortDescending, 0.5f);
+# AppGallery.cpp:695  ImGui::TableSetupColumn(tr("Level"), ImGuiTableColumnFlags_PreferSortDescending, 0.5f);
 # AppPlayerFO4.cpp:111  ImGui::TextUnformatted(tr("Level"));
 en "Level"
 tr "Уровень"
@@ -8097,104 +8097,644 @@ tr ""
 en "The new .nvse file did not read back, nothing changed: "
 tr ""
 
-# AppGallery.cpp:197  r.name = tr("Reading the saves' pictures");
+# AppGallery.cpp:331  r.name = tr("Reading the saves' pictures");
 en "Reading the saves' pictures"
 tr "Чтение картинок сохранений"
 
-# AppGallery.cpp:256  if (!ImGui::Begin(trId("Open a save"), &_showGallery, ImGuiWindowFlags_NoCollapse)) {
+# AppGallery.cpp:341  r.name = tr("Reading the saves' plugin lists");
+en "Reading the saves' plugin lists"
+tr "Чтение списков плагинов сохранений"
+
+# AppGallery.cpp:351  r.name = tr("Reading what kind of mods the plugins are");
+en "Reading what kind of mods the plugins are"
+tr "Определение, к какому виду модов относятся плагины"
+
+# AppGallery.cpp:407  if (!ImGui::Begin(trId("Open a save"), &_showGallery, ImGuiWindowFlags_NoCollapse)) {
 en "Open a save"
 tr "Открыть сохранение"
 
-# AppGallery.cpp:277  ImGui::TextUnformatted(tr("Folder:"));
+# AppGallery.cpp:428  ImGui::TextUnformatted(tr("Folder:"));
 en "Folder:"
 tr "Папка:"
 
-# AppGallery.cpp:292  tips::Tip(tr("Show this game's saves folder (Skyrim Special Edition / Anniversary Edition, Skyrim VR, Fallout 4, Starfield or Fallout New Vegas)."));
+# AppGallery.cpp:443  tips::Tip(tr("Show this game's saves folder (Skyrim Special Edition / Anniversary Edition, Skyrim VR, Fallout 4, Starfield or Fallout New Vegas)."));
 en "Show this game's saves folder (Skyrim Special Edition / Anniversary Edition, Skyrim VR, Fallout 4, Starfield or Fallout New Vegas)."
 tr ""
 
-# AppGallery.cpp:296  if (ImGui::Button(tr("Always start with this game"))) {
+# AppGallery.cpp:447  if (ImGui::Button(tr("Always start with this game"))) {
 en "Always start with this game"
 tr "Всегда запускать с этой игрой"
 
-# AppGallery.cpp:300  tips::Tip(tr("From now on ReSaver++ opens with this game. Change it any time in Options > Start with."));
+# AppGallery.cpp:451  tips::Tip(tr("From now on ReSaver++ opens with this game. Change it any time in Options > Start with."));
 en "From now on ReSaver++ opens with this game. Change it any time in Options > Start with."
 tr "Теперь ReSaver++ будет открываться с этой игрой. Изменить это можно в любой момент: Options > Start with."
 
-# AppGallery.cpp:304  if (ImGui::Button(tr("Other folder..."))) {
+# AppGallery.cpp:455  if (ImGui::Button(tr("Other folder..."))) {
 en "Other folder..."
 tr "Другая папка..."
 
-# AppGallery.cpp:305  if (auto f = platform::PickFolderDialog(tr("Folder with Skyrim or Fallout 4 saves"))) {
+# AppGallery.cpp:456  if (auto f = platform::PickFolderDialog(tr("Folder with Skyrim or Fallout 4 saves"))) {
 en "Folder with Skyrim or Fallout 4 saves"
 tr "Папка с сохранениями Skyrim или Fallout 4"
 
-# AppGallery.cpp:311  tips::Tip(tr("Show the saves of another folder (e.g. a Mod Organizer profile's own saves)."));
+# AppGallery.cpp:462  tips::Tip(tr("Show the saves of another folder (e.g. a Mod Organizer profile's own saves)."));
 en "Show the saves of another folder (e.g. a Mod Organizer profile's own saves)."
 tr "Показать сохранения из другой папки (например, собственные сохранения профиля Mod Organizer)."
 
-# AppGallery.cpp:313  if (ImGui::Button(tr("Browse for a file..."))) {
+# AppGallery.cpp:464  if (ImGui::Button(tr("Browse for a file..."))) {
 en "Browse for a file..."
 tr "Выбрать файл..."
 
-# AppGallery.cpp:318  if (ImGui::Button(tr("Refresh"))) {
+# AppGallery.cpp:469  if (ImGui::Button(tr("Refresh"))) {
 # AppMore.cpp:651  if (ImGui::Button(tr("Refresh"))) {
 en "Refresh"
 tr "Обновить"
 
-# AppGallery.cpp:325  ImGui::TextUnformatted(tr("View:"));
+# AppGallery.cpp:476  ImGui::TextUnformatted(tr("View:"));
 en "View:"
 tr "Вид:"
 
-# AppGallery.cpp:327  if (ImGui::RadioButton(tr("Pictures"), !_galleryList)) {
+# AppGallery.cpp:478  if (ImGui::RadioButton(tr("Pictures"), !_galleryList)) {
 en "Pictures"
 tr "Картинки"
 
-# AppGallery.cpp:332  if (ImGui::RadioButton(tr("List"), _galleryList)) {
+# AppGallery.cpp:483  if (ImGui::RadioButton(tr("List"), _galleryList)) {
 en "List"
 tr "Список"
 
-# AppGallery.cpp:336  tips::Tip(tr("Pictures: each save's screenshot, newest first. List: one line per save, sorted by any column (click its header)."));
+# AppGallery.cpp:487  tips::Tip(tr("Pictures: each save's screenshot, newest first. List: one line per save, sorted by any column (click its header)."));
 en "Pictures: each save's screenshot, newest first. List: one line per save, sorted by any column (click its header)."
 tr "Картинки: скриншот каждого сохранения, новые сверху. Список: по строке на сохранение, сортировка по любому столбцу (щёлкните по его заголовку)."
 
-# AppGallery.cpp:353  if (ImGui::BeginCombo(tr("Character"), _galleryCharacter.empty() ? tr("All characters") : _galleryCharacter.c_str())) {
-# AppGallery.cpp:354  if (ImGui::Selectable(tr("All characters"), _galleryCharacter.empty())) {
+# AppGallery.cpp:504  if (ImGui::BeginCombo(tr("Character"), _galleryCharacter.empty() ? tr("All characters") : _galleryCharacter.c_str())) {
+# AppGallery.cpp:505  if (ImGui::Selectable(tr("All characters"), _galleryCharacter.empty())) {
 en "All characters"
 tr "Все персонажи"
 
-# AppGallery.cpp:366  ImGui::InputTextWithHint("##gfind", tr("find (name, place, file)"), _galleryFind, sizeof(_galleryFind));
-en "find (name, place, file)"
-tr "найти (имя, место, файл)"
-
-# AppGallery.cpp:372  ImGui::TextDisabled(tr("%zu saves"), total);
+# AppGallery.cpp:520  ImGui::TextDisabled(tr("%zu saves"), total);
 en "%zu saves"
 tr "Сохранений: %zu"
 
-# AppGallery.cpp:392  ImGui::TextDisabled("%s", Fmtg(tr("No saves (%s) in this folder. Use Other folder... or Browse for a file..."), saveExtension()).c_str());
+# AppGallery.cpp:564  ImGui::SetTooltip("%s", tr("The plugin list of this save is still being read."));
+en "The plugin list of this save is still being read."
+tr "Список плагинов этого сохранения ещё читается."
+
+# AppGallery.cpp:566  ImGui::SetTooltip("%s", tr("The plugin list of this save could not be read."));
+en "The plugin list of this save could not be read."
+tr "Не удалось прочитать список плагинов этого сохранения."
+
+# AppGallery.cpp:570  ImGui::SetTooltip(tr("Every plugin of this save is in %s."), g.lo.source.c_str());
+en "Every plugin of this save is in %s."
+tr "Все плагины этого сохранения есть в: %s."
+
+# AppGallery.cpp:572  std::string t = Fmtg(tr("%d plugin(s) of this save are not in %s:"), e.missing, g.lo.source.c_str());
+en "%d plugin(s) of this save are not in %s:"
+tr "%d плагин(ов) этого сохранения нет в %s:"
+
+# AppGallery.cpp:575  t += "\n" + Fmtg(tr("... and %zu more"), e.missingNames.size() - 40);
+en "... and %zu more"
+tr "... и ещё %zu"
+
+# AppGallery.cpp:586  ImGui::TextDisabled("%s", Fmtg(tr("No saves (%s) in this folder. Use Other folder... or Browse for a file..."), saveExtension()).c_str());
 en "No saves (%s) in this folder. Use Other folder... or Browse for a file..."
 tr "В этой папке нет сохранений (%s). Используйте «Другая папка...» или «Выбрать файл...»."
 
-# AppGallery.cpp:439  line(Fmtg(tr("Level %u"), e.level), ImGui::GetColorU32(ImGuiCol_Text), 1.0f);
+# AppGallery.cpp:633  line(Fmtg(tr("Level %u"), e.level), ImGui::GetColorU32(ImGuiCol_Text), 1.0f);
 en "Level %u"
 tr "Уровень %u"
 
-# AppGallery.cpp:444  click = ImGui::Button(e.read ? (e.ok ? tr("(no picture)") : tr("(not a save)")) : "...", ImVec2(cardW, picH));
+# AppGallery.cpp:638  click = ImGui::Button(e.read ? (e.ok ? tr("(no picture)") : tr("(not a save)")) : "...", ImVec2(cardW, picH));
 en "(no picture)"
 tr "(нет картинки)"
 
-# AppGallery.cpp:444  click = ImGui::Button(e.read ? (e.ok ? tr("(no picture)") : tr("(not a save)")) : "...", ImVec2(cardW, picH));
-# AppGallery.cpp:538  ImGui::TextUnformatted(e.ok ? e.name.c_str() : (e.read ? tr("(not a save)") : "..."));
+# AppGallery.cpp:638  click = ImGui::Button(e.read ? (e.ok ? tr("(no picture)") : tr("(not a save)")) : "...", ImVec2(cardW, picH));
+# AppGallery.cpp:748  ImGui::TextUnformatted(e.ok ? e.name.c_str() : (e.read ? tr("(not a save)") : "..."));
 en "(not a save)"
 tr "(не сохранение)"
 
-# AppGallery.cpp:462  ImGui::Text(tr("Save %u, %s"), e.number, AgoG(e.time).c_str());
+# AppGallery.cpp:670  ImGui::Text(tr("Save %u, %s"), e.number, AgoG(e.time).c_str());
 en "Save %u, %s"
 tr "Сохранение %u, %s"
 
-# AppGallery.cpp:489  ImGui::TableSetupColumn(tr("Save #"), ImGuiTableColumnFlags_PreferSortDescending, 0.5f);
+# AppGallery.cpp:697  ImGui::TableSetupColumn(tr("Save #"), ImGuiTableColumnFlags_PreferSortDescending, 0.5f);
 en "Save #"
 tr "№ сохр."
+
+# AppGallery.cpp:699  ImGui::TableSetupColumn(tr("Missing mods"), ImGuiTableColumnFlags_PreferSortDescending, 0.6f);
+en "Missing mods"
+tr "Нет модов"
+
+# AppGallery.cpp:802  const std::pair<const char*, const char*> kTopicLabels[] = { { "combat", N_("Combat") }, { "magic", N_("Magic") },
+en "Combat"
+tr "Бой"
+
+# AppGallery.cpp:802  const std::pair<const char*, const char*> kTopicLabels[] = { { "combat", N_("Combat") }, { "magic", N_("Magic") },
+en "Magic"
+tr "Магия"
+
+# AppGallery.cpp:803  { "lighting", N_("Lighting") }, { "weather", N_("Weather") }, { "castles", N_("Castles") }, { "cities", N_("Cities and towns") },
+en "Lighting"
+tr "Освещение"
+
+# AppGallery.cpp:803  { "lighting", N_("Lighting") }, { "weather", N_("Weather") }, { "castles", N_("Castles") }, { "cities", N_("Cities and towns") },
+en "Weather"
+tr "Погода"
+
+# AppGallery.cpp:803  { "lighting", N_("Lighting") }, { "weather", N_("Weather") }, { "castles", N_("Castles") }, { "cities", N_("Cities and towns") },
+en "Castles"
+tr "Замки"
+
+# AppGallery.cpp:803  { "lighting", N_("Lighting") }, { "weather", N_("Weather") }, { "castles", N_("Castles") }, { "cities", N_("Cities and towns") },
+en "Cities and towns"
+tr "Города и деревни"
+
+# AppGallery.cpp:804  { "dungeons", N_("Dungeons") }, { "locations", N_("Locations") }, { "homes", N_("Player homes") }, { "npcs", N_("NPCs") },
+en "Dungeons"
+tr "Подземелья"
+
+# AppGallery.cpp:804  { "dungeons", N_("Dungeons") }, { "locations", N_("Locations") }, { "homes", N_("Player homes") }, { "npcs", N_("NPCs") },
+en "Locations"
+tr "Локации"
+
+# AppGallery.cpp:804  { "dungeons", N_("Dungeons") }, { "locations", N_("Locations") }, { "homes", N_("Player homes") }, { "npcs", N_("NPCs") },
+en "Player homes"
+tr "Дома игрока"
+
+# AppGallery.cpp:804  { "dungeons", N_("Dungeons") }, { "locations", N_("Locations") }, { "homes", N_("Player homes") }, { "npcs", N_("NPCs") },
+en "NPCs"
+tr "NPC"
+
+# AppGallery.cpp:805  { "followers", N_("Followers") }, { "quests", N_("Quests") }, { "animation", N_("Animation") }, { "armor", N_("Armor and clothing") },
+# AppSkyFollowers.cpp:230  if (ImGui::BeginTabItem(trId("Followers"))) {
+# AppTransplant.cpp:201  list(tr("Followers"), followers);
+en "Followers"
+tr "Спутники"
+
+# AppGallery.cpp:805  { "followers", N_("Followers") }, { "quests", N_("Quests") }, { "animation", N_("Animation") }, { "armor", N_("Armor and clothing") },
+en "Animation"
+tr "Анимация"
+
+# AppGallery.cpp:805  { "followers", N_("Followers") }, { "quests", N_("Quests") }, { "animation", N_("Animation") }, { "armor", N_("Armor and clothing") },
+# AppTransplant.cpp:593  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Arrows and bolts") : t == "BOOK" ? tr("Books and spell
+# AppTransplantF4.cpp:147  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Ammunition") : t == "ALCH" ? tr("Aid: food, drink, che
+en "Armor and clothing"
+tr "Броня и одежда"
+
+# AppGallery.cpp:806  { "weapons", N_("Weapons") }, { "items", N_("Items") }, { "ui", N_("User interface") }, { "sex", N_("Adult") },
+en "User interface"
+tr "Интерфейс"
+
+# AppGallery.cpp:806  { "weapons", N_("Weapons") }, { "items", N_("Items") }, { "ui", N_("User interface") }, { "sex", N_("Adult") },
+en "Adult"
+tr "Для взрослых"
+
+# AppGallery.cpp:807  { "body", N_("Body, face and hair") }, { "races", N_("Races and classes") }, { "creatures", N_("Creatures and mounts") },
+en "Body, face and hair"
+tr "Тело, лицо и волосы"
+
+# AppGallery.cpp:807  { "body", N_("Body, face and hair") }, { "races", N_("Races and classes") }, { "creatures", N_("Creatures and mounts") },
+en "Races and classes"
+tr "Расы и классы"
+
+# AppGallery.cpp:807  { "body", N_("Body, face and hair") }, { "races", N_("Races and classes") }, { "creatures", N_("Creatures and mounts") },
+en "Creatures and mounts"
+tr "Существа и ездовые животные"
+
+# AppGallery.cpp:808  { "audio", N_("Audio and music") }, { "visuals", N_("Visuals and graphics") }, { "environment", N_("Environment") },
+en "Audio and music"
+tr "Звук и музыка"
+
+# AppGallery.cpp:808  { "audio", N_("Audio and music") }, { "visuals", N_("Visuals and graphics") }, { "environment", N_("Environment") },
+en "Visuals and graphics"
+tr "Визуал и графика"
+
+# AppGallery.cpp:808  { "audio", N_("Audio and music") }, { "visuals", N_("Visuals and graphics") }, { "environment", N_("Environment") },
+en "Environment"
+tr "Окружение"
+
+# AppGallery.cpp:809  { "gameplay", N_("Gameplay") }, { "immersion", N_("Immersion") }, { "overhauls", N_("Overhauls") }, { "fixes", N_("Bug fixes") },
+en "Gameplay"
+tr "Геймплей"
+
+# AppGallery.cpp:809  { "gameplay", N_("Gameplay") }, { "immersion", N_("Immersion") }, { "overhauls", N_("Overhauls") }, { "fixes", N_("Bug fixes") },
+en "Immersion"
+tr "Погружение"
+
+# AppGallery.cpp:809  { "gameplay", N_("Gameplay") }, { "immersion", N_("Immersion") }, { "overhauls", N_("Overhauls") }, { "fixes", N_("Bug fixes") },
+en "Overhauls"
+tr "Переработки"
+
+# AppGallery.cpp:809  { "gameplay", N_("Gameplay") }, { "immersion", N_("Immersion") }, { "overhauls", N_("Overhauls") }, { "fixes", N_("Bug fixes") },
+en "Bug fixes"
+tr "Исправления ошибок"
+
+# AppGallery.cpp:810  { "patches", N_("Patches") }, { "utilities", N_("Utilities") }, { "resources", N_("Modders resources") }, { "crafting", N_("Crafting") },
+en "Patches"
+tr "Патчи"
+
+# AppGallery.cpp:810  { "patches", N_("Patches") }, { "utilities", N_("Utilities") }, { "resources", N_("Modders resources") }, { "crafting", N_("Crafting") },
+en "Utilities"
+tr "Утилиты"
+
+# AppGallery.cpp:810  { "patches", N_("Patches") }, { "utilities", N_("Utilities") }, { "resources", N_("Modders resources") }, { "crafting", N_("Crafting") },
+en "Modders resources"
+tr "Ресурсы для моддеров"
+
+# AppGallery.cpp:810  { "patches", N_("Patches") }, { "utilities", N_("Utilities") }, { "resources", N_("Modders resources") }, { "crafting", N_("Crafting") },
+en "Crafting"
+tr "Ремесло"
+
+# AppGallery.cpp:811  { "stealth", N_("Stealth") }, { "skills", N_("Skills and perks") }, { "survival", N_("Survival and needs") },
+en "Stealth"
+tr "Скрытность"
+
+# AppGallery.cpp:811  { "stealth", N_("Stealth") }, { "skills", N_("Skills and perks") }, { "survival", N_("Survival and needs") },
+en "Skills and perks"
+tr "Навыки и перки"
+
+# AppGallery.cpp:811  { "stealth", N_("Stealth") }, { "skills", N_("Skills and perks") }, { "survival", N_("Survival and needs") },
+en "Survival and needs"
+tr "Выживание и потребности"
+
+# AppGallery.cpp:812  { "factions", N_("Guilds and factions") }, { "cheats", N_("Cheats") }, { "ships", N_("Ships") } };
+en "Guilds and factions"
+tr "Гильдии и фракции"
+
+# AppGallery.cpp:812  { "factions", N_("Guilds and factions") }, { "cheats", N_("Cheats") }, { "ships", N_("Ships") } };
+en "Cheats"
+tr "Читы"
+
+# AppGallery.cpp:812  { "factions", N_("Guilds and factions") }, { "cheats", N_("Cheats") }, { "ships", N_("Ships") } };
+# AppHome.cpp:444  { Sc::kShipsSF, tr("Ships"), tr("your ships and their cargo"),
+# AppStarfield.cpp:1275  if (!ImGui::Begin(trId("Ships"), &_showShipsSF, ImGuiWindowFlags_NoCollapse)) {
+en "Ships"
+tr "Корабли"
+
+# AppGallery.cpp:824  const char* kBuilderFields[] = { N_("mods about"), N_("mod / plugin"), N_("character"), N_("place"), N_("file"), N_("level"), N_("date"),
+en "mods about"
+tr "моды о"
+
+# AppGallery.cpp:824  const char* kBuilderFields[] = { N_("mods about"), N_("mod / plugin"), N_("character"), N_("place"), N_("file"), N_("level"), N_("date"),
+en "mod / plugin"
+tr "мод / плагин"
+
+# AppGallery.cpp:824  const char* kBuilderFields[] = { N_("mods about"), N_("mod / plugin"), N_("character"), N_("place"), N_("file"), N_("level"), N_("date"),
+en "character"
+tr "персонаж"
+
+# AppGallery.cpp:824  const char* kBuilderFields[] = { N_("mods about"), N_("mod / plugin"), N_("character"), N_("place"), N_("file"), N_("level"), N_("date"),
+en "place"
+tr "место"
+
+# AppGallery.cpp:824  const char* kBuilderFields[] = { N_("mods about"), N_("mod / plugin"), N_("character"), N_("place"), N_("file"), N_("level"), N_("date"),
+en "file"
+tr "файл"
+
+# AppGallery.cpp:824  const char* kBuilderFields[] = { N_("mods about"), N_("mod / plugin"), N_("character"), N_("place"), N_("file"), N_("level"), N_("date"),
+# AppStarfield.cpp:1510  ImGui::InputInt(tr("level"), &wantLevel);
+en "level"
+tr "уровень"
+
+# AppGallery.cpp:824  const char* kBuilderFields[] = { N_("mods about"), N_("mod / plugin"), N_("character"), N_("place"), N_("file"), N_("level"), N_("date"),
+en "date"
+tr "дата"
+
+# AppGallery.cpp:825  N_("missing mods"), N_("game") };
+en "missing mods"
+tr "нет модов"
+
+# AppGallery.cpp:825  N_("missing mods"), N_("game") };
+en "game"
+tr "игра"
+
+# AppGallery.cpp:826  const char* kTextOps[] = { N_("contains"), N_("is exactly") };
+en "contains"
+tr "содержит"
+
+# AppGallery.cpp:826  const char* kTextOps[] = { N_("contains"), N_("is exactly") };
+en "is exactly"
+tr "точно"
+
+# AppGallery.cpp:827  const char* kNumOps[] = { N_("is"), N_("over"), N_("under"), N_("between") };
+en "is"
+tr "равно"
+
+# AppGallery.cpp:827  const char* kNumOps[] = { N_("is"), N_("over"), N_("under"), N_("between") };
+en "over"
+tr "больше"
+
+# AppGallery.cpp:827  const char* kNumOps[] = { N_("is"), N_("over"), N_("under"), N_("between") };
+en "under"
+tr "меньше"
+
+# AppGallery.cpp:827  const char* kNumOps[] = { N_("is"), N_("over"), N_("under"), N_("between") };
+# AppGallery.cpp:828  const char* kDateOps[] = { N_("on"), N_("before"), N_("after"), N_("between") };
+en "between"
+tr "между"
+
+# AppGallery.cpp:828  const char* kDateOps[] = { N_("on"), N_("before"), N_("after"), N_("between") };
+en "on"
+tr "в день"
+
+# AppGallery.cpp:828  const char* kDateOps[] = { N_("on"), N_("before"), N_("after"), N_("between") };
+en "before"
+tr "до"
+
+# AppGallery.cpp:828  const char* kDateOps[] = { N_("on"), N_("before"), N_("after"), N_("between") };
+en "after"
+tr "после"
+
+# AppGallery.cpp:829  const std::pair<const char*, const char*> kGames[] = { { "skyrim", N_("Skyrim (any)") }, { "se", "Skyrim Special Edition" },
+en "Skyrim (any)"
+tr "Skyrim (любой)"
+
+# AppGallery.cpp:853  case topics::Source::kUser: return tr("your own topic");
+en "your own topic"
+tr "ваш собственный вид"
+
+# AppGallery.cpp:854  case topics::Source::kCategory: return Fmtg(tr("from Mod Organizer: %s"), a_h.detail.c_str());
+en "from Mod Organizer: %s"
+tr "из Mod Organizer: %s"
+
+# AppGallery.cpp:855  case topics::Source::kContent: return Fmtg(tr("guessed from its records: %s"), a_h.detail.c_str());
+en "guessed from its records: %s"
+tr "угадано по его записям: %s"
+
+# AppGallery.cpp:856  default: return Fmtg(tr("guessed from the name: %s"), a_h.detail.c_str());
+en "guessed from the name: %s"
+tr "угадано по имени: %s"
+
+# AppGallery.cpp:893  source = tr("Mod Organizer profile \"") + profile + "\"";
+# AppMissing.cpp:208  in.source = tr("Mod Organizer profile \"") + _profile + "\"";
+# AppMissing.cpp:224  in.source = tr("Mod Organizer profile \"") + _profile + "\"";
+en "Mod Organizer profile \""
+tr "Профиль Mod Organizer \""
+
+# AppGallery.cpp:906  source = tr("your load order (plugins.txt)");
+# AppMissing.cpp:253  out.missingSource = order->pluginsTxtFound ? (a_in.sfMo2 ? a_in.source : tr("your load order (plugins.txt)"))
+en "your load order (plugins.txt)"
+tr "вашем порядке загрузки (plugins.txt)"
+
+# AppGallery.cpp:923  lo.reason = tr("The Starfield game folder was not found, so its load order is not known (Settings).");
+en "The Starfield game folder was not found, so its load order is not known (Settings)."
+tr "Папка игры Starfield не найдена, поэтому порядок загрузки неизвестен (Настройки)."
+
+# AppGallery.cpp:930  lo.reason = Fmtg(tr("No load order was found: %s could not be read. Set the game folder or Mod Organizer in Settings."),
+en "No load order was found: %s could not be read. Set the game folder or Mod Organizer in Settings."
+tr "Порядок загрузки не найден: не удалось прочитать %s. Укажите папку игры или Mod Organizer в Настройках."
+
+# AppGallery.cpp:1045  ImGui::TextUnformatted(tr("Filter:"));
+en "Filter:"
+tr "Фильтр:"
+
+# AppGallery.cpp:1049  ImGui::InputTextWithHint("##gfind", tr("find (name, place, file) or a filter: about:combat AND NOT about:lighting, level>30..."),
+en "find (name, place, file) or a filter: about:combat AND NOT about:lighting, level>30..."
+tr "поиск (имя, место, файл) или фильтр: about:combat AND NOT about:lighting, level>30..."
+
+# AppGallery.cpp:1052  if (ImGui::Button(tr("Filter builder..."))) {
+en "Filter builder..."
+tr "Конструктор фильтра..."
+
+# AppGallery.cpp:1056  tips::Tip(tr("Make the filter with lists and buttons instead of typing it."));
+en "Make the filter with lists and buttons instead of typing it."
+tr "Собрать фильтр из списков и кнопок, а не печатать его."
+
+# AppGallery.cpp:1060  ImGui::SetTooltip(tr("Words alone search the character, the place and the file name, as before.\n"
+en "Words alone search the character, the place and the file name, as before.\nA filter: fields, AND, OR, NOT, ( ) and \"quotes\" for values with spaces:\n  mod:\"Lordbound.esp\" AND NOT mod:\"SexLab.esm\" AND date:2026-12-01..2026-12-28\n  about:combat AND NOT about:lighting\n  level>30 OR (missing>0 AND name:Lydia)\nFields: mod (a plugin's name or a part of it, light plugins too), name, place, file, level (= < > or 10..20),\ndate (the save file's day: 2026-12-01, a..b, < before, > after), missing (plugins not in your load order),\ngame (skyrim, se, le, fo4, starfield, fnv), about (what kind of mods the save uses).\nPlain English works too:\n  include mods about combat not lighting\n  mods about lighting and not castles\n  mod:\"Lordbound.esp\" and not missing>0 and date:2026-12-01..2026-12-28\n  between Dec 1 and Dec 28 / level over 30 / missing mods / saved today / last 7 days\nKinds of mods: %s"
+tr "Слова без полей ищут по персонажу, месту и имени файла, как раньше.\nФильтр: поля, AND, OR, NOT, ( ) и \"кавычки\" для значений с пробелами:\n  mod:\"Lordbound.esp\" AND NOT mod:\"SexLab.esm\" AND date:2026-12-01..2026-12-28\n  about:combat AND NOT about:lighting\n  level>30 OR (missing>0 AND name:Lydia)\nПоля: mod (имя плагина или его часть, лёгкие плагины тоже), name, place, file, level (= < > или 10..20),\ndate (день файла сохранения: 2026-12-01, a..b, < до, > после), missing (плагины, которых нет в порядке загрузки),\ngame (skyrim, se, le, fo4, starfield, fnv), about (какие виды модов использует сохранение).\nМожно и простым английским:\n  include mods about combat not lighting\n  mods about lighting and not castles\n  mod:\"Lordbound.esp\" and not missing>0 and date:2026-12-01..2026-12-28\n  between Dec 1 and Dec 28 / level over 30 / missing mods / saved today / last 7 days\nВиды модов: %s"
+
+# AppGallery.cpp:1079  if (ImGui::Button(tr("Ask AI"))) {
+en "Ask AI"
+tr "Спросить ИИ"
+
+# AppGallery.cpp:1097  tips::Tip(tr("Let the AI of the AI chat (its settings) turn what you typed into a filter. The filter works without it too."));
+en "Let the AI of the AI chat (its settings) turn what you typed into a filter. The filter works without it too."
+tr "ИИ из чата ИИ (его настройки) превратит написанное в фильтр. Фильтр работает и без него."
+
+# AppGallery.cpp:1101  if (ImGui::Button(tr("Clear##gfind"))) {
+# AppMore.cpp:762  if (ImGui::Button(tr("Clear"))) {
+# AppQuests.cpp:575  if (ImGui::Button(tr("Clear"), ImVec2(-1, 0))) {
+en "Clear"
+tr "Очистить"
+
+# AppGallery.cpp:1124  g.aiError = Fmtg(tr("The AI could not answer: %s"), err.c_str());
+en "The AI could not answer: %s"
+tr "ИИ не смог ответить: %s"
+
+# AppGallery.cpp:1129  g.aiError = Fmtg(tr("The AI's answer is not a filter ReSaver Plus understands: %s"), answer.substr(0, 300).c_str());
+en "The AI's answer is not a filter ReSaver Plus understands: %s"
+tr "Ответ ИИ — не фильтр, понятный ReSaver Plus: %s"
+
+# AppGallery.cpp:1148  case sfilter::Error::kUnbalanced: why = Fmtg(tr("a bracket is not closed or not opened (%s)."), p.detail.c_str()); break;
+en "a bracket is not closed or not opened (%s)."
+tr "скобка не закрыта или не открыта (%s)."
+
+# AppGallery.cpp:1150  why = p.detail.empty() ? std::string(tr("it ends too soon.")) : Fmtg(tr("something is missing after %s."), p.detail.c_str());
+en "it ends too soon."
+tr "он обрывается слишком рано."
+
+# AppGallery.cpp:1150  why = p.detail.empty() ? std::string(tr("it ends too soon.")) : Fmtg(tr("something is missing after %s."), p.detail.c_str());
+en "something is missing after %s."
+tr "после %s чего-то не хватает."
+
+# AppGallery.cpp:1153  why = Fmtg(tr("\"%s\" is not a field (mod, name, place, file, level, date, missing, game, about)."), p.detail.c_str());
+en "\"%s\" is not a field (mod, name, place, file, level, date, missing, game, about)."
+tr "«%s» — не поле (mod, name, place, file, level, date, missing, game, about)."
+
+# AppGallery.cpp:1156  why = Fmtg(tr("\"%s\" is not a kind of mod it knows. Known: %s."), p.detail.c_str(), topics::KnownList().c_str());
+en "\"%s\" is not a kind of mod it knows. Known: %s."
+tr "«%s» — неизвестный вид модов. Известны: %s."
+
+# AppGallery.cpp:1158  case sfilter::Error::kBadNumber: why = Fmtg(tr("\"%s\" is not a number."), p.detail.c_str()); break;
+en "\"%s\" is not a number."
+tr "«%s» — не число."
+
+# AppGallery.cpp:1159  case sfilter::Error::kBadDate: why = Fmtg(tr("\"%s\" is not a date (2026-12-01 or Dec 1)."), p.detail.c_str()); break;
+en "\"%s\" is not a date (2026-12-01 or Dec 1)."
+tr "«%s» — не дата (2026-12-01 или Dec 1)."
+
+# AppGallery.cpp:1161  why = p.detail.find_first_not_of("<>=:") == std::string::npos ? Fmtg(tr("\"%s\" needs a field before it (level>30)."), p.detail.c_str())
+en "\"%s\" needs a field before it (level>30)."
+tr "Перед «%s» нужно поле (level>30)."
+
+# AppGallery.cpp:1162  : Fmtg(tr("%s cannot use < or > (use : or =)."), p.detail.c_str());
+en "%s cannot use < or > (use : or =)."
+tr "для %s нельзя < или > (используйте : или =)."
+
+# AppGallery.cpp:1164  default: why = Fmtg(tr("%s needs something before it."), p.detail.c_str()); break;
+en "%s needs something before it."
+tr "перед %s чего-то не хватает."
+
+# AppGallery.cpp:1167  ImGui::TextWrapped("%s", Fmtg(tr("Filter not understood: %s Nothing is hidden."), why.c_str()).c_str());
+en "Filter not understood: %s Nothing is hidden."
+tr "Фильтр не понят: %s Ничего не скрыто."
+
+# AppGallery.cpp:1170  ImGui::TextDisabled(tr("Understood as: %s"), p.canonical.c_str());
+en "Understood as: %s"
+tr "Понято как: %s"
+
+# AppGallery.cpp:1173  ImGui::TextDisabled(tr("(reading the saves' plugin lists: %zu of %zu; the saves not read yet are hidden)"), g.pluginsReadCount.load(),
+en "(reading the saves' plugin lists: %zu of %zu; the saves not read yet are hidden)"
+tr "(чтение списков плагинов: %zu из %zu; ещё не прочитанные сохранения скрыты)"
+
+# AppGallery.cpp:1178  ImGui::TextDisabled(tr("(reading what kind of mods the plugins are: %zu of %zu)"), g.topicsDone.load(), g.topicsTotal);
+en "(reading what kind of mods the plugins are: %zu of %zu)"
+tr "(определение видов модов: %zu из %zu)"
+
+# AppGallery.cpp:1182  ImGui::TextDisabled("%s", tr("The AI is turning your words into a filter..."));
+en "The AI is turning your words into a filter..."
+tr "ИИ превращает ваши слова в фильтр..."
+
+# AppGallery.cpp:1194  if (!ImGui::Begin(trId("Filter builder"), &g.showBuilder, ImGuiWindowFlags_NoCollapse)) {
+en "Filter builder"
+tr "Конструктор фильтра"
+
+# AppGallery.cpp:1220  ImGui::TextWrapped("%s", tr("Each row is one condition. Include keeps the saves that match it, Exclude hides them. AND: this row must match "
+en "Each row is one condition. Include keeps the saves that match it, Exclude hides them. AND: this row must match too; OR: this row or the ones before it (AND goes first, as in the find box)."
+tr "Каждая строка — одно условие. «Включить» оставляет подходящие сохранения, «Исключить» скрывает их. AND: эта строка тоже должна подходить; OR: эта строка или предыдущие (AND выполняется первым, как в поле поиска)."
+
+# AppGallery.cpp:1223  ImGui::TextDisabled(tr("Reading the saves' plugin lists: %zu of %zu..."), g.pluginsReadCount.load(), g.entries.size());
+en "Reading the saves' plugin lists: %zu of %zu..."
+tr "Чтение списков плагинов сохранений: %zu из %zu..."
+
+# AppGallery.cpp:1225  ImGui::TextDisabled(tr("Reading what kind of mods the plugins are: %zu of %zu..."), g.topicsDone.load(), g.topicsTotal);
+en "Reading what kind of mods the plugins are: %zu of %zu..."
+tr "Определение видов модов: %zu из %zu..."
+
+# AppGallery.cpp:1227  ImGui::TextDisabled(tr("Kinds of mods: %zu plugins have a Mod Organizer / Nexus category, %zu were guessed from their records or names, "
+en "Kinds of mods: %zu plugins have a Mod Organizer / Nexus category, %zu were guessed from their records or names, %zu are not known, %zu are the game's own."
+tr "Виды модов: у %zu плагинов есть категория Mod Organizer / Nexus, %zu угаданы по записям или именам, %zu неизвестны, %zu — файлы самой игры."
+
+# AppGallery.cpp:1230  tips::Tip(tr("Mod Organizer: the Nexus category of the mod that has the plugin (meta.ini). Otherwise the kind is guessed from what "
+en "Mod Organizer: the Nexus category of the mod that has the plugin (meta.ini). Otherwise the kind is guessed from what the plugin's records are (lights, weathers, NPCs...) and from its name. Right-click a plugin in the mod list to set its kinds yourself: yours win."
+tr "Mod Organizer: категория Nexus мода, в котором есть плагин (meta.ini). Иначе вид угадывается по записям плагина (свет, погода, NPC...) и по его имени. Щёлкните плагин в списке модов правой кнопкой, чтобы задать виды самому: ваши важнее."
+
+# AppGallery.cpp:1241  t += "\n" + std::string(tr("Still reading what kind of mods the plugins are..."));
+# AppGallery.cpp:1266  ImGui::TextDisabled("%s", tr("Still reading what kind of mods the plugins are..."));
+en "Still reading what kind of mods the plugins are..."
+tr "Виды модов ещё определяются..."
+
+# AppGallery.cpp:1243  t += "\n" + std::string(tr("No kind known."));
+# AppGallery.cpp:1254  t += "\n" + std::string(tr("No kind known."));
+en "No kind known."
+tr "Вид неизвестен."
+
+# AppGallery.cpp:1246  t += "\n" + Fmtg(tr("Mod Organizer mod: %s"), pt->mod.c_str());
+en "Mod Organizer mod: %s"
+tr "Мод в Mod Organizer: %s"
+
+# AppGallery.cpp:1249  t += "\n" + Fmtg(tr("Category: %s"), c.c_str());
+en "Category: %s"
+tr "Категория: %s"
+
+# AppGallery.cpp:1252  t += "\n" + std::string(tr("A file of the game itself: no kind."));
+en "A file of the game itself: no kind."
+tr "Файл самой игры: без вида."
+
+# AppGallery.cpp:1260  t += "\n" + std::string(tr("Right-click to set its kinds yourself."));
+en "Right-click to set its kinds yourself."
+tr "Правый щелчок — задать виды самому."
+
+# AppGallery.cpp:1264  ImGui::Text(tr("Kinds of %s"), a_plugin.c_str());
+en "Kinds of %s"
+tr "Виды %s"
+
+# AppGallery.cpp:1293  if (mine && ImGui::Button(tr("Use the kinds that were found again"))) {
+en "Use the kinds that were found again"
+tr "Снова использовать найденные виды"
+
+# AppGallery.cpp:1298  ImGui::TextDisabled("%s", tr("Your own kinds win over Mod Organizer's and the guesses (kept in resaverpp-topics.json)."));
+en "Your own kinds win over Mod Organizer's and the guesses (kept in resaverpp-topics.json)."
+tr "Ваши виды важнее Mod Organizer и догадок (хранятся в resaverpp-topics.json)."
+
+# AppGallery.cpp:1314  const char* joins[] = { tr("AND"), tr("OR") };
+en "AND"
+tr "AND"
+
+# AppGallery.cpp:1314  const char* joins[] = { tr("AND"), tr("OR") };
+en "OR"
+tr "OR"
+
+# AppGallery.cpp:1315  const char* incl[] = { tr("Include"), tr("Exclude") };
+en "Include"
+tr "Включить"
+
+# AppGallery.cpp:1315  const char* incl[] = { tr("Include"), tr("Exclude") };
+en "Exclude"
+tr "Исключить"
+
+# AppGallery.cpp:1344  const std::string preview = r.value[0] ? TopicLabel(r.value) : tr("(pick a kind)");
+en "(pick a kind)"
+tr "(выберите вид)"
+
+# AppGallery.cpp:1356  ImGui::SetTooltip(tr("Words for it: %s\n(the number is how many plugins of these saves are of this kind)"), words.c_str());
+en "Words for it: %s\n(the number is how many plugins of these saves are of this kind)"
+tr "Слова для него: %s\n(число — сколько плагинов этих сохранений этого вида)"
+
+# AppGallery.cpp:1369  ImGui::InputTextWithHint("##v", tr("plugin name or a part of it"), r.value, sizeof(r.value));
+en "plugin name or a part of it"
+tr "имя плагина или его часть"
+
+# AppGallery.cpp:1376  ImGui::InputTextWithHint("##pf", tr("find"), g.pluginFind, sizeof(g.pluginFind));
+en "find"
+tr "найти"
+
+# AppGallery.cpp:1395  ImGui::TextDisabled("%s", tr("(no plugin lists read yet)"));
+en "(no plugin lists read yet)"
+tr "(списки плагинов ещё не прочитаны)"
+
+# AppGallery.cpp:1399  tips::Tip(tr("The plugins of the saves in this folder. Right-click one to set what kind of mod it is."));
+en "The plugins of the saves in this folder. Right-click one to set what kind of mod it is."
+tr "Плагины сохранений в этой папке. Правый щелчок — задать вид мода."
+
+# AppGallery.cpp:1420  ImGui::TextUnformatted(tr("and"));
+# AppGallery.cpp:1436  ImGui::TextUnformatted(tr("and"));
+en "and"
+tr "и"
+
+# AppGallery.cpp:1442  if (ImGui::SmallButton(tr("today"))) {
+en "today"
+tr "сегодня"
+
+# AppGallery.cpp:1446  tips::Tip(tr("A day as 2026-12-01 (or Dec 1, 2026-12 for a whole month). The save file's date counts."));
+en "A day as 2026-12-01 (or Dec 1, 2026-12 for a whole month). The save file's date counts."
+tr "День как 2026-12-01 (или Dec 1, 2026-12 — весь месяц). Учитывается дата файла сохранения."
+
+# AppGallery.cpp:1452  const char* cur = tr("(pick a game)");
+en "(pick a game)"
+tr "(выберите игру)"
+
+# AppGallery.cpp:1472  tips::Tip(tr("Remove this row."));
+en "Remove this row."
+tr "Удалить эту строку."
+
+# AppGallery.cpp:1478  if (ImGui::Button(tr("Add a row"))) {
+en "Add a row"
+tr "Добавить строку"
+
+# AppGallery.cpp:1482  if (ImGui::Button(tr("Start again"))) {
+en "Start again"
+tr "Начать заново"
+
+# AppGallery.cpp:1539  ImGui::TextUnformatted(tr("The filter:"));
+en "The filter:"
+tr "Фильтр:"
+
+# AppGallery.cpp:1542  ImGui::TextDisabled("%s", tr("(nothing chosen yet)"));
+en "(nothing chosen yet)"
+tr "(пока ничего не выбрано)"
+
+# AppGallery.cpp:1548  ImGui::TextWrapped("%s", tr("A value is not right (a date as 2026-12-01, a number for level and missing mods)."));
+en "A value is not right (a date as 2026-12-01, a number for level and missing mods)."
+tr "Значение неверно (дата как 2026-12-01, число для уровня и недостающих модов)."
+
+# AppGallery.cpp:1553  if (ImGui::Button(tr("Put it in the find box"))) {
+en "Put it in the find box"
+tr "Вставить в поле поиска"
+
+# AppGallery.cpp:1557  if (ImGui::Button(tr("Put it in and close"))) {
+en "Put it in and close"
+tr "Вставить и закрыть"
 
 # AppHome.cpp:171  _status = std::string(tr("Not for Fallout 4 saves yet: ")) + tr(kSkyrimOnlyTip);
 en "Not for Fallout 4 saves yet: "
@@ -8506,11 +9046,6 @@ tr "предметы и кредиты, характеристики"
 # AppHome.cpp:442  tr("Your character's items and credits as the save keeps them, with their counts (editable), and your saved actor values."),
 en "Your character's items and credits as the save keeps them, with their counts (editable), and your saved actor values."
 tr "Предметы и кредиты вашего персонажа в том виде, в каком их хранит сохранение, с количеством (можно менять), и сохранённые значения характеристик."
-
-# AppHome.cpp:444  { Sc::kShipsSF, tr("Ships"), tr("your ships and their cargo"),
-# AppStarfield.cpp:1275  if (!ImGui::Begin(trId("Ships"), &_showShipsSF, ImGuiWindowFlags_NoCollapse)) {
-en "Ships"
-tr "Корабли"
 
 # AppHome.cpp:444  { Sc::kShipsSF, tr("Ships"), tr("your ships and their cargo"),
 en "your ships and their cargo"
@@ -9304,11 +9839,6 @@ tr "С этими фильтрами показывать нечего."
 en "Switched to the Mod Organizer profile \"%s\"%s: %.0f%% of this save's plugins are enabled in it, only %.0f%% in \"%s\". (Options > Settings to pick another.)"
 tr "Выбран профиль Mod Organizer \"%s\"%s: в нём включено %.0f%% плагинов этого сохранения, тогда как только %.0f%% включено в \"%s\". (Другой можно выбрать в Options > Settings.)"
 
-# AppMissing.cpp:208  in.source = tr("Mod Organizer profile \"") + _profile + "\"";
-# AppMissing.cpp:224  in.source = tr("Mod Organizer profile \"") + _profile + "\"";
-en "Mod Organizer profile \""
-tr "Профиль Mod Organizer \""
-
 # AppMissing.cpp:212  in.source = _vortex ? tr("your load order (Vortex)") : tr("your load order");
 # AppMissing.cpp:227  in.source = _vortex ? tr("your load order (Vortex)") : tr("your load order");
 en "your load order (Vortex)"
@@ -9319,10 +9849,6 @@ tr "ваш порядок загрузки (Vortex)"
 # AppMissing.cpp:227  in.source = _vortex ? tr("your load order (Vortex)") : tr("your load order");
 en "your load order"
 tr "ваш порядок загрузки"
-
-# AppMissing.cpp:253  out.missingSource = order->pluginsTxtFound ? (a_in.sfMo2 ? a_in.source : tr("your load order (plugins.txt)"))
-en "your load order (plugins.txt)"
-tr "вашем порядке загрузки (plugins.txt)"
 
 # AppMissing.cpp:254  : tr("your game (no plugins.txt: only its own files load)");
 en "your game (no plugins.txt: only its own files load)"
@@ -10048,455 +10574,449 @@ tr "Лог"
 en "Copy the whole log to the clipboard (e.g. to paste in a bug report)."
 tr "Скопировать весь лог в буфер обмена (например, чтобы вставить в отчёт об ошибке)."
 
-# AppMore.cpp:762  if (ImGui::Button(tr("Clear"))) {
-# AppQuests.cpp:575  if (ImGui::Button(tr("Clear"), ImVec2(-1, 0))) {
-# AppTools.cpp:1527  if (ImGui::SmallButton(tr("Clear##p"))) {
-en "Clear"
-tr "Очистить"
-
 # AppMore.cpp:765  tips::Tip(tr("Empty the log."));
 en "Empty the log."
 tr "Очистить лог."
 
 # AppMore.cpp:798  const std::string label = i18n::IsEnglish() ? std::string("Language") : std::string(tr("Language")) + " (Language)";
-# AppMore.cpp:934  ImGui::SeparatorText(tr("Language"));
+# AppMore.cpp:948  ImGui::SeparatorText(tr("Language"));
 en "Language"
 tr "Язык"
 
 # AppMore.cpp:807  tips::Tip(tr("The language of ReSaver Plus. It changes at once and is kept in resaverpp.ini (language=)."));
-# AppMore.cpp:945  tips::Tip(tr("The language of ReSaver Plus. It changes at once and is kept in resaverpp.ini (language=)."));
+# AppMore.cpp:959  tips::Tip(tr("The language of ReSaver Plus. It changes at once and is kept in resaverpp.ini (language=)."));
 en "The language of ReSaver Plus. It changes at once and is kept in resaverpp.ini (language=)."
 tr "Язык ReSaver Plus. Меняется сразу и сохраняется в resaverpp.ini (language=)."
 
-# AppMore.cpp:822  ImGui::TextUnformatted(tr("Text size"));
+# AppMore.cpp:823  ImGui::TextUnformatted(tr("Text size"));
 en "Text size"
 tr "Размер текста"
 
-# AppMore.cpp:830  tips::Tip(tr("Smaller text."));
+# AppMore.cpp:831  tips::Tip(tr("Smaller text."));
 en "Smaller text."
 tr "Текст мельче."
 
-# AppMore.cpp:833  ImGui::SliderInt("##textsize", &_fontSizeEdit, static_cast<int>(fonts::kMinSize), static_cast<int>(fonts::kMaxSize), tr("%d px"),
+# AppMore.cpp:834  ImGui::SliderInt("##textsize", &_fontSizeEdit, static_cast<int>(fonts::kMinSize), static_cast<int>(fonts::kMaxSize), tr("%d px"),
 en "%d px"
 tr "%d пикс."
 
-# AppMore.cpp:838  tips::Tip(tr("Drag to choose the text size; it changes when you let go. 17 px is the normal size. Kept in resaverpp.ini (font_size=)."));
+# AppMore.cpp:839  tips::Tip(tr("Drag to choose the text size; it changes when you let go. 17 px is the normal size. Kept in resaverpp.ini (font_size=)."));
 en "Drag to choose the text size; it changes when you let go. 17 px is the normal size. Kept in resaverpp.ini (font_size=)."
 tr "Перетащите, чтобы выбрать размер текста; он меняется, когда вы отпустите кнопку мыши. Обычный размер: 17 пикс. Хранится в resaverpp.ini (font_size=)."
 
-# AppMore.cpp:846  tips::Tip(tr("Bigger text."));
+# AppMore.cpp:847  tips::Tip(tr("Bigger text."));
 en "Bigger text."
 tr "Текст крупнее."
 
-# AppMore.cpp:849  if (ImGui::Button(tr("Normal size"))) {
+# AppMore.cpp:850  if (ImGui::Button(tr("Normal size"))) {
 en "Normal size"
 tr "Обычный размер"
 
-# AppMore.cpp:856  const char*  text = tr("Preview: this is how big the text will be.");
+# AppMore.cpp:857  const char*  text = tr("Preview: this is how big the text will be.");
 en "Preview: this is how big the text will be."
 tr "Образец: такого размера будет текст."
 
-# AppMore.cpp:864  ImGui::TextUnformatted(tr("Font"));
+# AppMore.cpp:866  ImGui::TextUnformatted(tr("Font"));
 en "Font"
 tr "Шрифт"
 
-# AppMore.cpp:867  std::string current = tr("Default (built-in)");
-# AppMore.cpp:883  if (ImGui::Selectable(tr("Default (built-in)"), fonts::FaceFile().empty())) {
+# AppMore.cpp:869  std::string current = tr("Default (built-in)");
+# AppMore.cpp:885  if (ImGui::Selectable(tr("Default (built-in)"), fonts::FaceFile().empty())) {
 en "Default (built-in)"
 tr "По умолчанию (встроенный)"
 
-# AppMore.cpp:880  tips::Tip(tr("The font of ReSaver++: any font installed in Windows. Letters the font does not have (Russian, Chinese...) come from the "
+# AppMore.cpp:882  tips::Tip(tr("The font of ReSaver++: any font installed in Windows. Letters the font does not have (Russian, Chinese...) come from the "
 en "The font of ReSaver++: any font installed in Windows. Letters the font does not have (Russian, Chinese...) come from the default fonts. Kept in resaverpp.ini (font_file=)."
 tr "Шрифт ReSaver++: любой шрифт, установленный в Windows. Буквы, которых в шрифте нет (русские, китайские...), берутся из шрифтов по умолчанию. Хранится в resaverpp.ini (font_file=)."
 
-# AppMore.cpp:887  ImGui::TextDisabled("%s", tr("Reading the installed fonts..."));
+# AppMore.cpp:889  ImGui::TextDisabled("%s", tr("Reading the installed fonts..."));
 en "Reading the installed fonts..."
 tr "Чтение установленных шрифтов..."
 
-# AppMore.cpp:893  ImGui::InputTextWithHint("##fontfilter", tr("Search the fonts"), _fontFilter, sizeof(_fontFilter));
+# AppMore.cpp:895  ImGui::InputTextWithHint("##fontfilter", tr("Search the fonts"), _fontFilter, sizeof(_fontFilter));
 en "Search the fonts"
 tr "Поиск шрифта"
 
-# AppMore.cpp:922  TextColored(theme::Warn(), tr("That font could not be used, so the default font is shown. Choose another one."));
+# AppMore.cpp:924  TextColored(theme::Warn(), tr("That font could not be used, so the default font is shown. Choose another one."));
 en "That font could not be used, so the default font is shown. Choose another one."
 tr "Этот шрифт использовать не удалось, поэтому показан шрифт по умолчанию. Выберите другой."
 
-# AppMore.cpp:929  if (!ImGui::Begin(trId("Settings"), &_showSettings, ImGuiWindowFlags_AlwaysAutoResize)) {
+# AppMore.cpp:933  if (!ImGui::Begin(trId("Settings"), &_showSettings, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_HorizontalScrollbar)) {
 en "Settings"
 tr "Настройки"
 
-# AppMore.cpp:955  if (ImGui::Button(tr("Reload language files"))) {
+# AppMore.cpp:969  if (ImGui::Button(tr("Reload language files"))) {
 en "Reload language files"
 tr "Перечитать файлы языков"
 
-# AppMore.cpp:959  tips::Tip(tr("For translators: reads lang/<code>.txt next to ReSaverPP.exe again, so your edits show without restarting. See TRANSLATING.md."));
+# AppMore.cpp:973  tips::Tip(tr("For translators: reads lang/<code>.txt next to ReSaverPP.exe again, so your edits show without restarting. See TRANSLATING.md."));
 en "For translators: reads lang/<code>.txt next to ReSaverPP.exe again, so your edits show without restarting. See TRANSLATING.md."
 tr "Для переводчиков: заново читает lang/<код>.txt рядом с ReSaverPP.exe, чтобы ваши правки появились без перезапуска. См. TRANSLATING.md."
 
-# AppMore.cpp:963  std::string note = Fmt(tr("%zu texts built in"), info.builtin);
+# AppMore.cpp:977  std::string note = Fmt(tr("%zu texts built in"), info.builtin);
 en "%zu texts built in"
 tr "встроено текстов: %zu"
 
-# AppMore.cpp:965  note += Fmt(tr(", %zu from %s"), info.fromFile, info.file.c_str());
+# AppMore.cpp:979  note += Fmt(tr(", %zu from %s"), info.fromFile, info.file.c_str());
 en ", %zu from %s"
 tr ", ещё %zu из %s"
 
-# AppMore.cpp:968  note += Fmt(tr(" (stopped at an error: %s)"), info.error.c_str());
+# AppMore.cpp:982  note += Fmt(tr(" (stopped at an error: %s)"), info.error.c_str());
 en " (stopped at an error: %s)"
 tr " (остановлено на ошибке: %s)"
 
-# AppMore.cpp:976  TextColored(theme::Warn(), Fmt(tr("%zu translated text(s) not used: their codes (%%s, %%d, %%zu...) are not the same, in the same "
+# AppMore.cpp:990  TextColored(theme::Warn(), Fmt(tr("%zu translated text(s) not used: their codes (%%s, %%d, %%zu...) are not the same, in the same "
 en "%zu translated text(s) not used: their codes (%%s, %%d, %%zu...) are not the same, in the same order, as in the English. They show in English until fixed."
 tr "Переведённых текстов не используется: %zu. Их коды (%%s, %%d, %%zu...) не совпадают с английскими или стоят в другом порядке. Пока они не исправлены, показывается английский текст."
 
-# AppMore.cpp:979  tips::Tip(tr("The program fills the codes in the order they appear, so a code moved or changed would show the wrong value or "
+# AppMore.cpp:993  tips::Tip(tr("The program fills the codes in the order they appear, so a code moved or changed would show the wrong value or "
 en "The program fills the codes in the order they appear, so a code moved or changed would show the wrong value or crash. Reword the translation so its codes come in the English order."
 tr "Программа подставляет коды в том порядке, в каком они стоят, поэтому перемещённый или изменённый код покажет неверное значение или вызовет сбой. Переформулируйте перевод так, чтобы коды шли в английском порядке."
 
-# AppMore.cpp:995  tips::Tip(tr("Which game the folders below are for. Switches by itself to the game of the save you open."));
+# AppMore.cpp:1009  tips::Tip(tr("Which game the folders below are for. Switches by itself to the game of the save you open."));
 en "Which game the folders below are for. Switches by itself to the game of the save you open."
 tr "Для какой игры папки ниже. Переключается само на игру открытого сохранения."
 
-# AppMore.cpp:997  ImGui::TextDisabled("%s", tr("(switches by itself to the game of the save you open)"));
+# AppMore.cpp:1011  ImGui::TextDisabled("%s", tr("(switches by itself to the game of the save you open)"));
 en "(switches by itself to the game of the save you open)"
 tr "(переключается само на игру открытого сохранения)"
 
-# AppMore.cpp:999  ImGui::SeparatorText(tr("Script sources and plugins"));
+# AppMore.cpp:1013  ImGui::SeparatorText(tr("Script sources and plugins"));
 en "Script sources and plugins"
 tr "Исходники скриптов и плагины"
 
-# AppMore.cpp:1000  ImGui::TextWrapped(tr("Mods folder: %s"), _sourcesPath.empty() ? tr("(not set)") : _sourcesPath.c_str());
+# AppMore.cpp:1014  ImGui::TextWrapped(tr("Mods folder: %s"), _sourcesPath.empty() ? tr("(not set)") : _sourcesPath.c_str());
 en "Mods folder: %s"
 tr "Папка модов: %s"
 
-# AppMore.cpp:1000  ImGui::TextWrapped(tr("Mods folder: %s"), _sourcesPath.empty() ? tr("(not set)") : _sourcesPath.c_str());
+# AppMore.cpp:1014  ImGui::TextWrapped(tr("Mods folder: %s"), _sourcesPath.empty() ? tr("(not set)") : _sourcesPath.c_str());
 en "(not set)"
 tr "(не задана)"
 
-# AppMore.cpp:1001  ImGui::TextDisabled("%s", tr("Your Mod Organizer \"mods\" folder, Vortex's staging folder (or the game folder: Vortex is found from it),\n"
+# AppMore.cpp:1015  ImGui::TextDisabled("%s", tr("Your Mod Organizer \"mods\" folder, Vortex's staging folder (or the game folder: Vortex is found from it),\n"
 en "Your Mod Organizer \"mods\" folder, Vortex's staging folder (or the game folder: Vortex is found from it),\nor the game's Data folder. Used for script sources, the script viewer, plugin names and Remove mod."
 tr "Ваша папка «mods» в Mod Organizer, папка staging Vortex (или папка игры: по ней находится Vortex)\nили папка Data игры. Используется для исходников скриптов, просмотра скриптов, имён из плагинов и удаления мода."
 
-# AppMore.cpp:1003  if (ImGui::Button(tr("Choose mods folder..."))) {
+# AppMore.cpp:1017  if (ImGui::Button(tr("Choose mods folder..."))) {
 en "Choose mods folder..."
 tr "Выбрать папку модов..."
 
-# AppMore.cpp:1013  tips::Tip(tr("Pick your Mod Organizer \"mods\" folder, Vortex's staging folder or the game's Data folder. ReSaver++ reads scripts and plugin names fro
+# AppMore.cpp:1027  tips::Tip(tr("Pick your Mod Organizer \"mods\" folder, Vortex's staging folder or the game's Data folder. ReSaver++ reads scripts and plugin names fro
 en "Pick your Mod Organizer \"mods\" folder, Vortex's staging folder or the game's Data folder. ReSaver++ reads scripts and plugin names from it."
 tr "Выберите свою папку «mods» в Mod Organizer, папку staging Vortex или папку Data игры. ReSaver++ читает из неё скрипты и имена из плагинов."
 
-# AppMore.cpp:1015  if (ImGui::Button(tr("Use a ModOrganizer.ini...")) && platform::HasNativeDialogs()) {
+# AppMore.cpp:1029  if (ImGui::Button(tr("Use a ModOrganizer.ini...")) && platform::HasNativeDialogs()) {
 en "Use a ModOrganizer.ini..."
 tr "Указать ModOrganizer.ini..."
 
-# AppMore.cpp:1016  if (auto p = platform::OpenFileDialog({}, "ini", tr("Pick ModOrganizer.ini"))) {
+# AppMore.cpp:1030  if (auto p = platform::OpenFileDialog({}, "ini", tr("Pick ModOrganizer.ini"))) {
 en "Pick ModOrganizer.ini"
 tr "Выберите ModOrganizer.ini"
 
-# AppMore.cpp:1024  tips::Tip(tr("Pick a ModOrganizer.ini: its mods folder and profiles are used (handy for portable MO2 instances)."));
+# AppMore.cpp:1038  tips::Tip(tr("Pick a ModOrganizer.ini: its mods folder and profiles are used (handy for portable MO2 instances)."));
 en "Pick a ModOrganizer.ini: its mods folder and profiles are used (handy for portable MO2 instances)."
 tr "Выбрать ModOrganizer.ini: будут использованы его папка модов и профили (удобно для портативных MO2)."
 
-# AppMore.cpp:1026  if (ImGui::Button(tr("Detect automatically"))) {
+# AppMore.cpp:1040  if (ImGui::Button(tr("Detect automatically"))) {
 en "Detect automatically"
 tr "Найти автоматически"
 
-# AppMore.cpp:1029  tips::Tip(tr("Look for Mod Organizer, Vortex and the game in the usual places and use what is found."));
+# AppMore.cpp:1043  tips::Tip(tr("Look for Mod Organizer, Vortex and the game in the usual places and use what is found."));
 en "Look for Mod Organizer, Vortex and the game in the usual places and use what is found."
 tr "Поискать Mod Organizer, Vortex и игру в обычных местах и использовать найденное."
 
-# AppMore.cpp:1033  ImGui::TextWrapped(tr("Game folder: %s"), gameFolder().empty() ? tr("(not found)") : platform::ToUtf8(gameFolder()).c_str());
+# AppMore.cpp:1047  ImGui::TextWrapped(tr("Game folder: %s"), gameFolder().empty() ? tr("(not found)") : platform::ToUtf8(gameFolder()).c_str());
 en "Game folder: %s"
 tr "Папка игры: %s"
 
-# AppMore.cpp:1033  ImGui::TextWrapped(tr("Game folder: %s"), gameFolder().empty() ? tr("(not found)") : platform::ToUtf8(gameFolder()).c_str());
+# AppMore.cpp:1047  ImGui::TextWrapped(tr("Game folder: %s"), gameFolder().empty() ? tr("(not found)") : platform::ToUtf8(gameFolder()).c_str());
 en "(not found)"
 tr "(не найдена)"
 
-# AppMore.cpp:1035  if (ImGui::SmallButton(tr("Change...##game")) && platform::HasNativeDialogs()) {
-# AppMore.cpp:1055  if (ImGui::SmallButton(tr("Change...##saves")) && platform::HasNativeDialogs()) {
+# AppMore.cpp:1049  if (ImGui::SmallButton(tr("Change...##game")) && platform::HasNativeDialogs()) {
+# AppMore.cpp:1069  if (ImGui::SmallButton(tr("Change...##saves")) && platform::HasNativeDialogs()) {
 en "Change..."
 tr "Изменить..."
 
-# AppMore.cpp:1036  if (auto p = platform::PickFolderDialog(_game == 3   ? tr("Pick the Starfield folder (the one with Starfield.exe)")
+# AppMore.cpp:1050  if (auto p = platform::PickFolderDialog(_game == 3   ? tr("Pick the Starfield folder (the one with Starfield.exe)")
 en "Pick the Starfield folder (the one with Starfield.exe)"
 tr "Выберите папку Starfield (ту, где лежит Starfield.exe)"
 
-# AppMore.cpp:1037  : _game == 2 ? tr("Pick the Fallout 4 folder (the one with Fallout4.exe)")
+# AppMore.cpp:1051  : _game == 2 ? tr("Pick the Fallout 4 folder (the one with Fallout4.exe)")
 en "Pick the Fallout 4 folder (the one with Fallout4.exe)"
 tr "Выберите папку Fallout 4 (ту, где Fallout4.exe)"
 
-# AppMore.cpp:1038  : _vr      ? tr("Pick the Skyrim VR folder (the one with SkyrimVR.exe)")
+# AppMore.cpp:1052  : _vr      ? tr("Pick the Skyrim VR folder (the one with SkyrimVR.exe)")
 en "Pick the Skyrim VR folder (the one with SkyrimVR.exe)"
 tr "Выберите папку Skyrim VR (ту, где SkyrimVR.exe)"
 
-# AppMore.cpp:1039  : tr("Pick the Skyrim folder (the one with SkyrimSE.exe, or TESV.exe for Legendary Edition)"))) {
+# AppMore.cpp:1053  : tr("Pick the Skyrim folder (the one with SkyrimSE.exe, or TESV.exe for Legendary Edition)"))) {
 en "Pick the Skyrim folder (the one with SkyrimSE.exe, or TESV.exe for Legendary Edition)"
 tr "Выберите папку Skyrim (ту, где SkyrimSE.exe, или TESV.exe для Legendary Edition)"
 
-# AppMore.cpp:1044  tips::Tip(tr("Pick the game folder (the one with SkyrimSE.exe, SkyrimVR.exe, Fallout4.exe or, for Legendary Edition, TESV.exe). Needed for the Papyrus
+# AppMore.cpp:1058  tips::Tip(tr("Pick the game folder (the one with SkyrimSE.exe, SkyrimVR.exe, Fallout4.exe or, for Legendary Edition, TESV.exe). Needed for the Papyrus
 en "Pick the game folder (the one with SkyrimSE.exe, SkyrimVR.exe, Fallout4.exe or, for Legendary Edition, TESV.exe). Needed for the Papyrus compiler and the Data folder."
 tr "Выберите папку игры (ту, где SkyrimSE.exe, SkyrimVR.exe, Fallout4.exe или, для Legendary Edition, TESV.exe). Нужна для компилятора Papyrus и папки Data."
 
-# AppMore.cpp:1048  ImGui::TextDisabled(tr("Papyrus compiler: %s"), !comp.empty() && std::filesystem::exists(comp, ec) ? platform::ToUtf8(comp).c_str()
+# AppMore.cpp:1062  ImGui::TextDisabled(tr("Papyrus compiler: %s"), !comp.empty() && std::filesystem::exists(comp, ec) ? platform::ToUtf8(comp).c_str()
 en "Papyrus compiler: %s"
 tr "Компилятор Papyrus: %s"
 
-# AppMore.cpp:1049  : tr("not found (it comes with the Creation Kit)"));
+# AppMore.cpp:1063  : tr("not found (it comes with the Creation Kit)"));
 en "not found (it comes with the Creation Kit)"
 tr "не найден (входит в Creation Kit)"
 
-# AppMore.cpp:1056  if (auto p = platform::PickFolderDialog(tr("Pick the folder with your saves (File > Open starts there)"))) {
+# AppMore.cpp:1070  if (auto p = platform::PickFolderDialog(tr("Pick the folder with your saves (File > Open starts there)"))) {
 en "Pick the folder with your saves (File > Open starts there)"
 tr "Выберите папку со своими сохранениями («Файл > Открыть» начинается с неё)"
 
-# AppMore.cpp:1064  tips::Tip(tr("Pick the folder File > Open starts in and \"Watch saves folder\" watches."));
+# AppMore.cpp:1078  tips::Tip(tr("Pick the folder File > Open starts in and \"Watch saves folder\" watches."));
 en "Pick the folder File > Open starts in and \"Watch saves folder\" watches."
 tr "Выберите папку, с которой начинается «Файл > Открыть» и за которой следит «Следить за папкой сохранений»."
 
-# AppMore.cpp:1067  if (ImGui::SmallButton(tr("Find it by itself##saves"))) {
+# AppMore.cpp:1081  if (ImGui::SmallButton(tr("Find it by itself##saves"))) {
 en "Find it by itself"
 tr "Найти самостоятельно"
 
-# AppMore.cpp:1074  tips::Tip(tr("Forget the folder you chose and find the saves folder by itself again."));
+# AppMore.cpp:1088  tips::Tip(tr("Forget the folder you chose and find the saves folder by itself again."));
 en "Forget the folder you chose and find the saves folder by itself again."
 tr "Забыть выбранную вами папку и снова найти папку сохранений самостоятельно."
 
-# AppMore.cpp:1076  ImGui::TextDisabled("%s", custom.empty() ? tr("Found by itself: the folder you last opened a save from, else the one with your newest save\n"
+# AppMore.cpp:1090  ImGui::TextDisabled("%s", custom.empty() ? tr("Found by itself: the folder you last opened a save from, else the one with your newest save\n"
 en "Found by itself: the folder you last opened a save from, else the one with your newest save\n(Documents\\My Games, sLocalSavePath in Skyrim.ini / Fallout4.ini, Mod Organizer profile saves)."
 tr "Найдена самостоятельно: папка, из которой вы последний раз открывали сохранение, иначе та, где ваше самое новое сохранение\n(Документы\\My Games, sLocalSavePath в Skyrim.ini / Fallout4.ini, сохранения профиля Mod Organizer)."
 
-# AppMore.cpp:1078  : tr("Chosen by you: File > Open starts here and \"Watch saves folder\" watches it."));
+# AppMore.cpp:1092  : tr("Chosen by you: File > Open starts here and \"Watch saves folder\" watches it."));
 en "Chosen by you: File > Open starts here and \"Watch saves folder\" watches it."
 tr "Выбрана вами: «Файл > Открыть» начинается здесь, и «Следить за папкой сохранений» следит за ней."
 
-# AppMore.cpp:1095  if (ImGui::SmallButton(tr("Use"))) {
+# AppMore.cpp:1109  if (ImGui::SmallButton(tr("Use"))) {
 # AppSaveCopy.cpp:281  for (const char* h : { tr("Stat"), tr("Kind"), tr("This save"), tr("Other save"), tr("Use") }) {
 # AppSaveCopy.cpp:322  for (const char* h : { tr("Global"), tr("This save"), tr("Other save"), tr("New game"), tr("Use") }) {
 en "Use"
 tr "Использовать"
 
-# AppMore.cpp:1098  tips::Tip(tr("Use this Mod Organizer instance's mods folder."));
+# AppMore.cpp:1112  tips::Tip(tr("Use this Mod Organizer instance's mods folder."));
 en "Use this Mod Organizer instance's mods folder."
 tr "Использовать папку модов этого экземпляра Mod Organizer."
 
-# AppMore.cpp:1100  ImGui::TextDisabled(tr("Mod Organizer \"%s\": %s"), platform::ToUtf8(e.path().filename()).c_str(), mods.c_str());
+# AppMore.cpp:1114  ImGui::TextDisabled(tr("Mod Organizer \"%s\": %s"), platform::ToUtf8(e.path().filename()).c_str(), mods.c_str());
 en "Mod Organizer \"%s\": %s"
 tr "Mod Organizer «%s»: %s"
 
-# AppMore.cpp:1108  TextColored(theme::Warn(), tr("The game's Data folder has Vortex's vortex.deployment.json, but it could not be read: mods are credited to the Data fol
+# AppMore.cpp:1122  TextColored(theme::Warn(), tr("The game's Data folder has Vortex's vortex.deployment.json, but it could not be read: mods are credited to the Data fol
 en "The game's Data folder has Vortex's vortex.deployment.json, but it could not be read: mods are credited to the Data folder."
 tr "В папке Data игры есть vortex.deployment.json от Vortex, но прочитать его не удалось: моды засчитываются папке Data."
 
-# AppMore.cpp:1112  ImGui::TextWrapped(tr("Vortex: staging folder %s, %zu mods deployed to %s (%s)"), platform::ToUtf8(_vortex->stagingPath).c_str(), _vortex->mods.size()
+# AppMore.cpp:1126  ImGui::TextWrapped(tr("Vortex: staging folder %s, %zu mods deployed to %s (%s)"), platform::ToUtf8(_vortex->stagingPath).c_str(), _vortex->mods.size()
 en "Vortex: staging folder %s, %zu mods deployed to %s (%s)"
 tr "Vortex: папка staging %s, развёрнуто модов: %zu в %s (%s)"
 
-# AppMore.cpp:1116  ImGui::TextWrapped(tr("Mod Organizer: %s"), platform::ToUtf8(_mo2->ini).c_str());
+# AppMore.cpp:1130  ImGui::TextWrapped(tr("Mod Organizer: %s"), platform::ToUtf8(_mo2->ini).c_str());
 en "Mod Organizer: %s"
 tr "Mod Organizer: %s"
 
-# AppMore.cpp:1117  const bool tipOpen767 = ImGui::BeginCombo(tr("MO2 profile"), _profile.c_str());
+# AppMore.cpp:1131  const bool tipOpen767 = ImGui::BeginCombo(tr("MO2 profile"), _profile.c_str());
 en "MO2 profile"
 tr "Профиль MO2"
 
-# AppMore.cpp:1118  tips::Tip(tr("The Mod Organizer profile whose load order and enabled mods are used."));
+# AppMore.cpp:1132  tips::Tip(tr("The Mod Organizer profile whose load order and enabled mods are used."));
 en "The Mod Organizer profile whose load order and enabled mods are used."
 tr "Профиль Mod Organizer, чей порядок загрузки и включённые моды используются."
 
-# AppMore.cpp:1132  if (!_sourcesPath.empty() && ImGui::Button(tr("Rescan mods folder"))) {
+# AppMore.cpp:1146  if (!_sourcesPath.empty() && ImGui::Button(tr("Rescan mods folder"))) {
 en "Rescan mods folder"
 tr "Пересканировать папку модов"
 
-# AppMore.cpp:1136  tips::Tip(tr("Read the mods folder again (after installing or removing mods)."));
+# AppMore.cpp:1150  tips::Tip(tr("Read the mods folder again (after installing or removing mods)."));
 en "Read the mods folder again (after installing or removing mods)."
 tr "Прочитать папку модов снова (после установки или удаления модов)."
 
-# AppMore.cpp:1139  tips::Tip(tr("Read your plugins after a scan so forms show their names and editor IDs. Takes a few seconds with big load orders."));
+# AppMore.cpp:1153  tips::Tip(tr("Read your plugins after a scan so forms show their names and editor IDs. Takes a few seconds with big load orders."));
 en "Read your plugins after a scan so forms show their names and editor IDs. Takes a few seconds with big load orders."
 tr "Прочитать плагины после сканирования, чтобы формы показывали свои имена и Editor ID. С большим порядком загрузки занимает несколько секунд."
 
-# AppMore.cpp:1140  ImGui::SeparatorText(tr("Language of game text"));
+# AppMore.cpp:1154  ImGui::SeparatorText(tr("Language of game text"));
 en "Language of game text"
 tr "Язык текста игры"
 
-# AppMore.cpp:1147  static const Cp cps[] = { { 0, N_("Automatic") }, { 65001, "UTF-8" }, { 1252, N_("Western European 1252") },
+# AppMore.cpp:1161  static const Cp cps[] = { { 0, N_("Automatic") }, { 65001, "UTF-8" }, { 1252, N_("Western European 1252") },
 en "Automatic"
 tr "Автоматически"
 
-# AppMore.cpp:1147  static const Cp cps[] = { { 0, N_("Automatic") }, { 65001, "UTF-8" }, { 1252, N_("Western European 1252") },
+# AppMore.cpp:1161  static const Cp cps[] = { { 0, N_("Automatic") }, { 65001, "UTF-8" }, { 1252, N_("Western European 1252") },
 en "Western European 1252"
 tr "Западноевропейская 1252"
 
-# AppMore.cpp:1148  { 1250, N_("Central European (Polish, Czech, Hungarian...) 1250") }, { 1251, N_("Cyrillic (Russian, Ukrainian...) 1251") },
+# AppMore.cpp:1162  { 1250, N_("Central European (Polish, Czech, Hungarian...) 1250") }, { 1251, N_("Cyrillic (Russian, Ukrainian...) 1251") },
 en "Central European (Polish, Czech, Hungarian...) 1250"
 tr "Центральноевропейская (польский, чешский, венгерский...) 1250"
 
-# AppMore.cpp:1148  { 1250, N_("Central European (Polish, Czech, Hungarian...) 1250") }, { 1251, N_("Cyrillic (Russian, Ukrainian...) 1251") },
+# AppMore.cpp:1162  { 1250, N_("Central European (Polish, Czech, Hungarian...) 1250") }, { 1251, N_("Cyrillic (Russian, Ukrainian...) 1251") },
 en "Cyrillic (Russian, Ukrainian...) 1251"
 tr "Кириллица (русский, украинский...) 1251"
 
-# AppMore.cpp:1149  { 1253, N_("Greek 1253") }, { 1254, N_("Turkish 1254") }, { 1257, N_("Baltic 1257") }, { 1258, N_("Vietnamese 1258") },
+# AppMore.cpp:1163  { 1253, N_("Greek 1253") }, { 1254, N_("Turkish 1254") }, { 1257, N_("Baltic 1257") }, { 1258, N_("Vietnamese 1258") },
 en "Greek 1253"
 tr "Греческая 1253"
 
-# AppMore.cpp:1149  { 1253, N_("Greek 1253") }, { 1254, N_("Turkish 1254") }, { 1257, N_("Baltic 1257") }, { 1258, N_("Vietnamese 1258") },
+# AppMore.cpp:1163  { 1253, N_("Greek 1253") }, { 1254, N_("Turkish 1254") }, { 1257, N_("Baltic 1257") }, { 1258, N_("Vietnamese 1258") },
 en "Turkish 1254"
 tr "Турецкая 1254"
 
-# AppMore.cpp:1149  { 1253, N_("Greek 1253") }, { 1254, N_("Turkish 1254") }, { 1257, N_("Baltic 1257") }, { 1258, N_("Vietnamese 1258") },
+# AppMore.cpp:1163  { 1253, N_("Greek 1253") }, { 1254, N_("Turkish 1254") }, { 1257, N_("Baltic 1257") }, { 1258, N_("Vietnamese 1258") },
 en "Baltic 1257"
 tr "Балтийская 1257"
 
-# AppMore.cpp:1149  { 1253, N_("Greek 1253") }, { 1254, N_("Turkish 1254") }, { 1257, N_("Baltic 1257") }, { 1258, N_("Vietnamese 1258") },
+# AppMore.cpp:1163  { 1253, N_("Greek 1253") }, { 1254, N_("Turkish 1254") }, { 1257, N_("Baltic 1257") }, { 1258, N_("Vietnamese 1258") },
 en "Vietnamese 1258"
 tr "Вьетнамская 1258"
 
-# AppMore.cpp:1150  { 936, N_("Chinese Simplified GBK 936") }, { 950, N_("Chinese Traditional Big5 950") }, { 932, N_("Japanese Shift-JIS 932") },
+# AppMore.cpp:1164  { 936, N_("Chinese Simplified GBK 936") }, { 950, N_("Chinese Traditional Big5 950") }, { 932, N_("Japanese Shift-JIS 932") },
 en "Chinese Simplified GBK 936"
 tr "Китайская упрощённая GBK 936"
 
-# AppMore.cpp:1150  { 936, N_("Chinese Simplified GBK 936") }, { 950, N_("Chinese Traditional Big5 950") }, { 932, N_("Japanese Shift-JIS 932") },
+# AppMore.cpp:1164  { 936, N_("Chinese Simplified GBK 936") }, { 950, N_("Chinese Traditional Big5 950") }, { 932, N_("Japanese Shift-JIS 932") },
 en "Chinese Traditional Big5 950"
 tr "Китайская традиционная Big5 950"
 
-# AppMore.cpp:1150  { 936, N_("Chinese Simplified GBK 936") }, { 950, N_("Chinese Traditional Big5 950") }, { 932, N_("Japanese Shift-JIS 932") },
+# AppMore.cpp:1164  { 936, N_("Chinese Simplified GBK 936") }, { 950, N_("Chinese Traditional Big5 950") }, { 932, N_("Japanese Shift-JIS 932") },
 en "Japanese Shift-JIS 932"
 tr "Японская Shift-JIS 932"
 
-# AppMore.cpp:1151  { 949, N_("Korean 949") }, { 874, N_("Thai 874") } };
+# AppMore.cpp:1165  { 949, N_("Korean 949") }, { 874, N_("Thai 874") } };
 en "Korean 949"
 tr "Корейская 949"
 
-# AppMore.cpp:1151  { 949, N_("Korean 949") }, { 874, N_("Thai 874") } };
+# AppMore.cpp:1165  { 949, N_("Korean 949") }, { 874, N_("Thai 874") } };
 en "Thai 874"
 tr "Тайская 874"
 
-# AppMore.cpp:1159  current = Fmt(tr("Automatic (now: %s)"), text::CodePageName(text::EffectiveCodePage()).c_str());
+# AppMore.cpp:1173  current = Fmt(tr("Automatic (now: %s)"), text::CodePageName(text::EffectiveCodePage()).c_str());
 en "Automatic (now: %s)"
 tr "Автоматически (сейчас: %s)"
 
-# AppMore.cpp:1164  const bool tipOpen805 = ImGui::BeginCombo(tr("Text encoding of plugins and saves"), current.c_str());
+# AppMore.cpp:1178  const bool tipOpen805 = ImGui::BeginCombo(tr("Text encoding of plugins and saves"), current.c_str());
 en "Text encoding of plugins and saves"
 tr "Кодировка текста плагинов и сохранений"
 
-# AppMore.cpp:1165  tips::Tip(tr("How names, places and texts that are not UTF-8 are read: older mods made on a Chinese, Japanese, Russian... Windows. "
+# AppMore.cpp:1179  tips::Tip(tr("How names, places and texts that are not UTF-8 are read: older mods made on a Chinese, Japanese, Russian... Windows. "
 en "How names, places and texts that are not UTF-8 are read: older mods made on a Chinese, Japanese, Russian... Windows. Automatic uses your Windows code page, or the game's language when Windows uses UTF-8."
 tr "Как читаются имена, места и тексты не в UTF-8: старые моды, сделанные в китайской, японской, русской... Windows. «Автоматически» берёт кодовую страницу Windows, а если Windows работает в UTF-8, то язык игры."
 
-# AppMore.cpp:1177  ImGui::TextDisabled("%s", tr("Text that is valid UTF-8 is always shown as UTF-8 (the games and most translations use it); this is for the rest.\n"
+# AppMore.cpp:1191  ImGui::TextDisabled("%s", tr("Text that is valid UTF-8 is always shown as UTF-8 (the games and most translations use it); this is for the rest.\n"
 en "Text that is valid UTF-8 is always shown as UTF-8 (the games and most translations use it); this is for the rest.\nEdited texts are written back in the encoding they had. Chinese, Japanese, Korean and Thai characters\ncome from a font of your system when they are first shown."
 tr "Текст в правильном UTF-8 всегда показывается как UTF-8 (так пишут игры и большинство переводов); настройка — для остального.\nИзменённые тексты записываются обратно в той же кодировке. Китайские, японские, корейские и тайские символы\nберутся из шрифта системы, когда впервые появляются на экране."
 
-# AppMore.cpp:1182  ImGui::SeparatorText(tr("Saving"));
+# AppMore.cpp:1196  ImGui::SeparatorText(tr("Saving"));
 en "Saving"
 tr "Сохранение"
 
-# AppMore.cpp:1185  if (ImGui::Combo(tr("Compression when writing"), &c, comp, 4)) {
+# AppMore.cpp:1199  if (ImGui::Combo(tr("Compression when writing"), &c, comp, 4)) {
 en "Compression when writing"
 tr "Сжатие при записи"
 
-# AppMore.cpp:1189  tips::Tip(tr("How saves are compressed when ReSaver++ writes them. LZ4 is what the game uses; uncompressed saves are bigger but load the same."));
+# AppMore.cpp:1203  tips::Tip(tr("How saves are compressed when ReSaver++ writes them. LZ4 is what the game uses; uncompressed saves are bigger but load the same."));
 en "How saves are compressed when ReSaver++ writes them. LZ4 is what the game uses; uncompressed saves are bigger but load the same."
 tr "Как сжимаются сохранения, когда ReSaver++ их записывает. LZ4 использует сама игра; несжатые сохранения больше, но загружаются так же."
 
-# AppMore.cpp:1190  ImGui::SeparatorText(tr("Live game (ReSaverHelper.dll)"));
+# AppMore.cpp:1204  ImGui::SeparatorText(tr("Live game (ReSaverHelper.dll)"));
 en "Live game (ReSaverHelper.dll)"
 tr "Запущенная игра (ReSaverHelper.dll)"
 
-# AppMore.cpp:1191  ImGui::TextDisabled("%s", tr("With the optional ReSaverHelper.dll in the game, the Quests page can complete quests, set stages and\n"
+# AppMore.cpp:1205  ImGui::TextDisabled("%s", tr("With the optional ReSaverHelper.dll in the game, the Quests page can complete quests, set stages and\n"
 en "With the optional ReSaverHelper.dll in the game, the Quests page can complete quests, set stages and\nrefresh the journal in the running game."
 tr "С необязательным ReSaverHelper.dll в игре страница «Квесты» может завершать квесты, ставить стадии и\nобновлять журнал в запущенной игре."
 
-# AppMore.cpp:1193  if (ImGui::Checkbox(tr("Connect to the running game"), &_liveEnabled)) {
+# AppMore.cpp:1207  if (ImGui::Checkbox(tr("Connect to the running game"), &_liveEnabled)) {
 en "Connect to the running game"
 tr "Подключаться к запущенной игре"
 
-# AppMore.cpp:1196  tips::Tip(tr("Talk to ReSaverHelper.dll in the running game to complete quests, set stages and refresh the journal from here."));
+# AppMore.cpp:1210  tips::Tip(tr("Talk to ReSaverHelper.dll in the running game to complete quests, set stages and refresh the journal from here."));
 en "Talk to ReSaverHelper.dll in the running game to complete quests, set stages and refresh the journal from here."
 tr "Связываться с ReSaverHelper.dll в запущенной игре, чтобы отсюда завершать квесты, ставить стадии и обновлять журнал."
 
-# AppMore.cpp:1198  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
+# AppMore.cpp:1212  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
 # AppQuests.cpp:411  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
 en "Top-left notification"
 tr "Уведомление слева вверху"
 
-# AppMore.cpp:1198  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
+# AppMore.cpp:1212  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
 # AppQuests.cpp:411  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
 en "Message box"
 tr "Окно сообщения"
 
-# AppMore.cpp:1198  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
+# AppMore.cpp:1212  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
 # AppQuests.cpp:411  const char* modes[] = { tr("Top-left notification"), tr("Message box"), tr("No message") };
 en "No message"
 tr "Без сообщения"
 
-# AppMore.cpp:1200  if (ImGui::Combo(tr("How the game confirms what it did"), &_liveNotify, modes, 3)) {
+# AppMore.cpp:1214  if (ImGui::Combo(tr("How the game confirms what it did"), &_liveNotify, modes, 3)) {
 en "How the game confirms what it did"
 tr "Как игра подтверждает сделанное"
 
-# AppMore.cpp:1203  tips::Tip(tr("How the game tells you what ReSaver++ did: a notification, a message box or nothing."));
+# AppMore.cpp:1217  tips::Tip(tr("How the game tells you what ReSaver++ did: a notification, a message box or nothing."));
 en "How the game tells you what ReSaver++ did: a notification, a message box or nothing."
 tr "Как игра сообщает, что сделал ReSaver++: уведомлением, окном сообщения или никак."
 
-# AppMore.cpp:1207  ImGui::SeparatorText(tr("Other"));
+# AppMore.cpp:1221  ImGui::SeparatorText(tr("Other"));
 # AppTransplant.cpp:595  : t == "SCRL" ? tr("Scrolls") : t == "MISC" ? tr("Miscellaneous") : t == "LIGH" ? tr("Torches and lights") : tr("Other");
 # AppTransplant.cpp:598  return tr("Other");
 en "Other"
 tr "Прочее"
 
-# AppMore.cpp:1211  const char* names[] = { tr("Light"), tr("Grey"), tr("Dark") };
+# AppMore.cpp:1225  const char* names[] = { tr("Light"), tr("Grey"), tr("Dark") };
 # Theme.cpp:17  case Kind::kLight: return tr("Light");
 en "Light"
 tr "Светлая"
 
-# AppMore.cpp:1211  const char* names[] = { tr("Light"), tr("Grey"), tr("Dark") };
+# AppMore.cpp:1225  const char* names[] = { tr("Light"), tr("Grey"), tr("Dark") };
 # Theme.cpp:18  case Kind::kGrey: return tr("Grey");
 en "Grey"
 tr "Серая"
 
-# AppMore.cpp:1211  const char* names[] = { tr("Light"), tr("Grey"), tr("Dark") };
+# AppMore.cpp:1225  const char* names[] = { tr("Light"), tr("Grey"), tr("Dark") };
 # Theme.cpp:19  default: return tr("Dark");
 en "Dark"
 tr "Тёмная"
 
-# AppMore.cpp:1216  tips::Tip(tr("The colors of ReSaver++."));
+# AppMore.cpp:1230  tips::Tip(tr("The colors of ReSaver++."));
 en "The colors of ReSaver++."
 tr "Цвета ReSaver++."
 
-# AppMore.cpp:1221  tips::Tip(tr("Open each new save as soon as the game writes it."));
+# AppMore.cpp:1235  tips::Tip(tr("Open each new save as soon as the game writes it."));
 en "Open each new save as soon as the game writes it."
 tr "Открывать каждое новое сохранение, как только игра его запишет."
 
-# AppMore.cpp:1222  ch |= ImGui::Checkbox(tr("Open the newest save when ReSaver Plus starts"), &_openNewest);
+# AppMore.cpp:1236  ch |= ImGui::Checkbox(tr("Open the newest save when ReSaver Plus starts"), &_openNewest);
 en "Open the newest save when ReSaver Plus starts"
 tr "Открывать самое новое сохранение при запуске ReSaver Plus"
 
-# AppMore.cpp:1223  tips::Tip(tr("Open your most recent save automatically when ReSaver++ starts."));
+# AppMore.cpp:1237  tips::Tip(tr("Open your most recent save automatically when ReSaver++ starts."));
 en "Open your most recent save automatically when ReSaver++ starts."
 tr "Автоматически открывать ваше последнее сохранение при запуске ReSaver++."
 
-# AppMore.cpp:1225  if (ImGui::Combo(tr("List sorting"), &_sortMode, sorts, 4)) {
+# AppMore.cpp:1239  if (ImGui::Combo(tr("List sorting"), &_sortMode, sorts, 4)) {
 en "List sorting"
 tr "Сортировка списков"
 
-# AppMore.cpp:1229  tips::Tip(tr("How lists are ordered: as stored in the save, by name, by own size, or by mass (size including what it holds)."));
+# AppMore.cpp:1243  tips::Tip(tr("How lists are ordered: as stored in the save, by name, by own size, or by mass (size including what it holds)."));
 en "How lists are ordered: as stored in the save, by name, by own size, or by mass (size including what it holds)."
 tr "Как упорядочены списки: как хранятся в сохранении, по имени, по собственному размеру или по массе (размер вместе с тем, что элемент содержит)."
 
-# AppMore.cpp:1230  ImGui::TextDisabled(tr("Settings are kept in %s"), platform::ToUtf8(platform::SettingsFile()).c_str());
+# AppMore.cpp:1244  ImGui::TextDisabled(tr("Settings are kept in %s"), platform::ToUtf8(platform::SettingsFile()).c_str());
 en "Settings are kept in %s"
 tr "Настройки хранятся в %s"
 
-# AppMore.cpp:1240  if (!ImGui::Begin(trId("Support"), &_showSupport, ImGuiWindowFlags_AlwaysAutoResize)) {
+# AppMore.cpp:1254  if (!ImGui::Begin(trId("Support"), &_showSupport, ImGuiWindowFlags_AlwaysAutoResize)) {
 en "Support"
 tr "Поддержка"
 
-# AppMore.cpp:1244  ImGui::TextWrapped("%s", tr("ReSaver++ is a C++ port of ReSaver from FallrimTools by Mark Fairchild. These are his support links, "
+# AppMore.cpp:1258  ImGui::TextWrapped("%s", tr("ReSaver++ is a C++ port of ReSaver from FallrimTools by Mark Fairchild. These are his support links, "
 en "ReSaver++ is a C++ port of ReSaver from FallrimTools by Mark Fairchild. These are his support links, as listed in ReSaver's own Support dialog:"
 tr "ReSaver++ — порт ReSaver из FallrimTools (автор Mark Fairchild) на C++. Вот его ссылки поддержки, как в собственном окне Support у ReSaver:"
 
-# AppMore.cpp:1253  tips::Tip(tr("Open this support link in your browser."));
+# AppMore.cpp:1267  tips::Tip(tr("Open this support link in your browser."));
 en "Open this support link in your browser."
 tr "Открыть эту ссылку поддержки в браузере."
 
@@ -12662,11 +13182,6 @@ tr "В игре ReSaverHelper "
 en ": dismissing and the werewolf time-out fix work; taking a follower back, the teammate switch and the beast form revert need version 13."
 tr ": отпустить спутника и исправить истёкшее время вервольфа можно; вернуть спутника, переключить флаг напарника и вернуть из звериного облика можно только с версией 13."
 
-# AppSkyFollowers.cpp:230  if (ImGui::BeginTabItem(trId("Followers"))) {
-# AppTransplant.cpp:201  list(tr("Followers"), followers);
-en "Followers"
-tr "Спутники"
-
 # AppSkyFollowers.cpp:237  ImGui::Text(tr("Vanilla follower quest: %s"), f.questRunning ? tr("running") : f.questInSave ? tr("not running") : tr("not in the save"));
 en "Vanilla follower quest: %s"
 tr "Стандартное задание спутников: %s"
@@ -13652,10 +14167,6 @@ tr "Здесь нельзя изменить: "
 # AppStarfield.cpp:1507  ImGui::TextDisabled(tr("Total experience saved: %.0f"), xp.experience);
 en "Total experience saved: %.0f"
 tr "Всего сохранено опыта: %.0f"
-
-# AppStarfield.cpp:1510  ImGui::InputInt(tr("level"), &wantLevel);
-en "level"
-tr "уровень"
 
 # AppStarfield.cpp:1515  ImGui::InputFloat(tr("XP into it"), &wantXP, 0, 0, "%.0f");
 en "XP into it"
@@ -15127,11 +15638,6 @@ tr "Все квесты из журнала плохого сохранения 
 # AppTransplant.cpp:517  : Fmt(tr("%zu quest(s) of the bad save's journal are not in the game's journal: see the list."), _tpMissing.size());
 en "%zu quest(s) of the bad save's journal are not in the game's journal: see the list."
 tr "Квестов из журнала плохого сохранения нет в журнале игры: %zu — см. список."
-
-# AppTransplant.cpp:593  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Arrows and bolts") : t == "BOOK" ? tr("Books and spell
-# AppTransplantF4.cpp:147  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Ammunition") : t == "ALCH" ? tr("Aid: food, drink, che
-en "Armor and clothing"
-tr "Броня и одежда"
 
 # AppTransplant.cpp:593  return t == "WEAP" ? tr("Weapons") : t == "ARMO" ? tr("Armor and clothing") : t == "AMMO" ? tr("Arrows and bolts") : t == "BOOK" ? tr("Books and spell
 en "Arrows and bolts"
@@ -16671,23 +17177,23 @@ tr "Место, заданное точкой в ячейке или мире."
 en "A place given as a cell."
 tr "Место, заданное ячейкой."
 
-# main.cpp:700  app.reportError(tr("Something went wrong (ReSaver++ keeps running): ") + failed + tr("\n\nPlease report it with ReSaverPP-startup.log."));
+# main.cpp:709  app.reportError(tr("Something went wrong (ReSaver++ keeps running): ") + failed + tr("\n\nPlease report it with ReSaverPP-startup.log."));
 en "Something went wrong (ReSaver++ keeps running): "
 tr "Что-то пошло не так (ReSaver++ продолжает работать): "
 
-# main.cpp:700  app.reportError(tr("Something went wrong (ReSaver++ keeps running): ") + failed + tr("\n\nPlease report it with ReSaverPP-startup.log."));
+# main.cpp:709  app.reportError(tr("Something went wrong (ReSaver++ keeps running): ") + failed + tr("\n\nPlease report it with ReSaverPP-startup.log."));
 en "\n\nPlease report it with ReSaverPP-startup.log."
 tr "\n\nПожалуйста, сообщите об этом, приложив ReSaverPP-startup.log."
 
-# main.cpp:706  ImGui::Begin(trId("ReSaver++ hit an error"), nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings);
+# main.cpp:715  ImGui::Begin(trId("ReSaver++ hit an error"), nullptr, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings);
 en "ReSaver++ hit an error"
 tr "В ReSaver++ произошла ошибка"
 
-# main.cpp:707  ImGui::TextWrapped(tr("While %s: %s"), g_step.c_str(), failed.c_str());
+# main.cpp:716  ImGui::TextWrapped(tr("While %s: %s"), g_step.c_str(), failed.c_str());
 en "While %s: %s"
 tr "Во время «%s»: %s"
 
-# main.cpp:709  ImGui::TextWrapped("%s", tr("Please report this on the mod page with the file ReSaverPP-startup.log (next to ReSaverPP.exe, or in %TEMP%)."));
+# main.cpp:718  ImGui::TextWrapped("%s", tr("Please report this on the mod page with the file ReSaverPP-startup.log (next to ReSaverPP.exe, or in %TEMP%)."));
 en "Please report this on the mod page with the file ReSaverPP-startup.log (next to ReSaverPP.exe, or in %TEMP%)."
 tr "Пожалуйста, сообщите об этом на странице мода, приложив файл ReSaverPP-startup.log (рядом с ReSaverPP.exe или в %TEMP%)."
 
@@ -16778,6 +17284,9 @@ en "Did any of my SKSE plugins fail to load?"
 tr "Есть ли у меня плагины SKSE, которые не загрузились?"
 
 # ---- no longer used by the code (kept for reference; safe to delete) ----
+
+en "find (name, place, file)"
+tr "найти (имя, место, файл)"
 
 en "Everything: the header, the screenshot, the %zu plugins and all %zu change forms (inventories, positions, quests, actors and their AI, the player), %zu of which could not be read; it writes the save back byte for byte. New Vegas saves have no Papyrus section: the game's scripts keep their variables inside the change forms, so there are no script threads or floods to clean."
 tr ""

@@ -140,6 +140,11 @@ public:
 		} else if (w == "gallery" || w == "gallerylist") {
 			_galleryList = w == "gallerylist";
 			startOpenDialog();
+		} else if (w.rfind("galleryfilter:", 0) == 0 || w.rfind("gallerybuilder:", 0) == 0) {  // (132) the list with this filter typed
+			_galleryList = true;
+			startOpenDialog();
+			std::snprintf(_galleryFind, sizeof(_galleryFind), "%s", w.substr(w.find(':') + 1).c_str());
+			testGalleryBuilder(w.rfind("gallerybuilder:", 0) == 0);
 		} else if (w == "f4world" || w == "f4cells") {
 			_showF4World = true;
 			_f4WorldTab = w == "f4cells" ? 1 : 0;
@@ -1168,10 +1173,18 @@ private:
 	std::shared_ptr<Gallery> _gallery;
 	bool                     _showGallery = false, _galleryList = false;
 	std::string              _galleryCharacter;
-	char                     _galleryFind[128] = "";
+	char                     _galleryFind[1024] = "";  // (132) the smart filter (core/SaveFilter.h): longer expressions
 	void loadGallery(std::filesystem::path a_folder);  // by value: Refresh passes the current gallery's own folder, which freeGallery destroys
 	void                     freeGallery();
 	void                     drawGallery();
+	// (132) the smart filter of the gallery: the load order its Missing column checks, the mod topics (about:combat), the
+	// visual filter builder and Ask AI (AppGallery.cpp)
+	void                     galleryLoadOrder();
+	void                     galleryEnsureTopics();
+	void                     drawGalleryBuilder();
+	void                     drawGalleryFilterRow();
+	void                     testGalleryBuilder(bool a_open);
+	std::optional<ess::Mo2Instance> galleryMo2(std::string& a_profile) const;
 	void                     openWithFileDialog();
 	void                     openFromGallery(const std::filesystem::path& a_path);
 

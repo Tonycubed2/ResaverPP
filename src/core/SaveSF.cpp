@@ -952,4 +952,47 @@ namespace ess
 	}
 
 	std::vector<std::uint8_t> BuildBodySF(const SaveFile& a_save) { return BuildSF(a_save); }
+
+	// (132) the plugin list alone (the gallery's smart filter): as loadSF reads it, nothing after it
+	bool ReadSavePluginsSF(const std::vector<std::uint8_t>& a_file, PluginInfo& a_out)
+	{
+		a_out = PluginInfo{};
+		try {
+			std::vector<std::uint8_t> unpacked;
+			const std::vector<std::uint8_t>* in = &a_file;
+			if (a_file.size() >= 4 && std::memcmp(a_file.data(), "BCPS", 4) == 0) {
+				SfContainer c;
+				unpacked = UnpackBCPS(a_file, c);
+				in = &unpacked;
+			}
+			Reader r(in->data(), in->size());
+			Header h;
+			h.read(r);
+			if (!h.isSF()) {
+				return false;
+			}
+			const auto formVersion = r.u8();
+			r.wstring();
+			r.wstring();
+			const auto infoSize = r.u32();
+			r.need(infoSize);
+			const unsigned v = h.sfSaveVersion ? h.sfSaveVersion : formVersion;
+			const std::uint8_t mode = v >= 140 ? 2 : v >= 120 ? 1 : 0;
+			const bool ach = v >= 121 || v < 120, med = v >= 108;
+			struct Try
+			{
+				std::uint8_t mode;
+				bool         ach, med;
+			};
+			const Try tries[] = { { mode, ach, med }, { 2, true, true }, { 1, true, true }, { 1, false, true }, { 0, true, true }, { 0, true, false } };
+			for (const auto& t : tries) {
+				if (ReadPluginsSF(r.here(), infoSize, t.mode, t.ach, t.med, a_out)) {
+					return true;
+				}
+			}
+		} catch (...) {
+		}
+		a_out = PluginInfo{};
+		return false;
+	}
 }

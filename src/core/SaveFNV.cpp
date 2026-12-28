@@ -311,4 +311,30 @@ namespace ess
 		at(7, s.changeForms.size());
 		return std::move(w.buf);
 	}
+
+	// (132) the plugin list alone (the gallery's smart filter): as loadFNV reads it
+	bool ReadSavePluginsFNV(const std::vector<std::uint8_t>& a_file, PluginInfo& a_out)
+	{
+		a_out = PluginInfo{};
+		try {
+			Reader r(a_file.data(), a_file.size());
+			Header h;
+			ReadHeaderFNV(r, h);
+			r.u8();
+			const auto infoSize = r.u32();
+			const auto end = r.pos() + infoSize;
+			r.need(infoSize);
+			const auto n = r.u8();
+			Bar(r);
+			for (unsigned i = 0; i < n; ++i) {
+				a_out.full.push_back(BarString(r));
+			}
+			if (r.pos() == end) {
+				return true;
+			}
+		} catch (...) {
+		}
+		a_out = PluginInfo{};
+		return false;
+	}
 }

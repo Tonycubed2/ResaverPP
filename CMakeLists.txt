@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(ReSaverPP VERSION 131 LANGUAGES C CXX)
+project(ReSaverPP VERSION 132 LANGUAGES C CXX)
 add_compile_definitions(RESAVERPP_VERSION="${PROJECT_VERSION}")
 
 # ReSaver++ : C++ port of ReSaver (FallrimTools) by Mark Fairchild. Apache License 2.0.
@@ -98,6 +98,8 @@ if (RESAVERPP_TESTS)
 	target_link_libraries(rs_bloat_test PRIVATE rs_core)
 	add_executable(rs_text_test tests/text_test.cpp)
 	target_link_libraries(rs_text_test PRIVATE rs_core)
+	add_executable(rs_filter_test tests/filter_test.cpp)  # (132) the save gallery's smart filter and mod topics
+	target_link_libraries(rs_filter_test PRIVATE rs_core)
 	add_executable(rs_sfpap_test tests/sf_papyrus_test.cpp)  # Starfield Papyrus section (real saves: RESAVERPP_SF_SAVES)
 	target_link_libraries(rs_sfpap_test PRIVATE rs_core)
 
@@ -105,6 +107,7 @@ if (RESAVERPP_TESTS)
 	enable_testing()
 	# needs nothing: regression tests built from data made in memory
 	add_test(NAME unit COMMAND rs_unit)
+	add_test(NAME filter COMMAND rs_filter_test)
 	add_test(NAME fo4comp COMMAND rs_fo4comp_test)
 	# interface translations: lang/*.txt parse and keep the printf conversions of the English
 	add_test(NAME lang COMMAND rs_lang_test)

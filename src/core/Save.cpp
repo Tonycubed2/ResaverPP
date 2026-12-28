@@ -1321,6 +1321,109 @@ namespace ess
 		}
 	}
 
+	// (132) the plugin list alone, for the save gallery's smart filter and Missing mods column. Skyrim SE/AE packs the body
+	// (LZ4, or zlib): only its start is unpacked, as far as the plugin list goes (it is the first thing in the body, as
+	// loadInner reads it). Starfield and New Vegas: SaveSF.cpp / SaveFNV.cpp.
+	bool ReadSavePlugins(const std::filesystem::path& a_save, PluginInfo& a_out)
+	{
+		a_out = PluginInfo{};
+		std::uint8_t head[12]{};
+		{
+			std::ifstream f(a_save, std::ios::binary);
+			if (!f.read(reinterpret_cast<char*>(head), 12)) {
+				return false;
+			}
+		}
+		try {
+			if (std::memcmp(head, "BCPS", 4) == 0 || std::memcmp(head, "SFS_SAVEGAME", 12) == 0) {
+				return ReadSavePluginsSF(ReadFile(a_save), a_out);
+			}
+			if (std::memcmp(head, "FO3SAVEGAME", 11) == 0) {
+				return ReadSavePluginsFNV(ReadFile(a_save), a_out);
+			}
+			Header h;
+			if (!ReadSaveHeader(a_save, h)) {
+				return false;
+			}
+			std::ifstream f(a_save, std::ios::binary);
+			f.seekg(static_cast<std::streamoff>(h.totalSize()));
+			std::vector<std::uint8_t> body;
+			if (h.compression == Compression::kNone) {
+				body.resize(1u << 20);  // the list is at most 254 + 4096 names
+				f.read(reinterpret_cast<char*>(body.data()), static_cast<std::streamsize>(body.size()));
+				body.resize(static_cast<std::size_t>(f.gcount()));
+			} else {
+				std::uint32_t sizes[2]{};
+				if (!f.read(reinterpret_cast<char*>(sizes), 8)) {
+					return false;
+				}
+				const std::size_t uncompressed = sizes[0], compressed = sizes[1];
+				const std::size_t want = std::min<std::size_t>(uncompressed, 1u << 20);
+				auto unpack = [&](std::size_t a_in) -> bool {
+					std::vector<std::uint8_t> in(a_in);
+					f.clear();
+					f.seekg(static_cast<std::streamoff>(h.totalSize() + 8));
+					if (!f.read(reinterpret_cast<char*>(in.data()), static_cast<std::streamsize>(a_in))) {
+						return false;
+					}
+					body.assign(want, 0);
+					if (h.compression == Compression::kLZ4) {
+						// a_in may be only the start of the block: the target is then at most the block's size (lz4.h, note 5)
+						const int n = LZ4_decompress_safe_partial(reinterpret_cast<const char*>(in.data()), reinterpret_cast<char*>(body.data()),
+							static_cast<int>(a_in), static_cast<int>(want), static_cast<int>(want));
+						if (n < 0) {
+							return false;
+						}
+						body.resize(static_cast<std::size_t>(n));
+						return true;
+					}
+					mz_stream z{};
+					if (mz_inflateInit(&z) != MZ_OK) {
+						return false;
+					}
+					z.next_in = in.data();
+					z.avail_in = static_cast<unsigned int>(a_in);
+					z.next_out = body.data();
+					z.avail_out = static_cast<unsigned int>(want);
+					const int st = mz_inflate(&z, MZ_SYNC_FLUSH);
+					const auto out = want - z.avail_out;
+					mz_inflateEnd(&z);
+					if (st != MZ_OK && st != MZ_STREAM_END && st != MZ_BUF_ERROR) {
+						return false;
+					}
+					body.resize(out);
+					return true;
+				};
+				if (!unpack(std::min<std::size_t>(compressed, 2u << 20)) && (compressed <= (2u << 20) || !unpack(compressed))) {
+					return false;
+				}
+			}
+			Reader r(body.data(), body.size());
+			const auto formVersion = r.u8();
+			if (h.isFO4()) {
+				r.wstring();  // the game version
+			}
+			const auto infoSize = r.u32();
+			const auto start = r.pos();
+			r.need(infoSize);
+			const auto full = r.u8();
+			for (unsigned i = 0; i < full; ++i) {
+				a_out.full.push_back(r.wstring());
+			}
+			if (h.isFO4() ? formVersion >= 68 : (formVersion >= 78 || (h.isLE() && formVersion == 75))) {
+				a_out.hasLite = true;
+				const auto lite = r.u16();
+				for (unsigned i = 0; i < lite; ++i) {
+					a_out.lite.push_back(r.wstring());
+				}
+			}
+			return r.pos() - start == infoSize;
+		} catch (...) {
+			a_out = PluginInfo{};
+			return false;
+		}
+	}
+
 	std::filesystem::path EditedSaveName(const std::filesystem::path& a_save, const std::string& a_tag, bool a_unique)
 	{
 		std::string tag;

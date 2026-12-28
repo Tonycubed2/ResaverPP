@@ -538,6 +538,11 @@ namespace ess
 	// Only the header and screenshot of a save (the first few hundred KB of the file): for the save gallery.
 	// False if the file is not a Skyrim save.
 	bool ReadSaveHeader(const std::filesystem::path& a_save, Header& a_header);
+	// (132) only the plugin list of a save (every game ReSaver++ reads), without reading the rest: the gallery's smart filter.
+	// False if it cannot be read.
+	bool ReadSavePlugins(const std::filesystem::path& a_save, PluginInfo& a_out);
+	bool ReadSavePluginsSF(const std::vector<std::uint8_t>& a_file, PluginInfo& a_out);   // SaveSF.cpp
+	bool ReadSavePluginsFNV(const std::vector<std::uint8_t>& a_file, PluginInfo& a_out);  // SaveFNV.cpp
 	// Fallout New Vegas: the header and screenshot from r (at the magic); SaveFNV.cpp
 	void ReadHeaderFNV(Reader& r, Header& a_header, std::vector<std::string>* a_problems = nullptr);
 
