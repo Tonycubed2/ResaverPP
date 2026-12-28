@@ -1464,6 +1464,24 @@ void App::drawMenu()
 		}
 		ImGui::MenuItem(tr("Safe and risky colours..."), nullptr, &_showRiskColors);
 		tips::Tip(tr("Pick your own colours for safe, caution and risky (for colour-blind players), or use the colour-blind preset."));
+		if (ImGui::BeginMenu(trId("Start with"))) {
+			// (130) which game ReSaver++ opens with: its saves folder, mod setup and the Open a save window
+			if (ImGui::MenuItem(tr("The game used last"), nullptr, _startGame < 0)) {
+				_startGame = -1;
+				saveSettings();
+			}
+			tips::Tip(tr("Start with whichever game you had open when you closed ReSaver++."));
+			const char* names[] = { "Skyrim", "Skyrim VR", "Fallout 4", "Starfield", "New Vegas" };
+			for (int k = 0; k < 5; ++k) {
+				if (ImGui::MenuItem(names[k], nullptr, _startGame == k)) {
+					_startGame = k;
+					saveSettings();
+				}
+				tips::Tip(tr("Always start with this game, whichever game you used last."));
+			}
+			ImGui::EndMenu();
+		}
+		tips::Tip(tr("Which game ReSaver++ starts with."));
 		drawLanguageMenu();
 		if (ImGui::MenuItem(tr("Show hover tips"), nullptr, &tips::g_enabled)) {
 			saveSettings();
@@ -3176,6 +3194,8 @@ void App::loadSettings()
 			}
 		} else if (line.rfind("watch=", 0) == 0 && line.substr(6) == "1") {
 			_watch = true;
+		} else if (line.rfind("start_game=", 0) == 0) {
+			_startGame = std::clamp(std::atoi(line.c_str() + 11), -1, 4);
 		} else if (line.rfind("open_newest=", 0) == 0) {
 			_openNewest = line.substr(12) == "1";
 		} else if (line.rfind("gallery_list=", 0) == 0) {
@@ -3252,6 +3272,10 @@ void App::loadSettings()
 		}
 	}
 	// the active game's setup, the others kept aside
+	// (130) Options > Start with: a chosen game wins over the one used last. A brand-new install starts on Skyrim.
+	if (_startGame >= 0) {
+		active = _startGame;
+	}
 	_game = active >= 0 ? active : _vr ? 1 : 0;
 	_vr = _game == 1;
 	_setups[0] = se;
@@ -3324,6 +3348,7 @@ void App::saveSettings()
 		f << "merge_off=" << off << "\n";
 	}
 	f << "open_newest=" << (_openNewest ? 1 : 0) << "\n";
+	f << "start_game=" << _startGame << "\n";
 	f << "game=" << se.gamePath << "\n";
 	f << "check_on_open=" << (_checkOnOpen ? 1 : 0) << "\n";
 	f << "tips=" << (tips::g_enabled ? 1 : 0) << "\n";

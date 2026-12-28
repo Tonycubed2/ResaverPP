@@ -1472,6 +1472,7 @@ private:
 	// watcher
 	bool                                                              _watch = false;
 	bool                                                              _openNewest = false;  // open the newest save at start
+	int                                                               _startGame = -1;      // (130) game at start: -1 the one used last, else 0 Skyrim .. 4 New Vegas
 	struct WatchJob;
 	std::shared_ptr<WatchJob> _watchJob;  // the worker looking at the saves folders (AppTools.cpp)
 	double                    _watchFoldersNext = 0;

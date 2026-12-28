@@ -290,6 +290,15 @@ void App::drawGallery()
 		}
 		tips::Tip(tr("Show this game's saves folder (Skyrim Special Edition / Anniversary Edition, Skyrim VR, Fallout 4, Starfield or Fallout New Vegas)."));
 		ImGui::SameLine();
+		// (130) the game just picked can become the one ReSaver++ always starts with (also Options > Start with)
+		if (_startGame != _game) {
+			if (ImGui::Button(tr("Always start with this game"))) {
+				_startGame = _game;
+				saveSettings();
+			}
+			tips::Tip(tr("From now on ReSaver++ opens with this game. Change it any time in Options > Start with."));
+			ImGui::SameLine();
+		}
 	}
 	if (ImGui::Button(tr("Other folder..."))) {
 		if (auto f = platform::PickFolderDialog(tr("Folder with Skyrim or Fallout 4 saves"))) {
