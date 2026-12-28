@@ -145,7 +145,7 @@ en "Mods"
 tr "Моды"
 
 # App.cpp:38  case App::Cat::kPlugins: return N_("Plugins");
-# App.cpp:2550  KV(tr("Plugins"), _save->plugins.hasLite ? Fmt(tr("%zu full + %zu light"), _save->plugins.full.size(), _save->plugins.lite.size())
+# App.cpp:2568  KV(tr("Plugins"), _save->plugins.hasLite ? Fmt(tr("%zu full + %zu light"), _save->plugins.full.size(), _save->plugins.lite.size())
 # AppF4Bloat.cpp:920  if (!ImGui::BeginTabItem(tr("Plugins"))) {
 en "Plugins"
 tr "Плагины"
@@ -156,14 +156,14 @@ en "Change Forms"
 tr "Изменённые формы"
 
 # App.cpp:40  case App::Cat::kStrings: return N_("Strings");
-# App.cpp:2572  KV(tr("Strings"), std::to_string(r.strings));
+# App.cpp:2590  KV(tr("Strings"), std::to_string(r.strings));
 # AppMore.cpp:95  ImGui::SeparatorText(tr("Strings"));
 en "Strings"
 tr "Строки"
 
 # App.cpp:41  case App::Cat::kScripts: return N_("Scripts");
-# App.cpp:2566  KV(tr("Scripts"), Fmt(tr("%zu  (%zu undefined)"), r.scripts, r.undefinedScripts));
-# App.cpp:3697  ImGui::TableSetupColumn(tr("Scripts"), ImGuiTableColumnFlags_PreferSortDescending, 70);
+# App.cpp:2584  KV(tr("Scripts"), Fmt(tr("%zu  (%zu undefined)"), r.scripts, r.undefinedScripts));
+# App.cpp:3722  ImGui::TableSetupColumn(tr("Scripts"), ImGuiTableColumnFlags_PreferSortDescending, 70);
 en "Scripts"
 tr "Скрипты"
 
@@ -178,7 +178,7 @@ en "References"
 tr "Ссылки"
 
 # App.cpp:44  case App::Cat::kArrays: return N_("Arrays");
-# App.cpp:2570  KV(tr("Arrays"), std::to_string(r.arrays));
+# App.cpp:2588  KV(tr("Arrays"), std::to_string(r.arrays));
 # AppExtras.cpp:454  for (const char* h : { trc("column", "Save"), tr("Date"), tr("Size"), tr("Script instances"), tr("Threads"), tr("Spawned objects"), tr("Change forms")
 en "Arrays"
 tr "Массивы"
@@ -279,13 +279,13 @@ tr " (отсутствует)"
 
 # App.cpp:419  if (ImGui::SmallButton(tr("go"))) {
 # App.cpp:426  if (ImGui::SmallButton(tr("go"))) {
-# App.cpp:2052  if (ImGui::SmallButton(tr("go"))) {
+# App.cpp:2070  if (ImGui::SmallButton(tr("go"))) {
 en "go"
 tr "перейти"
 
 # App.cpp:422  tips::Tip(tr("Go: jump to what this points at, in its own list."));
 # App.cpp:429  tips::Tip(tr("Go: jump to what this points at, in its own list."));
-# App.cpp:2055  tips::Tip(tr("Go: jump to what this points at, in its own list."));
+# App.cpp:2073  tips::Tip(tr("Go: jump to what this points at, in its own list."));
 en "Go: jump to what this points at, in its own list."
 tr "Перейти: открыть то, на что это указывает, в его собственном списке."
 
@@ -294,8 +294,8 @@ en "(no variables)"
 tr "(нет переменных)"
 
 # App.cpp:444  ImGui::TableSetupColumn(tr("Name"), ImGuiTableColumnFlags_WidthFixed, 230.0f);
-# App.cpp:2150  ImGui::TableSetupColumn(tr("Name"));
-# App.cpp:2200  ImGui::TableSetupColumn(tr("Name"));
+# App.cpp:2168  ImGui::TableSetupColumn(tr("Name"));
+# App.cpp:2218  ImGui::TableSetupColumn(tr("Name"));
 en "Name"
 tr "Имя"
 
@@ -400,8 +400,8 @@ en "Click a mod to see its scripts."
 tr "Нажмите на мод, чтобы увидеть его скрипты."
 
 # App.cpp:1157  if (ImGui::BeginMenu(trId("File"))) {
-# App.cpp:2537  KV(tr("File"), platform::ToUtf8(_path.filename()));
-# AppGallery.cpp:479  ImGui::TableSetupColumn(tr("File"), 0, 3.0f);
+# App.cpp:2555  KV(tr("File"), platform::ToUtf8(_path.filename()));
+# AppGallery.cpp:490  ImGui::TableSetupColumn(tr("File"), 0, 3.0f);
 en "File"
 tr "Файл"
 
@@ -418,7 +418,7 @@ en "Open with the file dialog..."
 tr "Открыть через диалог выбора файла..."
 
 # App.cpp:1166  tips::Tip(tr("Pick a save anywhere with the Windows file dialog."));
-# AppGallery.cpp:304  tips::Tip(tr("Pick a save anywhere with the Windows file dialog."));
+# AppGallery.cpp:315  tips::Tip(tr("Pick a save anywhere with the Windows file dialog."));
 en "Pick a save anywhere with the Windows file dialog."
 tr "Выбрать сохранение в любой папке через окно выбора файла Windows."
 
@@ -431,23 +431,23 @@ en "See the files inside a mod's or the game's BSA archive, unpack them into a f
 tr "Посмотреть файлы в архиве BSA мода или игры, распаковать их в папку, прочитать упакованный скрипт."
 
 # App.cpp:1171  if (ImGui::MenuItem(tr("Save"), "Ctrl+S", false, _save != nullptr)) {
-# App.cpp:2787  if (ImGui::Button(tr("Save"), ImVec2(120, 0))) {
+# App.cpp:2805  if (ImGui::Button(tr("Save"), ImVec2(120, 0))) {
 # AppScripts.cpp:723  if (ImGui::Button(tr("Save")) || (keys && io.KeyCtrl && !io.KeyShift && ImGui::IsKeyPressed(ImGuiKey_S, false))) {
 en "Save"
 tr "Сохранить"
 
 # App.cpp:1172  confirm(tr("Overwrite save"), tr("Write the edits over ") + platform::ToUtf8(_path.filename()) +
-# App.cpp:1536  confirm(tr("Overwrite save"), tr("Write the edits over ") + platform::ToUtf8(_path.filename()) + tr("?\n\nThe current file is kept next to it as a .ba
+# App.cpp:1554  confirm(tr("Overwrite save"), tr("Write the edits over ") + platform::ToUtf8(_path.filename()) + tr("?\n\nThe current file is kept next to it as a .ba
 en "Overwrite save"
 tr "Перезаписать сохранение"
 
 # App.cpp:1172  confirm(tr("Overwrite save"), tr("Write the edits over ") + platform::ToUtf8(_path.filename()) +
-# App.cpp:1536  confirm(tr("Overwrite save"), tr("Write the edits over ") + platform::ToUtf8(_path.filename()) + tr("?\n\nThe current file is kept next to it as a .ba
+# App.cpp:1554  confirm(tr("Overwrite save"), tr("Write the edits over ") + platform::ToUtf8(_path.filename()) + tr("?\n\nThe current file is kept next to it as a .ba
 en "Write the edits over "
 tr "Записать изменения поверх "
 
 # App.cpp:1173  tr("?\n\nThe current file is kept next to it as a .bak copy."),
-# App.cpp:1536  confirm(tr("Overwrite save"), tr("Write the edits over ") + platform::ToUtf8(_path.filename()) + tr("?\n\nThe current file is kept next to it as a .ba
+# App.cpp:1554  confirm(tr("Overwrite save"), tr("Write the edits over ") + platform::ToUtf8(_path.filename()) + tr("?\n\nThe current file is kept next to it as a .ba
 en "?\n\nThe current file is kept next to it as a .bak copy."
 tr "?\n\nТекущий файл останется рядом как копия .bak."
 
@@ -514,7 +514,7 @@ en "How the save's data is compressed when ReSaver++ writes it. LZ4 is what the 
 tr "Как сжимаются данные сохранения, когда ReSaver++ его записывает. LZ4 использует сама игра; загружаются все варианты."
 
 # App.cpp:1208  if (ImGui::MenuItem(tr("Export plugin list..."), nullptr, false, _save != nullptr)) {
-# App.cpp:1709  if (ImGui::Button(tr("Export plugin list..."))) {
+# App.cpp:1727  if (ImGui::Button(tr("Export plugin list..."))) {
 en "Export plugin list..."
 tr "Экспорт списка плагинов..."
 
@@ -677,7 +677,7 @@ en "Items dropped or spawned in the world, by place and by mod, and remove them;
 tr "Предметы, выброшенные или появившиеся в мире, по местам и по модам, и их удаление; или сброс локации, как это делает команда игры ResetInterior."
 
 # App.cpp:1293  ImGui::MenuItem(tr("Analysis"), nullptr, &_showAnalysis, sfOk(Sc::kAnalysis));
-# App.cpp:2580  if (!ImGui::Begin(trId("Analysis"), &_showAnalysis, ImGuiWindowFlags_NoCollapse)) {
+# App.cpp:2598  if (!ImGui::Begin(trId("Analysis"), &_showAnalysis, ImGuiWindowFlags_NoCollapse)) {
 # AppHome.cpp:430  { Sc::kAnalysis, tr("Analysis"), tr("what takes the most space and runs the most"),
 en "Analysis"
 tr "Анализ"
@@ -688,7 +688,7 @@ en "A text report of the save: which mods and scripts take the most space and ru
 tr "Текстовый отчёт о сохранении: какие моды и скрипты занимают больше всего места и чаще всего выполняются."
 
 # App.cpp:1295  if (ImGui::MenuItem(tr("Report..."), nullptr, false, sfOk(Sc::kReport))) {
-# App.cpp:3892  if (ImGui::Button(tr("Report..."))) {
+# App.cpp:3917  if (ImGui::Button(tr("Report..."))) {
 en "Report..."
 tr "Отчёт..."
 
@@ -1014,1631 +1014,1651 @@ tr "Цвета «безопасно» и «рискованно»..."
 en "Pick your own colours for safe, caution and risky (for colour-blind players), or use the colour-blind preset."
 tr "Выберите свои цвета для «безопасно», «осторожно» и «рискованно» (для игроков с нарушением цветового зрения) или используйте набор для дальтоников."
 
-# App.cpp:1468  if (ImGui::MenuItem(tr("Show hover tips"), nullptr, &tips::g_enabled)) {
+# App.cpp:1467  if (ImGui::BeginMenu(trId("Start with"))) {
+en "Start with"
+tr "Запускать с"
+
+# App.cpp:1469  if (ImGui::MenuItem(tr("The game used last"), nullptr, _startGame < 0)) {
+en "The game used last"
+tr "Игрой, открытой последней"
+
+# App.cpp:1473  tips::Tip(tr("Start with whichever game you had open when you closed ReSaver++."));
+en "Start with whichever game you had open when you closed ReSaver++."
+tr "Запускать с той игрой, которая была открыта, когда вы закрыли ReSaver++."
+
+# App.cpp:1480  tips::Tip(tr("Always start with this game, whichever game you used last."));
+en "Always start with this game, whichever game you used last."
+tr "Всегда запускать с этой игрой, независимо от того, какая игра была открыта последней."
+
+# App.cpp:1484  tips::Tip(tr("Which game ReSaver++ starts with."));
+en "Which game ReSaver++ starts with."
+tr "С какой игрой запускается ReSaver++."
+
+# App.cpp:1486  if (ImGui::MenuItem(tr("Show hover tips"), nullptr, &tips::g_enabled)) {
 en "Show hover tips"
 tr "Показывать всплывающие подсказки"
 
-# App.cpp:1471  tips::Tip(tr("Explanations that appear when you rest the mouse on something for 3 seconds. Untick to turn them off."));
+# App.cpp:1489  tips::Tip(tr("Explanations that appear when you rest the mouse on something for 3 seconds. Untick to turn them off."));
 en "Explanations that appear when you rest the mouse on something for 3 seconds. Untick to turn them off."
 tr "Пояснения, которые появляются, если задержать мышь на элементе 3 секунды. Снимите отметку, чтобы отключить их."
 
-# App.cpp:1474  if (ImGui::BeginMenu(trId("Help"))) {
+# App.cpp:1492  if (ImGui::BeginMenu(trId("Help"))) {
 en "Help"
 tr "Справка"
 
-# App.cpp:1475  ImGui::MenuItem(tr("Show log"), nullptr, &_showLog);
+# App.cpp:1493  ImGui::MenuItem(tr("Show log"), nullptr, &_showLog);
 en "Show log"
 tr "Показать лог"
 
-# App.cpp:1476  tips::Tip(tr("What ReSaver++ did and found, step by step. Useful when something goes wrong."));
+# App.cpp:1494  tips::Tip(tr("What ReSaver++ did and found, step by step. Useful when something goes wrong."));
 en "What ReSaver++ did and found, step by step. Useful when something goes wrong."
 tr "Что ReSaver++ сделал и нашёл, шаг за шагом. Полезно, когда что-то пошло не так."
 
-# App.cpp:1477  ImGui::MenuItem(tr("Support..."), nullptr, &_showSupport);
+# App.cpp:1495  ImGui::MenuItem(tr("Support..."), nullptr, &_showSupport);
 en "Support..."
 tr "Поддержка..."
 
-# App.cpp:1478  tips::Tip(tr("Where to get help, and what to include when you ask."));
+# App.cpp:1496  tips::Tip(tr("Where to get help, and what to include when you ask."));
 en "Where to get help, and what to include when you ask."
 tr "Где получить помощь и что приложить к вопросу."
 
-# App.cpp:1479  if (ImGui::MenuItem(tr("About"))) {
+# App.cpp:1497  if (ImGui::MenuItem(tr("About"))) {
 en "About"
 tr "О программе"
 
-# App.cpp:1482  tips::Tip(tr("Version and licences."));
+# App.cpp:1500  tips::Tip(tr("Version and licences."));
 en "Version and licences."
 tr "Версия и лицензии."
 
-# App.cpp:1492  const char*  label = tr("MAIN MENU");
+# App.cpp:1510  const char*  label = tr("MAIN MENU");
 en "MAIN MENU"
 tr "ГЛАВНОЕ МЕНЮ"
 
-# App.cpp:1510  tips::Tip(tr("Back to the main screen: closes the open tools and shows the overview with the shortcut buttons again."));
+# App.cpp:1528  tips::Tip(tr("Back to the main screen: closes the open tools and shows the overview with the shortcut buttons again."));
 en "Back to the main screen: closes the open tools and shows the overview with the shortcut buttons again."
 tr "Назад на главный экран: закрывает открытые инструменты и снова показывает обзор с кнопками быстрого доступа."
 
-# App.cpp:1517  const bool  click = ImGui::MenuItem(worst == Risk::kRisky ? tr("Save check (risky)") : worst == Risk::kCaution ? tr("Save check (look)") : tr("Save ch
+# App.cpp:1535  const bool  click = ImGui::MenuItem(worst == Risk::kRisky ? tr("Save check (risky)") : worst == Risk::kCaution ? tr("Save check (look)") : tr("Save ch
 en "Save check (risky)"
 tr "Проверка сохранения (риск)"
 
-# App.cpp:1517  const bool  click = ImGui::MenuItem(worst == Risk::kRisky ? tr("Save check (risky)") : worst == Risk::kCaution ? tr("Save check (look)") : tr("Save ch
+# App.cpp:1535  const bool  click = ImGui::MenuItem(worst == Risk::kRisky ? tr("Save check (risky)") : worst == Risk::kCaution ? tr("Save check (look)") : tr("Save ch
 en "Save check (look)"
 tr "Проверка сохранения (взгляните)"
 
-# App.cpp:1517  const bool  click = ImGui::MenuItem(worst == Risk::kRisky ? tr("Save check (risky)") : worst == Risk::kCaution ? tr("Save check (look)") : tr("Save ch
+# App.cpp:1535  const bool  click = ImGui::MenuItem(worst == Risk::kRisky ? tr("Save check (risky)") : worst == Risk::kCaution ? tr("Save check (look)") : tr("Save ch
 en "Save check (OK)"
 tr "Проверка сохранения (OK)"
 
-# App.cpp:1519  tips::Tip(tr("Everything ReSaver++ noticed about this save, and what can safely be done about it (F2)."));
+# App.cpp:1537  tips::Tip(tr("Everything ReSaver++ noticed about this save, and what can safely be done about it (F2)."));
 en "Everything ReSaver++ noticed about this save, and what can safely be done about it (F2)."
 tr "Всё, что ReSaver++ заметил в этом сохранении, и что с этим можно безопасно сделать (F2)."
 
-# App.cpp:1549  label += Fmt(tr("  (%zu)"), n);
+# App.cpp:1567  label += Fmt(tr("  (%zu)"), n);
 # AppStarfield.cpp:253  label += Fmt(tr("  (%zu)"), n);
 en "  (%zu)"
 tr "  (%zu)"
 
-# App.cpp:1590  ImGui::SeparatorText(trc("sidebar", "Save"));
+# App.cpp:1608  ImGui::SeparatorText(trc("sidebar", "Save"));
 # AppStarfield.cpp:271  ImGui::SeparatorText(trc("sidebar", "Save"));
 en "sidebar|Save"
 tr "Сохранение"
 
-# App.cpp:1597  ImGui::SeparatorText(tr("Papyrus"));
+# App.cpp:1615  ImGui::SeparatorText(tr("Papyrus"));
 # AppStarfield.cpp:279  ImGui::SeparatorText(tr("Papyrus"));
 # AppStarfield.cpp:392  std::string what = g.type == 1001 ? std::string(tr("Papyrus")) : g.type == 0 ? std::string(tr("string table offset"))
 en "Papyrus"
 tr "Papyrus"
 
-# App.cpp:1616  if (ImGui::InputTextWithHint("##filter", tr("filter (case-insensitive)"), _filter, sizeof(_filter))) {
+# App.cpp:1634  if (ImGui::InputTextWithHint("##filter", tr("filter (case-insensitive)"), _filter, sizeof(_filter))) {
 en "filter (case-insensitive)"
 tr "фильтр (без учёта регистра)"
 
-# App.cpp:1619  tips::Tip(tr("Show only rows containing this text (any case). Matches names, IDs and the other text shown in each row."));
+# App.cpp:1637  tips::Tip(tr("Show only rows containing this text (any case). Matches names, IDs and the other text shown in each row."));
 en "Show only rows containing this text (any case). Matches names, IDs and the other text shown in each row."
 tr "Показывать только строки с этим текстом (регистр не важен). Ищет в именах, ID и остальном тексте каждой строки."
 
-# App.cpp:1623  if (ImGui::Checkbox(tr("problems only"), &_onlyFlagged)) {
+# App.cpp:1641  if (ImGui::Checkbox(tr("problems only"), &_onlyFlagged)) {
 en "problems only"
 tr "только проблемы"
 
-# App.cpp:1626  tips::Tip(tr("Show only elements ReSaver++ flagged: undefined (mod removed), unattached, or otherwise suspect."));
+# App.cpp:1644  tips::Tip(tr("Show only elements ReSaver++ flagged: undefined (mod removed), unattached, or otherwise suspect."));
 en "Show only elements ReSaver++ flagged: undefined (mod removed), unattached, or otherwise suspect."
 tr "Показывать только элементы, отмеченные ReSaver++: неопределённые (мод удалён), непривязанные или подозрительные по другим причинам."
 
-# App.cpp:1636  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
+# App.cpp:1654  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
 # AppMore.cpp:1104  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
 en "Save order"
 tr "Порядок в сохранении"
 
-# App.cpp:1636  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
+# App.cpp:1654  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
 # AppMore.cpp:1104  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
 en "Alphabetical"
 tr "По алфавиту"
 
-# App.cpp:1636  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
+# App.cpp:1654  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
 # AppArchive.cpp:292  row(tr("Size"), MB(e.size) + (e.skse.empty() ? std::string(tr("  (no .skse co-save)")) : tr("  + .skse ") + MB(e.cosaveSize)));
 # AppBsa.cpp:230  ImGui::TableSetupColumn(tr("Size"), ImGuiTableColumnFlags_WidthFixed, 90);
 en "Size"
 tr "Размер"
 
-# App.cpp:1636  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
+# App.cpp:1654  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
 # AppMore.cpp:1104  const char* sorts[] = { tr("Save order"), tr("Alphabetical"), tr("Size"), tr("Mass") };
 en "Mass"
 tr "Масса"
 
-# App.cpp:1641  tips::Tip(tr("Sorting (ReSaver's Data > Sorting):\nSize = the element's own size (variables, elements, frames, bytes)\n"
+# App.cpp:1659  tips::Tip(tr("Sorting (ReSaver's Data > Sorting):\nSize = the element's own size (variables, elements, frames, bytes)\n"
 en "Sorting (ReSaver's Data > Sorting):\nSize = the element's own size (variables, elements, frames, bytes)\nMass = size including what it owns (arrays of an instance, variables of a thread's frames, ...)"
 tr "Сортировка (как Data > Sorting в ReSaver):\nРазмер = собственный размер элемента (переменные, элементы, кадры, байты)\nМасса = размер вместе с тем, чем он владеет (массивы экземпляра, переменные кадров потока, ...)"
 
-# App.cpp:1644  TextColored(theme::Warn(), tr("Only elements of ") + _pluginFilter);
+# App.cpp:1662  TextColored(theme::Warn(), tr("Only elements of ") + _pluginFilter);
 en "Only elements of "
 tr "Только элементы плагина "
 
-# App.cpp:1646  if (ImGui::SmallButton(tr("clear plugin filter"))) {
+# App.cpp:1664  if (ImGui::SmallButton(tr("clear plugin filter"))) {
 en "clear plugin filter"
 tr "снять фильтр по плагину"
 
-# App.cpp:1650  tips::Tip(tr("Show elements of every plugin again."));
+# App.cpp:1668  tips::Tip(tr("Show elements of every plugin again."));
 en "Show elements of every plugin again."
 tr "Снова показывать элементы всех плагинов."
 
-# App.cpp:1653  TextColored(theme::Warn(), tr("Filters are active (see Filters)."));
+# App.cpp:1671  TextColored(theme::Warn(), tr("Filters are active (see Filters)."));
 en "Filters are active (see Filters)."
 tr "Включены фильтры (см. «Фильтры»)."
 
-# App.cpp:1672  if (ImGui::SmallButton(Fmt(tr("Show actor %08X"), actor).c_str())) {
+# App.cpp:1690  if (ImGui::SmallButton(Fmt(tr("Show actor %08X"), actor).c_str())) {
 en "Show actor %08X"
 tr "Показать актёра %08X"
 
-# App.cpp:1677  tips::Tip(tr("List the actor's change form instead. If a crash log names it at the crash, Tools > Crash log can remove it."));
+# App.cpp:1695  tips::Tip(tr("List the actor's change form instead. If a crash log names it at the crash, Tools > Crash log can remove it."));
 en "List the actor's change form instead. If a crash log names it at the crash, Tools > Crash log can remove it."
 tr "Показать вместо этого изменённую форму актёра. Если лог краша называет его в момент краша, его можно удалить в «Инструменты > Лог краша»."
 
-# App.cpp:1686  if (ImGui::Checkbox(tr("hide game scripts (*)"), &_hideGameScripts)) {
+# App.cpp:1704  if (ImGui::Checkbox(tr("hide game scripts (*)"), &_hideGameScripts)) {
 en "hide game scripts (*)"
 tr "скрыть скрипты игры (*)"
 
-# App.cpp:1693  ? tr("Scripts the game itself ships are marked * once ReSaver Plus has read the game's Data folder (Options > Settings: "
+# App.cpp:1711  ? tr("Scripts the game itself ships are marked * once ReSaver Plus has read the game's Data folder (Options > Settings: "
 en "Scripts the game itself ships are marked * once ReSaver Plus has read the game's Data folder (Options > Settings: the game folder), so it is not known yet which scripts are the game's."
 tr "Скрипты самой игры помечаются *, когда ReSaver Plus прочитает папку Data игры (Параметры > Настройки: папка игры); пока неизвестно, какие скрипты принадлежат игре."
 
-# App.cpp:1695  : tr("Scripts marked * are the game's own: the base game's, the official DLC's and the Creation Club's (read from the "
+# App.cpp:1713  : tr("Scripts marked * are the game's own: the base game's, the official DLC's and the Creation Club's (read from the "
 en "Scripts marked * are the game's own: the base game's, the official DLC's and the Creation Club's (read from the game's own archives). Tick to hide them and see only your mods' scripts."
 tr "Скрипты с пометкой * принадлежат самой игре: базовой игре, официальным DLC и Creation Club (прочитано из архивов самой игры). Отметьте, чтобы скрыть их и видеть только скрипты ваших модов."
 
-# App.cpp:1699  ImGui::TextDisabled(tr("%zu shown, %zu selected  (Ctrl/Shift-click to multi-select, Ctrl+A selects all shown)"), _rows.size(), _selected.size());
+# App.cpp:1717  ImGui::TextDisabled(tr("%zu shown, %zu selected  (Ctrl/Shift-click to multi-select, Ctrl+A selects all shown)"), _rows.size(), _selected.size());
 en "%zu shown, %zu selected  (Ctrl/Shift-click to multi-select, Ctrl+A selects all shown)"
 tr "Показано: %zu, выбрано: %zu  (Ctrl/Shift+щелчок — несколько, Ctrl+A — все показанные)"
 
-# App.cpp:1712  tips::Tip(tr("Write the save's load order to a text file."));
+# App.cpp:1730  tips::Tip(tr("Write the save's load order to a text file."));
 en "Write the save's load order to a text file."
 tr "Записать порядок загрузки сохранения в текстовый файл."
 
-# App.cpp:1717  if (ImGui::Button(Fmt(tr("Delete all listed (%zu)"), _rows.size()).c_str())) {
+# App.cpp:1735  if (ImGui::Button(Fmt(tr("Delete all listed (%zu)"), _rows.size()).c_str())) {
 en "Delete all listed (%zu)"
 tr "Удалить все (%zu)"
 
-# App.cpp:1726  tips::Tip(tr("Delete every element the list shows right now (after your filter). Check the filter first. Back up your save first."));
+# App.cpp:1744  tips::Tip(tr("Delete every element the list shows right now (after your filter). Check the filter first. Back up your save first."));
 en "Delete every element the list shows right now (after your filter). Check the filter first. Back up your save first."
 tr "Удалить все элементы, которые сейчас показывает список (с учётом фильтра). Сначала проверьте фильтр. Сначала сделайте резервную копию сохранения."
 
-# App.cpp:1729  if (ImGui::Button(tr("Delete selected"))) {
+# App.cpp:1747  if (ImGui::Button(tr("Delete selected"))) {
 en "Delete selected"
 tr "Удалить выбранное"
 
-# App.cpp:1732  tips::Tip(tr("Delete the selected elements from the save. Ctrl/Shift-click to select several. Back up your save first."));
+# App.cpp:1750  tips::Tip(tr("Delete the selected elements from the save. Ctrl/Shift-click to select several. Back up your save first."));
 en "Delete the selected elements from the save. Ctrl/Shift-click to select several. Back up your save first."
 tr "Удалить выбранные элементы из сохранения. Ctrl/Shift+щелчок — выбрать несколько. Сначала сделайте резервную копию сохранения."
 
-# App.cpp:1735  if (ImGui::Button(tr("Terminate selected"))) {
+# App.cpp:1753  if (ImGui::Button(tr("Terminate selected"))) {
 en "Terminate selected"
 tr "Завершить выбранные"
 
-# App.cpp:1740  confirm(tr("Terminate threads"), Fmt(tr("Terminate %zu thread(s)? They finish as soon as the game resumes them."), ids.size()),
+# App.cpp:1758  confirm(tr("Terminate threads"), Fmt(tr("Terminate %zu thread(s)? They finish as soon as the game resumes them."), ids.size()),
 en "Terminate threads"
 tr "Завершение потоков"
 
-# App.cpp:1740  confirm(tr("Terminate threads"), Fmt(tr("Terminate %zu thread(s)? They finish as soon as the game resumes them."), ids.size()),
+# App.cpp:1758  confirm(tr("Terminate threads"), Fmt(tr("Terminate %zu thread(s)? They finish as soon as the game resumes them."), ids.size()),
 en "Terminate %zu thread(s)? They finish as soon as the game resumes them."
 tr "Завершить потоки (%zu)? Они закончатся, как только игра их возобновит."
 
-# App.cpp:1741  [this, ids] { markEdited(Fmt(tr("Terminated %zu threads"), ops::TerminateThreads(*_save->papyrus(), ids))); });
+# App.cpp:1759  [this, ids] { markEdited(Fmt(tr("Terminated %zu threads"), ops::TerminateThreads(*_save->papyrus(), ids))); });
 en "Terminated %zu threads"
 tr "Завершено потоков: %zu"
 
-# App.cpp:1743  tips::Tip(tr("End the selected running scripts. They stop the moment the game resumes them; the scripts and their data stay."));
+# App.cpp:1761  tips::Tip(tr("End the selected running scripts. They stop the moment the game resumes them; the scripts and their data stay."));
 en "End the selected running scripts. They stop the moment the game resumes them; the scripts and their data stay."
 tr "Завершить выбранные выполняющиеся скрипты. Они остановятся в тот момент, когда игра их возобновит; сами скрипты и их данные останутся."
 
-# App.cpp:1747  if (ImGui::Button(tr("Delete + their spawned objects"))) {
+# App.cpp:1765  if (ImGui::Button(tr("Delete + their spawned objects"))) {
 en "Delete + their spawned objects"
 tr "Удалить + их созданные объекты"
 
-# App.cpp:1756  confirm(tr("Delete instances and spawned objects"),
+# App.cpp:1774  confirm(tr("Delete instances and spawned objects"),
 en "Delete instances and spawned objects"
 tr "Удаление экземпляров и созданных объектов"
 
-# App.cpp:1757  Fmt(tr("Delete %zu instance(s) and the %zu in-game-created object(s) they are attached to?\n\nObjects from plugins are never "
+# App.cpp:1775  Fmt(tr("Delete %zu instance(s) and the %zu in-game-created object(s) they are attached to?\n\nObjects from plugins are never "
 en "Delete %zu instance(s) and the %zu in-game-created object(s) they are attached to?\n\nObjects from plugins are never deleted, only spawned (FF......) ones."
 tr "Удалить экземпляры (%zu) и созданные в игре объекты (%zu), к которым они привязаны?\n\nОбъекты из плагинов никогда не удаляются, только созданные в игре (FF......)."
 
-# App.cpp:1763  markEdited(Fmt(tr("Deleted %zu instances and %zu spawned objects"), a, b));
+# App.cpp:1781  markEdited(Fmt(tr("Deleted %zu instances and %zu spawned objects"), a, b));
 en "Deleted %zu instances and %zu spawned objects"
 tr "Удалено экземпляров: %zu, созданных объектов: %zu"
 
-# App.cpp:1766  tips::Tip(tr("Delete the selected instances and also the in-game-created (FF......) objects they sit on. Objects from plugins are never deleted."));
+# App.cpp:1784  tips::Tip(tr("Delete the selected instances and also the in-game-created (FF......) objects they sit on. Objects from plugins are never deleted."));
 en "Delete the selected instances and also the in-game-created (FF......) objects they sit on. Objects from plugins are never deleted."
 tr "Удалить выбранные экземпляры, а также созданные в игре (FF......) объекты, на которых они сидят. Объекты из плагинов никогда не удаляются."
 
-# App.cpp:1770  if (ImGui::Button(tr("Purge selected scripts"))) {
+# App.cpp:1788  if (ImGui::Button(tr("Purge selected scripts"))) {
 en "Purge selected scripts"
 tr "Вычистить выбранные"
 
-# App.cpp:1775  confirm(tr("Purge scripts"),
+# App.cpp:1793  confirm(tr("Purge scripts"),
 en "Purge scripts"
 tr "Вычистка скриптов"
 
-# App.cpp:1776  Fmt(tr("Remove every thread, suspended stack, function message and instance of %zu script(s), plus the spawned objects they "
+# App.cpp:1794  Fmt(tr("Remove every thread, suspended stack, function message and instance of %zu script(s), plus the spawned objects they "
 en "Remove every thread, suspended stack, function message and instance of %zu script(s), plus the spawned objects they sit on? The script definitions stay."
 tr "Удалить все потоки, приостановленные стеки, сообщения функций и экземпляры скриптов (%zu), а также созданные объекты, на которых они сидят? Определения скриптов останутся."
 
-# App.cpp:1790  markEdited(Fmt(tr("Purged: %zu threads, %zu stacks, %zu messages, %zu instances, %zu spawned objects"), tot.threads,
+# App.cpp:1808  markEdited(Fmt(tr("Purged: %zu threads, %zu stacks, %zu messages, %zu instances, %zu spawned objects"), tot.threads,
 en "Purged: %zu threads, %zu stacks, %zu messages, %zu instances, %zu spawned objects"
 tr "Вычищено: потоков %zu, стеков %zu, сообщений %zu, экземпляров %zu, созданных объектов %zu"
 
-# App.cpp:1795  tips::Tip(tr("Remove every running thread, queued call and instance of the selected scripts. The scripts themselves stay defined."));
+# App.cpp:1813  tips::Tip(tr("Remove every running thread, queued call and instance of the selected scripts. The scripts themselves stay defined."));
 en "Remove every running thread, queued call and instance of the selected scripts. The scripts themselves stay defined."
 tr "Удалить все выполняющиеся потоки, отложенные вызовы и экземпляры выбранных скриптов. Сами скрипты останутся определёнными."
 
-# App.cpp:1856  tips::Tip(tr("Click to see the details. Ctrl-click adds to the selection, Shift-click selects a range."));
+# App.cpp:1874  tips::Tip(tr("Click to see the details. Ctrl-click adds to the selection, Shift-click selects a range."));
 en "Click to see the details. Ctrl-click adds to the selection, Shift-click selects a range."
 tr "Щёлкните, чтобы увидеть подробности. Ctrl+щелчок добавляет к выбору, Shift+щелчок выбирает диапазон."
 
-# App.cpp:1882  act = [this, ids] { markEdited(Fmt(tr("Deleted %zu change forms"), ops::DeleteChangeForms(*_save, ids))); };
+# App.cpp:1900  act = [this, ids] { markEdited(Fmt(tr("Deleted %zu change forms"), ops::DeleteChangeForms(*_save, ids))); };
 # AppMore.cpp:166  markEdited(Fmt(tr("Deleted %zu change forms"), s.changeForms.size()) + keptNote(kept));
 en "Deleted %zu change forms"
 tr "Удалено изменённых форм: %zu"
 
-# App.cpp:1891  act = [this, ids] { markEdited(Fmt(tr("Deleted %zu scripts/instances"), ops::DeleteScripts(*_save->papyrus(), ids))); };
+# App.cpp:1909  act = [this, ids] { markEdited(Fmt(tr("Deleted %zu scripts/instances"), ops::DeleteScripts(*_save->papyrus(), ids))); };
 en "Deleted %zu scripts/instances"
 tr "Удалено скриптов/экземпляров: %zu"
 
-# App.cpp:1896  markEdited(Fmt(tr("Deleted %zu script instances"), ops::DeleteInstances(*_save->papyrus(), ids)));
+# App.cpp:1914  markEdited(Fmt(tr("Deleted %zu script instances"), ops::DeleteInstances(*_save->papyrus(), ids)));
 en "Deleted %zu script instances"
 tr "Удалено экземпляров скриптов: %zu"
 
-# App.cpp:1901  markEdited(Fmt(tr("Deleted %zu references"), ops::DeleteReferences(*_save->papyrus(), ids)));
+# App.cpp:1919  markEdited(Fmt(tr("Deleted %zu references"), ops::DeleteReferences(*_save->papyrus(), ids)));
 en "Deleted %zu references"
 tr "Удалено ссылок: %zu"
 
-# App.cpp:1906  markEdited(Fmt(tr("Deleted %zu arrays"), ops::DeleteArrays(*_save->papyrus(), ids)));
+# App.cpp:1924  markEdited(Fmt(tr("Deleted %zu arrays"), ops::DeleteArrays(*_save->papyrus(), ids)));
 en "Deleted %zu arrays"
 tr "Удалено массивов: %zu"
 
-# App.cpp:1919  markEdited(Fmt(tr("Deleted %zu threads (with %zu suspended stacks and %zu queued calls of theirs)"), r.threads, r.stacks, r.messages));
+# App.cpp:1937  markEdited(Fmt(tr("Deleted %zu threads (with %zu suspended stacks and %zu queued calls of theirs)"), r.threads, r.stacks, r.messages));
 en "Deleted %zu threads (with %zu suspended stacks and %zu queued calls of theirs)"
 tr "Удалено потоков: %zu (вместе с их приостановленными стеками: %zu и вызовами в очереди: %zu)"
 
-# App.cpp:1921  extra = tr("\n\nTheir suspended stacks and queued calls are deleted with them.");
+# App.cpp:1939  extra = tr("\n\nTheir suspended stacks and queued calls are deleted with them.");
 en "\n\nTheir suspended stacks and queued calls are deleted with them."
 tr "\n\nИх приостановленные стеки и вызовы в очереди удаляются вместе с ними."
 
-# App.cpp:1930  markEdited(Fmt(tr("Deleted %zu function messages and the %zu threads waiting on them"), r.messages, r.threads));
+# App.cpp:1948  markEdited(Fmt(tr("Deleted %zu function messages and the %zu threads waiting on them"), r.messages, r.threads));
 en "Deleted %zu function messages and the %zu threads waiting on them"
 tr "Удалено сообщений функций: %zu и ожидавших их потоков: %zu"
 
-# App.cpp:1932  extra = tr("\n\nThe thread each call was made for is deleted with it. Left alone, such a thread would never run or end, "
+# App.cpp:1950  extra = tr("\n\nThe thread each call was made for is deleted with it. Left alone, such a thread would never run or end, "
 en "\n\nThe thread each call was made for is deleted with it. Left alone, such a thread would never run or end, and the game could no longer pause its scripts to save: every later save would lose all its script data."
 tr "\n\nПоток, для которого был сделан каждый вызов, удаляется вместе с ним. Оставленный, такой поток никогда бы не выполнился и не завершился, и игра больше не смогла бы приостановить скрипты для сохранения: каждое следующее сохранение теряло бы все данные скриптов."
 
-# App.cpp:1946  markEdited(Fmt(tr("Deleted %zu suspended stacks and the %zu threads waiting in them"), r.stacks, r.threads));
+# App.cpp:1964  markEdited(Fmt(tr("Deleted %zu suspended stacks and the %zu threads waiting in them"), r.stacks, r.threads));
 en "Deleted %zu suspended stacks and the %zu threads waiting in them"
 tr "Удалено приостановленных стеков: %zu и ожидавших в них потоков: %zu"
 
-# App.cpp:1948  extra = tr("\n\nThe thread each one belongs to is deleted with it. Left alone, such a thread would never be resumed, "
+# App.cpp:1966  extra = tr("\n\nThe thread each one belongs to is deleted with it. Left alone, such a thread would never be resumed, "
 en "\n\nThe thread each one belongs to is deleted with it. Left alone, such a thread would never be resumed, and the game could no longer pause its scripts to save: every later save would lose all its script data."
 tr "\n\nПоток, которому принадлежит каждый из них, удаляется вместе с ним. Оставленный, такой поток никогда бы не возобновился, и игра больше не смогла бы приостановить скрипты для сохранения: каждое следующее сохранение теряло бы все данные скриптов."
 
-# App.cpp:1954  markEdited(Fmt(tr("Deleted %zu queued unbinds"), ops::DeleteUnbinds(*_save->papyrus(), ids)));
+# App.cpp:1972  markEdited(Fmt(tr("Deleted %zu queued unbinds"), ops::DeleteUnbinds(*_save->papyrus(), ids)));
 en "Deleted %zu queued unbinds"
 tr "Удалено отложенных отвязок: %zu"
 
-# App.cpp:1961  confirm(tr("Delete"), Fmt(tr("Delete %zu selected %s?"), n, tr(CatName(_cat))) + extra, act);
+# App.cpp:1979  confirm(tr("Delete"), Fmt(tr("Delete %zu selected %s?"), n, tr(CatName(_cat))) + extra, act);
 en "Delete"
 tr "Удалить"
 
-# App.cpp:1961  confirm(tr("Delete"), Fmt(tr("Delete %zu selected %s?"), n, tr(CatName(_cat))) + extra, act);
+# App.cpp:1979  confirm(tr("Delete"), Fmt(tr("Delete %zu selected %s?"), n, tr(CatName(_cat))) + extra, act);
 en "Delete %zu selected %s?"
 tr "Удалить выбранное (%zu, %s)?"
 
-# App.cpp:1971  ImGui::TextDisabled("%s", tr("Select an item to see its details."));
+# App.cpp:1989  ImGui::TextDisabled("%s", tr("Select an item to see its details."));
 en "Select an item to see its details."
 tr "Выберите элемент, чтобы увидеть подробности."
 
-# App.cpp:2004  ImGui::TextDisabled(lite ? tr("Light plugin (ESL), index FE:%03X") : tr("Full plugin, load index %02X"), static_cast<unsigned>(i));
+# App.cpp:2022  ImGui::TextDisabled(lite ? tr("Light plugin (ESL), index FE:%03X") : tr("Full plugin, load index %02X"), static_cast<unsigned>(i));
 # AppStarfield.cpp:420  : lite ? Fmt(tr("Light plugin (ESL), index FE:%03X"), static_cast<unsigned>(i))
 en "Light plugin (ESL), index FE:%03X"
 tr "Лёгкий плагин (ESL), индекс FE:%03X"
 
-# App.cpp:2004  ImGui::TextDisabled(lite ? tr("Light plugin (ESL), index FE:%03X") : tr("Full plugin, load index %02X"), static_cast<unsigned>(i));
+# App.cpp:2022  ImGui::TextDisabled(lite ? tr("Light plugin (ESL), index FE:%03X") : tr("Full plugin, load index %02X"), static_cast<unsigned>(i));
 # AppStarfield.cpp:421  : Fmt(tr("Full plugin, load index %02X"), static_cast<unsigned>(i)))
 en "Full plugin, load index %02X"
 tr "Полный плагин, индекс загрузки %02X"
 
-# App.cpp:2012  ImGui::Text(tr("%zu change forms belong to this plugin."), forms);
+# App.cpp:2030  ImGui::Text(tr("%zu change forms belong to this plugin."), forms);
 # AppStarfield.cpp:441  ImGui::Text(tr("%zu change forms belong to this plugin."), forms);
 en "%zu change forms belong to this plugin."
 tr "Изменённых форм этого плагина: %zu."
 
-# App.cpp:2034  KV(tr("Plugin"), _save->pluginOf(fid));
+# App.cpp:2052  KV(tr("Plugin"), _save->pluginOf(fid));
 # AppCosave.cpp:477  ImGui::TableSetupColumn(tr("Plugin"), ImGuiTableColumnFlags_WidthStretch, 3);
 # AppCosave.cpp:588  ImGui::TableSetupColumn(tr("Plugin"), ImGuiTableColumnFlags_WidthStretch, 3);
 en "Plugin"
 tr "Плагин"
 
-# App.cpp:2035  KV(tr("RefID"), Fmt("%06X (%s)", c->refID.data,
+# App.cpp:2053  KV(tr("RefID"), Fmt("%06X (%s)", c->refID.data,
 # AppStarfield.cpp:497  KV(tr("RefID"), Fmt("%06X (%s)", c->refID.data,
 en "RefID"
 tr "RefID"
 
-# App.cpp:2036  c->refID.type() == RefID::Type::kCreated ? tr("created in game") : c->refID.type() == RefID::Type::kDefault ? "Skyrim.esm" : tr("form index")));
+# App.cpp:2054  c->refID.type() == RefID::Type::kCreated ? tr("created in game") : c->refID.type() == RefID::Type::kDefault ? "Skyrim.esm" : tr("form index")));
 # AppStarfield.cpp:498  c->refID.type() == RefID::Type::kCreated   ? tr("created in game")
 en "created in game"
 tr "создан в игре"
 
-# App.cpp:2036  c->refID.type() == RefID::Type::kCreated ? tr("created in game") : c->refID.type() == RefID::Type::kDefault ? "Skyrim.esm" : tr("form index")));
+# App.cpp:2054  c->refID.type() == RefID::Type::kCreated ? tr("created in game") : c->refID.type() == RefID::Type::kDefault ? "Skyrim.esm" : tr("form index")));
 # AppStarfield.cpp:500  : tr("form index")));
 en "form index"
 tr "индекс формы"
 
-# App.cpp:2037  KV(tr("Change flags"), Fmt("%08X", c->changeFlags));
+# App.cpp:2055  KV(tr("Change flags"), Fmt("%08X", c->changeFlags));
 # AppStarfield.cpp:501  KV(tr("Change flags"), Fmt("%08X", c->changeFlags));
 # AppTools.cpp:591  ImGui::SeparatorText(tr("Change flags"));
 en "Change flags"
 tr "Флаги изменений"
 
-# App.cpp:2038  KV(tr("Version"), std::to_string(c->version));
-# App.cpp:2373  KV(tr("Version"), Fmt("%d.%d", d.major, d.minor));
+# App.cpp:2056  KV(tr("Version"), std::to_string(c->version));
+# App.cpp:2391  KV(tr("Version"), Fmt("%d.%d", d.major, d.minor));
 # AppStarfield.cpp:428  KV(tr("Version"), e.version);
 en "Version"
 tr "Версия"
 
-# App.cpp:2039  KV(tr("Data"), Fmt(tr("%zu bytes%s"), c->data.size(), c->length2 ? Fmt(tr(" (zlib, %u bytes unpacked)"), c->length2).c_str() : ""));
+# App.cpp:2057  KV(tr("Data"), Fmt(tr("%zu bytes%s"), c->data.size(), c->length2 ? Fmt(tr(" (zlib, %u bytes unpacked)"), c->length2).c_str() : ""));
 # AppStarfield.cpp:503  KV(tr("Data"), Fmt(tr("%zu bytes"), c->data.size()));
 # AppStarfield.cpp:849  KV(tr("Data"), Fmt(tr("%zu bytes"), g.raw.size()));
 en "Data"
 tr "Данные"
 
-# App.cpp:2039  KV(tr("Data"), Fmt(tr("%zu bytes%s"), c->data.size(), c->length2 ? Fmt(tr(" (zlib, %u bytes unpacked)"), c->length2).c_str() : ""));
+# App.cpp:2057  KV(tr("Data"), Fmt(tr("%zu bytes%s"), c->data.size(), c->length2 ? Fmt(tr(" (zlib, %u bytes unpacked)"), c->length2).c_str() : ""));
 en "%zu bytes%s"
 tr "%zu байт%s"
 
-# App.cpp:2039  KV(tr("Data"), Fmt(tr("%zu bytes%s"), c->data.size(), c->length2 ? Fmt(tr(" (zlib, %u bytes unpacked)"), c->length2).c_str() : ""));
+# App.cpp:2057  KV(tr("Data"), Fmt(tr("%zu bytes%s"), c->data.size(), c->length2 ? Fmt(tr(" (zlib, %u bytes unpacked)"), c->length2).c_str() : ""));
 en " (zlib, %u bytes unpacked)"
 tr " (zlib, %u байт после распаковки)"
 
-# App.cpp:2049  ImGui::SeparatorText(Fmt(tr("Scripts attached (%zu)"), attached.size()).c_str());
+# App.cpp:2067  ImGui::SeparatorText(Fmt(tr("Scripts attached (%zu)"), attached.size()).c_str());
 en "Scripts attached (%zu)"
 tr "Привязанные скрипты (%zu)"
 
-# App.cpp:2061  const bool rawOpen = ImGui::CollapsingHeader(trId("Raw data (first 512 bytes, as stored)"));
+# App.cpp:2079  const bool rawOpen = ImGui::CollapsingHeader(trId("Raw data (first 512 bytes, as stored)"));
 # AppStarfield.cpp:826  const bool rawOpen = ImGui::CollapsingHeader(trId("Raw data (first 512 bytes, as stored)"));
 # AppStarfield.cpp:867  if (!g.raw.empty() && ImGui::CollapsingHeader(trId("Raw data (first 512 bytes, as stored)"))) {
 en "Raw data (first 512 bytes, as stored)"
 tr "Сырые данные (первые 512 байт, как хранятся)"
 
-# App.cpp:2062  tips::Tip(tr("The record's bytes exactly as the save stores them (after decompression), in hex. For checking by hand."));
+# App.cpp:2080  tips::Tip(tr("The record's bytes exactly as the save stores them (after decompression), in hex. For checking by hand."));
 # AppStarfield.cpp:827  tips::Tip(tr("The record's bytes exactly as the save stores them (after decompression), in hex. For checking by hand."));
 en "The record's bytes exactly as the save stores them (after decompression), in hex. For checking by hand."
 tr "Байты записи в точности так, как их хранит сохранение (после распаковки), в шестнадцатеричном виде. Для ручной проверки."
 
-# App.cpp:2078  ImGui::TextUnformatted(Fmt(tr("String #%llu"), static_cast<unsigned long long>(k)).c_str());
+# App.cpp:2096  ImGui::TextUnformatted(Fmt(tr("String #%llu"), static_cast<unsigned long long>(k)).c_str());
 en "String #%llu"
 tr "Строка №%llu"
 
-# App.cpp:2092  if (ImGui::SmallButton(tr("View script"))) {
-# App.cpp:2225  if (ImGui::SmallButton(tr("View script"))) {
-# App.cpp:2432  if (m.data && ImGui::Button(tr("View script"))) {
+# App.cpp:2110  if (ImGui::SmallButton(tr("View script"))) {
+# App.cpp:2243  if (ImGui::SmallButton(tr("View script"))) {
+# App.cpp:2450  if (m.data && ImGui::Button(tr("View script"))) {
 en "View script"
 tr "Посмотреть скрипт"
 
-# App.cpp:2096  tips::Tip(tr("Show this script's decompiled code."));
-# App.cpp:2229  tips::Tip(tr("Show this script's decompiled code."));
+# App.cpp:2114  tips::Tip(tr("Show this script's decompiled code."));
+# App.cpp:2247  tips::Tip(tr("Show this script's decompiled code."));
 en "Show this script's decompiled code."
 tr "Показать декомпилированный код этого скрипта."
 
-# App.cpp:2098  TextColored(theme::Bad(), tr("UNDEFINED: the game could not load this script's .pex when the save was made (mod removed?)."));
+# App.cpp:2116  TextColored(theme::Bad(), tr("UNDEFINED: the game could not load this script's .pex when the save was made (mod removed?)."));
 en "UNDEFINED: the game could not load this script's .pex when the save was made (mod removed?)."
 tr "НЕОПРЕДЕЛЁН: игра не смогла загрузить .pex этого скрипта, когда делалось сохранение (мод удалён?)."
 
-# App.cpp:2118  KV(tr("Extends"), p.str(s->parent).empty() ? tr("(nothing)") : p.str(s->parent));
+# App.cpp:2136  KV(tr("Extends"), p.str(s->parent).empty() ? tr("(nothing)") : p.str(s->parent));
 en "Extends"
 tr "Наследует"
 
-# App.cpp:2118  KV(tr("Extends"), p.str(s->parent).empty() ? tr("(nothing)") : p.str(s->parent));
+# App.cpp:2136  KV(tr("Extends"), p.str(s->parent).empty() ? tr("(nothing)") : p.str(s->parent));
 # AppCharEffects.cpp:676  std::string line1 = !items.empty() ? v.name(items[0]->item) : unknownWorn ? tr("(not known)") : tr("(nothing)");
 en "(nothing)"
 tr "(ничего)"
 
-# App.cpp:2120  KV(tr("Instances"), std::to_string(n));
-# App.cpp:3698  ImGui::TableSetupColumn(tr("Instances"), ImGuiTableColumnFlags_PreferSortDescending, 80);
-# App.cpp:3918  ImGui::TableSetupColumn(tr("Instances"), ImGuiTableColumnFlags_PreferSortDescending, 75, 1);
+# App.cpp:2138  KV(tr("Instances"), std::to_string(n));
+# App.cpp:3723  ImGui::TableSetupColumn(tr("Instances"), ImGuiTableColumnFlags_PreferSortDescending, 80);
+# App.cpp:3943  ImGui::TableSetupColumn(tr("Instances"), ImGuiTableColumnFlags_PreferSortDescending, 75, 1);
 en "Instances"
 tr "Экземпляры"
 
-# App.cpp:2121  KV(tr("Threads running it"), std::to_string(threads));
+# App.cpp:2139  KV(tr("Threads running it"), std::to_string(threads));
 en "Threads running it"
 tr "Его потоки"
 
-# App.cpp:2124  if (ImGui::Button(tr("Show its instances"))) {
+# App.cpp:2142  if (ImGui::Button(tr("Show its instances"))) {
 en "Show its instances"
 tr "Показать его экземпляры"
 
-# App.cpp:2132  tips::Tip(tr("List every place this script is attached (its instances)."));
+# App.cpp:2150  tips::Tip(tr("List every place this script is attached (its instances)."));
 en "List every place this script is attached (its instances)."
 tr "Перечислить все места, к которым привязан этот скрипт (его экземпляры)."
 
-# App.cpp:2134  if (ImGui::Button(tr("Show its threads"))) {
+# App.cpp:2152  if (ImGui::Button(tr("Show its threads"))) {
 en "Show its threads"
 tr "Показать его потоки"
 
-# App.cpp:2142  tips::Tip(tr("List the running copies (threads) of this script."));
+# App.cpp:2160  tips::Tip(tr("List the running copies (threads) of this script."));
 en "List the running copies (threads) of this script."
 tr "Перечислить выполняющиеся копии (потоки) этого скрипта."
 
-# App.cpp:2144  ImGui::SeparatorText(tr("Property values in this save"));
+# App.cpp:2162  ImGui::SeparatorText(tr("Property values in this save"));
 en "Property values in this save"
 tr "Значения свойств в этом сохранении"
 
-# App.cpp:2146  ImGui::TextWrapped("%s", tr("Nothing in this save has this script attached, so there are no values to edit. The game stores a script's "
+# App.cpp:2164  ImGui::TextWrapped("%s", tr("Nothing in this save has this script attached, so there are no values to edit. The game stores a script's "
 en "Nothing in this save has this script attached, so there are no values to edit. The game stores a script's property values with each object it is attached to."
 tr "В этом сохранении этот скрипт ни к чему не привязан, поэтому менять нечего. Игра хранит значения свойств скрипта вместе с каждым объектом, к которому он привязан."
 
-# App.cpp:2148  if (ImGui::CollapsingHeader(Fmt(tr("Its properties and variables: names and types (%zu own)###members"), s->members.size()).c_str(), n == 0 ? ImGuiTre
-# App.cpp:2198  if (ImGui::CollapsingHeader(Fmt(tr("Its properties and variables: names and types (%zu own)###members"), s->members.size()).c_str(), n == 0 ? ImGuiTre
+# App.cpp:2166  if (ImGui::CollapsingHeader(Fmt(tr("Its properties and variables: names and types (%zu own)###members"), s->members.size()).c_str(), n == 0 ? ImGuiTre
+# App.cpp:2216  if (ImGui::CollapsingHeader(Fmt(tr("Its properties and variables: names and types (%zu own)###members"), s->members.size()).c_str(), n == 0 ? ImGuiTre
 en "Its properties and variables: names and types (%zu own)"
 tr "Его свойства и переменные: имена и типы (собственных: %zu)"
 
-# App.cpp:2151  ImGui::TableSetupColumn(tr("Type"));
-# App.cpp:2201  ImGui::TableSetupColumn(tr("Type"));
-# App.cpp:2300  KV(tr("Type"), p.str(r->data->state));
+# App.cpp:2169  ImGui::TableSetupColumn(tr("Type"));
+# App.cpp:2219  ImGui::TableSetupColumn(tr("Type"));
+# App.cpp:2318  KV(tr("Type"), p.str(r->data->state));
 en "Type"
 tr "Тип"
 
-# App.cpp:2166  ImGui::TextWrapped("%s", tr("Each object this script is attached to keeps its own values. Click edit to change one: numbers, text and true/false "
+# App.cpp:2184  ImGui::TextWrapped("%s", tr("Each object this script is attached to keeps its own values. Click edit to change one: numbers, text and true/false "
 en "Each object this script is attached to keeps its own values. Click edit to change one: numbers, text and true/false directly; an object property (a Spell, a Weapon, a Quest...) can be pointed at any form, like filling it in the Creation Kit. Then save (File > Save As)."
 tr "Каждый объект, к которому привязан этот скрипт, хранит свои значения. Нажмите «изменить», чтобы поменять: числа, текст и true/false напрямую; объектное свойство (Spell, Weapon, Quest...) можно направить на любую форму, как при заполнении в Creation Kit. Затем сохраните (Файл > Сохранить как)."
 
-# App.cpp:2180  ImGui::TextDisabled(tr("... %zu more: use Show its instances to find one"), n - 100);
+# App.cpp:2198  ImGui::TextDisabled(tr("... %zu more: use Show its instances to find one"), n - 100);
 en "... %zu more: use Show its instances to find one"
 tr "... ещё %zu: найдите нужный через «Показать его экземпляры»"
 
-# App.cpp:2184  const auto header = tr("on ") + formLabel(i.refID) + Fmt(tr("  (%zu values)"), i.data->vars.size());
+# App.cpp:2202  const auto header = tr("on ") + formLabel(i.refID) + Fmt(tr("  (%zu values)"), i.data->vars.size());
 # AppCharEffects.cpp:860  ImGui::TextDisabled("%s", (tr("on ") + v.name(cd.source) + Fmt(" (%s, %08X)", _save->pluginOf(cd.source).c_str(), cd.source) +
 # AppProps.cpp:89  return tr("on ") + n + "  (" + _save->pluginOf(fid) + ")";
 en "on "
 tr "на "
 
-# App.cpp:2184  const auto header = tr("on ") + formLabel(i.refID) + Fmt(tr("  (%zu values)"), i.data->vars.size());
+# App.cpp:2202  const auto header = tr("on ") + formLabel(i.refID) + Fmt(tr("  (%zu values)"), i.data->vars.size());
 en "  (%zu values)"
 tr "  (значений: %zu)"
 
-# App.cpp:2186  if (ImGui::SmallButton(tr("Open the script for this object"))) {
+# App.cpp:2204  if (ImGui::SmallButton(tr("Open the script for this object"))) {
 en "Open the script for this object"
 tr "Открыть скрипт для этого объекта"
 
-# App.cpp:2190  tips::Tip(tr("Open the script; the properties you click on its left side are set on this object only."));
+# App.cpp:2208  tips::Tip(tr("Open the script; the properties you click on its left side are set on this object only."));
 en "Open the script; the properties you click on its left side are set on this object only."
 tr "Открыть скрипт; свойства, которые вы щёлкнете слева, задаются только для этого объекта."
 
-# App.cpp:2231  TextColored(theme::Warn(), tr("UNATTACHED: not attached to any object. Clean > Remove unattached instances deletes these."));
+# App.cpp:2249  TextColored(theme::Warn(), tr("UNATTACHED: not attached to any object. Clean > Remove unattached instances deletes these."));
 en "UNATTACHED: not attached to any object. Clean > Remove unattached instances deletes these."
 tr "НЕ ПРИВЯЗАН: не привязан ни к одному объекту. «Очистка > Удалить непривязанные экземпляры» удаляет такие."
 
-# App.cpp:2234  TextColored(theme::Bad(), tr("UNDEFINED: its script is no longer installed."));
+# App.cpp:2252  TextColored(theme::Bad(), tr("UNDEFINED: its script is no longer installed."));
 en "UNDEFINED: its script is no longer installed."
 tr "НЕОПРЕДЕЛЁН: его скрипт больше не установлен."
 
-# App.cpp:2237  TextColored(theme::Warn(), tr("Its spawned object no longer exists in the save. Clean > Remove instances on missing spawned objects shows "
+# App.cpp:2255  TextColored(theme::Warn(), tr("Its spawned object no longer exists in the save. Clean > Remove instances on missing spawned objects shows "
 en "Its spawned object no longer exists in the save. Clean > Remove instances on missing spawned objects shows which mod it comes from and whether that mod is still installed."
 tr "Его созданного в игре объекта больше нет в сохранении. «Очистка > Удалить экземпляры на исчезнувших созданных объектах» покажет, из какого он мода и установлен ли этот мод."
 
-# App.cpp:2241  KV(tr("Instance id"), Hex64(i->id));
+# App.cpp:2259  KV(tr("Instance id"), Hex64(i->id));
 en "Instance id"
 tr "ID экземпляра"
 
-# App.cpp:2242  KV(tr("Attached to"), formLabel(i->refID));
+# App.cpp:2260  KV(tr("Attached to"), formLabel(i->refID));
 en "Attached to"
 tr "Привязан к"
 
-# App.cpp:2244  KV(tr("State"), p.str(i->data->state).empty() ? tr("(default)") : p.str(i->data->state));
+# App.cpp:2262  KV(tr("State"), p.str(i->data->state).empty() ? tr("(default)") : p.str(i->data->state));
 # AppCharEffects.cpp:878  ImGui::TableSetupColumn(tr("State"), ImGuiTableColumnFlags_WidthFixed);
 # AppF4Companions.cpp:358  ImGui::TableSetupColumn(tr("State"));
 en "State"
 tr "Состояние"
 
-# App.cpp:2244  KV(tr("State"), p.str(i->data->state).empty() ? tr("(default)") : p.str(i->data->state));
+# App.cpp:2262  KV(tr("State"), p.str(i->data->state).empty() ? tr("(default)") : p.str(i->data->state));
 en "(default)"
 tr "(по умолчанию)"
 
-# App.cpp:2245  KV(tr("Flags"), Fmt(tr("%02X  unknown %08X"), i->data->flag, i->data->unknown1));
-# App.cpp:2374  KV(tr("Flags"), Fmt(tr("%02X  unknown3 %u"), d.flag, d.unknown3));
+# App.cpp:2263  KV(tr("Flags"), Fmt(tr("%02X  unknown %08X"), i->data->flag, i->data->unknown1));
+# App.cpp:2392  KV(tr("Flags"), Fmt(tr("%02X  unknown3 %u"), d.flag, d.unknown3));
 en "Flags"
 tr "Флаги"
 
-# App.cpp:2245  KV(tr("Flags"), Fmt(tr("%02X  unknown %08X"), i->data->flag, i->data->unknown1));
+# App.cpp:2263  KV(tr("Flags"), Fmt(tr("%02X  unknown %08X"), i->data->flag, i->data->unknown1));
 en "%02X  unknown %08X"
 tr "%02X  неизвестно %08X"
 
-# App.cpp:2250  if (_save->findChangeForm(i->refID) && ImGui::Button(tr("Go to its change form"))) {
+# App.cpp:2268  if (_save->findChangeForm(i->refID) && ImGui::Button(tr("Go to its change form"))) {
 en "Go to its change form"
 tr "К его изменённой форме"
 
-# App.cpp:2255  tips::Tip(tr("Show the saved state of the object this script is attached to."));
+# App.cpp:2273  tips::Tip(tr("Show the saved state of the object this script is attached to."));
 en "Show the saved state of the object this script is attached to."
 tr "Показать сохранённое состояние объекта, к которому привязан этот скрипт."
 
-# App.cpp:2259  ImGui::SeparatorText(Fmt(tr("Variables (%zu)"), i->data->vars.size()).c_str());
+# App.cpp:2277  ImGui::SeparatorText(Fmt(tr("Variables (%zu)"), i->data->vars.size()).c_str());
 en "Variables (%zu)"
 tr "Переменные (%zu)"
 
-# App.cpp:2265  ImGui::SeparatorText(Fmt(tr("Referenced by (%zu)"), refs.size()).c_str());
+# App.cpp:2283  ImGui::SeparatorText(Fmt(tr("Referenced by (%zu)"), refs.size()).c_str());
 en "Referenced by (%zu)"
 tr "На него ссылаются (%zu)"
 
-# App.cpp:2298  KV(tr("Reference id"), Hex64(r->id));
+# App.cpp:2316  KV(tr("Reference id"), Hex64(r->id));
 en "Reference id"
 tr "ID ссылки"
 
-# App.cpp:2305  ImGui::SeparatorText(tr("Variables"));
+# App.cpp:2323  ImGui::SeparatorText(tr("Variables"));
 en "Variables"
 tr "Переменные"
 
-# App.cpp:2317  ImGui::Text(tr("%s array, %zu elements"), IsRefType(a->type) ? (p.str(a->refType) + "[]").c_str() : VTypeName(a->type), a->vars.size());
+# App.cpp:2335  ImGui::Text(tr("%s array, %zu elements"), IsRefType(a->type) ? (p.str(a->refType) + "[]").c_str() : VTypeName(a->type), a->vars.size());
 en "%s array, %zu elements"
 tr "массив %s, элементов: %zu"
 
-# App.cpp:2318  ImGui::TextDisabled(tr("id %s"), Hex64(a->id).c_str());
+# App.cpp:2336  ImGui::TextDisabled(tr("id %s"), Hex64(a->id).c_str());
 en "id %s"
 tr "id %s"
 
-# App.cpp:2320  ImGui::SeparatorText(Fmt(tr("Held by (%zu)"), refs.size()).c_str());
+# App.cpp:2338  ImGui::SeparatorText(Fmt(tr("Held by (%zu)"), refs.size()).c_str());
 en "Held by (%zu)"
 tr "Держат его (%zu)"
 
-# App.cpp:2336  if (ImGui::Button(tr("Find owner"))) {
+# App.cpp:2354  if (ImGui::Button(tr("Find owner"))) {
 en "Find owner"
 tr "Найти владельца"
 
-# App.cpp:2341  tips::Tip(tr("Jump to the first thing that holds this array."));
+# App.cpp:2359  tips::Tip(tr("Jump to the first thing that holds this array."));
 en "Jump to the first thing that holds this array."
 tr "Перейти к первому, что держит этот массив."
 
-# App.cpp:2343  TextColored(theme::Warn(), tr("Nothing holds this array (Tools > Analyze arrays block lists all such arrays)."));
+# App.cpp:2361  TextColored(theme::Warn(), tr("Nothing holds this array (Tools > Analyze arrays block lists all such arrays)."));
 en "Nothing holds this array (Tools > Analyze arrays block lists all such arrays)."
 tr "Этот массив никто не держит («Инструменты > Анализ блока массивов» перечисляет все такие массивы)."
 
-# App.cpp:2345  ImGui::SeparatorText(tr("Elements"));
+# App.cpp:2363  ImGui::SeparatorText(tr("Elements"));
 # AppMore.cpp:670  ImGui::TableSetupColumn(tr("Elements"), ImGuiTableColumnFlags_WidthFixed, 90);
 en "Elements"
 tr "Элементы"
 
-# App.cpp:2359  TextColored(theme::Dim(), tr("TERMINATED: all its code was replaced by no-ops; it ends when the game resumes it."));
+# App.cpp:2377  TextColored(theme::Dim(), tr("TERMINATED: all its code was replaced by no-ops; it ends when the game resumes it."));
 en "TERMINATED: all its code was replaced by no-ops; it ends when the game resumes it."
 tr "ЗАВЕРШЁН: весь его код заменён пустыми командами; он закончится, когда игра его возобновит."
 
-# App.cpp:2362  TextColored(theme::Warn(), tr("SUSPENDED: it is waiting on a queued call (see Suspended Stacks)."));
+# App.cpp:2380  TextColored(theme::Warn(), tr("SUSPENDED: it is waiting on a queued call (see Suspended Stacks)."));
 en "SUSPENDED: it is waiting on a queued call (see Suspended Stacks)."
 tr "ПРИОСТАНОВЛЕН: ждёт отложенного вызова (см. «Приостановленные стеки»)."
 
-# App.cpp:2365  TextColored(theme::Bad(), tr("UNDEFINED: runs a script that is no longer installed."));
+# App.cpp:2383  TextColored(theme::Bad(), tr("UNDEFINED: runs a script that is no longer installed."));
 en "UNDEFINED: runs a script that is no longer installed."
 tr "НЕОПРЕДЕЛЁН: выполняет скрипт, который больше не установлен."
 
-# App.cpp:2372  KV(tr("Thread id"), Fmt(tr("%08X  type %u"), a->id, a->type));
+# App.cpp:2390  KV(tr("Thread id"), Fmt(tr("%08X  type %u"), a->id, a->type));
 en "Thread id"
 tr "ID потока"
 
-# App.cpp:2372  KV(tr("Thread id"), Fmt(tr("%08X  type %u"), a->id, a->type));
+# App.cpp:2390  KV(tr("Thread id"), Fmt(tr("%08X  type %u"), a->id, a->type));
 en "%08X  type %u"
 tr "%08X  тип %u"
 
-# App.cpp:2374  KV(tr("Flags"), Fmt(tr("%02X  unknown3 %u"), d.flag, d.unknown3));
+# App.cpp:2392  KV(tr("Flags"), Fmt(tr("%02X  unknown3 %u"), d.flag, d.unknown3));
 en "%02X  unknown3 %u"
 tr "%02X  unknown3 %u"
 
-# App.cpp:2376  KV(tr("Fragment"), d.fragment->typeCode.empty() ? tr("kind 2") : d.fragment->typeCode);
+# App.cpp:2394  KV(tr("Fragment"), d.fragment->typeCode.empty() ? tr("kind 2") : d.fragment->typeCode);
 en "Fragment"
 tr "Фрагмент"
 
-# App.cpp:2376  KV(tr("Fragment"), d.fragment->typeCode.empty() ? tr("kind 2") : d.fragment->typeCode);
+# App.cpp:2394  KV(tr("Fragment"), d.fragment->typeCode.empty() ? tr("kind 2") : d.fragment->typeCode);
 en "kind 2"
 tr "вид 2"
 
-# App.cpp:2378  KV(tr("Frames"), std::to_string(d.frames.size()));
+# App.cpp:2396  KV(tr("Frames"), std::to_string(d.frames.size()));
 en "Frames"
 tr "Кадры"
 
-# App.cpp:2383  const auto  title = Fmt(tr("Frame %zu: %s.%s  (%s)%s##f%zu"), fi, p.str(f.baseName).c_str(), p.str(f.event).c_str(), p.str(f.scriptName).c_str(),
+# App.cpp:2401  const auto  title = Fmt(tr("Frame %zu: %s.%s  (%s)%s##f%zu"), fi, p.str(f.baseName).c_str(), p.str(f.event).c_str(), p.str(f.scriptName).c_str(),
 en "Frame %zu: %s.%s  (%s)%s"
 tr "Кадр %zu: %s.%s  (%s)%s"
 
-# App.cpp:2384  ops::IsFrameNative(f) ? tr("  native") : ops::IsFrameZeroed(f) ? tr("  zeroed") : "", fi);
+# App.cpp:2402  ops::IsFrameNative(f) ? tr("  native") : ops::IsFrameZeroed(f) ? tr("  zeroed") : "", fi);
 en "  native"
 tr "  нативный"
 
-# App.cpp:2384  ops::IsFrameNative(f) ? tr("  native") : ops::IsFrameZeroed(f) ? tr("  zeroed") : "", fi);
+# App.cpp:2402  ops::IsFrameNative(f) ? tr("  native") : ops::IsFrameZeroed(f) ? tr("  zeroed") : "", fi);
 en "  zeroed"
 tr "  обнулён"
 
-# App.cpp:2386  tips::Tip(tr("One call on this thread's stack: Frame 0 is the first call, the last frame is where the thread is right now. "
+# App.cpp:2404  tips::Tip(tr("One call on this thread's stack: Frame 0 is the first call, the last frame is where the thread is right now. "
 en "One call on this thread's stack: Frame 0 is the first call, the last frame is where the thread is right now. \"native\" = waiting on the game engine; \"zeroed\" = its data was cleared."
 tr "Один вызов в стеке этого потока: кадр 0 — первый вызов, последний кадр — то место, где поток находится сейчас. «нативный» = ждёт игровой движок; «обнулён» = его данные стёрты."
 
-# App.cpp:2390  if (ImGui::SmallButton(fi + 1 == d.frames.size() ? tr("View script where it is stopped") : tr("View script at this call"))) {
+# App.cpp:2408  if (ImGui::SmallButton(fi + 1 == d.frames.size() ? tr("View script where it is stopped") : tr("View script at this call"))) {
 en "View script where it is stopped"
 tr "Посмотреть скрипт там, где он остановлен"
 
-# App.cpp:2390  if (ImGui::SmallButton(fi + 1 == d.frames.size() ? tr("View script where it is stopped") : tr("View script at this call"))) {
+# App.cpp:2408  if (ImGui::SmallButton(fi + 1 == d.frames.size() ? tr("View script where it is stopped") : tr("View script at this call"))) {
 en "View script at this call"
 tr "Посмотреть скрипт в этом вызове"
 
-# App.cpp:2393  tips::Tip(tr("Show the script's code at the line this call was at when you saved."));
+# App.cpp:2411  tips::Tip(tr("Show the script's code at the line this call was at when you saved."));
 en "Show the script's code at the line this call was at when you saved."
 tr "Показать код скрипта на строке, где был этот вызов в момент сохранения."
 
-# App.cpp:2395  KV(tr("Owner"), describeVar(f.owner));
+# App.cpp:2413  KV(tr("Owner"), describeVar(f.owner));
 en "Owner"
 tr "Владелец"
 
-# App.cpp:2396  KV(tr("Returns"), p.str(f.returnType));
+# App.cpp:2414  KV(tr("Returns"), p.str(f.returnType));
 en "Returns"
 tr "Возвращает"
 
-# App.cpp:2397  KV(tr("Instruction"), Fmt(tr("%u of %zu"), f.ptr, f.code.size()));
+# App.cpp:2415  KV(tr("Instruction"), Fmt(tr("%u of %zu"), f.ptr, f.code.size()));
 en "Instruction"
 tr "Инструкция"
 
-# App.cpp:2397  KV(tr("Instruction"), Fmt(tr("%u of %zu"), f.ptr, f.code.size()));
+# App.cpp:2415  KV(tr("Instruction"), Fmt(tr("%u of %zu"), f.ptr, f.code.size()));
 en "%u of %zu"
 tr "%u из %zu"
 
-# App.cpp:2399  KV(tr("Doc"), p.str(f.docString));
+# App.cpp:2417  KV(tr("Doc"), p.str(f.docString));
 en "Doc"
 tr "Описание"
 
-# App.cpp:2405  names.push_back(p.str(m.name) + tr(" (param)"));
+# App.cpp:2423  names.push_back(p.str(m.name) + tr(" (param)"));
 en " (param)"
 tr " (параметр)"
 
-# App.cpp:2424  KV(tr("Flag"), Fmt("%u / %02X", m.flag, m.flags));
+# App.cpp:2442  KV(tr("Flag"), Fmt("%u / %02X", m.flag, m.flags));
 en "Flag"
 tr "Флаг"
 
-# App.cpp:2425  KV(tr("Thread"), m.id ? Fmt("%08X", *m.id) : std::string(tr("(none)")));
-# App.cpp:2466  KV(tr("Thread"), Fmt("%08X", s.id));
+# App.cpp:2443  KV(tr("Thread"), m.id ? Fmt("%08X", *m.id) : std::string(tr("(none)")));
+# App.cpp:2484  KV(tr("Thread"), Fmt("%08X", s.id));
 en "Thread"
 tr "Поток"
 
-# App.cpp:2425  KV(tr("Thread"), m.id ? Fmt("%08X", *m.id) : std::string(tr("(none)")));
-# App.cpp:3912  ImGui::TextDisabled("%s", tr("(none)"));
-# App.cpp:4042  ImGui::TextDisabled("%s", tr("(none)"));
+# App.cpp:2443  KV(tr("Thread"), m.id ? Fmt("%08X", *m.id) : std::string(tr("(none)")));
+# App.cpp:3937  ImGui::TextDisabled("%s", tr("(none)"));
+# App.cpp:4067  ImGui::TextDisabled("%s", tr("(none)"));
 en "(none)"
 tr "(нет)"
 
-# App.cpp:2427  KV(tr("Call"), p.str(m.data->scriptName) + "." + p.str(m.data->event));
-# App.cpp:2468  KV(tr("Call"), p.str(s.data->scriptName) + "." + p.str(s.data->event));
+# App.cpp:2445  KV(tr("Call"), p.str(m.data->scriptName) + "." + p.str(m.data->event));
+# App.cpp:2486  KV(tr("Call"), p.str(s.data->scriptName) + "." + p.str(s.data->event));
 en "Call"
 tr "Вызов"
 
-# App.cpp:2428  KV(tr("Self"), describeVar(m.data->unknownVar));
-# App.cpp:2469  KV(tr("Self"), describeVar(s.data->unknownVar));
+# App.cpp:2446  KV(tr("Self"), describeVar(m.data->unknownVar));
+# App.cpp:2487  KV(tr("Self"), describeVar(s.data->unknownVar));
 en "Self"
 tr "Self"
 
-# App.cpp:2436  tips::Tip(tr("Show the code of the function this call will run."));
+# App.cpp:2454  tips::Tip(tr("Show the code of the function this call will run."));
 en "Show the code of the function this call will run."
 tr "Показать код функции, которую выполнит этот вызов."
 
-# App.cpp:2441  if (m.id && p.findActive(*m.id) && ImGui::Button(tr("Go to thread"))) {
-# App.cpp:2482  if (p.findActive(id) && ImGui::Button(tr("Go to thread"))) {
+# App.cpp:2459  if (m.id && p.findActive(*m.id) && ImGui::Button(tr("Go to thread"))) {
+# App.cpp:2500  if (p.findActive(id) && ImGui::Button(tr("Go to thread"))) {
 en "Go to thread"
 tr "К потоку"
 
-# App.cpp:2446  tips::Tip(tr("Show the running thread this call belongs to."));
+# App.cpp:2464  tips::Tip(tr("Show the running thread this call belongs to."));
 en "Show the running thread this call belongs to."
 tr "Показать выполняющийся поток, к которому относится этот вызов."
 
-# App.cpp:2449  ImGui::SeparatorText(tr("Arguments"));
-# App.cpp:2490  ImGui::SeparatorText(tr("Arguments"));
+# App.cpp:2467  ImGui::SeparatorText(tr("Arguments"));
+# App.cpp:2508  ImGui::SeparatorText(tr("Arguments"));
 en "Arguments"
 tr "Аргументы"
 
-# App.cpp:2465  KV(tr("Table"), std::to_string(table));
+# App.cpp:2483  KV(tr("Table"), std::to_string(table));
 en "Table"
 tr "Таблица"
 
-# App.cpp:2477  tips::Tip(tr("Show the code where this paused call will continue."));
+# App.cpp:2495  tips::Tip(tr("Show the code where this paused call will continue."));
 en "Show the code where this paused call will continue."
 tr "Показать код, с которого продолжится этот приостановленный вызов."
 
-# App.cpp:2487  tips::Tip(tr("Show the running thread this paused call belongs to."));
+# App.cpp:2505  tips::Tip(tr("Show the running thread this paused call belongs to."));
 en "Show the running thread this paused call belongs to."
 tr "Показать выполняющийся поток, к которому относится этот приостановленный вызов."
 
-# App.cpp:2501  ImGui::Text(tr("Queued unbind of %s"), Hex64(k).c_str());
+# App.cpp:2519  ImGui::Text(tr("Queued unbind of %s"), Hex64(k).c_str());
 en "Queued unbind of %s"
 tr "Отложенная отвязка %s"
 
-# App.cpp:2504  if (ImGui::Button(tr("Go to instance"))) {
+# App.cpp:2522  if (ImGui::Button(tr("Go to instance"))) {
 en "Go to instance"
 tr "К экземпляру"
 
-# App.cpp:2507  tips::Tip(tr("Show the script instance waiting to be detached."));
+# App.cpp:2525  tips::Tip(tr("Show the script instance waiting to be detached."));
 en "Show the script instance waiting to be detached."
 tr "Показать экземпляр скрипта, ожидающий отвязки."
 
-# App.cpp:2509  TextColored(theme::Warn(), tr("The instance it refers to is not in the save."));
+# App.cpp:2527  TextColored(theme::Warn(), tr("The instance it refers to is not in the save."));
 en "The instance it refers to is not in the save."
 tr "Экземпляра, на который она указывает, нет в сохранении."
 
-# App.cpp:2528  ImGui::Text(tr("%s, level %u"), text::ToUtf8(h.playerName).c_str(), h.playerLevel);
-# AppGallery.cpp:443  ImGui::Text(tr("%s, level %u"), e.name.c_str(), e.level);
+# App.cpp:2546  ImGui::Text(tr("%s, level %u"), text::ToUtf8(h.playerName).c_str(), h.playerLevel);
+# AppGallery.cpp:454  ImGui::Text(tr("%s, level %u"), e.name.c_str(), e.level);
 # AppStarfield.cpp:305  ImGui::Text(tr("%s, level %u"), text::ToUtf8(h.playerName).c_str(), h.playerLevel);
 en "%s, level %u"
 tr "%s, уровень %u"
 
-# App.cpp:2538  KV(tr("Save number"), std::to_string(h.saveNumber));
+# App.cpp:2556  KV(tr("Save number"), std::to_string(h.saveNumber));
 # AppArchive.cpp:286  row(tr("Save number"), std::to_string(e.saveNumber));
 # AppStarfield.cpp:311  KV(tr("Save number"), std::to_string(h.saveNumber));
 en "Save number"
 tr "Номер сохранения"
 
-# App.cpp:2540  KV(tr("Game"), "Fallout 4" + (_save->gameVersion.empty() ? std::string() : " " + _save->gameVersion) +
-# App.cpp:2544  KV(tr("Game"), std::string("Fallout New Vegas") + tr("  (no Papyrus section in these saves: the scripts keep their variables in the change forms)"));
+# App.cpp:2558  KV(tr("Game"), "Fallout 4" + (_save->gameVersion.empty() ? std::string() : " " + _save->gameVersion) +
+# App.cpp:2562  KV(tr("Game"), std::string("Fallout New Vegas") + tr("  (no Papyrus section in these saves: the scripts keep their variables in the change forms)"));
 # AppMore.cpp:867  ImGui::SeparatorText(tr("Game"));
 en "Game"
 tr "Игра"
 
-# App.cpp:2541  tr("  (the Skyrim-only tools, Find NPCs and the MCM fix, are greyed out)"));
+# App.cpp:2559  tr("  (the Skyrim-only tools, Find NPCs and the MCM fix, are greyed out)"));
 en "  (the Skyrim-only tools, Find NPCs and the MCM fix, are greyed out)"
 tr "  (инструменты только для Skyrim — поиск NPC и исправление MCM — неактивны)"
 
-# App.cpp:2544  KV(tr("Game"), std::string("Fallout New Vegas") + tr("  (no Papyrus section in these saves: the scripts keep their variables in the change forms)"));
+# App.cpp:2562  KV(tr("Game"), std::string("Fallout New Vegas") + tr("  (no Papyrus section in these saves: the scripts keep their variables in the change forms)"));
 en "  (no Papyrus section in these saves: the scripts keep their variables in the change forms)"
 tr ""
 
-# App.cpp:2545  KV(tr("Karma"), text::ToUtf8(h.fnvKarma));
+# App.cpp:2563  KV(tr("Karma"), text::ToUtf8(h.fnvKarma));
 # AppFNV.cpp:77  ImGui::TextUnformatted(tr("Karma"));
 en "Karma"
 tr ""
 
-# App.cpp:2546  KV(tr("Play time"), text::ToUtf8(h.gameDate));
+# App.cpp:2564  KV(tr("Play time"), text::ToUtf8(h.gameDate));
 en "Play time"
 tr ""
 
-# App.cpp:2548  KV(tr("Format"), Fmt(tr("%ssave version %u, form version %u, %s"), h.isLE() ? "Skyrim Legendary Edition, " : "", h.version, _save->formVersion,
+# App.cpp:2566  KV(tr("Format"), Fmt(tr("%ssave version %u, form version %u, %s"), h.isLE() ? "Skyrim Legendary Edition, " : "", h.version, _save->formVersion,
 # AppStarfield.cpp:313  KV(tr("Format"), Fmt(tr("engine version %u, save version %u, form version %u, %zu zlib chunks"), h.version, static_cast<unsigned>(h.sfSaveVersion),
 en "Format"
 tr "Формат"
 
-# App.cpp:2548  KV(tr("Format"), Fmt(tr("%ssave version %u, form version %u, %s"), h.isLE() ? "Skyrim Legendary Edition, " : "", h.version, _save->formVersion,
+# App.cpp:2566  KV(tr("Format"), Fmt(tr("%ssave version %u, form version %u, %s"), h.isLE() ? "Skyrim Legendary Edition, " : "", h.version, _save->formVersion,
 en "%ssave version %u, form version %u, %s"
 tr "%sверсия сохранения %u, версия форм %u, %s"
 
-# App.cpp:2549  h.compression == Compression::kLZ4 ? "LZ4" : h.compression == Compression::kZlib ? "zlib" : tr("uncompressed")));
+# App.cpp:2567  h.compression == Compression::kLZ4 ? "LZ4" : h.compression == Compression::kZlib ? "zlib" : tr("uncompressed")));
 en "uncompressed"
 tr "без сжатия"
 
-# App.cpp:2550  KV(tr("Plugins"), _save->plugins.hasLite ? Fmt(tr("%zu full + %zu light"), _save->plugins.full.size(), _save->plugins.lite.size())
+# App.cpp:2568  KV(tr("Plugins"), _save->plugins.hasLite ? Fmt(tr("%zu full + %zu light"), _save->plugins.full.size(), _save->plugins.lite.size())
 en "%zu full + %zu light"
 tr "%zu полных + %zu лёгких"
 
-# App.cpp:2552  KV(tr("Body size"), Fmt(tr("%.1f MB"), _save->originalBodySize / 1048576.0));
+# App.cpp:2570  KV(tr("Body size"), Fmt(tr("%.1f MB"), _save->originalBodySize / 1048576.0));
 # AppStarfield.cpp:317  KV(tr("Body size"), Fmt(tr("%.1f MB"), s.originalBodySize / 1048576.0));
 en "Body size"
 tr "Размер тела"
 
-# App.cpp:2552  KV(tr("Body size"), Fmt(tr("%.1f MB"), _save->originalBodySize / 1048576.0));
+# App.cpp:2570  KV(tr("Body size"), Fmt(tr("%.1f MB"), _save->originalBodySize / 1048576.0));
 # AppArchive.cpp:59  std::string MB(std::uintmax_t a_bytes) { return Fmt(tr("%.1f MB"), a_bytes / 1048576.0); }
 # AppBsa.cpp:247  ImGui::Text(e.size >= 1048576 ? tr("%.1f MB") : tr("%.0f KB"), e.size >= 1048576 ? e.size / 1048576.0 : e.size / 1024.0 + 0.5);
 en "%.1f MB"
 tr "%.1f МБ"
 
-# App.cpp:2562  ImGui::SeparatorText(tr("Counts"));
+# App.cpp:2580  ImGui::SeparatorText(tr("Counts"));
 # AppStarfield.cpp:339  ImGui::SeparatorText(tr("Counts"));
 en "Counts"
 tr "Количество"
 
-# App.cpp:2564  KV(tr("Script instances"), Fmt(tr("%zu  (%zu unattached, %zu undefined, %zu on missing spawned objects)"), r.instances, r.unattached,
+# App.cpp:2582  KV(tr("Script instances"), Fmt(tr("%zu  (%zu unattached, %zu undefined, %zu on missing spawned objects)"), r.instances, r.unattached,
 # AppExtras.cpp:454  for (const char* h : { trc("column", "Save"), tr("Date"), tr("Size"), tr("Script instances"), tr("Threads"), tr("Spawned objects"), tr("Change forms")
 # AppF4Bloat.cpp:423  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
 en "Script instances"
 tr "Экземпляры скриптов"
 
-# App.cpp:2564  KV(tr("Script instances"), Fmt(tr("%zu  (%zu unattached, %zu undefined, %zu on missing spawned objects)"), r.instances, r.unattached,
+# App.cpp:2582  KV(tr("Script instances"), Fmt(tr("%zu  (%zu unattached, %zu undefined, %zu on missing spawned objects)"), r.instances, r.unattached,
 en "%zu  (%zu unattached, %zu undefined, %zu on missing spawned objects)"
 tr "%zu  (непривязанных %zu, неопределённых %zu, на исчезнувших созданных объектах %zu)"
 
-# App.cpp:2566  KV(tr("Scripts"), Fmt(tr("%zu  (%zu undefined)"), r.scripts, r.undefinedScripts));
+# App.cpp:2584  KV(tr("Scripts"), Fmt(tr("%zu  (%zu undefined)"), r.scripts, r.undefinedScripts));
 # AppStarfield.cpp:342  KV(tr("Scripts"), Fmt(tr("%zu  (%zu undefined)"), r.scripts, r.undefinedScripts));
 en "%zu  (%zu undefined)"
 tr "%zu  (неопределённых %zu)"
 
-# App.cpp:2567  KV(tr("Threads"), Fmt(tr("%zu  (%zu undefined, %zu terminated)"), r.threads, r.undefinedThreads, r.terminatedThreads));
+# App.cpp:2585  KV(tr("Threads"), Fmt(tr("%zu  (%zu undefined, %zu terminated)"), r.threads, r.undefinedThreads, r.terminatedThreads));
 # AppExtras.cpp:454  for (const char* h : { trc("column", "Save"), tr("Date"), tr("Size"), tr("Script instances"), tr("Threads"), tr("Spawned objects"), tr("Change forms")
 # AppF4Bloat.cpp:423  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
 en "Threads"
 tr "Потоки"
 
-# App.cpp:2567  KV(tr("Threads"), Fmt(tr("%zu  (%zu undefined, %zu terminated)"), r.threads, r.undefinedThreads, r.terminatedThreads));
+# App.cpp:2585  KV(tr("Threads"), Fmt(tr("%zu  (%zu undefined, %zu terminated)"), r.threads, r.undefinedThreads, r.terminatedThreads));
 # AppStarfield.cpp:343  KV(tr("Threads"), Fmt(tr("%zu  (%zu undefined, %zu terminated)"), r.threads, r.undefinedThreads, r.terminatedThreads));
 en "%zu  (%zu undefined, %zu terminated)"
 tr "%zu  (неопределённых %zu, завершённых %zu)"
 
-# App.cpp:2568  KV(tr("Suspended stacks"), std::to_string(r.suspended));
+# App.cpp:2586  KV(tr("Suspended stacks"), std::to_string(r.suspended));
 # AppStarfield.cpp:344  KV(tr("Suspended stacks"), std::to_string(r.suspended));
 en "Suspended stacks"
 tr "Приостановленные стеки"
 
-# App.cpp:2569  KV(tr("Function messages"), std::to_string(r.functionMessages));
+# App.cpp:2587  KV(tr("Function messages"), std::to_string(r.functionMessages));
 # AppStarfield.cpp:345  KV(tr("Function messages"), std::to_string(r.functionMessages));
 en "Function messages"
 tr "Сообщения функций"
 
-# App.cpp:2571  KV(tr("Change forms"), std::to_string(r.changeForms));
+# App.cpp:2589  KV(tr("Change forms"), std::to_string(r.changeForms));
 # AppExtras.cpp:454  for (const char* h : { trc("column", "Save"), tr("Date"), tr("Size"), tr("Script instances"), tr("Threads"), tr("Spawned objects"), tr("Change forms")
 # AppMore.cpp:99  ImGui::SeparatorText(tr("Change forms"));
 en "Change forms"
 tr "Изменённые формы"
 
-# App.cpp:2586  if (ImGui::Button(tr("Copy report to clipboard"))) {
+# App.cpp:2604  if (ImGui::Button(tr("Copy report to clipboard"))) {
 en "Copy report to clipboard"
 tr "Копировать отчёт в буфер обмена"
 
-# App.cpp:2589  tips::Tip(tr("Copy this report so you can paste it into a post or a message."));
+# App.cpp:2607  tips::Tip(tr("Copy this report so you can paste it into a post or a message."));
 en "Copy this report so you can paste it into a post or a message."
 tr "Скопировать этот отчёт, чтобы вставить его в пост или сообщение."
 
-# App.cpp:2603  ImGui::OpenPopup(trId("Script sources folder"));
-# App.cpp:2606  if (ImGui::BeginPopupModal(trId("Script sources folder"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+# App.cpp:2621  ImGui::OpenPopup(trId("Script sources folder"));
+# App.cpp:2624  if (ImGui::BeginPopupModal(trId("Script sources folder"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 en "Script sources folder"
 tr "Папка исходников скриптов"
 
-# App.cpp:2607  ImGui::TextUnformatted(tr("Mod Organizer mods folder (or the game's Data folder):"));
+# App.cpp:2625  ImGui::TextUnformatted(tr("Mod Organizer mods folder (or the game's Data folder):"));
 en "Mod Organizer mods folder (or the game's Data folder):"
 tr "Папка mods в Mod Organizer (или папка Data игры):"
 
-# App.cpp:2610  tips::Tip(tr("Your Mod Organizer 'mods' folder, or the game's Data folder. ReSaver++ reads which mod ships which script from here."));
+# App.cpp:2628  tips::Tip(tr("Your Mod Organizer 'mods' folder, or the game's Data folder. ReSaver++ reads which mod ships which script from here."));
 en "Your Mod Organizer 'mods' folder, or the game's Data folder. ReSaver++ reads which mod ships which script from here."
 tr "Ваша папка «mods» в Mod Organizer или папка Data игры. Отсюда ReSaver++ узнаёт, какой мод поставляет какой скрипт."
 
-# App.cpp:2611  if (ImGui::Button(tr("Scan"), ImVec2(120, 0))) {
+# App.cpp:2629  if (ImGui::Button(tr("Scan"), ImVec2(120, 0))) {
 en "Scan"
 tr "Сканировать"
 
-# App.cpp:2615  tips::Tip(tr("Read every mod in this folder (nothing is changed)."));
+# App.cpp:2633  tips::Tip(tr("Read every mod in this folder (nothing is changed)."));
 en "Read every mod in this folder (nothing is changed)."
 tr "Прочитать все моды в этой папке (ничего не меняется)."
 
-# App.cpp:2617  if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
-# App.cpp:2643  if (ImGui::Button(tr("Cancel"), ImVec2(120, 0)) || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
-# App.cpp:2752  if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+# App.cpp:2635  if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
+# App.cpp:2661  if (ImGui::Button(tr("Cancel"), ImVec2(120, 0)) || ImGui::IsKeyPressed(ImGuiKey_Escape)) {
+# App.cpp:2770  if (ImGui::Button(tr("Cancel"), ImVec2(120, 0))) {
 en "Cancel"
 tr "Отмена"
 
-# App.cpp:2620  tips::Tip(tr("Close this without changing anything."));
-# App.cpp:2647  tips::Tip(tr("Close this without changing anything."));
-# App.cpp:2755  tips::Tip(tr("Close this without changing anything."));
+# App.cpp:2638  tips::Tip(tr("Close this without changing anything."));
+# App.cpp:2665  tips::Tip(tr("Close this without changing anything."));
+# App.cpp:2773  tips::Tip(tr("Close this without changing anything."));
 en "Close this without changing anything."
 tr "Закрыть, ничего не меняя."
 
-# App.cpp:2633  if (ImGui::Button(tr("OK"), ImVec2(120, 0)) || ImGui::IsKeyPressed(ImGuiKey_Enter)) {
-# App.cpp:2707  if (ImGui::Button(tr("OK"), ImVec2(120, 0))) {
+# App.cpp:2651  if (ImGui::Button(tr("OK"), ImVec2(120, 0)) || ImGui::IsKeyPressed(ImGuiKey_Enter)) {
+# App.cpp:2725  if (ImGui::Button(tr("OK"), ImVec2(120, 0))) {
 # AppCharges.cpp:271  ImGui::TextUnformatted(tr("OK"));
 en "OK"
 tr "ОК"
 
-# App.cpp:2641  tips::Tip(tr("Go ahead (Enter). Nothing is written to disk until you save."));
+# App.cpp:2659  tips::Tip(tr("Go ahead (Enter). Nothing is written to disk until you save."));
 en "Go ahead (Enter). Nothing is written to disk until you save."
 tr "Выполнить (Enter). На диск ничего не пишется, пока вы не сохраните."
 
-# App.cpp:2652  ImGui::OpenPopup(tr("Error##err"));
-# App.cpp:2655  if (ImGui::BeginPopupModal(tr("Error##err"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+# App.cpp:2670  ImGui::OpenPopup(tr("Error##err"));
+# App.cpp:2673  if (ImGui::BeginPopupModal(tr("Error##err"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 # AppExtras.cpp:598  ImGui::TableSetupColumn(tr("Error"), ImGuiTableColumnFlags_WidthStretch, 4.0f);
 en "Error"
 tr "Ошибка"
 
-# App.cpp:2657  if (_error.find(tr("What is wrong with this save:")) != std::string::npos) {
+# App.cpp:2675  if (_error.find(tr("What is wrong with this save:")) != std::string::npos) {
 # AppBackground.cpp:234  throw std::runtime_error(std::string(e.what()) + "\n\n" + tr("What is wrong with this save:") + d);
 en "What is wrong with this save:"
 tr ""
 
-# App.cpp:2687  const char* word = tr("STOP");
+# App.cpp:2705  const char* word = tr("STOP");
 en "STOP"
 tr ""
 
-# App.cpp:2693  const char* head = tr("This save is badly damaged.");
+# App.cpp:2711  const char* head = tr("This save is badly damaged.");
 en "This save is badly damaged."
 tr ""
 
-# App.cpp:2711  tips::Tip(tr("Close this message."));
+# App.cpp:2729  tips::Tip(tr("Close this message."));
 en "Close this message."
 tr "Закрыть это сообщение."
 
-# App.cpp:2713  if (ImGui::Button(tr("Copy##err"), ImVec2(120, 0))) {
+# App.cpp:2731  if (ImGui::Button(tr("Copy##err"), ImVec2(120, 0))) {
 # AppAi.cpp:2102  if (ImGui::SmallButton(tr("Copy"))) {
 # AppCosave.cpp:587  ImGui::TableSetupColumn(tr("Copy"), ImGuiTableColumnFlags_WidthFixed, 50);
 en "Copy"
 tr "Копировать"
 
-# App.cpp:2716  tips::Tip(tr("Copy this message, to paste it in a bug report or a post."));
+# App.cpp:2734  tips::Tip(tr("Copy this message, to paste it in a bug report or a post."));
 en "Copy this message, to paste it in a bug report or a post."
 tr ""
 
-# App.cpp:2728  ImGui::OpenPopup(trId("Purge a script"));
-# App.cpp:2732  if (ImGui::BeginPopupModal(trId("Purge a script"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+# App.cpp:2746  ImGui::OpenPopup(trId("Purge a script"));
+# App.cpp:2750  if (ImGui::BeginPopupModal(trId("Purge a script"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 # AppHome.cpp:370  { Sc::kPurge, tr("Purge a script"), tr("remove one script completely"),
 en "Purge a script"
 tr "Вычистить скрипт"
 
-# App.cpp:2733  ImGui::TextWrapped("%s", tr("Removes every thread, suspended stack, function message and instance of the script. The script itself stays defined."));
+# App.cpp:2751  ImGui::TextWrapped("%s", tr("Removes every thread, suspended stack, function message and instance of the script. The script itself stays defined."));
 en "Removes every thread, suspended stack, function message and instance of the script. The script itself stays defined."
 tr "Удаляет все потоки, приостановленные стеки, сообщения функций и экземпляры скрипта. Сам скрипт остаётся определённым."
 
-# App.cpp:2734  ImGui::InputTextWithHint("##pname", tr("script name, e.g. Firefly"), _purgeName, sizeof(_purgeName));
+# App.cpp:2752  ImGui::InputTextWithHint("##pname", tr("script name, e.g. Firefly"), _purgeName, sizeof(_purgeName));
 en "script name, e.g. Firefly"
 tr "имя скрипта, например Firefly"
 
-# App.cpp:2735  tips::Tip(tr("The script's name as shown in the Scripts list, without .pex."));
+# App.cpp:2753  tips::Tip(tr("The script's name as shown in the Scripts list, without .pex."));
 en "The script's name as shown in the Scripts list, without .pex."
 tr "Имя скрипта, как в списке «Скрипты», без .pex."
 
-# App.cpp:2736  ImGui::Checkbox(tr("Only stop its running and queued work; keep its instances and their data"), &_purgeKeep);
+# App.cpp:2754  ImGui::Checkbox(tr("Only stop its running and queued work; keep its instances and their data"), &_purgeKeep);
 en "Only stop its running and queued work; keep its instances and their data"
 tr "Только остановить его выполняющуюся и отложенную работу; оставить экземпляры и их данные"
 
-# App.cpp:2737  tips::Tip(tr("Use this for a mod you keep installed, e.g. a stuck MCM registration (QuickLootIEMCM).\n"
+# App.cpp:2755  tips::Tip(tr("Use this for a mod you keep installed, e.g. a stuck MCM registration (QuickLootIEMCM).\n"
 en "Use this for a mod you keep installed, e.g. a stuck MCM registration (QuickLootIEMCM).\nOther scripts' properties that point at the script stay valid, and its settings are kept."
 tr "Для мода, который остаётся установленным, например при застрявшей регистрации MCM (QuickLootIEMCM).\nСвойства других скриптов, указывающие на этот скрипт, остаются верными, и его настройки сохраняются."
 
-# App.cpp:2740  ImGui::Checkbox(tr("Also delete the spawned (FF......) objects its instances sit on"), &_purgeForms);
+# App.cpp:2758  ImGui::Checkbox(tr("Also delete the spawned (FF......) objects its instances sit on"), &_purgeForms);
 en "Also delete the spawned (FF......) objects its instances sit on"
 tr "Также удалить созданные (FF......) объекты, на которых сидят его экземпляры"
 
-# App.cpp:2742  tips::Tip(tr("Also delete in-game-created objects its instances sit on. Objects from plugins are never deleted."));
+# App.cpp:2760  tips::Tip(tr("Also delete in-game-created objects its instances sit on. Objects from plugins are never deleted."));
 en "Also delete in-game-created objects its instances sit on. Objects from plugins are never deleted."
 tr "Также удалить созданные в игре объекты, на которых сидят его экземпляры. Объекты из плагинов никогда не удаляются."
 
-# App.cpp:2743  if (ImGui::Button(tr("Purge"), ImVec2(120, 0)) && _purgeName[0]) {
+# App.cpp:2761  if (ImGui::Button(tr("Purge"), ImVec2(120, 0)) && _purgeName[0]) {
 en "Purge"
 tr "Вычистить"
 
-# App.cpp:2746  markEdited(Fmt(tr("Purged %s: %zu threads, %zu stacks, %zu messages, %zu instances, %zu spawned objects"), _purgeName, x.threads, x.stacks,
+# App.cpp:2764  markEdited(Fmt(tr("Purged %s: %zu threads, %zu stacks, %zu messages, %zu instances, %zu spawned objects"), _purgeName, x.threads, x.stacks,
 en "Purged %s: %zu threads, %zu stacks, %zu messages, %zu instances, %zu spawned objects"
 tr "Вычищен %s: потоков %zu, стеков %zu, сообщений %zu, экземпляров %zu, созданных объектов %zu"
 
-# App.cpp:2750  tips::Tip(tr("Remove it now. Nothing is written to disk until you save."));
+# App.cpp:2768  tips::Tip(tr("Remove it now. Nothing is written to disk until you save."));
 en "Remove it now. Nothing is written to disk until you save."
 tr "Удалить сейчас. На диск ничего не пишется, пока вы не сохраните."
 
-# App.cpp:2760  ImGui::OpenPopup(trId("Open save"));
-# App.cpp:2763  if (ImGui::BeginPopupModal(trId("Open save"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+# App.cpp:2778  ImGui::OpenPopup(trId("Open save"));
+# App.cpp:2781  if (ImGui::BeginPopupModal(trId("Open save"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 en "Open save"
 tr "Открыть сохранение"
 
-# App.cpp:2766  tips::Tip(tr("Full path of the save file to open."));
+# App.cpp:2784  tips::Tip(tr("Full path of the save file to open."));
 en "Full path of the save file to open."
 tr "Полный путь к открываемому файлу сохранения."
 
-# App.cpp:2767  if (ImGui::Button(tr("Open"), ImVec2(120, 0))) {
+# App.cpp:2785  if (ImGui::Button(tr("Open"), ImVec2(120, 0))) {
 # AppAi.cpp:499  if (ImGui::SmallButton(tr("Open"))) {
 # AppStarfield.cpp:1248  if (ImGui::SmallButton(tr("Open"))) {
 en "Open"
 tr "Открыть"
 
-# App.cpp:2771  tips::Tip(tr("Open this save."));
+# App.cpp:2789  tips::Tip(tr("Open this save."));
 en "Open this save."
 tr "Открыть это сохранение."
 
-# App.cpp:2780  ImGui::OpenPopup(trId("Save as"));
-# App.cpp:2783  if (ImGui::BeginPopupModal(trId("Save as"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+# App.cpp:2798  ImGui::OpenPopup(trId("Save as"));
+# App.cpp:2801  if (ImGui::BeginPopupModal(trId("Save as"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 en "Save as"
 tr "Сохранить как"
 
-# App.cpp:2786  tips::Tip(tr("Full path of the new save file."));
+# App.cpp:2804  tips::Tip(tr("Full path of the new save file."));
 en "Full path of the new save file."
 tr "Полный путь к новому файлу сохранения."
 
-# App.cpp:2791  tips::Tip(tr("Write the save to this path."));
+# App.cpp:2809  tips::Tip(tr("Write the save to this path."));
 en "Write the save to this path."
 tr "Записать сохранение по этому пути."
 
-# App.cpp:2801  ImGui::OpenPopup(trId("About ReSaver++"));
-# App.cpp:2804  if (ImGui::BeginPopupModal(trId("About ReSaver++"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+# App.cpp:2819  ImGui::OpenPopup(trId("About ReSaver++"));
+# App.cpp:2822  if (ImGui::BeginPopupModal(trId("About ReSaver++"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 en "About ReSaver++"
 tr "О ReSaver++"
 
-# App.cpp:2805  ImGui::TextUnformatted(Fmt(tr("ReSaver++ version %s  -  Skyrim SE/AE/VR/LE save editor"), RESAVERPP_VERSION).c_str());
+# App.cpp:2823  ImGui::TextUnformatted(Fmt(tr("ReSaver++ version %s  -  Skyrim SE/AE/VR/LE save editor"), RESAVERPP_VERSION).c_str());
 en "ReSaver++ version %s  -  Skyrim SE/AE/VR/LE save editor"
 tr "ReSaver++ версия %s  -  редактор сохранений Skyrim SE/AE/VR/LE"
 
-# App.cpp:2807  ImGui::TextUnformatted(tr("A C++ port of ReSaver (FallrimTools) by Mark Fairchild."));
+# App.cpp:2825  ImGui::TextUnformatted(tr("A C++ port of ReSaver (FallrimTools) by Mark Fairchild."));
 en "A C++ port of ReSaver (FallrimTools) by Mark Fairchild."
 tr "Порт ReSaver (FallrimTools, автор Mark Fairchild) на C++."
 
-# App.cpp:2808  ImGui::TextUnformatted(tr("Licensed under the Apache License 2.0, like the original."));
+# App.cpp:2826  ImGui::TextUnformatted(tr("Licensed under the Apache License 2.0, like the original."));
 en "Licensed under the Apache License 2.0, like the original."
 tr "Распространяется по лицензии Apache License 2.0, как и оригинал."
 
-# App.cpp:2810  ImGui::TextDisabled("%s", tr("Uses Dear ImGui (MIT), GLFW (zlib), LZ4 (BSD-2), miniz (MIT), ImGuiColorTextEdit (MIT)."));
+# App.cpp:2828  ImGui::TextDisabled("%s", tr("Uses Dear ImGui (MIT), GLFW (zlib), LZ4 (BSD-2), miniz (MIT), ImGuiColorTextEdit (MIT)."));
 en "Uses Dear ImGui (MIT), GLFW (zlib), LZ4 (BSD-2), miniz (MIT), ImGuiColorTextEdit (MIT)."
 tr "Использует Dear ImGui (MIT), GLFW (zlib), LZ4 (BSD-2), miniz (MIT), ImGuiColorTextEdit (MIT)."
 
-# App.cpp:2811  if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
+# App.cpp:2829  if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
 # AppCheck.cpp:1236  if (ImGui::Button(tr("Close"), ImVec2(120, 0))) {
 # AppCollect.cpp:444  if (ImGui::Button(tr("Close"))) {
 en "Close"
 tr "Закрыть"
 
-# App.cpp:2814  tips::Tip(tr("Close this window."));
+# App.cpp:2832  tips::Tip(tr("Close this window."));
 en "Close this window."
 tr "Закрыть это окно."
 
-# App.cpp:2850  TextColored(theme::Warn(), tr("UNSAVED EDITS"));
+# App.cpp:2868  TextColored(theme::Warn(), tr("UNSAVED EDITS"));
 en "UNSAVED EDITS"
 tr "НЕСОХРАНЁННЫЕ ИЗМЕНЕНИЯ"
 
-# App.cpp:2901  TextColored(theme::Good(), tr("watching saves"));
+# App.cpp:2919  TextColored(theme::Good(), tr("watching saves"));
 en "watching saves"
 tr "слежу за сохранениями"
 
-# App.cpp:2946  ImGui::OpenPopup(trId("Edit value"));
-# App.cpp:2950  if (!ImGui::BeginPopupModal(trId("Edit value"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+# App.cpp:2964  ImGui::OpenPopup(trId("Edit value"));
+# App.cpp:2968  if (!ImGui::BeginPopupModal(trId("Edit value"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
 en "Edit value"
 tr "Изменить значение"
 
-# App.cpp:2977  ImGui::Text(tr("Type: %s"), VTypeName(v->type));
+# App.cpp:2995  ImGui::Text(tr("Type: %s"), VTypeName(v->type));
 en "Type: %s"
 tr "Тип: %s"
 
-# App.cpp:2978  ImGui::TextWrapped(tr("Current: %s"), describeVar(*_editVar).c_str());
+# App.cpp:2996  ImGui::TextWrapped(tr("Current: %s"), describeVar(*_editVar).c_str());
 en "Current: %s"
 tr "Сейчас: %s"
 
-# App.cpp:2980  ImGui::TextDisabled(tr("Set on all %zu objects that have this script"), _editAllTargets.size());
+# App.cpp:2998  ImGui::TextDisabled(tr("Set on all %zu objects that have this script"), _editAllTargets.size());
 en "Set on all %zu objects that have this script"
 tr "Задать для всех объектов с этим скриптом (%zu)"
 
-# App.cpp:2989  tips::Tip(tr("The new whole-number value."));
+# App.cpp:3007  tips::Tip(tr("The new whole-number value."));
 en "The new whole-number value."
 tr "Новое целое значение."
 
-# App.cpp:2990  apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
-# App.cpp:2999  apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
-# App.cpp:3010  apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
+# App.cpp:3008  apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
+# App.cpp:3017  apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
+# App.cpp:3028  apply = ImGui::Button(tr("Apply"), ImVec2(120, 0));
 en "Apply"
 tr "Применить"
 
-# App.cpp:2991  tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
-# App.cpp:3000  tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
-# App.cpp:3011  tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
+# App.cpp:3009  tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
+# App.cpp:3018  tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
+# App.cpp:3029  tips::Tip(tr("Use this value. Nothing is written to disk until you save."));
 en "Use this value. Nothing is written to disk until you save."
 tr "Использовать это значение. На диск ничего не пишется, пока вы не сохраните."
 
-# App.cpp:2998  tips::Tip(tr("The new decimal value."));
+# App.cpp:3016  tips::Tip(tr("The new decimal value."));
 en "The new decimal value."
 tr "Новое дробное значение."
 
-# App.cpp:3008  ImGui::Checkbox(tr("True"), &_editBool);
+# App.cpp:3026  ImGui::Checkbox(tr("True"), &_editBool);
 en "True"
 tr "True"
 
-# App.cpp:3009  tips::Tip(tr("Ticked = True, unticked = False."));
+# App.cpp:3027  tips::Tip(tr("Ticked = True, unticked = False."));
 en "Ticked = True, unticked = False."
 tr "Отмечено = True, не отмечено = False."
 
-# App.cpp:3019  tips::Tip(tr("The new text."));
+# App.cpp:3037  tips::Tip(tr("The new text."));
 en "The new text."
 tr "Новый текст."
 
-# App.cpp:3043  ImGui::TextDisabled("%s", tr("This variable holds nothing, and its type is not known here; there is no value to edit."));
+# App.cpp:3061  ImGui::TextDisabled("%s", tr("This variable holds nothing, and its type is not known here; there is no value to edit."));
 en "This variable holds nothing, and its type is not known here; there is no value to edit."
 tr "Эта переменная ничего не содержит, и её тип здесь неизвестен; менять нечего."
 
-# App.cpp:3048  ImGui::TextWrapped("%s", tr("Array and struct links can only be cleared. Clearing makes the script see None here."));
+# App.cpp:3066  ImGui::TextWrapped("%s", tr("Array and struct links can only be cleared. Clearing makes the script see None here."));
 en "Array and struct links can only be cleared. Clearing makes the script see None here."
 tr "Ссылки на массивы и структуры можно только очистить. После очистки скрипт увидит здесь None."
 
-# App.cpp:3049  apply = v->value != 0 && ImGui::Button(tr("Set to None"), ImVec2(160, 0));
+# App.cpp:3067  apply = v->value != 0 && ImGui::Button(tr("Set to None"), ImVec2(160, 0));
 en "Set to None"
 tr "Сделать None"
 
-# App.cpp:3051  tips::Tip(tr("Clear the link: the script will see None here. Scripts not expecting None may log errors."));
+# App.cpp:3069  tips::Tip(tr("Clear the link: the script will see None here. Scripts not expecting None may log errors."));
 en "Clear the link: the script will see None here. Scripts not expecting None may log errors."
 tr "Очистить ссылку: скрипт увидит здесь None. Скрипты, которые не ждут None, могут писать ошибки в лог."
 
-# App.cpp:3066  _editDone = Fmt(tr("%s set on %zu objects"), _propName.c_str(), _editAllTargets.size());
+# App.cpp:3084  _editDone = Fmt(tr("%s set on %zu objects"), _propName.c_str(), _editAllTargets.size());
 en "%s set on %zu objects"
 tr "%s задано для объектов: %zu"
 
-# App.cpp:3070  markChanged(_editDone.empty() ? std::string(tr("Edited a variable")) : _editDone);
+# App.cpp:3088  markChanged(_editDone.empty() ? std::string(tr("Edited a variable")) : _editDone);
 en "Edited a variable"
 tr "Изменена переменная"
 
-# App.cpp:3402  _detectNote = tr("Using Mod Organizer ") + _mo2Ini + tr(", profile \"") + _profile + "\"";
+# App.cpp:3427  _detectNote = tr("Using Mod Organizer ") + _mo2Ini + tr(", profile \"") + _profile + "\"";
 en "Using Mod Organizer "
 tr "Используется Mod Organizer "
 
-# App.cpp:3402  _detectNote = tr("Using Mod Organizer ") + _mo2Ini + tr(", profile \"") + _profile + "\"";
+# App.cpp:3427  _detectNote = tr("Using Mod Organizer ") + _mo2Ini + tr(", profile \"") + _profile + "\"";
 en ", profile \""
 tr ", профиль \""
 
-# App.cpp:3476  _status = tr("Scanning your mods for scripts...");
+# App.cpp:3501  _status = tr("Scanning your mods for scripts...");
 en "Scanning your mods for scripts..."
 tr "Сканирую ваши моды в поисках скриптов..."
 
-# App.cpp:3506  _error = tr("Could not scan ") + platform::ToUtf8(a_root) + ":\n\n" + _scanResult->errors.front();
+# App.cpp:3531  _error = tr("Could not scan ") + platform::ToUtf8(a_root) + ":\n\n" + _scanResult->errors.front();
 en "Could not scan "
 tr "Не удалось просканировать "
 
-# App.cpp:3522  _status = Fmt(tr("Scanned %zu mods%s: %zu scripts found (%zu BSAs read%s)"), _sources->modsScanned,
+# App.cpp:3547  _status = Fmt(tr("Scanned %zu mods%s: %zu scripts found (%zu BSAs read%s)"), _sources->modsScanned,
 en "Scanned %zu mods%s: %zu scripts found (%zu BSAs read%s)"
 tr "Просканировано модов: %zu%s; найдено скриптов: %zu (прочитано BSA: %zu%s)"
 
-# App.cpp:3523  _sources->vortex ? tr(" deployed by Vortex") : _sources->ranked ? (tr(" in MO2 profile '") + _profile + tr("' order")).c_str() : "", _sources->pexFoun
+# App.cpp:3548  _sources->vortex ? tr(" deployed by Vortex") : _sources->ranked ? (tr(" in MO2 profile '") + _profile + tr("' order")).c_str() : "", _sources->pexFoun
 en " deployed by Vortex"
 tr " , развёрнутых Vortex"
 
-# App.cpp:3523  _sources->vortex ? tr(" deployed by Vortex") : _sources->ranked ? (tr(" in MO2 profile '") + _profile + tr("' order")).c_str() : "", _sources->pexFoun
+# App.cpp:3548  _sources->vortex ? tr(" deployed by Vortex") : _sources->ranked ? (tr(" in MO2 profile '") + _profile + tr("' order")).c_str() : "", _sources->pexFoun
 en " in MO2 profile '"
 tr " в порядке профиля MO2 '"
 
-# App.cpp:3523  _sources->vortex ? tr(" deployed by Vortex") : _sources->ranked ? (tr(" in MO2 profile '") + _profile + tr("' order")).c_str() : "", _sources->pexFoun
+# App.cpp:3548  _sources->vortex ? tr(" deployed by Vortex") : _sources->ranked ? (tr(" in MO2 profile '") + _profile + tr("' order")).c_str() : "", _sources->pexFoun
 en "' order"
 tr "'"
 
-# App.cpp:3524  _sources->errors.empty() ? "" : Fmt(tr(", %zu unreadable"), _sources->errors.size()).c_str());
+# App.cpp:3549  _sources->errors.empty() ? "" : Fmt(tr(", %zu unreadable"), _sources->errors.size()).c_str());
 en ", %zu unreadable"
 tr ", нечитаемых: %zu"
 
-# App.cpp:3562  case mods::Kind::kPlugin: return tr("plugin");
+# App.cpp:3587  case mods::Kind::kPlugin: return tr("plugin");
 # AppF4Bloat.cpp:971  : tr("plugin");
 en "plugin"
 tr "плагин"
 
-# App.cpp:3563  case mods::Kind::kLight: return tr("light plugin (ESL)");
+# App.cpp:3588  case mods::Kind::kLight: return tr("light plugin (ESL)");
 en "light plugin (ESL)"
 tr "лёгкий плагин (ESL)"
 
-# App.cpp:3564  case mods::Kind::kMedium: return tr("medium plugin");
+# App.cpp:3589  case mods::Kind::kMedium: return tr("medium plugin");
 en "medium plugin"
 tr "средний плагин"
 
-# App.cpp:3565  case mods::Kind::kCreated: return tr("objects spawned during play (FF......)");
+# App.cpp:3590  case mods::Kind::kCreated: return tr("objects spawned during play (FF......)");
 en "objects spawned during play (FF......)"
 tr "объекты, созданные во время игры (FF......)"
 
-# App.cpp:3566  case mods::Kind::kUnattached: return tr("instances attached to nothing");
+# App.cpp:3591  case mods::Kind::kUnattached: return tr("instances attached to nothing");
 en "instances attached to nothing"
 tr "экземпляры, ни к чему не привязанные"
 
-# App.cpp:3567  case mods::Kind::kGlobal: return tr("threads with no object and no known mod");
+# App.cpp:3592  case mods::Kind::kGlobal: return tr("threads with no object and no known mod");
 en "threads with no object and no known mod"
 tr "потоки без объекта и без известного мода"
 
-# App.cpp:3568  case mods::Kind::kFolder: return tr("mod folder without a plugin (scripts only)");
+# App.cpp:3593  case mods::Kind::kFolder: return tr("mod folder without a plugin (scripts only)");
 en "mod folder without a plugin (scripts only)"
 tr "папка мода без плагина (только скрипты)"
 
-# App.cpp:3583  bool changed = ImGui::InputTextWithHint("##modfilter", tr("filter mods"), _filter, sizeof(_filter));
+# App.cpp:3608  bool changed = ImGui::InputTextWithHint("##modfilter", tr("filter mods"), _filter, sizeof(_filter));
 en "filter mods"
 tr "фильтр модов"
 
-# App.cpp:3584  tips::Tip(tr("Show only mods whose name contains this text."));
+# App.cpp:3609  tips::Tip(tr("Show only mods whose name contains this text."));
 en "Show only mods whose name contains this text."
 tr "Показывать только моды, в имени которых есть этот текст."
 
-# App.cpp:3586  changed |= ImGui::Checkbox(tr("only mods with scripts or enchanted items"), &_modsOnlyScripts);
+# App.cpp:3611  changed |= ImGui::Checkbox(tr("only mods with scripts or enchanted items"), &_modsOnlyScripts);
 en "only mods with scripts or enchanted items"
 tr "только моды со скриптами или зачарованными предметами"
 
-# App.cpp:3587  tips::Tip(tr("Hide plugins that have no scripts (none in this save, and once your mods are scanned none shipped)\nand no enchanted or charged items in
+# App.cpp:3612  tips::Tip(tr("Hide plugins that have no scripts (none in this save, and once your mods are scanned none shipped)\nand no enchanted or charged items in
 en "Hide plugins that have no scripts (none in this save, and once your mods are scanned none shipped)\nand no enchanted or charged items in any inventory. Untick to list every plugin in the save."
 tr "Скрыть плагины без скриптов (их нет в этом сохранении и, после сканирования модов, они их не поставляют)\nи без зачарованных или заряженных предметов в инвентарях. Снимите отметку, чтобы видеть все плагины сохранения."
 
-# App.cpp:3588  if (ImGui::Checkbox(tr("hide the game's own plugins (base game, DLC, Creation Club)"), &_hideGameScripts)) {
+# App.cpp:3613  if (ImGui::Checkbox(tr("hide the game's own plugins (base game, DLC, Creation Club)"), &_hideGameScripts)) {
 en "hide the game's own plugins (base game, DLC, Creation Club)"
 tr "скрыть плагины самой игры (базовая игра, DLC, Creation Club)"
 
-# App.cpp:3593  tips::Tip(tr("Hide the base game's, the official DLC's and the Creation Club's plugins, so only your mods are listed. In the script "
+# App.cpp:3618  tips::Tip(tr("Hide the base game's, the official DLC's and the Creation Club's plugins, so only your mods are listed. In the script "
 en "Hide the base game's, the official DLC's and the Creation Club's plugins, so only your mods are listed. In the script lists the game's own scripts are marked * and hidden the same way."
 tr "Скрыть плагины базовой игры, официальных DLC и Creation Club, чтобы видеть только ваши моды. В списках скриптов собственные скрипты игры помечены * и скрываются так же."
 
-# App.cpp:3598  ImGui::TextDisabled("%s", tr("Starfield: scripts are credited to the plugin whose object runs them (mods folders are not scanned)."));
+# App.cpp:3623  ImGui::TextDisabled("%s", tr("Starfield: scripts are credited to the plugin whose object runs them (mods folders are not scanned)."));
 en "Starfield: scripts are credited to the plugin whose object runs them (mods folders are not scanned)."
 tr "Starfield: скрипты относятся к плагину, чей объект их выполняет (папки модов не сканируются)."
 
-# App.cpp:3601  ImGui::TextWrapped(tr("%zu plugin(s) of this save are not loaded by your game."), _missing.size());
+# App.cpp:3626  ImGui::TextWrapped(tr("%zu plugin(s) of this save are not loaded by your game."), _missing.size());
 en "%zu plugin(s) of this save are not loaded by your game."
 tr "Плагинов этого сохранения, которые ваша игра не загружает: %zu."
 
-# App.cpp:3604  if (ImGui::SmallButton(tr("Mods no longer installed..."))) {
+# App.cpp:3629  if (ImGui::SmallButton(tr("Mods no longer installed..."))) {
 en "Mods no longer installed..."
 tr "Удалённые моды..."
 
-# App.cpp:3608  } else if (ImGui::Button(_sources->empty() ? tr("Find script sources (.pex)...") : tr("Rescan script sources..."))) {
+# App.cpp:3633  } else if (ImGui::Button(_sources->empty() ? tr("Find script sources (.pex)...") : tr("Rescan script sources..."))) {
 en "Find script sources (.pex)..."
 tr "Найти исходники скриптов (.pex)..."
 
-# App.cpp:3608  } else if (ImGui::Button(_sources->empty() ? tr("Find script sources (.pex)...") : tr("Rescan script sources..."))) {
+# App.cpp:3633  } else if (ImGui::Button(_sources->empty() ? tr("Find script sources (.pex)...") : tr("Rescan script sources..."))) {
 en "Rescan script sources..."
 tr "Пересканировать исходники скриптов..."
 
-# App.cpp:3610  if (auto p = platform::PickFolderDialog(tr("Pick your Mod Organizer \"mods\" folder (or the game's Data folder)"))) {
+# App.cpp:3635  if (auto p = platform::PickFolderDialog(tr("Pick your Mod Organizer \"mods\" folder (or the game's Data folder)"))) {
 # AppMore.cpp:885  if (auto p = platform::PickFolderDialog(tr("Pick your Mod Organizer \"mods\" folder (or the game's Data folder)"))) {
 en "Pick your Mod Organizer \"mods\" folder (or the game's Data folder)"
 tr "Выберите свою папку «mods» в Mod Organizer (или папку Data игры)"
 
-# App.cpp:3619  tips::Tip(tr("Point ReSaver++ at your mods (Mod Organizer 'mods' folder or Data) so each script is credited to the mod that ships it, and missing mods
+# App.cpp:3644  tips::Tip(tr("Point ReSaver++ at your mods (Mod Organizer 'mods' folder or Data) so each script is credited to the mod that ships it, and missing mods
 en "Point ReSaver++ at your mods (Mod Organizer 'mods' folder or Data) so each script is credited to the mod that ships it, and missing mods are spotted. Nothing is changed."
 tr "Укажите ReSaver++ ваши моды (папку «mods» Mod Organizer или Data), чтобы каждый скрипт засчитывался моду, который его поставляет, а отсутствующие моды были замечены. Ничего не меняется."
 
-# App.cpp:3624  ImGui::TextDisabled("%s", tr("not scanned: scripts are credited to the mod whose object runs them"));
+# App.cpp:3649  ImGui::TextDisabled("%s", tr("not scanned: scripts are credited to the mod whose object runs them"));
 en "not scanned: scripts are credited to the mod whose object runs them"
 tr "не просканировано: скрипты засчитываются моду, чей объект их выполняет"
 
-# App.cpp:3626  ImGui::TextDisabled(tr("%s  (%zu mods, %zu scripts)"), _sourcesPath.c_str(), _sources->modsScanned, _sources->pexFound);
+# App.cpp:3651  ImGui::TextDisabled(tr("%s  (%zu mods, %zu scripts)"), _sourcesPath.c_str(), _sources->modsScanned, _sources->pexFound);
 en "%s  (%zu mods, %zu scripts)"
 tr "%s  (модов: %zu, скриптов: %zu)"
 
-# App.cpp:3628  ImGui::TextDisabled("%s", tr("MO2 profile:"));
+# App.cpp:3653  ImGui::TextDisabled("%s", tr("MO2 profile:"));
 en "MO2 profile:"
 tr "Профиль MO2:"
 
-# App.cpp:3632  tips::Tip(tr("The Mod Organizer profile whose mod order decides which mod gets credit for a script several mods ship."));
+# App.cpp:3657  tips::Tip(tr("The Mod Organizer profile whose mod order decides which mod gets credit for a script several mods ship."));
 en "The Mod Organizer profile whose mod order decides which mod gets credit for a script several mods ship."
 tr "Профиль Mod Organizer, порядок модов которого решает, какому моду засчитать скрипт, если его поставляют несколько модов."
 
-# App.cpp:3635  const std::string label = pr + (pr == _mo2->selectedProfile ? tr("  (active in MO2)") : "");
+# App.cpp:3660  const std::string label = pr + (pr == _mo2->selectedProfile ? tr("  (active in MO2)") : "");
 en "  (active in MO2)"
 tr "  (активен в MO2)"
 
-# App.cpp:3645  ImGui::TextDisabled(tr("Vortex: %zu deployed mods; each script is credited to the mod Vortex deployed it from"), _vortex->mods.size());
+# App.cpp:3670  ImGui::TextDisabled(tr("Vortex: %zu deployed mods; each script is credited to the mod Vortex deployed it from"), _vortex->mods.size());
 en "Vortex: %zu deployed mods; each script is credited to the mod Vortex deployed it from"
 tr "Vortex: развёрнуто модов: %zu; каждый скрипт засчитывается моду, из которого его развернул Vortex"
 
-# App.cpp:3647  ImGui::TextDisabled("%s", tr("no MO2 mod order found: when several mods ship the same script, the credit may go to the wrong one"));
+# App.cpp:3672  ImGui::TextDisabled("%s", tr("no MO2 mod order found: when several mods ship the same script, the credit may go to the wrong one"));
 en "no MO2 mod order found: when several mods ship the same script, the credit may go to the wrong one"
 tr "порядок модов MO2 не найден: если один и тот же скрипт поставляют несколько модов, он может быть засчитан не тому"
 
-# App.cpp:3695  ImGui::TableSetupColumn(tr("Load"), ImGuiTableColumnFlags_DefaultSort, 60);
+# App.cpp:3720  ImGui::TableSetupColumn(tr("Load"), ImGuiTableColumnFlags_DefaultSort, 60);
 en "Load"
 tr "Загр."
 
-# App.cpp:3696  ImGui::TableSetupColumn(tr("Mod"), ImGuiTableColumnFlags_WidthStretch);
+# App.cpp:3721  ImGui::TableSetupColumn(tr("Mod"), ImGuiTableColumnFlags_WidthStretch);
 # AppExtras.cpp:596  ImGui::TableSetupColumn(tr("Mod"), ImGuiTableColumnFlags_WidthStretch, 1.5f);
 # AppF4Bloat.cpp:423  for (const char* h : { tr("Mod"), tr("Change"), tr("Size then -> now"), tr("Script instances"), tr("Created objects"), tr("Threads") }) {
 en "Mod"
 tr "Мод"
 
-# App.cpp:3699  ImGui::TableSetupColumn(tr("Running"), ImGuiTableColumnFlags_PreferSortDescending, 70);
-# App.cpp:3919  ImGui::TableSetupColumn(tr("Running"), ImGuiTableColumnFlags_DefaultSort | ImGuiTableColumnFlags_PreferSortDescending, 65, 2);
+# App.cpp:3724  ImGui::TableSetupColumn(tr("Running"), ImGuiTableColumnFlags_PreferSortDescending, 70);
+# App.cpp:3944  ImGui::TableSetupColumn(tr("Running"), ImGuiTableColumnFlags_DefaultSort | ImGuiTableColumnFlags_PreferSortDescending, 65, 2);
 # AppStarfield.cpp:1200  ImGui::RadioButton(tr("Running"), &show, 1);
 en "Running"
 tr "Выполняется"
 
-# App.cpp:3701  ImGui::TableSetupColumn(tr("Provides"), ImGuiTableColumnFlags_PreferSortDescending, 75);
+# App.cpp:3726  ImGui::TableSetupColumn(tr("Provides"), ImGuiTableColumnFlags_PreferSortDescending, 75);
 en "Provides"
 tr "Поставляет"
 
-# App.cpp:3746  tips::Tip(tr("Click to see this mod's scripts and what they are doing."));
+# App.cpp:3771  tips::Tip(tr("Click to see this mod's scripts and what they are doing."));
 en "Click to see this mod's scripts and what they are doing."
 tr "Нажмите, чтобы увидеть скрипты этого мода и что они делают."
 
-# App.cpp:3752  TextColored(theme::Warn(), r.name + tr("  (not loaded)"));
+# App.cpp:3777  TextColored(theme::Warn(), r.name + tr("  (not loaded)"));
 en "  (not loaded)"
 tr "  (не загружен)"
 
-# App.cpp:3757  ImGui::Text(tr("%zu"), r.scriptCount);
-# App.cpp:3759  ImGui::Text(tr("%zu"), r.instanceCount);
-# App.cpp:3764  ImGui::Text(tr("%zu"), r.threadCount);
+# App.cpp:3782  ImGui::Text(tr("%zu"), r.scriptCount);
+# App.cpp:3784  ImGui::Text(tr("%zu"), r.instanceCount);
+# App.cpp:3789  ImGui::Text(tr("%zu"), r.threadCount);
 en "%zu"
 tr "%zu"
 
-# App.cpp:3771  ImGui::TextDisabled(tr("of %zu"), r.shipped.size());
+# App.cpp:3796  ImGui::TextDisabled(tr("of %zu"), r.shipped.size());
 en "of %zu"
 tr "из %zu"
 
-# App.cpp:3772  tips::Tipf(tr("%zu of the %zu scripts this mod ships are in this save."), r.providedInSave, r.shipped.size());
+# App.cpp:3797  tips::Tipf(tr("%zu of the %zu scripts this mod ships are in this save."), r.providedInSave, r.shipped.size());
 en "%zu of the %zu scripts this mod ships are in this save."
 tr "В этом сохранении %zu из %zu скриптов, которые поставляет этот мод."
 
-# App.cpp:3786  confirm(tr("Terminate ") + a_what,
+# App.cpp:3811  confirm(tr("Terminate ") + a_what,
 en "Terminate "
 tr "Завершить: "
 
-# App.cpp:3787  Fmt(tr("Terminate %zu running thread(s) of %s?\n\nTheir code is replaced with no-ops, so each one ends the moment the game resumes it. "
+# App.cpp:3812  Fmt(tr("Terminate %zu running thread(s) of %s?\n\nTheir code is replaced with no-ops, so each one ends the moment the game resumes it. "
 en "Terminate %zu running thread(s) of %s?\n\nTheir code is replaced with no-ops, so each one ends the moment the game resumes it. The scripts stay attached and can start again on their next event."
 tr "Завершить выполняющиеся потоки (%zu): %s?\n\nИх код заменяется пустыми командами, поэтому каждый закончится в тот момент, когда игра его возобновит. Скрипты остаются привязанными и могут запуститься снова при следующем событии."
 
-# App.cpp:3790  [this, a_threads, a_what] { markChanged(Fmt(tr("Terminated %zu threads of %s"), ops::TerminateThreads(*_save->papyrus(), a_threads), a_what.c_str()));
+# App.cpp:3815  [this, a_threads, a_what] { markChanged(Fmt(tr("Terminated %zu threads of %s"), ops::TerminateThreads(*_save->papyrus(), a_threads), a_what.c_str()));
 en "Terminated %zu threads of %s"
 tr "Завершено потоков: %zu (%s)"
 
-# App.cpp:3794  confirm(tr("Stop ") + a_what,
+# App.cpp:3819  confirm(tr("Stop ") + a_what,
 en "Stop "
 tr "Остановить: "
 
-# App.cpp:3795  Fmt(tr("Stop %s?\n\n- delete %zu running thread(s) with their suspended stacks and queued calls\n\n"
+# App.cpp:3820  Fmt(tr("Stop %s?\n\n- delete %zu running thread(s) with their suspended stacks and queued calls\n\n"
 en "Stop %s?\n\n- delete %zu running thread(s) with their suspended stacks and queued calls\n\nThe script instances and their data (settings, properties other scripts point at) are kept, so this is the safe choice for a mod you keep installed, e.g. a stuck MCM registration. The script can run again on its next event.\nWrite the result with File > Save As."
 tr "Остановить %s?\n\n- удалить выполняющиеся потоки (%zu) вместе с их приостановленными стеками и отложенными вызовами\n\nЭкземпляры скриптов и их данные (настройки, свойства, на которые указывают другие скрипты) сохраняются, поэтому это безопасный вариант для мода, который остаётся установленным, например при застрявшей регистрации MCM. Скрипт может снова запуститься при следующем событии.\nЗапишите результат через «Файл > Сохранить как»."
 
-# App.cpp:3802  markChanged(Fmt(tr("Stopped %s: %zu threads deleted"), a_what.c_str(), t));
+# App.cpp:3827  markChanged(Fmt(tr("Stopped %s: %zu threads deleted"), a_what.c_str(), t));
 en "Stopped %s: %zu threads deleted"
 tr "Остановлено %s: удалено потоков: %zu"
 
-# App.cpp:3817  confirm(tr("Kill ") + a_what,
-# App.cpp:4074  confirm(tr("Kill ") + n + tr(" everywhere"),
+# App.cpp:3842  confirm(tr("Kill ") + a_what,
+# App.cpp:4099  confirm(tr("Kill ") + n + tr(" everywhere"),
 en "Kill "
 tr "Убить: "
 
-# App.cpp:3818  Fmt(tr("Kill %s?\n\n- delete %zu running thread(s) with their suspended stacks and queued calls\n- delete %zu script instance(s)%s\n\n"
+# App.cpp:3843  Fmt(tr("Kill %s?\n\n- delete %zu running thread(s) with their suspended stacks and queued calls\n- delete %zu script instance(s)%s\n\n"
 en "Kill %s?\n\n- delete %zu running thread(s) with their suspended stacks and queued calls\n- delete %zu script instance(s)%s\n\nObjects that come from a plugin get a fresh copy of their script (default property values) the next time the game loads the save. Write the result with File > Save As."
 tr "Убить %s?\n\n- удалить выполняющиеся потоки (%zu) вместе с их приостановленными стеками и отложенными вызовами\n- удалить экземпляры скриптов (%zu)%s\n\nОбъекты из плагинов получат свежую копию своего скрипта (значения свойств по умолчанию) при следующей загрузке сохранения игрой. Запишите результат через «Файл > Сохранить как»."
 
-# App.cpp:3822  forms.empty() ? "" : Fmt(tr("\n- delete %zu spawned object(s) they sit on"), forms.size()).c_str()),
+# App.cpp:3847  forms.empty() ? "" : Fmt(tr("\n- delete %zu spawned object(s) they sit on"), forms.size()).c_str()),
 en "\n- delete %zu spawned object(s) they sit on"
 tr "\n- удалить созданные объекты, на которых они сидят (%zu)"
 
-# App.cpp:3828  markChanged(Fmt(tr("Killed %s: %zu threads, %zu instances, %zu spawned objects"), a_what.c_str(), t, i, f));
+# App.cpp:3853  markChanged(Fmt(tr("Killed %s: %zu threads, %zu instances, %zu spawned objects"), a_what.c_str(), t, i, f));
 en "Killed %s: %zu threads, %zu instances, %zu spawned objects"
 tr "Убито %s: потоков %zu, экземпляров %zu, созданных объектов %zu"
 
-# App.cpp:3842  r.kind == mods::Kind::kPlugin  ? Fmt(tr(", load index %02X"), r.index).c_str()
+# App.cpp:3867  r.kind == mods::Kind::kPlugin  ? Fmt(tr(", load index %02X"), r.index).c_str()
 en ", load index %02X"
 tr ", индекс загрузки %02X"
 
-# App.cpp:3843  : r.kind == mods::Kind::kLight ? Fmt(tr(", FE:%03X"), r.index).c_str()
+# App.cpp:3868  : r.kind == mods::Kind::kLight ? Fmt(tr(", FE:%03X"), r.index).c_str()
 en ", FE:%03X"
 tr ", FE:%03X"
 
-# App.cpp:3844  : r.kind == mods::Kind::kMedium ? Fmt(tr(", FD:%02X"), r.index).c_str()
+# App.cpp:3869  : r.kind == mods::Kind::kMedium ? Fmt(tr(", FD:%02X"), r.index).c_str()
 en ", FD:%02X"
 tr ", FD:%02X"
 
-# App.cpp:3849  ImGui::TextDisabled(tr("installed in mod folder: %s"), it->second.c_str());
+# App.cpp:3874  ImGui::TextDisabled(tr("installed in mod folder: %s"), it->second.c_str());
 en "installed in mod folder: %s"
 tr "установлен в папке мода: %s"
 
-# App.cpp:3852  ImGui::Text(tr("%zu scripts on its objects  |  %zu instances  |  %zu running threads"), r.scriptCount, r.instanceCount, r.threadCount);
+# App.cpp:3877  ImGui::Text(tr("%zu scripts on its objects  |  %zu instances  |  %zu running threads"), r.scriptCount, r.instanceCount, r.threadCount);
 en "%zu scripts on its objects  |  %zu instances  |  %zu running threads"
 tr "скриптов на объектах: %zu  |  экземпляров: %zu  |  потоков: %zu"
 
-# App.cpp:3864  if (ImGui::Button(Fmt(tr("Terminate all its running scripts (%zu)"), allThreads.size()).c_str())) {
+# App.cpp:3889  if (ImGui::Button(Fmt(tr("Terminate all its running scripts (%zu)"), allThreads.size()).c_str())) {
 en "Terminate all its running scripts (%zu)"
 tr "Завершить все его потоки (%zu)"
 
-# App.cpp:3865  killThreads(allThreads, {}, tr("all scripts of ") + r.name, true);
-# App.cpp:3879  killThreads(allThreads, allInst, tr("all scripts of ") + r.name, false);
+# App.cpp:3890  killThreads(allThreads, {}, tr("all scripts of ") + r.name, true);
+# App.cpp:3904  killThreads(allThreads, allInst, tr("all scripts of ") + r.name, false);
 en "all scripts of "
 tr "все скрипты мода "
 
-# App.cpp:3868  tips::Tip(tr("End every running script of this mod. They stop the moment the game resumes them; scripts and data stay."));
+# App.cpp:3893  tips::Tip(tr("End every running script of this mod. They stop the moment the game resumes them; scripts and data stay."));
 en "End every running script of this mod. They stop the moment the game resumes them; scripts and data stay."
 tr "Завершить все выполняющиеся скрипты этого мода. Они остановятся в тот момент, когда игра их возобновит; скрипты и данные останутся."
 
-# App.cpp:3871  if (ImGui::Button(Fmt(tr("Stop all (%zu)"), allThreads.size()).c_str())) {
+# App.cpp:3896  if (ImGui::Button(Fmt(tr("Stop all (%zu)"), allThreads.size()).c_str())) {
 en "Stop all (%zu)"
 tr "Остановить все (%zu)"
 
-# App.cpp:3872  killThreads(allThreads, {}, tr("all running scripts of ") + r.name, false);
+# App.cpp:3897  killThreads(allThreads, {}, tr("all running scripts of ") + r.name, false);
 en "all running scripts of "
 tr "все выполняющиеся скрипты мода "
 
-# App.cpp:3875  tips::Tip(tr("Delete this mod's running threads and their queued calls, keeping its scripts and data. Safe for a mod you keep."));
+# App.cpp:3900  tips::Tip(tr("Delete this mod's running threads and their queued calls, keeping its scripts and data. Safe for a mod you keep."));
 en "Delete this mod's running threads and their queued calls, keeping its scripts and data. Safe for a mod you keep."
 tr "Удалить выполняющиеся потоки этого мода и их отложенные вызовы, сохранив его скрипты и данные. Безопасно для мода, который остаётся."
 
-# App.cpp:3878  if (ImGui::Button(Fmt(tr("Kill all its scripts (%zu)"), allInst.size()).c_str())) {
+# App.cpp:3903  if (ImGui::Button(Fmt(tr("Kill all its scripts (%zu)"), allInst.size()).c_str())) {
 en "Kill all its scripts (%zu)"
 tr "Убить его скрипты (%zu)"
 
-# App.cpp:3882  tips::Tip(tr("Deletes its running threads and the instances of its own scripts.\nThe game's engine bindings (Form, Quest, ReferenceAlias, ...) are lef
+# App.cpp:3907  tips::Tip(tr("Deletes its running threads and the instances of its own scripts.\nThe game's engine bindings (Form, Quest, ReferenceAlias, ...) are lef
 en "Deletes its running threads and the instances of its own scripts.\nThe game's engine bindings (Form, Quest, ReferenceAlias, ...) are left alone."
 tr "Удаляет его выполняющиеся потоки и экземпляры его собственных скриптов.\nПривязки игрового движка (Form, Quest, ReferenceAlias, ...) не трогаются."
 
-# App.cpp:3884  if (ImGui::Button(Fmt(tr("Kill all instances (%zu)"), everyInst.size()).c_str())) {
+# App.cpp:3909  if (ImGui::Button(Fmt(tr("Kill all instances (%zu)"), everyInst.size()).c_str())) {
 en "Kill all instances (%zu)"
 tr "Убить все экземпляры (%zu)"
 
-# App.cpp:3885  killThreads(allThreads, everyInst, tr("every script instance on ") + r.name + tr("'s objects (engine bindings included)"), false);
+# App.cpp:3910  killThreads(allThreads, everyInst, tr("every script instance on ") + r.name + tr("'s objects (engine bindings included)"), false);
 en "every script instance on "
 tr "все экземпляры скриптов на объектах мода "
 
-# App.cpp:3885  killThreads(allThreads, everyInst, tr("every script instance on ") + r.name + tr("'s objects (engine bindings included)"), false);
+# App.cpp:3910  killThreads(allThreads, everyInst, tr("every script instance on ") + r.name + tr("'s objects (engine bindings included)"), false);
 en "'s objects (engine bindings included)"
 tr " (включая привязки движка)"
 
-# App.cpp:3888  tips::Tip(tr("Deletes its running threads and EVERY script instance on its objects, including the game's\n"
+# App.cpp:3913  tips::Tip(tr("Deletes its running threads and EVERY script instance on its objects, including the game's\n"
 en "Deletes its running threads and EVERY script instance on its objects, including the game's\nengine bindings (Form, Quest, ReferenceAlias, ...). The game recreates the bindings of plugin\nobjects on the next load with default values; spawned objects they sit on are deleted."
 tr "Удаляет его выполняющиеся потоки и ВСЕ экземпляры скриптов на его объектах, включая привязки\nдвижка игры (Form, Quest, ReferenceAlias, ...). Игра создаст привязки объектов из плагинов заново\nпри следующей загрузке со значениями по умолчанию; созданные объекты, на которых они сидят, удаляются."
 
-# App.cpp:3895  tips::Tip(tr("Write a report: every mod with its scripts and instances, and the anomalies found (text or PDF)."));
+# App.cpp:3920  tips::Tip(tr("Write a report: every mod with its scripts and instances, and the anomalies found (text or PDF)."));
 en "Write a report: every mod with its scripts and instances, and the anomalies found (text or PDF)."
 tr "Записать отчёт: все моды с их скриптами и экземплярами и найденные аномалии (текст или PDF)."
 
-# App.cpp:3900  if (ImGui::Button(tr("Remove mod from save..."))) {
+# App.cpp:3925  if (ImGui::Button(tr("Remove mod from save..."))) {
 en "Remove mod from save..."
 tr "Удалить мод из сохранения..."
 
-# App.cpp:3906  tips::Tip(tr("Safety check first, then removes its scripts, threads, queued calls and the saved state of its forms,\n"
+# App.cpp:3931  tips::Tip(tr("Safety check first, then removes its scripts, threads, queued calls and the saved state of its forms,\n"
 en "Safety check first, then removes its scripts, threads, queued calls and the saved state of its forms,\nand writes the result to a NEW save file. Your current save is not overwritten."
 tr "Сначала проверка безопасности, затем удаляются его скрипты, потоки, отложенные вызовы и сохранённое состояние его форм,\nа результат записывается в НОВЫЙ файл сохранения. Текущее сохранение не перезаписывается."
 
-# App.cpp:3910  ImGui::SeparatorText(tr("Scripts running on this mod's objects"));
+# App.cpp:3935  ImGui::SeparatorText(tr("Scripts running on this mod's objects"));
 en "Scripts running on this mod's objects"
 tr "Скрипты, выполняющиеся на объектах этого мода"
 
-# App.cpp:3917  ImGui::TableSetupColumn(tr("Script"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortAscending, 1.0f, 0);
-# App.cpp:4044  ImGui::TableSetupColumn(tr("Script"), ImGuiTableColumnFlags_WidthStretch);
+# App.cpp:3942  ImGui::TableSetupColumn(tr("Script"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortAscending, 1.0f, 0);
+# App.cpp:4069  ImGui::TableSetupColumn(tr("Script"), ImGuiTableColumnFlags_WidthStretch);
 # AppExtras.cpp:595  ImGui::TableSetupColumn(tr("Script"), ImGuiTableColumnFlags_WidthStretch, 1.5f);
 en "Script"
 tr "Скрипт"
 
-# App.cpp:3921  ImGui::TableSetupColumn(tr(".pex from"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortAscending, 0.6f, 3);
+# App.cpp:3946  ImGui::TableSetupColumn(tr(".pex from"), ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_PreferSortAscending, 0.6f, 3);
 en ".pex from"
 tr ".pex из"
 
-# App.cpp:3925  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
-# App.cpp:4003  if (ImGui::SmallButton(trc("row", "Terminate"))) {
+# App.cpp:3950  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
+# App.cpp:4028  if (ImGui::SmallButton(trc("row", "Terminate"))) {
 en "row|Terminate"
 tr "Завершить"
 
-# App.cpp:3925  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
-# App.cpp:4010  if (ImGui::SmallButton(trc("row", "Stop"))) {
+# App.cpp:3950  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
+# App.cpp:4035  if (ImGui::SmallButton(trc("row", "Stop"))) {
 en "row|Stop"
 tr "Стоп"
 
-# App.cpp:3925  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
-# App.cpp:4017  if (ImGui::SmallButton(trc("row", "Kill"))) {
+# App.cpp:3950  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
+# App.cpp:4042  if (ImGui::SmallButton(trc("row", "Kill"))) {
 en "row|Kill"
 tr "Убить"
 
-# App.cpp:3925  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
-# App.cpp:4023  if (ImGui::SmallButton(trc("row", "Show"))) {
+# App.cpp:3950  for (const char* l : { trc("row", "Terminate"), trc("row", "Stop"), trc("row", "Kill"), trc("row", "Show") }) {
+# App.cpp:4048  if (ImGui::SmallButton(trc("row", "Show"))) {
 en "row|Show"
 tr "Список"
 
-# App.cpp:3982  TextColored(theme::Dim(), s->script + tr("  (engine type)"));
+# App.cpp:4007  TextColored(theme::Dim(), s->script + tr("  (engine type)"));
 en "  (engine type)"
 tr "  (тип движка)"
 
-# App.cpp:3983  tips::Tipf(tr("Not a mod script: this is the game's own link between a %s and Papyrus.\nIt is left alone by Kill."), s->script.c_str());
+# App.cpp:4008  tips::Tipf(tr("Not a mod script: this is the game's own link between a %s and Papyrus.\nIt is left alone by Kill."), s->script.c_str());
 en "Not a mod script: this is the game's own link between a %s and Papyrus.\nIt is left alone by Kill."
 tr "Это не скрипт мода: это собственная связь игры между %s и Papyrus.\n«Убить» её не трогает."
 
-# App.cpp:4004  killThreads(s->threads, {}, s->script + tr(" on ") + r.name, true);
-# App.cpp:4011  killThreads(s->threads, {}, s->script + tr(" on ") + r.name, false);
-# App.cpp:4018  killThreads(s->threads, s->engineType ? std::set<EID>{} : s->instances, s->script + tr(" on ") + r.name, false);
+# App.cpp:4029  killThreads(s->threads, {}, s->script + tr(" on ") + r.name, true);
+# App.cpp:4036  killThreads(s->threads, {}, s->script + tr(" on ") + r.name, false);
+# App.cpp:4043  killThreads(s->threads, s->engineType ? std::set<EID>{} : s->instances, s->script + tr(" on ") + r.name, false);
 en " on "
 tr " на "
 
-# App.cpp:4007  tips::Tip(tr("Terminate: its running threads end the moment the game resumes them."));
+# App.cpp:4032  tips::Tip(tr("Terminate: its running threads end the moment the game resumes them."));
 en "Terminate: its running threads end the moment the game resumes them."
 tr "Завершить: его выполняющиеся потоки закончатся в тот момент, когда игра их возобновит."
 
-# App.cpp:4014  tips::Tip(tr("Stop: delete its running threads and their queued calls; keep the script and its data.\nSafe for a mod you keep (e.g. a stuck MCM)."));
+# App.cpp:4039  tips::Tip(tr("Stop: delete its running threads and their queued calls; keep the script and its data.\nSafe for a mod you keep (e.g. a stuck MCM)."));
 en "Stop: delete its running threads and their queued calls; keep the script and its data.\nSafe for a mod you keep (e.g. a stuck MCM)."
 tr "Остановить: удалить его выполняющиеся потоки и их отложенные вызовы; скрипт и его данные остаются.\nБезопасно для мода, который остаётся (например, при застрявшем MCM)."
 
-# App.cpp:4021  tips::Tip(tr("Delete its running threads and its instances (for engine types, only the threads). For a mod you are removing."));
+# App.cpp:4046  tips::Tip(tr("Delete its running threads and its instances (for engine types, only the threads). For a mod you are removing."));
 en "Delete its running threads and its instances (for engine types, only the threads). For a mod you are removing."
 tr "Удалить его выполняющиеся потоки и экземпляры (для типов движка — только потоки). Для мода, который вы удаляете."
 
-# App.cpp:4033  tips::Tip(tr("List its threads (or instances) in the main list."));
+# App.cpp:4058  tips::Tip(tr("List its threads (or instances) in the main list."));
 en "List its threads (or instances) in the main list."
 tr "Показать его потоки (или экземпляры) в основном списке."
 
-# App.cpp:4040  ImGui::SeparatorText(Fmt(tr("Scripts this mod provides (.pex) that are in the save (%zu)"), r.provided.size()).c_str());
+# App.cpp:4065  ImGui::SeparatorText(Fmt(tr("Scripts this mod provides (.pex) that are in the save (%zu)"), r.provided.size()).c_str());
 en "Scripts this mod provides (.pex) that are in the save (%zu)"
 tr "Скрипты этого мода (.pex), которые есть в сохранении (%zu)"
 
-# App.cpp:4045  ImGui::TableSetupColumn(tr("Instances (all mods)"), 0, 140);
+# App.cpp:4070  ImGui::TableSetupColumn(tr("Instances (all mods)"), 0, 140);
 en "Instances (all mods)"
 tr "Экземпляры (все моды)"
 
-# App.cpp:4046  ImGui::TableSetupColumn(tr("Running (all mods)"), 0, 130);
+# App.cpp:4071  ImGui::TableSetupColumn(tr("Running (all mods)"), 0, 130);
 en "Running (all mods)"
 tr "Выполняются (все моды)"
 
-# App.cpp:4064  TextColored(theme::Dim(), tr("(also in: ") + others + ")");
+# App.cpp:4089  TextColored(theme::Dim(), tr("(also in: ") + others + ")");
 en "(also in: "
 tr "(есть также в: "
 
-# App.cpp:4072  if (ImGui::SmallButton(tr("Kill everywhere"))) {
+# App.cpp:4097  if (ImGui::SmallButton(tr("Kill everywhere"))) {
 en "Kill everywhere"
 tr "Убить везде"
 
-# App.cpp:4074  confirm(tr("Kill ") + n + tr(" everywhere"),
+# App.cpp:4099  confirm(tr("Kill ") + n + tr(" everywhere"),
 en " everywhere"
 tr " везде"
 
-# App.cpp:4075  tr("Remove every thread, suspended stack, queued call and instance of '") + n + tr("' in the whole save, plus the spawned objects they sit on?"),
+# App.cpp:4100  tr("Remove every thread, suspended stack, queued call and instance of '") + n + tr("' in the whole save, plus the spawned objects they sit on?"),
 en "Remove every thread, suspended stack, queued call and instance of '"
 tr "Удалить все потоки, приостановленные стеки, отложенные вызовы и экземпляры '"
 
-# App.cpp:4075  tr("Remove every thread, suspended stack, queued call and instance of '") + n + tr("' in the whole save, plus the spawned objects they sit on?"),
+# App.cpp:4100  tr("Remove every thread, suspended stack, queued call and instance of '") + n + tr("' in the whole save, plus the spawned objects they sit on?"),
 en "' in the whole save, plus the spawned objects they sit on?"
 tr "' во всём сохранении, а также созданные объекты, на которых они сидят?"
 
-# App.cpp:4078  markChanged(Fmt(tr("Killed %s everywhere: %zu threads, %zu instances, %zu spawned objects"), n.c_str(), x.threads, x.instances, x.forms) +
+# App.cpp:4103  markChanged(Fmt(tr("Killed %s everywhere: %zu threads, %zu instances, %zu spawned objects"), n.c_str(), x.threads, x.instances, x.forms) +
 en "Killed %s everywhere: %zu threads, %zu instances, %zu spawned objects"
 tr "%s убит везде: потоков %zu, экземпляров %zu, созданных объектов %zu"
 
-# App.cpp:4084  tips::Tip(tr("Remove every thread, queued call and instance of this script in the whole save, plus the spawned objects they sit on."));
+# App.cpp:4109  tips::Tip(tr("Remove every thread, queued call and instance of this script in the whole save, plus the spawned objects they sit on."));
 en "Remove every thread, queued call and instance of this script in the whole save, plus the spawned objects they sit on."
 tr "Удалить все потоки, отложенные вызовы и экземпляры этого скрипта во всём сохранении, а также созданные объекты, на которых они сидят."
 
-# App.cpp:4102  ImGui::SeparatorText(Fmt(tr("Other scripts this mod ships, not in this save (%zu)"), idle.size()).c_str());
+# App.cpp:4127  ImGui::SeparatorText(Fmt(tr("Other scripts this mod ships, not in this save (%zu)"), idle.size()).c_str());
 en "Other scripts this mod ships, not in this save (%zu)"
 tr "Другие скрипты этого мода, которых нет в этом сохранении (%zu)"
 
-# App.cpp:4106  ImGui::TextDisabled("%s", tr("Not running and with no saved data, e.g. magic effect scripts that only exist while the effect is active.\n"
+# App.cpp:4131  ImGui::TextDisabled("%s", tr("Not running and with no saved data, e.g. magic effect scripts that only exist while the effect is active.\n"
 en "Not running and with no saved data, e.g. magic effect scripts that only exist while the effect is active.\nDouble-click one to view it."
 tr "Не выполняются и не имеют сохранённых данных, например скрипты магических эффектов, существующие только пока эффект активен.\nДважды щёлкните, чтобы посмотреть."
 
-# App.cpp:4126  ImGui::OpenPopup(trId("Remove mod from save"));
-# App.cpp:4130  if (!ImGui::BeginPopupModal(trId("Remove mod from save"))) {
+# App.cpp:4151  ImGui::OpenPopup(trId("Remove mod from save"));
+# App.cpp:4155  if (!ImGui::BeginPopupModal(trId("Remove mod from save"))) {
 en "Remove mod from save"
 tr "Удалить мод из сохранения"
 
-# App.cpp:4141  replan |= ImGui::Checkbox(tr("Also remove its scripts from other mods' objects (scripts only this mod provides)"), &_removeOpt.otherObjects);
+# App.cpp:4166  replan |= ImGui::Checkbox(tr("Also remove its scripts from other mods' objects (scripts only this mod provides)"), &_removeOpt.otherObjects);
 en "Also remove its scripts from other mods' objects (scripts only this mod provides)"
 tr "Также удалить его скрипты с объектов других модов (только скрипты, которые есть лишь в этом моде)"
 
-# App.cpp:4142  tips::Tip(tr("Also remove this mod's scripts where they are attached to objects of other mods (only scripts nothing else provides)."));
+# App.cpp:4167  tips::Tip(tr("Also remove this mod's scripts where they are attached to objects of other mods (only scripts nothing else provides)."));
 en "Also remove this mod's scripts where they are attached to objects of other mods (only scripts nothing else provides)."
 tr "Также удалить скрипты этого мода там, где они привязаны к объектам других модов (только скрипты, которых больше никто не поставляет)."
 
-# App.cpp:4143  replan |= ImGui::Checkbox(tr("Delete spawned objects that only carried its scripts"), &_removeOpt.spawnedObjects);
+# App.cpp:4168  replan |= ImGui::Checkbox(tr("Delete spawned objects that only carried its scripts"), &_removeOpt.spawnedObjects);
 en "Delete spawned objects that only carried its scripts"
 tr "Удалить созданные объекты, которые несли только его скрипты"
 
-# App.cpp:4144  tips::Tip(tr("Delete in-game-created objects whose only purpose was to carry this mod's scripts."));
+# App.cpp:4169  tips::Tip(tr("Delete in-game-created objects whose only purpose was to carry this mod's scripts."));
 en "Delete in-game-created objects whose only purpose was to carry this mod's scripts."
 tr "Удалить созданные в игре объекты, единственное назначение которых — нести скрипты этого мода."
 
-# App.cpp:4152  TextColored(theme::Warn(), tr("Tip: use \"Find script sources (.pex)...\" first, so masters, DLLs and its scripts on other objects are checked."));
+# App.cpp:4177  TextColored(theme::Warn(), tr("Tip: use \"Find script sources (.pex)...\" first, so masters, DLLs and its scripts on other objects are checked."));
 en "Tip: use \"Find script sources (.pex)...\" first, so masters, DLLs and its scripts on other objects are checked."
 tr "Совет: сначала выполните «Найти исходники скриптов (.pex)...», чтобы проверить мастер-файлы, DLL и его скрипты на других объектах."
 
-# App.cpp:4159  ImGui::TextWrapped(tr("CANNOT REMOVE: %s"), b.c_str());
+# App.cpp:4184  ImGui::TextWrapped(tr("CANNOT REMOVE: %s"), b.c_str());
 en "CANNOT REMOVE: %s"
 tr "УДАЛИТЬ НЕЛЬЗЯ: %s"
 
-# App.cpp:4178  ImGui::TextDisabled(tr("New file: %s"), platform::ToUtf8(target.filename()).c_str());
+# App.cpp:4203  ImGui::TextDisabled(tr("New file: %s"), platform::ToUtf8(target.filename()).c_str());
 en "New file: %s"
 tr "Новый файл: %s"
 
-# App.cpp:4180  if (ImGui::Button(tr("Remove and write new save"), ImVec2(240, 0))) {
+# App.cpp:4205  if (ImGui::Button(tr("Remove and write new save"), ImVec2(240, 0))) {
 # AppMissing.cpp:789  if (ImGui::Button(tr("Remove and write new save"), ImVec2(280, 0))) {
 en "Remove and write new save"
 tr "Удалить и записать новое сохранение"
 
-# App.cpp:4185  markEdited(tr("Removed ") + what);
-# App.cpp:4190  _status = tr("Removed ") + what + " (" + res.text() + tr(") and wrote ") + platform::ToUtf8(target.filename());
+# App.cpp:4210  markEdited(tr("Removed ") + what);
+# App.cpp:4215  _status = tr("Removed ") + what + " (" + res.text() + tr(") and wrote ") + platform::ToUtf8(target.filename());
 # AppCharEffects.cpp:321  [this, item, label, done] { done(cf::RemovePlayerItem(*_save, item), tr("Removed ") + label + tr(" from the player")); });
 en "Removed "
 tr "Удалено: "
 
-# App.cpp:4190  _status = tr("Removed ") + what + " (" + res.text() + tr(") and wrote ") + platform::ToUtf8(target.filename());
+# App.cpp:4215  _status = tr("Removed ") + what + " (" + res.text() + tr(") and wrote ") + platform::ToUtf8(target.filename());
 en ") and wrote "
 tr "), записан файл "
 
-# App.cpp:4194  tips::Tip(tr("Apply the plan and write a NEW save file (named below). Your current save is not overwritten."));
+# App.cpp:4219  tips::Tip(tr("Apply the plan and write a NEW save file (named below). Your current save is not overwritten."));
 en "Apply the plan and write a NEW save file (named below). Your current save is not overwritten."
 tr "Применить план и записать НОВЫЙ файл сохранения (имя ниже). Текущее сохранение не перезаписывается."
 
-# App.cpp:4211  _status = tr("No SkyUI MCM registration work is in progress in this save; nothing to fix.");
+# App.cpp:4236  _status = tr("No SkyUI MCM registration work is in progress in this save; nothing to fix.");
 en "No SkyUI MCM registration work is in progress in this save; nothing to fix."
 tr "В этом сохранении нет незавершённой регистрации меню SkyUI MCM; исправлять нечего."
 
-# App.cpp:4214  confirm(tr("Fix SkyUI MCM registration jam"),
+# App.cpp:4239  confirm(tr("Fix SkyUI MCM registration jam"),
 en "Fix SkyUI MCM registration jam"
 tr "Исправить зависшую регистрацию SkyUI MCM"
 
-# App.cpp:4215  Fmt(tr("The save was made while SkyUI was registering MCM menus. This removes the stuck registration work:\n\n"
+# App.cpp:4240  Fmt(tr("The save was made while SkyUI was registering MCM menus. This removes the stuck registration work:\n\n"
 en "The save was made while SkyUI was registering MCM menus. This removes the stuck registration work:\n\n- %zu thread(s) registering a menu or running inside SKI_ConfigManager\n- %zu suspended RegisterMod call(s) and %zu queued call(s)\n%s\nThe %zu menus that are already registered stay registered. Every MCM keeps its settings. On the next load SkyUI announces itself again and the remaining menus register normally (give it a minute in game, unpaused, before opening the MCM or saving).\n\nWrite the result with File > Save As."
 tr "Сохранение сделано, пока SkyUI регистрировал меню MCM. Будет удалена застрявшая работа по регистрации:\n\n- потоки, регистрирующие меню или выполняющиеся внутри SKI_ConfigManager: %zu\n- приостановленные вызовы RegisterMod: %zu и отложенные вызовы: %zu\n%s\nУже зарегистрированные меню (%zu) остаются. Все MCM сохраняют свои настройки. При следующей загрузке SkyUI снова заявит о себе, и остальные меню зарегистрируются как обычно (дайте игре минуту без паузы, прежде чем открывать MCM или сохраняться).\n\nЗапишите результат через «Файл > Сохранить как»."
 
-# App.cpp:4223  dry.stateReset ? tr("- SKI_ConfigManager was saved in its BUSY state; it is set back to normal\n") : "", dry.registered),
+# App.cpp:4248  dry.stateReset ? tr("- SKI_ConfigManager was saved in its BUSY state; it is set back to normal\n") : "", dry.registered),
 en "- SKI_ConfigManager was saved in its BUSY state; it is set back to normal\n"
 tr "- SKI_ConfigManager был сохранён в состоянии BUSY; он возвращается в обычное\n"
 
-# App.cpp:4226  markEdited(tr("Fixed MCM jam: ") + r.text());
+# App.cpp:4251  markEdited(tr("Fixed MCM jam: ") + r.text());
 en "Fixed MCM jam: "
 tr "Исправлена зависшая регистрация MCM: "
 
-# App.cpp:4235  if (j.name.rfind(tr("Opening "), 0) == 0 || j.name == tr("Scanning your mods") || j.name == tr("Working out the results for your mods") ||
+# App.cpp:4260  if (j.name.rfind(tr("Opening "), 0) == 0 || j.name == tr("Scanning your mods") || j.name == tr("Working out the results for your mods") ||
 # AppBackground.cpp:185  _status = tr("Opening ") + platform::ToUtf8(a_path.filename()) + "...";
 # AppBackground.cpp:660  r.name = tr("Opening ") + platform::ToUtf8(_openJob->path.filename());
 en "Opening "
 tr "Открываю "
 
-# App.cpp:4235  if (j.name.rfind(tr("Opening "), 0) == 0 || j.name == tr("Scanning your mods") || j.name == tr("Working out the results for your mods") ||
+# App.cpp:4260  if (j.name.rfind(tr("Opening "), 0) == 0 || j.name == tr("Scanning your mods") || j.name == tr("Working out the results for your mods") ||
 # AppBackground.cpp:677  r.name = tr("Scanning your mods");
 en "Scanning your mods"
 tr "Сканирование модов"
 
-# App.cpp:4235  if (j.name.rfind(tr("Opening "), 0) == 0 || j.name == tr("Scanning your mods") || j.name == tr("Working out the results for your mods") ||
+# App.cpp:4260  if (j.name.rfind(tr("Opening "), 0) == 0 || j.name == tr("Scanning your mods") || j.name == tr("Working out the results for your mods") ||
 # AppBackground.cpp:687  r.name = tr("Working out the results for your mods");
 # AppSkyFollowers.cpp:200  if (!drawJobsInline({ N_("Opening "), N_("Working out the results for your mods") })) {
 en "Working out the results for your mods"
 tr "Подсчёт результатов для ваших модов"
 
-# App.cpp:4236  j.name == tr("Reading plugin names")) {
+# App.cpp:4261  j.name == tr("Reading plugin names")) {
 # AppBackground.cpp:695  r.name = tr("Reading plugin names");
 en "Reading plugin names"
 tr "Чтение имён из плагинов"
@@ -3332,17 +3352,17 @@ en "matching the Mod Organizer profile"
 tr "подбор профиля Mod Organizer"
 
 # AppBackground.cpp:296  tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") + platform::ToUtf8(job->path.filename()) +
-# AppGallery.cpp:239  confirm(tr("Unsaved changes"), tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") +
+# AppGallery.cpp:241  confirm(tr("Unsaved changes"), tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") +
 en "The edits to "
 tr "Изменения в "
 
 # AppBackground.cpp:296  tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") + platform::ToUtf8(job->path.filename()) +
-# AppGallery.cpp:239  confirm(tr("Unsaved changes"), tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") +
+# AppGallery.cpp:241  confirm(tr("Unsaved changes"), tr("The edits to ") + platform::ToUtf8(_path.filename()) + tr(" have not been saved. Open ") +
 en " have not been saved. Open "
 tr " не сохранены. Всё равно открыть "
 
 # AppBackground.cpp:297  tr(" anyway (the edits are lost)?"),
-# AppGallery.cpp:240  platform::ToUtf8(a_path.filename()) + tr(" anyway (the edits are lost)?"),
+# AppGallery.cpp:242  platform::ToUtf8(a_path.filename()) + tr(" anyway (the edits are lost)?"),
 en " anyway (the edits are lost)?"
 tr " (изменения будут потеряны)?"
 
@@ -5903,7 +5923,7 @@ en "Open every save of this character in the saves folder (one by one, in the ba
 tr "Открыть все сохранения этого персонажа в папке сохранений (по одному, в фоне) и записать их числа, чтобы история сразу была полной, а не заполнялась по ходу игры."
 
 # AppExtras.cpp:396  ImGui::Text(tr("reading %zu of %zu saves..."), _historyDone.load(), _historyTotal.load());
-# AppGallery.cpp:357  ImGui::TextDisabled(tr("reading %zu of %zu saves..."), read, total);
+# AppGallery.cpp:368  ImGui::TextDisabled(tr("reading %zu of %zu saves..."), read, total);
 en "reading %zu of %zu saves..."
 tr "читаю сохранения: %zu из %zu..."
 
@@ -5948,7 +5968,7 @@ en "column|Save"
 tr "Сохранение"
 
 # AppExtras.cpp:454  for (const char* h : { trc("column", "Save"), tr("Date"), tr("Size"), tr("Script instances"), tr("Threads"), tr("Spawned objects"), tr("Change forms")
-# AppGallery.cpp:473  ImGui::TableSetupColumn(tr("Date"), ImGuiTableColumnFlags_DefaultSort | ImGuiTableColumnFlags_PreferSortDescending, 1.3f);
+# AppGallery.cpp:484  ImGui::TableSetupColumn(tr("Date"), ImGuiTableColumnFlags_DefaultSort | ImGuiTableColumnFlags_PreferSortDescending, 1.3f);
 en "Date"
 tr "Дата"
 
@@ -7567,7 +7587,7 @@ en "Object"
 tr "Объект"
 
 # AppF4World.cpp:213  ImGui::TableSetupColumn(s.byMod ? tr("Place") : tr("Mod"), ImGuiTableColumnFlags_WidthStretch, 2.0f);
-# AppGallery.cpp:476  ImGui::TableSetupColumn(tr("Place"), 0, 1.6f);
+# AppGallery.cpp:487  ImGui::TableSetupColumn(tr("Place"), 0, 1.6f);
 en "Place"
 tr "Место"
 
@@ -7790,7 +7810,7 @@ en "Changes are made in the loaded save; nothing is written until you use File >
 tr "Изменения вносятся в загруженное сохранение; на диск ничего не пишется, пока вы не нажмёте «Файл > Сохранить» или «Сохранить как». Сохраните оригинал и проверьте новое сохранение, прежде чем играть на нём дальше."
 
 # AppFNV.cpp:80  ImGui::TextUnformatted(tr("Level"));
-# AppGallery.cpp:475  ImGui::TableSetupColumn(tr("Level"), ImGuiTableColumnFlags_PreferSortDescending, 0.5f);
+# AppGallery.cpp:486  ImGui::TableSetupColumn(tr("Level"), ImGuiTableColumnFlags_PreferSortDescending, 0.5f);
 # AppPlayerFO4.cpp:110  ImGui::TextUnformatted(tr("Level"));
 en "Level"
 tr "Уровень"
@@ -8068,94 +8088,102 @@ tr ""
 en "The new .nvse file did not read back, nothing changed: "
 tr ""
 
-# AppGallery.cpp:194  r.name = tr("Reading the saves' pictures");
+# AppGallery.cpp:196  r.name = tr("Reading the saves' pictures");
 en "Reading the saves' pictures"
 tr "Чтение картинок сохранений"
 
-# AppGallery.cpp:253  if (!ImGui::Begin(trId("Open a save"), &_showGallery, ImGuiWindowFlags_NoCollapse)) {
+# AppGallery.cpp:255  if (!ImGui::Begin(trId("Open a save"), &_showGallery, ImGuiWindowFlags_NoCollapse)) {
 en "Open a save"
 tr "Открыть сохранение"
 
-# AppGallery.cpp:274  ImGui::TextUnformatted(tr("Folder:"));
+# AppGallery.cpp:276  ImGui::TextUnformatted(tr("Folder:"));
 en "Folder:"
 tr "Папка:"
 
-# AppGallery.cpp:289  tips::Tip(tr("Show this game's saves folder (Skyrim Special Edition / Anniversary Edition, Skyrim VR, Fallout 4, Starfield or Fallout New Vegas)."));
+# AppGallery.cpp:291  tips::Tip(tr("Show this game's saves folder (Skyrim Special Edition / Anniversary Edition, Skyrim VR, Fallout 4, Starfield or Fallout New Vegas)."));
 en "Show this game's saves folder (Skyrim Special Edition / Anniversary Edition, Skyrim VR, Fallout 4, Starfield or Fallout New Vegas)."
 tr ""
 
-# AppGallery.cpp:292  if (ImGui::Button(tr("Other folder..."))) {
+# AppGallery.cpp:295  if (ImGui::Button(tr("Always start with this game"))) {
+en "Always start with this game"
+tr "Всегда запускать с этой игрой"
+
+# AppGallery.cpp:299  tips::Tip(tr("From now on ReSaver++ opens with this game. Change it any time in Options > Start with."));
+en "From now on ReSaver++ opens with this game. Change it any time in Options > Start with."
+tr "Теперь ReSaver++ будет открываться с этой игрой. Изменить это можно в любой момент: Options > Start with."
+
+# AppGallery.cpp:303  if (ImGui::Button(tr("Other folder..."))) {
 en "Other folder..."
 tr "Другая папка..."
 
-# AppGallery.cpp:293  if (auto f = platform::PickFolderDialog(tr("Folder with Skyrim or Fallout 4 saves"))) {
+# AppGallery.cpp:304  if (auto f = platform::PickFolderDialog(tr("Folder with Skyrim or Fallout 4 saves"))) {
 en "Folder with Skyrim or Fallout 4 saves"
 tr "Папка с сохранениями Skyrim или Fallout 4"
 
-# AppGallery.cpp:299  tips::Tip(tr("Show the saves of another folder (e.g. a Mod Organizer profile's own saves)."));
+# AppGallery.cpp:310  tips::Tip(tr("Show the saves of another folder (e.g. a Mod Organizer profile's own saves)."));
 en "Show the saves of another folder (e.g. a Mod Organizer profile's own saves)."
 tr "Показать сохранения из другой папки (например, собственные сохранения профиля Mod Organizer)."
 
-# AppGallery.cpp:301  if (ImGui::Button(tr("Browse for a file..."))) {
+# AppGallery.cpp:312  if (ImGui::Button(tr("Browse for a file..."))) {
 en "Browse for a file..."
 tr "Выбрать файл..."
 
-# AppGallery.cpp:306  if (ImGui::Button(tr("Refresh"))) {
+# AppGallery.cpp:317  if (ImGui::Button(tr("Refresh"))) {
 # AppMore.cpp:649  if (ImGui::Button(tr("Refresh"))) {
 en "Refresh"
 tr "Обновить"
 
-# AppGallery.cpp:313  ImGui::TextUnformatted(tr("View:"));
+# AppGallery.cpp:324  ImGui::TextUnformatted(tr("View:"));
 en "View:"
 tr "Вид:"
 
-# AppGallery.cpp:315  if (ImGui::RadioButton(tr("Pictures"), !_galleryList)) {
+# AppGallery.cpp:326  if (ImGui::RadioButton(tr("Pictures"), !_galleryList)) {
 en "Pictures"
 tr "Картинки"
 
-# AppGallery.cpp:320  if (ImGui::RadioButton(tr("List"), _galleryList)) {
+# AppGallery.cpp:331  if (ImGui::RadioButton(tr("List"), _galleryList)) {
 en "List"
 tr "Список"
 
-# AppGallery.cpp:324  tips::Tip(tr("Pictures: each save's screenshot, newest first. List: one line per save, sorted by any column (click its header)."));
+# AppGallery.cpp:335  tips::Tip(tr("Pictures: each save's screenshot, newest first. List: one line per save, sorted by any column (click its header)."));
 en "Pictures: each save's screenshot, newest first. List: one line per save, sorted by any column (click its header)."
 tr "Картинки: скриншот каждого сохранения, новые сверху. Список: по строке на сохранение, сортировка по любому столбцу (щёлкните по его заголовку)."
 
-# AppGallery.cpp:341  if (ImGui::BeginCombo(tr("Character"), _galleryCharacter.empty() ? tr("All characters") : _galleryCharacter.c_str())) {
-# AppGallery.cpp:342  if (ImGui::Selectable(tr("All characters"), _galleryCharacter.empty())) {
+# AppGallery.cpp:352  if (ImGui::BeginCombo(tr("Character"), _galleryCharacter.empty() ? tr("All characters") : _galleryCharacter.c_str())) {
+# AppGallery.cpp:353  if (ImGui::Selectable(tr("All characters"), _galleryCharacter.empty())) {
 en "All characters"
 tr "Все персонажи"
 
-# AppGallery.cpp:354  ImGui::InputTextWithHint("##gfind", tr("find (name, place, file)"), _galleryFind, sizeof(_galleryFind));
+# AppGallery.cpp:365  ImGui::InputTextWithHint("##gfind", tr("find (name, place, file)"), _galleryFind, sizeof(_galleryFind));
 en "find (name, place, file)"
 tr "найти (имя, место, файл)"
 
-# AppGallery.cpp:360  ImGui::TextDisabled(tr("%zu saves"), total);
+# AppGallery.cpp:371  ImGui::TextDisabled(tr("%zu saves"), total);
 en "%zu saves"
 tr "Сохранений: %zu"
 
-# AppGallery.cpp:380  ImGui::TextDisabled("%s", Fmtg(tr("No saves (%s) in this folder. Use Other folder... or Browse for a file..."), saveExtension()).c_str());
+# AppGallery.cpp:391  ImGui::TextDisabled("%s", Fmtg(tr("No saves (%s) in this folder. Use Other folder... or Browse for a file..."), saveExtension()).c_str());
 en "No saves (%s) in this folder. Use Other folder... or Browse for a file..."
 tr "В этой папке нет сохранений (%s). Используйте «Другая папка...» или «Выбрать файл...»."
 
-# AppGallery.cpp:427  line(Fmtg(tr("Level %u"), e.level), ImGui::GetColorU32(ImGuiCol_Text), 1.0f);
+# AppGallery.cpp:438  line(Fmtg(tr("Level %u"), e.level), ImGui::GetColorU32(ImGuiCol_Text), 1.0f);
 en "Level %u"
 tr "Уровень %u"
 
-# AppGallery.cpp:432  click = ImGui::Button(e.read ? (e.ok ? tr("(no picture)") : tr("(not a save)")) : "...", ImVec2(cardW, picH));
+# AppGallery.cpp:443  click = ImGui::Button(e.read ? (e.ok ? tr("(no picture)") : tr("(not a save)")) : "...", ImVec2(cardW, picH));
 en "(no picture)"
 tr "(нет картинки)"
 
-# AppGallery.cpp:432  click = ImGui::Button(e.read ? (e.ok ? tr("(no picture)") : tr("(not a save)")) : "...", ImVec2(cardW, picH));
-# AppGallery.cpp:526  ImGui::TextUnformatted(e.ok ? e.name.c_str() : (e.read ? tr("(not a save)") : "..."));
+# AppGallery.cpp:443  click = ImGui::Button(e.read ? (e.ok ? tr("(no picture)") : tr("(not a save)")) : "...", ImVec2(cardW, picH));
+# AppGallery.cpp:537  ImGui::TextUnformatted(e.ok ? e.name.c_str() : (e.read ? tr("(not a save)") : "..."));
 en "(not a save)"
 tr "(не сохранение)"
 
-# AppGallery.cpp:450  ImGui::Text(tr("Save %u, %s"), e.number, AgoG(e.time).c_str());
+# AppGallery.cpp:461  ImGui::Text(tr("Save %u, %s"), e.number, AgoG(e.time).c_str());
 en "Save %u, %s"
 tr "Сохранение %u, %s"
 
-# AppGallery.cpp:477  ImGui::TableSetupColumn(tr("Save #"), ImGuiTableColumnFlags_PreferSortDescending, 0.5f);
+# AppGallery.cpp:488  ImGui::TableSetupColumn(tr("Save #"), ImGuiTableColumnFlags_PreferSortDescending, 0.5f);
 en "Save #"
 tr "№ сохр."
 
