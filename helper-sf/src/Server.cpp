@@ -77,7 +77,7 @@ namespace Server
 				a_fl.lost ? std::format(", {} handles named no reference", a_fl.lost) : std::string());
 		}
 
-		// (version 4) FLEET LIST | FLEET SYNC <notify> | FLEET REMOVE <ref> <notify>: the game's own SQ_PlayerShipScript
+		// (version 4) FLEET LIST | FLEET SYNC <notify> | FLEET REMOVE <ref> <notify> | (version 7) FLEET ADD <ref> <notify>: the game's own SQ_PlayerShipScript
 		// functions, run through the console's cqf (CallQuestFunction, "second parameter is the function"), then the two
 		// lists read back from the game (Game::ReadFleet)
 		std::vector<std::string> FleetCommand(const std::vector<std::string>& f)
@@ -125,8 +125,26 @@ namespace Server
 					                                               : "the ship is not in your fleet", before);
 				}
 				line = std::format("cqf {:08X} \"SQ_PlayerShipScript.RemovePlayerShip\" {:08X}", Game::kQuest_SQ_PlayerShip, ship);
+			} else if (sub == "ADD") {
+				// (version 7) AddPlayerOwnedShip(ship): what the game runs when a quest gives the player a ship (Game.AddPlayerOwnedShip,
+				// then PlayerShips.AddRef). Read in Starfield.exe 1.16.244: the native (0x142008640 -> 0x14130bf70) adds the ship to the
+				// player's owned-ship list once and makes the player its owner. Only for a ship PlayerShips still holds: one that was the
+				// player's and that a quest took back with Game.RemovePlayerOwnedShip (CF05 stage 1903, SFTA00 stage 1900)
+				notifyMode = arg(2);
+				std::string id;
+				if (!Records::FormID(arg(1), id)) {
+					return { "ERR", "bad ship " + arg(1) };
+				}
+				ship = ParseHex(id);
+				if (!Has(before.alias, ship)) {
+					return FleetReply("0", "the ship is not in PlayerShips: only a ship that was yours before can be added back", before);
+				}
+				if (Has(before.owned, ship)) {
+					return FleetReply("1", "the ship is already in your fleet: nothing to do", before);
+				}
+				line = std::format("cqf {:08X} \"SQ_PlayerShipScript.AddPlayerOwnedShip\" {:08X}", Game::kQuest_SQ_PlayerShip, ship);
 			} else {
-				return { "ERR", "FLEET LIST, SYNC or REMOVE" };
+				return { "ERR", "FLEET LIST, SYNC, REMOVE or ADD" };
 			}
 			auto ok = std::make_shared<std::atomic<bool>>(false);
 			if (!Game::RunOnMain([ok, line] { *ok = Game::Console(line); }, kWait)) {
@@ -148,12 +166,16 @@ namespace Server
 				after = now;
 				if (sub == "SYNC") {
 					done = std::all_of(after.owned.begin(), after.owned.end(), [&](std::uint32_t id) { return Has(after.alias, id); });
+				} else if (sub == "ADD") {
+					done = Has(after.alias, ship) && Has(after.owned, ship);
 				} else {
 					done = !Has(after.alias, ship) && !Has(after.owned, ship);
 				}
 			}
 			LogFleet("after", after);
-			const auto text = done ? (sub == "SYNC" ? std::string("every ship of the game's list is in PlayerShips now") : std::format("ship {:08X} is out of your fleet", ship))
+			const auto text = done ? (sub == "SYNC" ? std::string("every ship of the game's list is in PlayerShips now")
+			                               : sub == "ADD" ? std::format("ship {:08X} is in your fleet", ship)
+			                                              : std::format("ship {:08X} is out of your fleet", ship))
 			                       : "the game ran " + line + ", but the lists do not show it yet";
 			spdlog::info("fleet {}: {} -> {}", sub, line, text);
 			Game::Notify(notifyMode, "ReSaver Plus: " + (done ? text : std::string("fleet change sent to the game")));

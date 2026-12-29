@@ -17702,8 +17702,29 @@ tr "暂不适用于 Starfield 存档：移动角色还需要重置其保存的 A
 en "Read from the running game: every ship the game counts as yours is in PlayerShips. PlayerShips also holds %zu that the game does not count as yours."
 tr "已从运行中的游戏读取：游戏认定属于你的飞船都在 PlayerShips 中。PlayerShips 中另有 %zu 艘游戏不认为属于你的飞船。"
 
-en "In PlayerShips only: %zu. The game's scripts still list these ships, but the game does not count them as yours, so the game does not show them in your fleet. To take one out of the list, right-click its name: Remove from fleet (in game)."
-tr "仅在 PlayerShips 中：%zu 艘。游戏脚本的列表里仍有这些飞船，但游戏不认为它们属于你，所以不会在你的舰队中显示。要将某艘移出列表，请右键点击其名称：从舰队移除（在游戏中）。"
+en "In PlayerShips only: %zu. The game's scripts still list these ships, but the game does not count them as yours, so the game does not show them in your fleet. Right-click a ship's name: Add to fleet (in game) brings it back, Remove from fleet (in game) takes it out of the list."
+tr "仅在 PlayerShips 中：%zu 艘。游戏脚本的列表里仍有这些飞船，但游戏不认为它们属于你，所以不会在你的舰队中显示。右键点击飞船名称：“添加到舰队（游戏中）”可将其带回，“从舰队移除（在游戏中）”可将其移出列表。"
 
 en "%zu ships of your two fleet lists. Open one to see and change its cargo (its inventory), or add to it."
 tr "你的两份舰队列表中共有 %zu 艘飞船。打开一艘即可查看和修改其货物（物品栏），或向其中添加。"
+
+en "Done in the game: %08X is in your fleet and you are its owner. Check it in the game, then save in the game to keep it."
+tr "已在游戏中完成：%08X 已回到你的舰队，你是它的所有者。请先在游戏中检查，然后在游戏中存档以保留。"
+
+en "Add to fleet (%08X) is waiting: %s"
+tr "添加到舰队（%08X）正在等待：%s"
+
+en "Add to fleet (in game)"
+tr "添加到舰队（游戏中）"
+
+en "%s: in the running game, the game's own AddPlayerOwnedShip puts this ship back into your fleet and makes you its owner, as when a quest gives you a ship.\n\nIf a quest took this ship away on purpose, the quest does not expect you to have it: make a separate save in the game first, and finish that quest first. This save file is not changed. Save in the game to keep it."
+tr "%s：在运行中的游戏里，游戏自带的 AddPlayerOwnedShip 会将这艘飞船放回你的舰队，并使你成为它的所有者，就像任务奖励飞船时一样。\n\n如果是任务有意收走了这艘飞船，该任务不会预期你拥有它：请先在游戏中另存一个存档，并先完成该任务。此存档文件不会被修改。请在游戏中存档以保留。"
+
+en "It is already in your fleet."
+tr "它已在你的舰队中。"
+
+en "Only for a ship that was yours before: one that PlayerShips still lists."
+tr "仅适用于曾经属于你的飞船：PlayerShips 中仍列出的飞船。"
+
+en "In the running game: the game's own AddPlayerOwnedShip (what it runs when a quest gives you a ship) puts the ship back into your fleet. Needs ReSaverHelper for Starfield 7. This save file is not changed."
+tr "在运行中的游戏里：游戏自带的 AddPlayerOwnedShip（任务奖励飞船时使用的函数）会将飞船放回你的舰队。需要 ReSaverHelper for Starfield 7。此存档文件不会被修改。"

@@ -17760,8 +17760,29 @@ tr "Пока не для сохранений Starfield: при перемеще
 en "Read from the running game: every ship the game counts as yours is in PlayerShips. PlayerShips also holds %zu that the game does not count as yours."
 tr "Прочитано из запущенной игры: все корабли, которые игра считает вашими, есть в PlayerShips. Кроме того, в PlayerShips есть корабли, которые игра не считает вашими: %zu."
 
-en "In PlayerShips only: %zu. The game's scripts still list these ships, but the game does not count them as yours, so the game does not show them in your fleet. To take one out of the list, right-click its name: Remove from fleet (in game)."
-tr "Только в PlayerShips: %zu. Скрипты игры всё ещё держат эти корабли в списке, но игра не считает их вашими и поэтому не показывает во флоте. Чтобы убрать корабль из списка, щёлкните правой кнопкой по его названию: Убрать из флота (в игре)."
+en "In PlayerShips only: %zu. The game's scripts still list these ships, but the game does not count them as yours, so the game does not show them in your fleet. Right-click a ship's name: Add to fleet (in game) brings it back, Remove from fleet (in game) takes it out of the list."
+tr "Только в PlayerShips: %zu. Скрипты игры всё ещё держат эти корабли в списке, но игра не считает их вашими и поэтому не показывает во флоте. Щёлкните правой кнопкой по названию корабля: «Добавить во флот (в игре)» вернёт его, «Убрать из флота (в игре)» уберёт его из списка."
 
 en "%zu ships of your two fleet lists. Open one to see and change its cargo (its inventory), or add to it."
 tr "Кораблей в двух списках вашего флота: %zu. Откройте любой, чтобы посмотреть и изменить его груз (инвентарь) или добавить в него."
+
+en "Done in the game: %08X is in your fleet and you are its owner. Check it in the game, then save in the game to keep it."
+tr "Готово в игре: %08X снова в вашем флоте, и вы его владелец. Проверьте корабль в игре, затем сохранитесь в игре, чтобы это осталось."
+
+en "Add to fleet (%08X) is waiting: %s"
+tr "Добавление во флот (%08X) ожидает: %s"
+
+en "Add to fleet (in game)"
+tr "Добавить во флот (в игре)"
+
+en "%s: in the running game, the game's own AddPlayerOwnedShip puts this ship back into your fleet and makes you its owner, as when a quest gives you a ship.\n\nIf a quest took this ship away on purpose, the quest does not expect you to have it: make a separate save in the game first, and finish that quest first. This save file is not changed. Save in the game to keep it."
+tr "%s: в запущенной игре собственная функция игры AddPlayerOwnedShip вернёт этот корабль в ваш флот и сделает вас его владельцем, как когда корабль даёт задание.\n\nЕсли задание намеренно забрало этот корабль, оно не ожидает, что он у вас есть: сначала сделайте отдельное сохранение в игре и завершите это задание. Этот файл сохранения не меняется. Сохранитесь в игре, чтобы это осталось."
+
+en "It is already in your fleet."
+tr "Он уже в вашем флоте."
+
+en "Only for a ship that was yours before: one that PlayerShips still lists."
+tr "Только для корабля, который раньше был вашим: того, что ещё есть в списке PlayerShips."
+
+en "In the running game: the game's own AddPlayerOwnedShip (what it runs when a quest gives you a ship) puts the ship back into your fleet. Needs ReSaverHelper for Starfield 7. This save file is not changed."
+tr "В запущенной игре: собственная функция игры AddPlayerOwnedShip (её игра вызывает, когда корабль даёт задание) вернёт корабль в ваш флот. Нужен ReSaverHelper for Starfield 7. Этот файл сохранения не меняется."

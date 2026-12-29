@@ -888,7 +888,7 @@ private:
 	std::string sfBaseName(std::uint32_t a_formID, const ess::ChangeForm& a_cf) const;  // (AppStarfield.cpp)
 	void        drawAddItemSF(const ess::RefID& a_ref);  // (AppStarfield.cpp)
 	void        drawShipsSF();                           // (AppStarfield.cpp)
-	void        drawShipEditMenuSF(const ess::RefID& a_ref, const std::string& a_name, std::uint32_t a_fid, int a_fleet, bool a_inAlias, const ess::SfShipOwner& a_owner);
+	void        drawShipEditMenuSF(const ess::RefID& a_ref, const std::string& a_name, std::uint32_t a_fid, int a_fleet, bool a_inAlias, bool a_inList, const ess::SfShipOwner& a_owner);
 	void        drawOutpostsSF();                        // (AppStarfield.cpp)
 	void        drawQuestsSF();                          // (AppStarfield.cpp)
 	void        drawPlayerLevelSF();                     // (AppStarfield.cpp)

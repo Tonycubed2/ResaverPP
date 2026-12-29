@@ -17760,8 +17760,29 @@ tr "Todavía no es para partidas de Starfield: mover un actor también necesita 
 en "Read from the running game: every ship the game counts as yours is in PlayerShips. PlayerShips also holds %zu that the game does not count as yours."
 tr "Leído del juego en marcha: todas las naves que el juego cuenta como tuyas están en PlayerShips. PlayerShips tiene además %zu que el juego no cuenta como tuyas."
 
-en "In PlayerShips only: %zu. The game's scripts still list these ships, but the game does not count them as yours, so the game does not show them in your fleet. To take one out of the list, right-click its name: Remove from fleet (in game)."
-tr "Solo en PlayerShips: %zu. Los scripts del juego todavía tienen estas naves en su lista, pero el juego no las cuenta como tuyas, así que no las muestra en tu flota. Para sacar una de la lista, haz clic derecho en su nombre: Quitar de la flota (en el juego)."
+en "In PlayerShips only: %zu. The game's scripts still list these ships, but the game does not count them as yours, so the game does not show them in your fleet. Right-click a ship's name: Add to fleet (in game) brings it back, Remove from fleet (in game) takes it out of the list."
+tr "Solo en PlayerShips: %zu. Los scripts del juego todavía tienen estas naves en su lista, pero el juego no las cuenta como tuyas, así que no las muestra en tu flota. Haz clic derecho en el nombre de una nave: Añadir a la flota (en el juego) la devuelve, Quitar de la flota (en el juego) la saca de la lista."
 
 en "%zu ships of your two fleet lists. Open one to see and change its cargo (its inventory), or add to it."
 tr "%zu naves de tus dos listas de flota. Abre una para ver y cambiar su carga (su inventario), o añadirle cosas."
+
+en "Done in the game: %08X is in your fleet and you are its owner. Check it in the game, then save in the game to keep it."
+tr "Hecho en el juego: %08X está en tu flota y eres su dueño. Compruébala en el juego y luego guarda en el juego para conservarlo."
+
+en "Add to fleet (%08X) is waiting: %s"
+tr "Añadir a la flota (%08X) está esperando: %s"
+
+en "Add to fleet (in game)"
+tr "Añadir a la flota (en el juego)"
+
+en "%s: in the running game, the game's own AddPlayerOwnedShip puts this ship back into your fleet and makes you its owner, as when a quest gives you a ship.\n\nIf a quest took this ship away on purpose, the quest does not expect you to have it: make a separate save in the game first, and finish that quest first. This save file is not changed. Save in the game to keep it."
+tr "%s: en el juego en marcha, la propia función AddPlayerOwnedShip del juego devuelve esta nave a tu flota y te hace su dueño, como cuando una misión te da una nave.\n\nSi una misión te quitó esta nave a propósito, la misión no espera que la tengas: primero haz una partida guardada aparte en el juego y termina esa misión. Este archivo de guardado no cambia. Guarda en el juego para conservarlo."
+
+en "It is already in your fleet."
+tr "Ya está en tu flota."
+
+en "Only for a ship that was yours before: one that PlayerShips still lists."
+tr "Solo para una nave que ya fue tuya: una que PlayerShips todavía tiene en su lista."
+
+en "In the running game: the game's own AddPlayerOwnedShip (what it runs when a quest gives you a ship) puts the ship back into your fleet. Needs ReSaverHelper for Starfield 7. This save file is not changed."
+tr "En el juego en marcha: la propia función AddPlayerOwnedShip del juego (la que usa cuando una misión te da una nave) devuelve la nave a tu flota. Necesita ReSaverHelper for Starfield 7. Este archivo de guardado no cambia."

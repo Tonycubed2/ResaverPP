@@ -17,6 +17,8 @@
 // sends: versions 1 to 4 always answered "no save loaded" and refused every command but HELLO, the options and NOTIFY.
 // HELLO has one more field after <in game>: menu, loading or game.
 // Version 6: the game is kept running while it answers a request, also when its window is not in front (Game.h, Awake).
+// Version 7: FLEET ADD <ship> <notify> -> SQ_PlayerShipScript.AddPlayerOwnedShip <ship> (what the game runs when a quest gives a
+//   ship): only for a ship that is in PlayerShips and not in the game's list; refused (OK 0 <why>) otherwise. Replies as REMOVE.
 // APPLY / MOVETO / GATHER reply OK 1 <commands run> (GATHER: OK <count> <commands>), OK 0 <why not>, or OK ? when the game
 // was busy. Everything else answers ERR.
 // One request per line, one reply line per request. Fields are separated by tabs; tab, newline and
@@ -74,7 +76,7 @@
 namespace proto
 {
 	inline constexpr const wchar_t* kPipeName = L"\\\\.\\pipe\\ReSaverHelper";
-	inline constexpr int            kHelperVersion = 6;
+	inline constexpr int            kHelperVersion = 7;
 
 	inline std::string Escape(const std::string& a_in)
 	{

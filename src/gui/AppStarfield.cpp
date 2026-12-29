@@ -1269,6 +1269,7 @@ namespace
 	// the fleet as the running game has it (ReSaverHelper for Starfield 4, FLEET): the last lists read and what the last
 	// fleet action did. A fleet action asked for while the game or its helper is not ready waits here and is sent once it is.
 	constexpr int kFleetHelperSF = 4;
+	constexpr int kFleetAddHelperSF = 7;  // FLEET ADD
 	struct FleetLiveSF
 	{
 		ess::SfLiveFleet live;
@@ -1282,12 +1283,12 @@ namespace
 }
 
 // Ships window (Starfield), in the running game: FLEET LIST (both lists read), SYNC (SQ_PlayerShipScript.debugUpdatePlayerShips)
-// or REMOVE <ship> (SQ_PlayerShipScript.RemovePlayerShip); the helper reads both lists back afterwards and they are shown
+// REMOVE <ship> (SQ_PlayerShipScript.RemovePlayerShip) or ADD <ship> (SQ_PlayerShipScript.AddPlayerOwnedShip); the helper reads both lists back afterwards and they are shown
 void App::liveFleetSF(const std::string& a_sub, std::uint32_t a_ship)
 {
 	auto& st = g_fleetLiveSF;
 	std::vector<std::string> cmd{ "FLEET", a_sub };
-	if (a_sub == "REMOVE") {
+	if (a_sub == "REMOVE" || a_sub == "ADD") {
 		cmd.push_back(Fmt("%08X", a_ship));
 	}
 	if (a_sub != "LIST") {
@@ -1318,6 +1319,8 @@ void App::liveFleetSF(const std::string& a_sub, std::uint32_t a_ship)
 				st.note = tr("Sent to the game, but its lists do not show the change yet. Press \"Check the game again\" in a moment.");
 			} else if (a_sub == "SYNC") {
 				st.note = Fmt(tr("Fixed in the game: all %zu ships of the game's list are in PlayerShips now. Save in the game to keep it."), f.owned.size());
+			} else if (a_sub == "ADD") {
+				st.note = Fmt(tr("Done in the game: %08X is in your fleet and you are its owner. Check it in the game, then save in the game to keep it."), a_ship);
 			} else {
 				st.note = Fmt(tr("Done in the game: %08X is out of your fleet. Save in the game to keep it."), a_ship);
 			}
@@ -1462,7 +1465,9 @@ void App::drawShipsSF()
 		                                     : std::vector<std::uint32_t>{};
 		std::string why;
 		const bool  ready = sfHelperReady(kFleetHelperSF, why);
-		if (!st.waitSub.empty() && ready && !st.busy) {
+		std::string waitWhy;
+		const bool  waitReady = sfHelperReady(st.waitSub == "ADD" ? kFleetAddHelperSF : kFleetHelperSF, waitWhy);
+		if (!st.waitSub.empty() && waitReady && !st.busy) {
 			const auto sub = st.waitSub;
 			st.waitSub.clear();
 			liveFleetSF(sub, st.waitShip);
@@ -1490,14 +1495,16 @@ void App::drawShipsSF()
 		if (!onlyAlias.empty()) {
 			ImGui::PushStyleColor(ImGuiCol_Text, theme::Warn());
 			ImGui::TextWrapped(tr("In PlayerShips only: %zu. The game's scripts still list these ships, but the game does not count them as yours, so "
-								  "the game does not show them in your fleet. To take one out of the list, right-click its name: Remove from fleet (in game)."),
+								  "the game does not show them in your fleet. Right-click a ship's name: Add to fleet (in game) brings it back, Remove "
+								  "from fleet (in game) takes it out of the list."),
 				onlyAlias.size());
 			ImGui::PopStyleColor();
 		}
 		if (!st.waitSub.empty()) {
 			ImGui::PushStyleColor(ImGuiCol_Text, theme::Caution());
-			ImGui::TextWrapped("%s", (st.waitSub == "REMOVE" ? Fmt(tr("Remove from fleet (%08X) is waiting: %s"), st.waitShip, why.c_str())
-														  : Fmt(tr("Fix my fleet is waiting: %s"), why.c_str())).c_str());
+			ImGui::TextWrapped("%s", (st.waitSub == "REMOVE" ? Fmt(tr("Remove from fleet (%08X) is waiting: %s"), st.waitShip, waitWhy.c_str())
+									  : st.waitSub == "ADD" ? Fmt(tr("Add to fleet (%08X) is waiting: %s"), st.waitShip, waitWhy.c_str())
+															: Fmt(tr("Fix my fleet is waiting: %s"), waitWhy.c_str())).c_str());
 			ImGui::PopStyleColor();
 			if (ImGui::SmallButton(tr("Stop waiting"))) {
 				st.waitSub.clear();
@@ -1625,7 +1632,8 @@ void App::drawShipsSF()
 				ImGui::OpenPopup("##shipedit");
 			}
 			if (ImGui::BeginPopup("##shipedit")) {
-				drawShipEditMenuSF(r.ref, r.name, r.fid, r.fleet, g_fleetLiveSF.have ? g_fleetLiveSF.live.inAlias(r.fid) : r.inAlias, r.owner);
+				drawShipEditMenuSF(r.ref, r.name, r.fid, r.fleet, g_fleetLiveSF.have ? g_fleetLiveSF.live.inAlias(r.fid) : r.inAlias,
+					g_fleetLiveSF.have ? g_fleetLiveSF.live.inOwnedList(r.fid) : r.inList || !fleet.ownedOk, r.owner);
 				ImGui::EndPopup();
 			}
 			ImGui::PopID();
@@ -1637,7 +1645,7 @@ void App::drawShipsSF()
 
 // the Ships window's per-ship menu: owner (SetShipOwnerSF, the game's SetOwner as Papyrus SetActorRefOwner does it) and
 // the fleet actions ReSaver does not write (each says why)
-void App::drawShipEditMenuSF(const RefID& a_ref, const std::string& a_name, std::uint32_t a_fid, int a_fleet, bool a_inAlias, const ess::SfShipOwner& a_owner)
+void App::drawShipEditMenuSF(const RefID& a_ref, const std::string& a_name, std::uint32_t a_fid, int a_fleet, bool a_inAlias, bool a_inList, const ess::SfShipOwner& a_owner)
 {
 	ImGui::TextDisabled("%s (%08X)", a_name.c_str(), a_fid);
 	ImGui::Separator();
@@ -1686,6 +1694,31 @@ void App::drawShipEditMenuSF(const RefID& a_ref, const std::string& a_name, std:
 	std::string liveWhy;
 	const bool  liveReady = sfHelperReady(kFleetHelperSF, liveWhy);
 	const bool  home = st.have ? st.live.home == a_fid : a_fleet == 2;
+	const bool addOk = a_inAlias && !a_inList && !st.busy;
+	if (ImGui::MenuItem(tr("Add to fleet (in game)"), nullptr, false, addOk)) {
+		confirm(tr("Add to fleet (in game)"),
+			Fmt(tr("%s: in the running game, the game's own AddPlayerOwnedShip puts this ship back into your fleet and makes you its owner, as "
+				   "when a quest gives you a ship.\n\nIf a quest took this ship away on purpose, the quest does not expect you to have it: "
+				   "make a separate save in the game first, and finish that quest first. This save file is not changed. Save in the game to keep it."),
+				a_name.c_str()),
+			[this, a_fid] {
+				std::string why;
+				if (sfHelperReady(kFleetAddHelperSF, why)) {
+					liveFleetSF("ADD", a_fid);
+				} else {
+					g_fleetLiveSF.waitSub = "ADD";
+					g_fleetLiveSF.waitShip = a_fid;
+					g_fleetLiveSF.note.clear();
+				}
+			});
+	}
+	if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+		ImGui::SetTooltip("%s", a_inAlias && a_inList ? tr("It is already in your fleet.")
+								: !a_inAlias ? tr("Only for a ship that was yours before: one that PlayerShips still lists.")
+								: st.busy    ? tr("Waiting for the game's answer to the last fleet action.")
+											 : tr("In the running game: the game's own AddPlayerOwnedShip (what it runs when a quest gives you a ship) puts the "
+												  "ship back into your fleet. Needs ReSaverHelper for Starfield 7. This save file is not changed."));
+	}
 	const bool removeOk = a_fleet != 0 && !home && a_inAlias && !st.busy;
 	if (ImGui::MenuItem(tr("Remove from fleet (in game)"), nullptr, false, removeOk)) {
 		confirm(tr("Remove from fleet (in game)"),

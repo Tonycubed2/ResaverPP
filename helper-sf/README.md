@@ -48,6 +48,8 @@ front, so with ReSaver Plus in front it answered "the game is busy". Version 6 k
 (the game's own setting `bAlwaysActive`, in memory only, put back 3 seconds after the answer). The game world runs
 during that time, so be somewhere safe.
 
+Version 7 can put a ship back into your fleet that a quest took away ("Add to fleet (in game)" in ReSaver Plus 139).
+
 The helper's log (it names the version, and says when a save is loaded) is `Documents\My Games\Starfield\SFSE\ReSaverHelper.log`.
 
 ## Settings (ReSaverHelper.ini)
