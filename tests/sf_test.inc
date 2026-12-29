@@ -123,22 +123,43 @@ void TestStarfield()
 			} else if (fl.ships.empty() || !fl.homeShip || !fl.has(fl.homeShip)) {
 				fail("the player's fleet: no ships, or the home ship is not one of them");
 			} else {
-				std::size_t found = 0, owned = 0;
+				// (an unowned ship in PlayerShips is one the game's own owned-ship list does not hold either: the prototype
+				// 0017E6EC in two players' saves, a Trackers Alliance ship in Janrith's)
+				std::size_t found = 0, owned = 0, unownedListed = 0;
 				for (const auto& c : s->changeForms) {
 					const auto fid = s->formIDOf(c.refID);
-					if (c.typeCode() != 0 || !fl.has(fid)) {
+					if (c.typeCode() != 0 || !fl.inAlias(fid)) {
 						continue;
 					}
 					++found;
 					if (c.version == 153) {
-						owned += OwnedByPlayerSF(*s, c, DecodeReferenceSF(fid, c));
+						const bool mine = OwnedByPlayerSF(*s, c, DecodeReferenceSF(fid, c));
+						owned += mine;
+						unownedListed += !mine && fl.ownedOk && fl.inOwnedList(fid);
 					} else {
 						++owned;
 					}
 				}
-				if (found != fl.ships.size() || owned + 1 < found) {
+				if (found != fl.ships.size() || unownedListed || (!fl.ownedOk && owned + 1 < found)) {
 					fail("the player's fleet: " + std::to_string(found) + " of " + std::to_string(fl.ships.size()) + " ships found, " +
 						 std::to_string(owned) + " owned by the player");
+				}
+				// the game's own owned-ship list (global data 6): found once, it names the same home ship as the HomeShip
+				// alias, and every ship in it is a reference whose own ownership data names the player
+				if (!fl.ownedOk) {
+					fail("the game's owned-ship list does not read: " + fl.ownedWhy);
+				} else {
+					std::size_t ownedRefs = 0;
+					for (const auto& c : s->changeForms) {
+						const auto fid = s->formIDOf(c.refID);
+						if (c.typeCode() == 0 && fl.inOwnedList(fid) && (c.version != 153 || OwnedByPlayerSF(*s, c, DecodeReferenceSF(fid, c)))) {
+							++ownedRefs;
+						}
+					}
+					if (fl.owned.empty() || fl.ownedHome != fl.homeShip || ownedRefs != fl.owned.size()) {
+						fail("the game's owned-ship list: " + std::to_string(fl.owned.size()) + " ships, " + std::to_string(ownedRefs) +
+							 " of them owned by the player, its home ship " + std::to_string(fl.ownedHome));
+					}
 				}
 			}
 		}

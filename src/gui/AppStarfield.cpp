@@ -1278,6 +1278,7 @@ void App::drawShipsSF()
 		std::uint64_t total = 0;
 		bool          built = false, readable = false;
 		int           fleet = 0;  // 0 not in the player's fleet, 1 in it, 2 the home ship
+		bool          inAlias = false, inList = false;  // in SQ_PlayerShip's PlayerShips / in the game's owned-ship list
 		bool          owned = false;  // its owner (extra 0x1f) is the player
 		ess::SfShipOwner owner;        // ShipOwnerSF: whether its ownership can be changed here
 	};
@@ -1339,13 +1340,19 @@ void App::drawShipsSF()
 			r.readable = d.ok;
 			r.items = d.items.size();
 			r.fleet = !inFleet ? 0 : fid == fleet.homeShip ? 2 : 1;
+			r.inAlias = fleet.inAlias(fid);
+			r.inList = fleet.inOwnedList(fid);
 			r.owned = OwnedByPlayerSF(s, c, d);
 			r.owner = ShipOwnerSF(s, c);
 			for (const auto& it : d.items) {
 				r.total += it.total();
 			}
+			const auto shown = TextDisplayNameSF(s, c, d);  // the reference's own display name (ExtraTextDisplayData)
 			if (const auto it = shipNames.find(fid); it != shipNames.end()) {
-				r.name = it->second;  // the name the player gave it
+				// the name the ship builder's record keeps; when the reference's display name differs, both
+				r.name = shown.empty() || shown == it->second ? it->second : Fmt(tr("%s (ship builder: %s)"), shown.c_str(), it->second.c_str());
+			} else if (!shown.empty()) {
+				r.name = shown;
 			} else if (gbfm) {
 				r.name = _db->name(*bf);
 			}
@@ -1362,12 +1369,19 @@ void App::drawShipsSF()
 			return a.items > b.items;
 		});
 	}
-	const char* howTip = tr("How this is known: the game keeps the ships you own in the PlayerShips list of its quest SQ_PlayerShip (000174A2), "
-							"and your home ship in that quest's HomeShip alias; this reads both from the save. "
-							"'Owner: you' means the ship's own ownership data names the player (the game sets it when a ship joins your fleet).");
-	std::size_t fleetShown = 0;
+	const char* howTip = tr("How this is known: the game keeps two lists of your ships, and this reads both from the save: its own owned-ship "
+							"list (the one Game.GetPlayerOwnedShips, the crew menu and the ship technician's checks read) and the PlayerShips "
+							"list of its quest SQ_PlayerShip (000174A2), which its scripts use; your home ship is that quest's HomeShip alias. "
+							"Normally both lists hold the same ships. 'Owner: you' means the ship's own ownership data names the player (the "
+							"game sets it when a ship joins your fleet).");
+	std::size_t fleetShown = 0, oneList = 0;
 	for (const auto& r : rows) {
 		fleetShown += r.fleet != 0;
+		oneList += r.fleet != 0 && fleet.ownedOk && r.inAlias != r.inList;
+	}
+	std::size_t fleetSize = fleet.ships.size();
+	for (const auto f : fleet.owned) {
+		fleetSize += !fleet.inAlias(f);
 	}
 	if (fleet.ok) {
 		std::string home = fleet.homeShip ? Fmt("%08X", fleet.homeShip) : std::string(tr("none"));
@@ -1376,12 +1390,19 @@ void App::drawShipsSF()
 				home = r.name;
 			}
 		}
-		ImGui::TextWrapped(tr("Your fleet: %zu ships. Home ship: %s."), fleet.ships.size(), home.c_str());
+		ImGui::TextWrapped(tr("Your fleet: %zu ships. Home ship: %s."), fleet.ownedOk ? fleet.owned.size() : fleet.ships.size(), home.c_str());
 		if (ImGui::IsItemHovered()) {
 			ImGui::SetTooltip("%s", howTip);
 		}
-		if (fleetShown < fleet.ships.size()) {
-			ImGui::TextDisabled(tr("(%zu of them are not in this list: their data is not in this save's format)"), fleet.ships.size() - fleetShown);
+		if (oneList) {
+			ImGui::PushStyleColor(ImGuiCol_Text, theme::Warn());
+			ImGui::TextWrapped(tr("%zu ships are in only one of the game's two lists of your ships (see the Fleet column). A ship missing from "
+								  "PlayerShips is one the game's scripts do not know about."),
+				oneList);
+			ImGui::PopStyleColor();
+		}
+		if (fleetShown < fleetSize) {
+			ImGui::TextDisabled(tr("(%zu of them are not in this list: their data is not in this save's format)"), fleetSize - fleetShown);
 		}
 	} else {
 		ImGui::TextDisabled(tr("Your fleet could not be read from this save: %s"), fleet.why.c_str());
@@ -1431,6 +1452,10 @@ void App::drawShipsSF()
 			ImGui::TableNextColumn();
 			if (r.fleet == 2) {
 				GoodText(tr("Home ship"));
+			} else if (r.fleet == 1 && fleet.ownedOk && !r.inAlias) {
+				GoodText(tr("In your fleet, not in PlayerShips"));
+			} else if (r.fleet == 1 && fleet.ownedOk && !r.inList) {
+				ImGui::TextDisabled("%s", tr("In PlayerShips only"));
 			} else if (r.fleet == 1) {
 				GoodText(tr("In your fleet"));
 			} else if (r.owned) {
@@ -1439,9 +1464,15 @@ void App::drawShipsSF()
 				ImGui::TextDisabled("%s", "-");
 			}
 			if (ImGui::IsItemHovered()) {
-				ImGui::SetTooltip("%s\n\n%s", r.fleet && !r.owned ? tr("In the fleet list, but the ship's own ownership data does not name you.")
-											  : r.owned          ? tr("Owner: you")
-																 : tr("Not in your fleet."),
+				ImGui::SetTooltip("%s\n\n%s",
+					r.fleet && fleet.ownedOk && !r.inAlias ? tr("In the game's owned-ship list, but not in SQ_PlayerShip's PlayerShips list: the game "
+																"counts it as yours, its scripts do not know it. In the game, the console command "
+																"cqf SQ_PlayerShip \"SQ_PlayerShipScript.debugUpdatePlayerShips\" adds every ship of the "
+																"game's list to PlayerShips (the game's own script function; save first).")
+					: r.fleet && fleet.ownedOk && !r.inList ? tr("In SQ_PlayerShip's PlayerShips list, but not in the game's owned-ship list.")
+					: r.fleet && !r.owned                   ? tr("In the fleet list, but the ship's own ownership data does not name you.")
+					: r.owned                               ? tr("Owner: you")
+															: tr("Not in your fleet."),
 					howTip);
 			}
 			ImGui::TableNextColumn();

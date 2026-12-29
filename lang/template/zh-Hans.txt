@@ -17428,6 +17428,34 @@ tr ""
 en "Did any of my SKSE plugins fail to load?"
 tr ""
 
+# AppStarfield.cpp:1370  const char* howTip = tr("How this is known: the game keeps two lists of your ships, and this reads both from the save: its own owned-ship "
+en "How this is known: the game keeps two lists of your ships, and this reads both from the save: its own owned-ship list (the one Game.GetPlayerOwnedShips, the crew menu and the ship technician's checks read) and the PlayerShips list of its quest SQ_PlayerShip (000174A2), which its scripts use; your home ship is that quest's HomeShip alias. Normally both lists hold the same ships. 'Owner: you' means the ship's own ownership data names the player (the game sets it when a ship joins your fleet)."
+tr "如何得知：游戏保存两份你的飞船列表，这里从存档中读取这两份：游戏自己的已拥有飞船列表（Game.GetPlayerOwnedShips、船员菜单和飞船技师的检查读取的就是它），以及其任务 SQ_PlayerShip (000174A2) 的 PlayerShips 列表（其脚本使用）；你的母舰是该任务的 HomeShip 别名。通常两份列表中的飞船相同。“所有者：你”表示飞船自身的所有权数据指向玩家（飞船加入你的舰队时游戏会设置它）。"
+
+# AppStarfield.cpp:1397  ImGui::TextWrapped(tr("%zu ships are in only one of the game's two lists of your ships (see the Fleet column). A ship missing from "
+en "%zu ships are in only one of the game's two lists of your ships (see the Fleet column). A ship missing from PlayerShips is one the game's scripts do not know about."
+tr "%zu 艘飞船只在游戏两份飞船列表中的一份里（见“舰队”列）。不在 PlayerShips 中的飞船，游戏脚本并不知道它。"
+
+# AppStarfield.cpp:1454  GoodText(tr("In your fleet, not in PlayerShips"));
+en "In your fleet, not in PlayerShips"
+tr "在你的舰队中，不在 PlayerShips 中"
+
+# AppStarfield.cpp:1456  ImGui::TextDisabled("%s", tr("In PlayerShips only"));
+en "In PlayerShips only"
+tr "仅在 PlayerShips 中"
+
+# AppStarfield.cpp:1466  r.fleet && fleet.ownedOk && !r.inAlias ? tr("In the game's owned-ship list, but not in SQ_PlayerShip's PlayerShips list: the game "
+en "In the game's owned-ship list, but not in SQ_PlayerShip's PlayerShips list: the game counts it as yours, its scripts do not know it. In the game, the console command cqf SQ_PlayerShip \"SQ_PlayerShipScript.debugUpdatePlayerShips\" adds every ship of the game's list to PlayerShips (the game's own script function; save first)."
+tr "在游戏自己的已拥有飞船列表中，但不在 SQ_PlayerShip 的 PlayerShips 列表中：游戏把它算作你的，其脚本却不知道它。在游戏中，控制台命令 cqf SQ_PlayerShip \"SQ_PlayerShipScript.debugUpdatePlayerShips\" 会把游戏列表中的每艘飞船加入 PlayerShips（游戏自己的脚本函数；请先存档）。"
+
+# AppStarfield.cpp:1470  : r.fleet && fleet.ownedOk && !r.inList ? tr("In SQ_PlayerShip's PlayerShips list, but not in the game's owned-ship list.")
+en "In SQ_PlayerShip's PlayerShips list, but not in the game's owned-ship list."
+tr "在 SQ_PlayerShip 的 PlayerShips 列表中，但不在游戏自己的已拥有飞船列表中。"
+
+# AppStarfield.cpp:1353  r.name = shown.empty() || shown == it->second ? it->second : Fmt(tr("%s (ship builder: %s)"), shown.c_str(), it->second.c_str());
+en "%s (ship builder: %s)"
+tr "%s（飞船建造器：%s）"
+
 # ---- no longer used by the code (kept for reference; safe to delete) ----
 
 en "find (name, place, file)"

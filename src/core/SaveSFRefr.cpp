@@ -1752,6 +1752,25 @@ namespace ess
 		return out;
 	}
 
+	std::string TextDisplayNameSF(const SaveFile& a_save, const ChangeForm& a_cf, const SfReferenceData& a_ref)
+	{
+		if (!a_ref.ok) {
+			return {};
+		}
+		for (const auto& e : a_ref.extras) {
+			// 0x14054f5a0: u8 flags; flags 2/4/8 carry other data in place of the plain name
+			if (e.type != 0x96 || e.begin + 1 >= a_cf.data.size() || (a_cf.data[e.begin + 1] & 0x0E) || e.strEnd <= e.strBegin ||
+				e.strBegin >= a_cf.sfStrings.size()) {
+				continue;
+			}
+			const auto idx = a_cf.sfStrings[e.strBegin];
+			if (idx < a_save.sfStrings.size() && !a_save.sfStrings[idx].empty()) {
+				return a_save.sfStrings[idx];
+			}
+		}
+		return {};
+	}
+
 	std::vector<SfHeldItem> ListInventoriesSF(const SaveFile& a_save)
 	{
 		std::vector<SfHeldItem> out;

@@ -994,6 +994,31 @@ project; you do the coding, building, delivering and publishing.
     0x8002 instead of 0x2: 0x141328600 -> 0x141328180 (by form type 0x56 / 0x49 / 0x75 / other, a location lookup, not
     read). 0x8000 is common on ships (50 of 403 in Save1471) and would turn a made-in-game ship's initial data from type 5
     to type 4.
+- **Janrith's save** (2026-12-28, branch janrith-save; Save917, Collann Dunn, level 64, 1.16.244, 96 full + 211 light + 29
+  medium plugins). Reads with no structural problems; 293 of 447065 references do not decode (first 003E9704: extra data
+  type 107, not a ship); every fleet ship decodes. Found:
+  - The game keeps TWO ship lists and they differ here. PlayerShips (SQ_PlayerShip 000174A2 alias 0x12) has 18 ships; the
+    game's own owned-ship list (global data 6, player entry at gd6 offset 244797: u32 0x400014, u16 0, home FF0FC236, n 19,
+    19 refs, u32 FF084BC7 (outpost beacon "Maheo II Outpost 2"), m 0) has 19. In the list only: FF0E89E8, FF0B2C4F,
+    FF0CAE20 (owned by the player, no ExtraAliasInstanceArray 0x80, change flag 0x10000 clear, no 000174A2 holder in
+    ExtraPromotedRef; FF0B2C4F / FF0CAE20 enabled in created cell FF10DD56, FF0E89E8 disabled in FF0B8E3E; no other change
+    form names them). In PlayerShips only: FD00FCD0 (SFBGS003, unowned) and 0017E6EC (unowned, as in Save1471).
+  - Who reads which list: Game.GetPlayerOwnedShips (native 0x14200bd70), ShipCrewData (0x14153cfe0), the hangar's
+    per-ship info (0x1413e56e0: owned test 0x14130c710) and buy/sell checks (0x1413e34d0: owned count against a maximum,
+    result 6) and home ship (0x141a6be40: component +0x18) all call the owned-ship getter 0x14130feb0 on (0x1423ff640)+0x8b0.
+    The function that builds the View Ships rows (HangarModeState_ShipSelection vtable 0x144c51e00) was not found.
+  - SQ_PlayerShipScript (Starfield - Misc.ba2) has debugUpdatePlayerShips(): PlayerShips.AddRef for every ship of
+    Game.GetPlayerOwnedShips(); RemovePlayerShip(ship) only acts on a ship in PlayerShips that is not the home ship.
+    Console: cqf (CallQuestFunction, "second parameter is the function") and cgf exist in the exe's command table.
+  - Names: extra 0x96 is ExtraTextDisplayData (ctor 0x14054d940 writes type byte +0x12 = 0x96). It differs from the global
+    data 4 ship builder record ShipNamesSF reads (001322DA "Golden Eagle" / "Frontier", 0015C8FA "Prototype Ship" /
+    "Golden Eagle", FF0FC236 "Black Dragon" / "Prototype Ship"; Save1471 001FB2B8 "Rooster" / "Razorleaf"). Which the game's
+    menus show is not checked: the Ships window shows "display (ship builder: record)" when they differ.
+  - Code: PlayerFleetSF also reads the owned-ship list (owned, ownedHome, ownedOk; has() = either list, inAlias(),
+    inOwnedList()); Ships window marks both and warns when they differ ("In your fleet, not in PlayerShips", "In PlayerShips
+    only"); "Make it not mine" is refused for a ship in either list; CLI --fleet prints both lists per ship. With Janrith's
+    save in RESAVERPP_SF_SAVES two tests fail that are not about ships: the 293 undecoded references and "unattached
+    instances removed" (2 unattached instances are named only by removed ones, so one pass leaves them).
 - **Starfield Papyrus** (2026-11-10, branch starfield-papyrus; the .sfs container/body/change forms, the game enum and the
   GUI are the parallel branch starfield). `src/core/PapyrusSF.cpp` reads and writes global data type 1001 of a Starfield
   save into the same `ess::Papyrus` model as Skyrim/Fallout 4, so the views, `check()` and the Ops.h edits work on it.

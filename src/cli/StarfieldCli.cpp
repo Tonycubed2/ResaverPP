@@ -50,6 +50,13 @@ namespace
 
 namespace
 {
+	std::string Fmt8(std::uint32_t a_v)
+	{
+		char b[16];
+		std::snprintf(b, sizeof(b), "%08X", a_v);
+		return b;
+	}
+
 	std::string LowerSF(std::string a_s)
 	{
 		for (auto& c : a_s) {
@@ -67,7 +74,7 @@ int StarfieldMain(int argc, char** argv)
 	}
 	const std::string in = argv[1];
 	std::string       out, formsType;
-	bool              quests = false, components = false, outposts = false;
+	bool              quests = false, components = false, outposts = false, fleetList = false;
 	std::uint32_t     inventoryOf = 0, faceOf = 0;
 	std::string       ofType;
 	bool              actorValues = false;
@@ -104,6 +111,8 @@ int StarfieldMain(int argc, char** argv)
 			components = true;
 		} else if (a == "--outposts") {
 			outposts = true;
+		} else if (a == "--fleet") {
+			fleetList = true;
 		} else if (a == "--sf-add-item") {
 			sfAddItem.push_back(next());
 		} else if (a == "--sf-set-count") {
@@ -176,6 +185,7 @@ int StarfieldMain(int argc, char** argv)
 						"  --remove-retyped                delete change forms whose type in the plugins changed (the game skips them)\n"
 						"  --mods-not-installed [--plugins-txt f], --remove-not-installed [--also-disabled]\n"
 						"  --outposts                      list the outposts (name, beacon reference, cell)\n"
+						"  --fleet                         the player's ships: SQ_PlayerShip's PlayerShips list and the game's own owned-ship list\n"
 						"  --inventory <ref>, --face <NPC_>, --components, --actor-values, --quests   read a reference's cargo, a face, ships, the\n"
 						"                                  player's actor values, the quests\n"
 						"  --sf-add-item <ref>:<item>:<count>     add an item to a reference's inventory (player 14, a ship's reference)\n"
@@ -199,7 +209,7 @@ int StarfieldMain(int argc, char** argv)
 				"%s: not available for Starfield saves (they support: -o <out.sfs>, --describe, --report, --check, --forms [TYPE], --delete-form <form id>, --placeholder <plugin> <folder>, "
 				"--remove-unattached, --remove-undefined, --terminate-undefined, --remove-stranded-threads, --clear-floods, --remove-retyped, "
 				"--game <Starfield folder> | --data <Data folder>, --names, "
-				"--name <form id>, --inventory <form id>, --face <NPC_ form id>, --components, --outposts, --of-type <TYPE>, --actor-values, --language <en>, --plugins-txt <file>, --mods-not-installed, --remove-not-installed [--also-disabled], "
+				"--name <form id>, --inventory <form id>, --face <NPC_ form id>, --components, --outposts, --fleet, --of-type <TYPE>, --actor-values, --language <en>, --plugins-txt <file>, --mods-not-installed, --remove-not-installed [--also-disabled], "
 				"--sf-add-item, --sf-set-count, --sf-rename, --sf-set-level, --sf-set-av, --sf-set-av-mod, --sf-set-face; --help-sf explains them)\n",
 				a.c_str());
 			return 1;
@@ -317,6 +327,70 @@ int StarfieldMain(int argc, char** argv)
 		if (!ofType.empty() && db) {
 			for (const auto id : db->ofType(ofType)) {
 				std::printf("%08X  %s\n", id, db->describe(id).c_str());
+			}
+		}
+		if (fleetList) {
+			// the player's ships as the game keeps them: SQ_PlayerShip's aliases and the game's own owned-ship list (global
+			// data 6); per ship whether it is in each, its owner, the name the game shows, where it is and its state
+			const auto fl = PlayerFleetSF(*save);
+			if (!fl.ok) {
+				std::printf("SQ_PlayerShip's aliases: not read (%s)\n", fl.why.c_str());
+			} else {
+				std::printf("SQ_PlayerShip: home ship %08X, player ship %08X, previous home ship %08X, PlayerShips %zu ships\n", fl.homeShip, fl.playerShip,
+					fl.previousHomeShip, fl.ships.size());
+			}
+			if (!fl.ownedOk) {
+				std::printf("the game's owned-ship list: not read (%s)\n", fl.ownedWhy.c_str());
+			} else {
+				std::printf("the game's owned-ship list: home ship %08X, %zu ships\n", fl.ownedHome, fl.owned.size());
+			}
+			std::vector<std::uint32_t> all = fl.ships;
+			for (const auto f : fl.owned) {
+				if (!fl.inAlias(f)) {
+					all.push_back(f);
+				}
+			}
+			const auto names = ShipNamesSF(*save);
+			std::printf("%-8s  %-6s %-5s %-5s %-6s  %-8s %-8s %-9s  %s\n", "ship", "alias", "list", "owner", "flags", "cell", "base", "plugin", "name");
+			std::size_t mismatched = 0;
+			for (const auto f : all) {
+				const ChangeForm* cf = nullptr;
+				for (const auto& c : save->changeForms) {
+					if (IsReferenceChangeFormSF(c.typeCode()) && save->formIDOf(c.refID) == f) {
+						cf = &c;
+						break;
+					}
+				}
+				std::string name, owner = "-", flags, where = "-", base = "-";
+				if (cf && cf->version == 153) {
+					const auto d = DecodeReferenceSF(f, *cf);
+					name = TextDisplayNameSF(*save, *cf, d);
+					owner = OwnedByPlayerSF(*save, *cf, d) ? "you" : "-";
+					if (d.formFlagsOffset != SIZE_MAX && d.formFlagsOffset + 4 <= cf->data.size()) {
+						std::uint32_t ff;
+						std::memcpy(&ff, cf->data.data() + d.formFlagsOffset, 4);
+						flags = (ff & 0x20) ? "deleted" : (ff & 0x800) ? "disabled" : "";
+					}
+					if (d.cellRef != SIZE_MAX && d.cellRef < cf->sfRefs.size()) {
+						where = Fmt8(save->formIDOf(cf->sfRefs[d.cellRef]));
+					}
+				}
+				if (cf) {
+					if (const auto b = BaseObjectsSF(f, *cf); !b.empty()) {
+						base = Fmt8(save->formIDOf(b.front()));
+					}
+				}
+				if (const auto it = names.find(f); it != names.end() && it->second != name) {
+					name = name.empty() ? it->second : name + " (ship builder: " + it->second + ")";
+				}
+				const bool a = fl.inAlias(f), o = fl.inOwnedList(f);
+				mismatched += fl.ownedOk && a != o;
+				std::printf("%08X  %-6s %-5s %-5s %-8s  %-8s %-8s %-9s  %s%s%s\n", f, a ? "yes" : "no", !fl.ownedOk ? "?" : o ? "yes" : "no", owner.c_str(),
+					!cf ? "no-cf" : flags.c_str(), where.c_str(), base.c_str(), save->pluginOf(f).substr(0, 9).c_str(), name.c_str(),
+					f == fl.homeShip ? "  [home ship]" : "", f == fl.previousHomeShip ? "  [previous home ship]" : "");
+			}
+			if (fl.ownedOk) {
+				std::printf("%zu ships are in one list and not the other (alias = SQ_PlayerShip's PlayerShips, list = the game's owned-ship list)\n", mismatched);
 			}
 		}
 		if (outposts) {

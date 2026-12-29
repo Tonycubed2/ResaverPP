@@ -17423,6 +17423,34 @@ tr ""
 en "Did any of my SKSE plugins fail to load?"
 tr ""
 
+# AppStarfield.cpp:1370  const char* howTip = tr("How this is known: the game keeps two lists of your ships, and this reads both from the save: its own owned-ship "
+en "How this is known: the game keeps two lists of your ships, and this reads both from the save: its own owned-ship list (the one Game.GetPlayerOwnedShips, the crew menu and the ship technician's checks read) and the PlayerShips list of its quest SQ_PlayerShip (000174A2), which its scripts use; your home ship is that quest's HomeShip alias. Normally both lists hold the same ships. 'Owner: you' means the ship's own ownership data names the player (the game sets it when a ship joins your fleet)."
+tr "Cómo se sabe: el juego guarda dos listas de tus naves, y aquí se leen las dos del save: su propia lista de naves tuyas (la que leen Game.GetPlayerOwnedShips, el menú de tripulación y las revisiones del técnico de naves) y la lista PlayerShips de su misión SQ_PlayerShip (000174A2), que usan sus scripts; tu nave principal es el alias HomeShip de esa misión. Normalmente las dos listas tienen las mismas naves. «Dueño: tú» quiere decir que los datos de dueño de la propia nave nombran al jugador (el juego los pone cuando una nave entra en tu flota)."
+
+# AppStarfield.cpp:1397  ImGui::TextWrapped(tr("%zu ships are in only one of the game's two lists of your ships (see the Fleet column). A ship missing from "
+en "%zu ships are in only one of the game's two lists of your ships (see the Fleet column). A ship missing from PlayerShips is one the game's scripts do not know about."
+tr "%zu naves están en solo una de las dos listas de tus naves que lleva el juego (mira la columna Flota). Una nave que falta en PlayerShips es una que los scripts del juego no conocen."
+
+# AppStarfield.cpp:1454  GoodText(tr("In your fleet, not in PlayerShips"));
+en "In your fleet, not in PlayerShips"
+tr "En tu flota, no en PlayerShips"
+
+# AppStarfield.cpp:1456  ImGui::TextDisabled("%s", tr("In PlayerShips only"));
+en "In PlayerShips only"
+tr "Solo en PlayerShips"
+
+# AppStarfield.cpp:1466  r.fleet && fleet.ownedOk && !r.inAlias ? tr("In the game's owned-ship list, but not in SQ_PlayerShip's PlayerShips list: the game "
+en "In the game's owned-ship list, but not in SQ_PlayerShip's PlayerShips list: the game counts it as yours, its scripts do not know it. In the game, the console command cqf SQ_PlayerShip \"SQ_PlayerShipScript.debugUpdatePlayerShips\" adds every ship of the game's list to PlayerShips (the game's own script function; save first)."
+tr "En la lista de naves tuyas del propio juego, pero no en la lista PlayerShips de SQ_PlayerShip: el juego la cuenta como tuya, sus scripts no la conocen. En el juego, el comando de consola cqf SQ_PlayerShip \"SQ_PlayerShipScript.debugUpdatePlayerShips\" añade cada nave de la lista del juego a PlayerShips (la propia función de script del juego; guarda primero)."
+
+# AppStarfield.cpp:1470  : r.fleet && fleet.ownedOk && !r.inList ? tr("In SQ_PlayerShip's PlayerShips list, but not in the game's owned-ship list.")
+en "In SQ_PlayerShip's PlayerShips list, but not in the game's owned-ship list."
+tr "En la lista PlayerShips de SQ_PlayerShip, pero no en la lista de naves tuyas del propio juego."
+
+# AppStarfield.cpp:1353  r.name = shown.empty() || shown == it->second ? it->second : Fmt(tr("%s (ship builder: %s)"), shown.c_str(), it->second.c_str());
+en "%s (ship builder: %s)"
+tr "%s (constructor de naves: %s)"
+
 # ---- no longer used by the code (kept for reference; safe to delete) ----
 
 en "find (name, place, file)"

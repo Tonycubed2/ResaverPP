@@ -206,13 +206,27 @@ namespace ess
 	// them owned by the player (the 8th, a quest's prototype ship, has no owner saved).
 	inline constexpr std::uint32_t kPlayerShipQuestSF = 0x000174A2;
 	inline constexpr std::uint32_t kPlayerShipAliasSF = 0x00, kHomeShipAliasSF = 0x10, kPlayerShipsAliasSF = 0x12, kPreviousHomeShipAliasSF = 0x13;
+	// The game keeps a second list of its own: the owned-ship component of the player's entity, saved in global data 6
+	// (SaveGlobalData 0x141825820 type 6 -> 0x141822570 -> 0x14130fba0 / 0x14130ce90): u32 entity reference (0x400014 the
+	// player), u16, u32 home ship, u32 n + n ship references, u32, u32 m + m references (references as u32 of the 3-byte
+	// reference ID). Game.GetPlayerOwnedShips (0x14200bd70), the ship crew menu (ShipCrewData 0x14153cfe0) and the hangar's
+	// owned / home-ship checks (0x1413e56e0, 0x1413e34d0, 0x141a6be40) read that list (getter 0x14130feb0), not the alias.
+	// The two lists can differ: Janrith's save has 3 ships the player owns in the game's list and not in PlayerShips, and 2
+	// unowned ones in PlayerShips only (one of them the vanilla prototype 0017E6EC, which is so in other saves too).
 	struct SfPlayerFleet
 	{
 		bool                       ok = false;
 		std::string                why;  // when not ok
 		std::uint32_t              homeShip = 0, playerShip = 0, previousHomeShip = 0;  // 0: the alias is empty
 		std::vector<std::uint32_t> ships;  // PlayerShips, in the game's order
-		bool has(std::uint32_t a_ref) const { return std::find(ships.begin(), ships.end(), a_ref) != ships.end(); }
+		bool                       ownedOk = false;  // the game's owned-ship list was found (global data 6)
+		std::string                ownedWhy;         // when not
+		std::uint32_t              ownedHome = 0;    // the home ship that list names
+		std::vector<std::uint32_t> owned;            // the game's owned-ship list, in its order
+		bool inAlias(std::uint32_t a_ref) const { return std::find(ships.begin(), ships.end(), a_ref) != ships.end(); }
+		bool inOwnedList(std::uint32_t a_ref) const { return std::find(owned.begin(), owned.end(), a_ref) != owned.end(); }
+		// in either list: a ship the game treats as the player's somewhere
+		bool has(std::uint32_t a_ref) const { return inAlias(a_ref) || inOwnedList(a_ref); }
 	};
 	SfPlayerFleet PlayerFleetSF(const SaveFile& a_save);
 
@@ -445,7 +459,13 @@ namespace ess
 	// record is `u32 length, name, i32, u32 ship (3-byte reference ID), u16, u32 (reference ID), u32 (reference ID)`; the
 	// surrounding layout of that block is not decoded, so a record counts only when its ship is a reference in the save
 	// whose base object is one of the two IDs after it (true for every record in the 24 saves checked, 0 false hits).
+	// The ship reference can also carry its own ExtraTextDisplayData (extra 0x96: its constructor 0x14054d940 writes type
+	// 0x96), the display name the engine's references use, and the two can differ: Janrith's save, 001322DA's record says
+	// "Frontier" and its ExtraTextDisplayData "Golden Eagle"; Save1471, 001FB2B8 "Razorleaf" and "Rooster". Which one the
+	// game's ship menus show is not checked in the exe yet, so the Ships window shows both when they differ.
 	std::map<std::uint32_t, std::string> ShipNamesSF(const SaveFile& a_save);
+	// a reference's own ExtraTextDisplayData name (extra 0x96 holding a plain name: none of its flags 2/4/8); empty if none
+	std::string TextDisplayNameSF(const SaveFile& a_save, const ChangeForm& a_cf, const SfReferenceData& a_ref);
 	// Starfield: the player's outposts. An outpost is its beacon: a reference made in game (FF) whose base object is
 	// OutpostBeaconActivator (Starfield.esm ACTI 002C60E9; placed with its pack-in OutpostBeacon_Packin 0029A8C6). The
 	// outpost's name is the beacon's first string (checked on a save with 10 outposts: "Tau Ceti VIII-b Outpost 2",

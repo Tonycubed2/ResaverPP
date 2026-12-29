@@ -224,6 +224,77 @@ namespace ess
 			}
 		}
 		fl.ok = true;
+		// the game's own owned-ship list (global data 6, see Save.h). The block around it is not decoded, so the player's
+		// entry is found by its layout: u32 0x400014, u16, u32 home, u32 n, n ships, u32, u32 m, m references; it counts
+		// only when the home ship and every one of the n ships is a reference the save keeps a change form for. More than one
+		// such entry: not used (ownedWhy says so).
+		const GlobalData* gd = nullptr;
+		for (const auto* t : { &a_save.table1, &a_save.table2, &a_save.table3 }) {
+			for (const auto& g : *t) {
+				if (g.type == 6 && !gd) {
+					gd = &g;
+				}
+			}
+		}
+		if (!gd) {
+			fl.ownedWhy = "the save has no global data 6";
+			return fl;
+		}
+		const auto& d = gd->raw;
+		const auto  u32 = [&](std::size_t a_p) {
+			std::uint32_t v;
+			std::memcpy(&v, d.data() + a_p, 4);
+			return v;
+		};
+		const auto isRef = [&](std::uint32_t a_raw) {
+			if (a_raw >> 24) {
+				return false;
+			}
+			RefID r;
+			r.data = a_raw;
+			const auto* cf = const_cast<SaveFile&>(a_save).findChangeForm(r);
+			return cf && IsReferenceChangeFormSF(cf->typeCode()) && a_save.formIDOf(r) != 0;
+		};
+		const auto fidOf = [&](std::uint32_t a_raw) {
+			RefID r;
+			r.data = a_raw & 0xFFFFFF;
+			return a_save.formIDOf(r);
+		};
+		std::size_t found = 0;
+		for (std::size_t p = 0; p + 14 <= d.size(); ++p) {
+			if (u32(p) != 0x400014) {
+				continue;
+			}
+			const auto home = u32(p + 6), n = u32(p + 10);
+			if (n == 0 || n > 1024 || p + 14 + 4 * std::size_t(n) + 8 > d.size() || (home && !isRef(home))) {
+				continue;
+			}
+			const auto m = u32(p + 14 + 4 * std::size_t(n) + 4);
+			if (m > 1024 || p + 14 + 4 * std::size_t(n) + 8 + 4 * std::size_t(m) > d.size()) {
+				continue;
+			}
+			std::vector<std::uint32_t> ships;
+			bool                       good = true;
+			for (std::uint32_t i = 0; i < n && good; ++i) {
+				const auto v = u32(p + 14 + 4 * std::size_t(i));
+				good = isRef(v);
+				ships.push_back(fidOf(v));
+			}
+			if (!good) {
+				continue;
+			}
+			if (++found == 1) {
+				fl.owned = std::move(ships);
+				fl.ownedHome = home ? fidOf(home) : 0;
+			}
+		}
+		if (found == 1) {
+			fl.ownedOk = true;
+		} else {
+			fl.owned.clear();
+			fl.ownedHome = 0;
+			fl.ownedWhy = found ? "the player's owned-ship list was found more than once in global data 6" : "the player's owned-ship list was not found in global data 6";
+		}
 		return fl;
 	}
 
