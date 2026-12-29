@@ -43,6 +43,24 @@ namespace Game
 	const char* StateName();  // "menu", "loading", "game"
 	bool        InGame();
 
+	// (version 6) While another window is in front, the game stops its main loop, so no task runs. Read in Starfield.exe
+	// 1.16.244, the outer loop 0x14189d520 (id 99488): at 0x14189d5ee it calls GetActiveWindow; when that is not the game's
+	// window and the byte at 0x145f43260 is 0 (0x14189d631; two other tests before it) it does Sleep(16) and goes round
+	// again without calling the main loop 0x141888410. That byte is the value of the game's own setting
+	// bAlwaysActive:General (setting id 922871, 0x145f43258: value +8, name +0x18; built at 0x1401b9670, default 0).
+	// An Awake turns the setting on in memory for as long as it lives and 3 seconds more, then puts it back; nothing is
+	// written to an INI. A game that has it on already is left alone.
+	class Awake
+	{
+	public:
+		Awake();
+		~Awake();
+		Awake(const Awake&) = delete;
+		Awake& operator=(const Awake&) = delete;
+	};
+	// the state read again now, on the main thread; false when the game did not get to it in time
+	bool RefreshState(std::chrono::milliseconds a_timeout);
+
 	// a_fn on the game's main thread; false if it did not run within a_timeout (it still runs later)
 	bool AddTask(std::function<void()> a_fn);
 	bool RunOnMain(std::function<void()> a_fn, std::chrono::milliseconds a_timeout = 30s);

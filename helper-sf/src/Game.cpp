@@ -29,6 +29,10 @@ namespace Game
 		constexpr std::uint64_t kId_UI = 937580, kId_IsMenuOpen = 130467, kId_NameMainMenu = 130404, kId_NameLoadingMenu = 130402;
 		constexpr std::size_t   kRef_ParentCell = 0xB0;
 
+		// keeping the game running behind another window (Game.h, Awake)
+		std::uintptr_t          g_alwaysActive = 0;  // the game's setting bAlwaysActive:General
+		constexpr std::uint64_t kId_AlwaysActive = 922871;
+
 		std::filesystem::path PluginDir()
 		{
 			HMODULE self = nullptr;
@@ -123,6 +127,11 @@ namespace Game
 			if (!missing.empty()) {
 				spdlog::error("game state: Address Library ids {} not in {}: the helper cannot tell when a save is loaded, so its commands stay off", missing, name);
 				g_isMenuOpen = 0;
+			}
+			const auto active = find(kId_AlwaysActive);
+			g_alwaysActive = active ? g_base + active : 0;
+			if (!active) {
+				spdlog::warn("Address Library id {} not in {}: the game only answers while its window is in front", kId_AlwaysActive, name);
 			}
 			return true;
 		}
@@ -234,6 +243,78 @@ namespace Game
 		}
 	}
 
+	namespace
+	{
+		std::mutex                            g_awakeLock;
+		int                                   g_awakeCount = 0;
+		bool                                  g_awakeOurs = false;  // the setting was off and is on because of us
+		std::chrono::steady_clock::time_point g_awakeUntil;
+
+		// the setting's value byte, or null when what is there is not bAlwaysActive:General (then nothing is written)
+		volatile std::uint8_t* AlwaysActive()
+		{
+			static bool said = false;
+			if (!g_alwaysActive) {
+				return nullptr;
+			}
+			try {
+				const char* name = Read<const char*>(reinterpret_cast<const void*>(g_alwaysActive), 0x18);
+				auto*       value = reinterpret_cast<volatile std::uint8_t*>(g_alwaysActive + 8);
+				if (name && std::strcmp(name, "bAlwaysActive:General") == 0 && *value <= 1) {
+					return value;
+				}
+			} catch (...) {
+			}
+			if (!said) {
+				said = true;
+				spdlog::error("bAlwaysActive:General is not where the helper expects it: the game only answers while its window is in front");
+			}
+			return nullptr;
+		}
+	}
+
+	Awake::Awake()
+	{
+		std::scoped_lock l(g_awakeLock);
+		++g_awakeCount;
+		auto* v = AlwaysActive();
+		if (v && !*v) {
+			*v = 1;
+			g_awakeOurs = true;
+			spdlog::info("the game is kept running while its window is not in front (bAlwaysActive on)");
+		}
+	}
+
+	Awake::~Awake()
+	{
+		std::scoped_lock l(g_awakeLock);
+		if (--g_awakeCount || !g_awakeOurs) {
+			return;
+		}
+		// a moment longer: what the console was given last (a save, a notification) still has to run
+		g_awakeUntil = std::chrono::steady_clock::now() + 3s;
+		std::thread([] {
+			std::this_thread::sleep_for(3100ms);
+			std::scoped_lock l2(g_awakeLock);
+			if (g_awakeCount || !g_awakeOurs || std::chrono::steady_clock::now() < g_awakeUntil) {
+				return;  // another request came: its own end puts it back
+			}
+			if (auto* v = AlwaysActive()) {
+				*v = 0;
+			}
+			g_awakeOurs = false;
+			spdlog::info("bAlwaysActive is off again, as it was");
+		}).detach();
+	}
+
+	bool RefreshState(std::chrono::milliseconds a_timeout)
+	{
+		if (!g_isMenuOpen || g_stateBroken) {
+			return true;  // (said in the log; the state stays "main menu", so commands are refused)
+		}
+		return RunOnMain([] { ReadState(); }, a_timeout);
+	}
+
 	void StartStateWatch()
 	{
 		if (!g_isMenuOpen) {
@@ -255,7 +336,8 @@ namespace Game
 					}
 				} else if (!said && std::chrono::steady_clock::now() - sent > 30s) {
 					said = true;
-					spdlog::warn("game state: the game's main loop has not run a task for 30 seconds");
+					// (normal while another window is in front: the game stops its main loop then)
+					spdlog::info("game state: the game's main loop has not run for 30 seconds (it stops while another window is in front)");
 				}
 				std::this_thread::sleep_for(500ms);
 			}

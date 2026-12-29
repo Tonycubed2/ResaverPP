@@ -187,6 +187,12 @@ namespace Server
 				Game::Notify(arg(0), arg(1));
 				return { "OK" };
 			}
+			// the game stands still behind ReSaver's window: keep it running until this request is answered (Game.h, Awake).
+			// What it was doing when it stopped may be old news, so whether a save is loaded is read again first.
+			const Game::Awake awake;
+			if (!Game::RefreshState(kWait)) {
+				return err("the game is busy (it did not answer within 30 seconds)");
+			}
 			if (!Game::InGame()) {
 				return err(Game::CurrentState() == Game::State::kLoading ? "the game is on a loading screen" : "no game loaded yet (load a save first)");
 			}

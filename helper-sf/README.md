@@ -43,6 +43,11 @@ A new version needs a restart of the game. ReSaver Plus shows the version the ru
 **Versions 1 to 4 do not work in a loaded game:** they waited for a message SFSE never sends, so they always said "main
 menu" and refused every command. Version 5 asks the game itself whether a save is loaded.
 
+**Version 5 only worked while the game's window was in front:** Starfield stops completely while another window is in
+front, so with ReSaver Plus in front it answered "the game is busy". Version 6 keeps the game running while it answers
+(the game's own setting `bAlwaysActive`, in memory only, put back 3 seconds after the answer). The game world runs
+during that time, so be somewhere safe.
+
 The helper's log (it names the version, and says when a save is loaded) is `Documents\My Games\Starfield\SFSE\ReSaverHelper.log`.
 
 ## Settings (ReSaverHelper.ini)
