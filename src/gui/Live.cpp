@@ -132,6 +132,11 @@ void LiveLink::run()
 			}
 			HANDLE h = CreateFileW(proto::kPipeName, GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_EXISTING, 0, nullptr);
 			if (h == INVALID_HANDLE_VALUE) {
+				const bool busy = GetLastError() == ERROR_PIPE_BUSY;
+				{
+					std::lock_guard l(_m);
+					_info.pipeBusy = busy;
+				}
 				for (int i = 0; i < 20 && !_stop; ++i) {
 					std::this_thread::sleep_for(std::chrono::milliseconds(100));
 				}
@@ -157,6 +162,8 @@ void LiveLink::run()
 			_info.gameVersion = Field(r, 2);
 			_info.runtime = Field(r, 3);
 			_info.inGame = Field(r, 4) == "1";
+			_info.state = Field(r, 5);
+			_info.pipeBusy = false;
 			lastHello = clock::now();
 		}
 		Pending p;

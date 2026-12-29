@@ -195,8 +195,9 @@ bool App::helperAtLeast(int a_version) const
 	if (info.connected && info.runtime == "SF") {
 		// the Starfield helper (its own versions from 1): version 1 speaks Skyrim's 11 quest commands (QUEST, SETSTAGE,
 		// COMPLETE, STOP, RESET) and 12's rescue set without GATHER; nothing else
+		// (versions 1 to 4 never see that a save is loaded, so they can do none of it: 5 is the least)
 		// (its version 2 adds APPLY, MOVETO and GATHER with ids: asked for with sfHelperReady, not here)
-		return (a_version == 11 || a_version == 12) && std::atoi(info.helperVersion.c_str()) >= 1;
+		return (a_version == 11 || a_version == 12) && std::atoi(info.helperVersion.c_str()) >= kSfHelperMin;
 	}
 	if (info.connected && info.runtime == "NV") {
 		// the New Vegas helper (its own versions from 1): version 12's SAVEGAME / CONTROLS / RESCUE (no GATHER), and the
@@ -428,7 +429,14 @@ void App::drawLiveStatus()
 				  "(Legendary Edition has its own ReSaverHelper)."));
 		return;
 	}
-	TextColored(theme::Good(), Fmt(tr("Live game: %s %s%s"), info.runtime.c_str(), info.gameVersion.c_str(), info.inGame ? "" : tr(" (main menu)")));
+	const bool oldSf = info.runtime == "SF" && std::atoi(info.helperVersion.c_str()) < kSfHelperMin;  // (always says main menu)
+	TextColored(oldSf ? theme::Caution() : theme::Good(),
+		Fmt(tr("Live game: %s %s%s"), info.runtime.c_str(), info.gameVersion.c_str(),
+			oldSf ? Fmt(tr(" (ReSaverHelper %s: update it)"), info.helperVersion.c_str()).c_str()
+			: info.inGame ? "" : info.state == "loading" ? tr(" (loading screen)") : tr(" (main menu)")));
+	if (std::string why; info.runtime == "SF" && !sfHelperReady(1, why)) {
+		tips::Tip(why.c_str());
+	}
 }
 
 // ---- journal refresh (live) -----------------------------------------------------------------------

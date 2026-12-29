@@ -14187,6 +14187,41 @@ tr "飞船所有者已清除"
 en "Ship owner not changed: %s"
 tr "飞船所有者未更改：%s"
 
+# ---- Starfield: why the running game is not ready (ReSaverHelper for Starfield 5) ----
+
+en " (ReSaverHelper %s: update it)"
+tr ""
+
+en " (loading screen)"
+tr ""
+
+en "Running game: %s"
+tr ""
+
+en "Remove from fleet (%08X) is waiting: %s"
+tr ""
+
+en "Fix my fleet is waiting: %s"
+tr ""
+
+en "It runs by itself as soon as the game is ready. The helper's own log is Documents\\My Games\\Starfield\\SFSE\\ReSaverHelper.log."
+tr ""
+
+en "The game was found, but another ReSaver Plus window is already connected to it: close the other window."
+tr ""
+
+en "The game was not found. Start Starfield with sfse_loader.exe, with ReSaverHelper for Starfield %d or later installed (the optional file \"ReSaverHelper for Starfield\" on the ReSaver Plus page)."
+tr ""
+
+en "ReSaverHelper for Starfield %s was found, but %d or later is needed: install the optional file \"ReSaverHelper for Starfield\" from the ReSaver Plus page, then start the game again."
+tr ""
+
+en "ReSaverHelper for Starfield %s was found, but the game is on a loading screen."
+tr ""
+
+en "ReSaverHelper for Starfield %s was found, but the game is at the main menu: load a save in it."
+tr ""
+
 # ---- Starfield Ships window: the fleet in the running game (ReSaverHelper for Starfield 4) ----
 
 en "Read from the running game: %zu ships are only in the game's list."

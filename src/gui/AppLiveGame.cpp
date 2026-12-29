@@ -176,6 +176,8 @@ void App::drawLiveGame()
 			_liveEnabled = true;
 			saveSettings();
 		}
+	} else if (std::string why; sfg && !sfHelperReady(1, why)) {
+		Colored(theme::Caution(), why);
 	} else if (!info.connected) {
 		Colored(theme::Caution(), tr("Not connected to the game. Start Skyrim (with SKSE) with ReSaverHelper.dll installed in Data\\SKSE\\Plugins, "
 								  "or Fallout 4 (with F4SE and the Address Library) with the Fallout 4 ReSaverHelper.dll in Data\\F4SE\\Plugins "

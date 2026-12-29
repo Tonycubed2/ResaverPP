@@ -47,7 +47,8 @@ namespace sfse
 		};
 		using EventCallback = void (*)(Message* a_msg);
 
-		// sent by SFSE (sender "SFSE"); the load / save ones carry the save's name
+		// sent by SFSE (sender "SFSE"). SFSE 0.2.21 (sfse_1_16_244.dll) sends the first four only; the save / load ones are
+		// declared in its headers but never sent
 		enum : std::uint32_t
 		{
 			kMessage_PostLoad,

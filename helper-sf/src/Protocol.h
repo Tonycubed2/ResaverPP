@@ -13,6 +13,9 @@
 //                                     refused (OK 0 <why>) for the home ship and a ship not in PlayerShips
 //   SYNC / REMOVE reply OK <1 done | 0 refused | ? sent, not shown yet> <text> <the lists read again afterwards, as LIST>.
 //   ERR when the lists cannot be read (Game.h, ReadFleet).
+// Version 5: "in game" is read from the running game (Game.h, State), not from SFSE's load messages, which SFSE 0.2.21 never
+// sends: versions 1 to 4 always answered "no save loaded" and refused every command but HELLO, the options and NOTIFY.
+// HELLO has one more field after <in game>: menu, loading or game.
 // APPLY / MOVETO / GATHER reply OK 1 <commands run> (GATHER: OK <count> <commands>), OK 0 <why not>, or OK ? when the game
 // was busy. Everything else answers ERR.
 // One request per line, one reply line per request. Fields are separated by tabs; tab, newline and
@@ -70,7 +73,7 @@
 namespace proto
 {
 	inline constexpr const wchar_t* kPipeName = L"\\\\.\\pipe\\ReSaverHelper";
-	inline constexpr int            kHelperVersion = 4;
+	inline constexpr int            kHelperVersion = 5;
 
 	inline std::string Escape(const std::string& a_in)
 	{

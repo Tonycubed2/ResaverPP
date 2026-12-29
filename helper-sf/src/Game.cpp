@@ -8,7 +8,7 @@ namespace Game
 	{
 		std::uint32_t             g_version = 0;
 		sfse::SFSETaskInterface*  g_tasks = nullptr;
-		std::atomic<bool>         g_inGame = false;
+		std::atomic<State>        g_state = State::kMainMenu;
 		std::uintptr_t            g_base = 0;
 		std::uintptr_t            g_executeCommand = 0;  // the console's "run this command" (id 113576)
 		std::uintptr_t            g_consolePtr = 0;      // where the console object pointer is kept (id 938528)
@@ -24,6 +24,10 @@ namespace Game
 		constexpr std::uint64_t kId_PlayerPtr = 922868, kId_GameSystems = 126578, kId_OwnedShips = 83099, kId_SharedRelease = 126666,
 		                        kId_HandleTablePtr = 883285, kId_HandleLookup = 139363, kId_AliasIndex = 68420, kId_ReadLock = 123862;
 
+		// whether a save is loaded (Game.h, State)
+		std::uintptr_t g_statePlayerPtr = 0, g_uiPtr = 0, g_isMenuOpen = 0, g_nameMainMenu = 0, g_nameLoadingMenu = 0;
+		constexpr std::uint64_t kId_UI = 937580, kId_IsMenuOpen = 130467, kId_NameMainMenu = 130404, kId_NameLoadingMenu = 130402;
+		constexpr std::size_t   kRef_ParentCell = 0xB0;
 
 		std::filesystem::path PluginDir()
 		{
@@ -106,6 +110,20 @@ namespace Game
 				spdlog::info("fleet: player +{:X}, owned ships +{:X}, handle table +{:X}, alias index +{:X}", g_playerPtr - g_base,
 					g_ownedShips - g_base, g_handleTablePtr - g_base, g_aliasIndex - g_base);
 			}
+			const std::pair<std::uint64_t, std::uintptr_t*> stateIds[] = { { kId_PlayerPtr, &g_statePlayerPtr }, { kId_UI, &g_uiPtr },
+				{ kId_IsMenuOpen, &g_isMenuOpen }, { kId_NameMainMenu, &g_nameMainMenu }, { kId_NameLoadingMenu, &g_nameLoadingMenu } };
+			missing.clear();
+			for (const auto& [id, where] : stateIds) {
+				const auto off = find(id);
+				*where = off ? g_base + off : 0;
+				if (!off) {
+					missing += (missing.empty() ? "" : ", ") + std::to_string(id);
+				}
+			}
+			if (!missing.empty()) {
+				spdlog::error("game state: Address Library ids {} not in {}: the helper cannot tell when a save is loaded, so its commands stay off", missing, name);
+				g_isMenuOpen = 0;
+			}
 			return true;
 		}
 
@@ -167,8 +185,82 @@ namespace Game
 		return std::format("{}.{}.{}.{}", (g_version >> 24) & 0xFF, (g_version >> 16) & 0xFF, (g_version >> 4) & 0xFFF, g_version & 0xF);
 	}
 
-	void SetInGame(bool a_inGame) { g_inGame = a_inGame; }
-	bool InGame() { return g_inGame; }
+	State CurrentState() { return g_state; }
+	bool  InGame() { return g_state == State::kInGame; }
+
+	const char* StateName()
+	{
+		switch (g_state.load()) {
+		case State::kInGame: return "game";
+		case State::kLoading: return "loading";
+		default: return "menu";
+		}
+	}
+
+	namespace
+	{
+		std::atomic<bool> g_statePending = false, g_stateBroken = false;
+
+		// in the game's main loop
+		void ReadState()
+		{
+			static bool first = true;
+			try {
+				void* ui = *reinterpret_cast<void**>(g_uiPtr);
+				if (!ui) {
+					return;  // (the game is still starting)
+				}
+				using Name_t = const void* (*)();
+				using IsMenuOpen_t = bool (*)(void*, const void*);
+				const auto  open = reinterpret_cast<IsMenuOpen_t>(g_isMenuOpen);
+				const bool  menu = open(ui, reinterpret_cast<Name_t>(g_nameMainMenu)());
+				const bool  loading = open(ui, reinterpret_cast<Name_t>(g_nameLoadingMenu)());
+				const void* player = *reinterpret_cast<void**>(g_statePlayerPtr);
+				const bool  cell = player && Read<std::uintptr_t>(player, kRef_ParentCell) != 0;
+				const State old = g_state;
+				const State now = menu ? State::kMainMenu : loading ? State::kLoading : cell ? State::kInGame : old;
+				if (now != old || first) {
+					first = false;
+					g_state = now;
+					spdlog::info("game state: {} (main menu {}, loading screen {}, player {})",
+						now == State::kInGame ? "a save is loaded" : now == State::kLoading ? "loading screen" : "main menu, no save loaded",
+						menu ? "open" : "closed", loading ? "open" : "closed", cell ? "in a cell" : "not in a cell");
+				}
+			} catch (...) {
+				g_stateBroken = true;
+				g_state = State::kMainMenu;
+				spdlog::error("game state: reading it failed; the helper's commands stay off until the game is restarted");
+			}
+		}
+	}
+
+	void StartStateWatch()
+	{
+		if (!g_isMenuOpen) {
+			return;  // (said in LoadOffsets)
+		}
+		std::thread([] {
+			auto sent = std::chrono::steady_clock::now();
+			bool said = false;
+			while (!g_stateBroken) {
+				if (!g_statePending) {
+					said = false;
+					sent = std::chrono::steady_clock::now();
+					g_statePending = true;
+					if (!AddTask([] {
+							ReadState();
+							g_statePending = false;
+						})) {
+						g_statePending = false;
+					}
+				} else if (!said && std::chrono::steady_clock::now() - sent > 30s) {
+					said = true;
+					spdlog::warn("game state: the game's main loop has not run a task for 30 seconds");
+				}
+				std::this_thread::sleep_for(500ms);
+			}
+		}).detach();
+	}
 
 	bool AddTask(std::function<void()> a_fn)
 	{

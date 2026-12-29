@@ -25,19 +25,14 @@ namespace
 			if (!g_started) {
 				g_started = true;
 				Server::Start();
+				Game::StartStateWatch();
 				Rescue::StartHotkey();
 			}
 			break;
-		case sfse::SFSEMessagingInterface::kMessage_PreLoadGame:
-			Game::SetInGame(false);
-			break;
 		case sfse::SFSEMessagingInterface::kMessage_PostLoadGame:
-			// (SFSE sends it after the game's load function returns, whatever it returned; the save's name is the data)
-			Game::SetInGame(true);
-			spdlog::info("game loaded: {}", a_msg->data ? std::string(static_cast<const char*>(a_msg->data), a_msg->dataLen) : std::string());
-			break;
-		case sfse::SFSEMessagingInterface::kMessage_PostSaveGame:
-			Game::SetInGame(true);  // (a new game is never "loaded": its first save tells the helper a game runs)
+			// (only logged: SFSE 0.2.21 never sends the save / load messages, so whether a save is loaded is read from the game
+			// itself: Game::StartStateWatch)
+			spdlog::info("SFSE says a save was loaded: {}", a_msg->data ? std::string(static_cast<const char*>(a_msg->data), a_msg->dataLen) : std::string());
 			break;
 		default:
 			break;

@@ -696,7 +696,10 @@ std::string App::aiSystemPrompt()
 	const auto li = _live.info();
 	if (li.connected) {
 		s += "- running game: connected (ReSaverHelper " + li.helperVersion + ", " + (ag::HelperIsFo4(li.runtime) ? "Fallout 4 " : ag::HelperIsSf(li.runtime) ? "Starfield " : ag::HelperIsNv(li.runtime) ? "New Vegas " : "") + "game " +
-		     li.gameVersion + " " + li.runtime + ", " + (li.inGame ? "a save is loaded" : "at the main menu, no save loaded") + ")\n";
+		     li.gameVersion + " " + li.runtime + ", " + (li.inGame ? "a save is loaded"
+		     : ag::HelperIsSf(li.runtime) && std::atoi(li.helperVersion.c_str()) < kSfHelperMin
+		         ? "this helper version cannot tell whether a save is loaded and refuses every in-game command: the user must install ReSaverHelper for Starfield 5 or later and restart the game"
+		         : "at the main menu, no save loaded") + ")\n";
 		if (ag::HelperIsFo4(li.runtime) != ag::IsFo4(game) || ag::HelperIsSf(li.runtime) != ag::IsSf(game) || ag::HelperIsNv(li.runtime) != ag::IsNv(game)) {
 			s += "  (the running game is not the game of the open save)\n";
 		}

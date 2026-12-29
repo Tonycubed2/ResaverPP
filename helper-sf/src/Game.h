@@ -22,8 +22,26 @@ namespace Game
 	bool        Init(std::uint32_t a_runtimeVersion, sfse::SFSETaskInterface* a_tasks);
 	std::string GameVersion();  // "1.16.244.0"
 
-	void SetInGame(bool a_inGame);
-	bool InGame();
+	// (version 5) Whether a save is loaded, read from the running game twice a second, in a task SFSE runs in its hook of
+	// 0x1428d7fd0, which the game's main loop 0x141888410 calls every frame, before its main menu checks. SFSE 0.2.21 declares save / load messages
+	// (types 4 to 7) but never sends them: its dispatcher is called for types 0 to 3 only (sfse_1_16_244.dll 0x1800085b3,
+	// 0x1800085d1, 0x18000d274, 0x18000d28f). Read in Starfield.exe 1.16.244:
+	//  - the menu system (pointer at id 937580, 0x145fd9b80) and its IsMenuOpen (id 130467, 0x142544220 (ui, name)): true
+	//    while the menu's flag 0x40 is set (+0xC0; set by the menu's open virtual 0x142551d30, cleared by 0x142551d50)
+	//  - the names "MainMenu" (id 130404, 0x14253d330) and "LoadingMenu" (id 130402, 0x14253d230), the game's own strings
+	//  - the player (id 922868) and its parent cell, +0xB0 (what ObjectReference.GetParentCell, 0x14208b990, returns)
+	// Main menu open: kMainMenu. Loading screen open: kLoading. Neither, and the player is in a cell: kInGame. Neither, and no
+	// cell: the state stays what it was.
+	enum class State
+	{
+		kMainMenu,
+		kLoading,
+		kInGame
+	};
+	void        StartStateWatch();
+	State       CurrentState();
+	const char* StateName();  // "menu", "loading", "game"
+	bool        InGame();
 
 	// a_fn on the game's main thread; false if it did not run within a_timeout (it still runs later)
 	bool AddTask(std::function<void()> a_fn);

@@ -1705,49 +1705,48 @@ namespace ess
 			return out;
 		}
 		const auto& d = g->raw;
-		const auto  u32 = [&](std::size_t a_p) {
-			std::uint32_t v;
-			std::memcpy(&v, d.data() + a_p, 4);
+		std::size_t p = 0;
+		bool        ok = true;
+		const auto  u32 = [&]() -> std::uint32_t {
+			std::uint32_t v = 0;
+			if (!ok || d.size() - p < 4) {
+				ok = false;
+				return 0;
+			}
+			std::memcpy(&v, d.data() + p, 4);
+			p += 4;
 			return v;
 		};
-		const auto refOf = [](std::uint32_t a_v) {
-			RefID r;
-			r.data = a_v & 0xFFFFFF;
-			return r;
+		const auto skip = [&](std::uint64_t a_n) {
+			if (!ok || a_n > d.size() - p) {
+				ok = false;
+				return;
+			}
+			p += static_cast<std::size_t>(a_n);
 		};
-		for (std::size_t p = 0; p + 4 <= d.size(); ++p) {
-			const auto n = u32(p);
-			if (n == 0 || n > 127 || p + 4 + n + 18 > d.size()) {
-				continue;
+		// the ships' replaced parts
+		for (auto n = u32(); ok && n; --n) {
+			skip(4 + 2 + 4);
+			const auto pairs = u32();
+			skip(4 + std::uint64_t{ pairs } * 8);
+		}
+		// the ships built in the ship builder
+		for (auto n = u32(); ok && n; --n) {
+			RefID ship;
+			ship.data = u32();
+			skip(2 + 4 + 4);
+			skip(std::uint64_t{ u32() } * 4);
+			skip(std::uint64_t{ u32() } * 72);
+			const auto length = u32();
+			const auto at = p;
+			skip(std::uint64_t{ length } + 4);
+			if (!ok || (ship.data >> 24)) {
+				break;
 			}
-			bool text = true;
-			for (std::size_t i = 0; i < n && text; ++i) {
-				text = d[p + 4 + i] >= 0x20 && d[p + 4 + i] < 0x7F;
+			const auto* cf = const_cast<SaveFile&>(a_save).findChangeForm(ship);
+			if (length && cf && IsReferenceChangeFormSF(cf->typeCode())) {
+				out[a_save.formIDOf(ship)] = std::string(reinterpret_cast<const char*>(d.data() + at), length);
 			}
-			if (!text) {
-				continue;
-			}
-			const auto q = p + 4 + n;
-			const auto ship = u32(q + 4), a = u32(q + 10), b = u32(q + 14);
-			if ((ship | a | b) >> 24) {
-				continue;
-			}
-			const auto* cf = const_cast<SaveFile&>(a_save).findChangeForm(refOf(ship));
-			if (!cf || !IsReferenceChangeFormSF(cf->typeCode())) {
-				continue;
-			}
-			const auto fid = a_save.formIDOf(refOf(ship));
-			const auto fa = a_save.formIDOf(refOf(a)), fb = a_save.formIDOf(refOf(b));
-			bool baseMatches = false;
-			for (const auto& base : BaseObjectsSF(fid, *cf)) {
-				const auto bf = a_save.formIDOf(base);
-				baseMatches = baseMatches || (bf && (bf == fa || bf == fb));
-			}
-			if (!baseMatches) {
-				continue;
-			}
-			out[fid] = std::string(reinterpret_cast<const char*>(d.data() + p + 4), n);
-			p = q + 17;
 		}
 		return out;
 	}

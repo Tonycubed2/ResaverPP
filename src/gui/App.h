@@ -746,6 +746,7 @@ private:
 		std::vector<int>             group;    // per effect (SfFxGroup)
 	} _sfFx;
 	int                                   sfMagicKind(std::uint32_t a_formID) const;  // 1 magic item, 0 not, -1 not known
+	static constexpr int                  kSfHelperMin = 5;  // the first Starfield helper that knows when a save is loaded
 	bool                                  sfHelperReady(int a_version, std::string& a_why) const;  // Starfield helper a_version+, in game
 	void                                  liveMoveToSF(std::uint32_t a_formID, const std::string& a_name);  // helper 2 MOVETO
 	void                                  liveFleetSF(const std::string& a_sub, std::uint32_t a_ship = 0);  // helper 4 FLEET LIST / SYNC / REMOVE

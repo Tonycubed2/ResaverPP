@@ -1654,6 +1654,38 @@ void TestStarfieldQuest()
 	Check(!PlayerFleetSF(*s).ok, "sf fleet: no running data, nothing read");
 	s->changeForms.clear();
 	Check(!PlayerFleetSF(*s).ok, "sf fleet: no SQ_PlayerShip change form");
+
+	// ship builder names (global data 4): the name ends its own ship's record, it does not start the next one's
+	{
+		std::vector<std::uint8_t> d;
+		const auto                u32 = [&](std::uint32_t v) { for (int i = 0; i < 4; ++i) d.push_back(static_cast<std::uint8_t>(v >> (8 * i))); };
+		u32(1);  // one ship with a replaced part
+		u32(0x43F7E8), d.insert(d.end(), 2, 0), u32(0x8E50ED), u32(1), u32(0), u32(1), u32(2);
+		u32(2);  // two built ships
+		for (const auto& [ship, name] : { std::pair<std::uint32_t, std::string>{ 0x43F7E8, "Frontier" }, { 0x5322DA, "Golden Eagle" } }) {
+			u32(ship), d.insert(d.end(), 2, 0), u32(0x40B730), u32(0x8E50ED), u32(1), u32(7), u32(1);
+			d.insert(d.end(), 72, 0);
+			u32(static_cast<std::uint32_t>(name.size()));
+			d.insert(d.end(), name.begin(), name.end());
+			u32(0xFFFFFFFF);
+			ChangeForm sc;
+			sc.typeField = 0;
+			sc.version = 153;
+			sc.refID.data = ship;
+			s->changeForms.push_back(sc);
+		}
+		GlobalData g;
+		g.type = 4;
+		g.raw = d;
+		s->table1.clear();
+		s->table1.push_back(std::move(g));
+		s->reindexChangeForms();
+		auto names = ShipNamesSF(*s);
+		Check(names.size() == 2 && names[0x0003F7E8] == "Frontier" && names[0x001322DA] == "Golden Eagle", "sf ship names: each name on its own ship");
+		s->table1[0].raw.resize(d.size() - 5);
+		names = ShipNamesSF(*s);
+		Check(names.size() == 1 && names[0x0003F7E8] == "Frontier", "sf ship names: a cut record is left out");
+	}
 }
 
 void TestStarfieldXP()

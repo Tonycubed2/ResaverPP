@@ -20,6 +20,8 @@ public:
 		bool        connected = false;
 		bool        inGame = false;  // a save is loaded in the game
 		std::string helperVersion, gameVersion, runtime;
+		std::string state;             // ReSaverHelper for Starfield 5+: "menu", "loading" or "game" ("" from the other helpers)
+		bool        pipeBusy = false;  // not connected: the helper is there, but another program (a second ReSaver) holds its one connection
 	};
 	// reply fields after the request id: "OK" or "ERR", then the command's fields
 	using Reply = std::vector<std::string>;

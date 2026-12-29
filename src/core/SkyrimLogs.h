@@ -48,7 +48,7 @@ namespace ess::logs
 	// Collect all logs takes them), newest first
 	std::vector<LogFile> FindGameLogs(const std::vector<std::filesystem::path>& a_myGames,
 		const std::vector<std::filesystem::path>& a_extra, bool a_fo4, bool a_sf = false);
-	// Starfield: My Games\Starfield\SFSE (sfse.txt, sfse_loader.txt, ReSaverHelper.log), SFSE\Logs (the plugins' own
+	// Starfield: My Games\Starfield\SFSE (ReSaverHelper.log), SFSE\Logs (sfse.txt, sfse_loader.txt, the plugins' own
 	// logs), Logs\Script (Papyrus) and the INI files in My Games\Starfield
 	Kind                 KindOf(const std::filesystem::path& a_file);
 

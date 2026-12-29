@@ -754,13 +754,11 @@ void App::detailChangeFormSF(std::uint64_t k)
 		}
 		// in the running game (the Starfield helper, an SFSE plugin): the game's own console commands for this quest
 		if (c->refID.type() != RefID::Type::kCreated && ImGui::CollapsingHeader(trId("In the running game"), ImGuiTreeNodeFlags_DefaultOpen)) {
-			const auto info = _live.info();
-			const bool ready = info.connected && info.inGame && liveSF() && helperAtLeast(11);
+			std::string why;
+			const bool  ready = sfHelperReady(1, why);
 			if (!ready) {
 				ImGui::PushTextWrapPos(0);
-				ImGui::TextDisabled("%s", !info.connected ? tr("Not connected: start Starfield with SFSE and the Starfield ReSaverHelper.dll installed.")
-											  : !liveSF()   ? tr("The game connected is not Starfield.")
-															: tr("Load a save in the game first."));
+				ImGui::TextDisabled("%s", why.c_str());
 				ImGui::PopTextWrapPos();
 			}
 			ImGui::BeginDisabled(!ready || _live.busy());
@@ -1191,10 +1189,11 @@ void App::drawQuestsSF()
 		ImGui::PopTextWrapPos();
 	}
 	{
-		const auto info = _live.info();
-		ImGui::TextDisabled("%s", !info.connected ? tr("Running game: not connected (start Starfield with sfse_loader.exe to use the helper).")
-								  : !info.inGame  ? tr("Running game: connected, at the main menu. Load a save in the game to use its quest commands.")
-												  : tr("Running game: connected, a save is loaded. Open a quest for its commands."));
+		std::string why;
+		const bool  ready = sfHelperReady(1, why);
+		ImGui::PushTextWrapPos(0);
+		ImGui::TextDisabled("%s", ready ? tr("Running game: connected, a save is loaded. Open a quest for its commands.") : Fmt(tr("Running game: %s"), why.c_str()).c_str());
+		ImGui::PopTextWrapPos();
 	}
 	ImGui::SetNextItemWidth(ui::S(260));
 	ImGui::InputTextWithHint("##qf", tr("filter (name or form ID)"), filter, sizeof(filter));
@@ -1491,13 +1490,15 @@ void App::drawShipsSF()
 		}
 		if (!st.waitSub.empty()) {
 			ImGui::PushStyleColor(ImGuiCol_Text, theme::Caution());
-			ImGui::TextWrapped("%s", tr("Starfield must be running with the ReSaver helper (ReSaverHelper for Starfield 4 or later) and a save loaded. Waiting for it..."));
+			ImGui::TextWrapped("%s", (st.waitSub == "REMOVE" ? Fmt(tr("Remove from fleet (%08X) is waiting: %s"), st.waitShip, why.c_str())
+														  : Fmt(tr("Fix my fleet is waiting: %s"), why.c_str())).c_str());
 			ImGui::PopStyleColor();
 			if (ImGui::SmallButton(tr("Stop waiting"))) {
 				st.waitSub.clear();
 			}
 			if (ImGui::IsItemHovered()) {
-				ImGui::SetTooltip("%s", why.c_str());
+				ImGui::SetTooltip("%s", tr("It runs by itself as soon as the game is ready. The helper's own log is "
+										   "Documents\\My Games\\Starfield\\SFSE\\ReSaverHelper.log."));
 			}
 		}
 		if (st.have) {
@@ -1674,7 +1675,9 @@ void App::drawShipEditMenuSF(const RefID& a_ref, const std::string& a_name, std:
 	// in the running game only (helper 4 FLEET REMOVE: the game's own SQ_PlayerShipScript.RemovePlayerShip, as when a ship is
 	// sold); the save file is not written for it: RemoveRef's side effects depend on the running game's state
 	auto&      st = g_fleetLiveSF;
-	const bool home = st.have ? st.live.home == a_fid : a_fleet == 2;
+	std::string liveWhy;
+	const bool  liveReady = sfHelperReady(kFleetHelperSF, liveWhy);
+	const bool  home = st.have ? st.live.home == a_fid : a_fleet == 2;
 	const bool removeOk = a_fleet != 0 && !home && a_inAlias && !st.busy;
 	if (ImGui::MenuItem(tr("Remove from fleet (in game)"), nullptr, false, removeOk)) {
 		confirm(tr("Remove from fleet (in game)"),
@@ -1699,8 +1702,9 @@ void App::drawShipEditMenuSF(const RefID& a_ref, const std::string& a_name, std:
 								: !a_inAlias ? tr("The ship is only in the game's list, not in PlayerShips: the game's RemovePlayerShip does nothing "
 												  "for it. Use \"Fix my fleet (in game)\" first.")
 								: st.busy ? tr("Waiting for the game's answer to the last fleet action.")
-										  : tr("In the running game: the game's own RemovePlayerShip (what it runs when you sell a ship) takes the "
-											   "ship out of both lists and clears its owner. You get no credits. This save file is not changed."));
+										  : (std::string(tr("In the running game: the game's own RemovePlayerShip (what it runs when you sell a ship) takes the "
+														   "ship out of both lists and clears its owner. You get no credits. This save file is not changed.")) +
+												(liveReady ? "" : "\n\n" + liveWhy)).c_str());
 	}
 	ImGui::MenuItem(tr("Make home ship"), nullptr, false, false);
 	if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
@@ -2009,12 +2013,20 @@ void App::drawActorValuesSF(const RefID& a_ref)
 	}
 }
 
-// the running game is Starfield with ReSaverHelper for Starfield a_version or later and a game loaded ("" in a_why), else why not
+// the running game is Starfield with ReSaverHelper for Starfield a_version or later and a game loaded ("" in a_why), else what
+// exactly is missing. Versions 1 to 4 never know that a save is loaded (they wait for messages SFSE does not send), so
+// everything in the running game needs kSfHelperMin at least.
 bool App::sfHelperReady(int a_version, std::string& a_why) const
 {
+	a_version = std::max(a_version, kSfHelperMin);
 	const auto info = _live.info();
 	if (!info.connected) {
-		a_why = Fmt(tr("Needs the game running with ReSaverHelper for Starfield (version %d or later)."), a_version);
+		a_why = !_liveEnabled ? std::string(tr("The link to the running game is switched off in Options > Settings."))
+		        : info.pipeBusy
+		            ? std::string(tr("The game was found, but another ReSaver Plus window is already connected to it: close the other window."))
+		            : Fmt(tr("The game was not found. Start Starfield with sfse_loader.exe, with ReSaverHelper for Starfield %d or later installed "
+		                     "(the optional file \"ReSaverHelper for Starfield\" on the ReSaver Plus page)."),
+		                  a_version);
 		return false;
 	}
 	if (info.runtime != "SF") {
@@ -2022,11 +2034,15 @@ bool App::sfHelperReady(int a_version, std::string& a_why) const
 		return false;
 	}
 	if (std::atoi(info.helperVersion.c_str()) < a_version) {
-		a_why = Fmt(tr("Needs ReSaverHelper for Starfield version %d or later (the game has version %s)."), a_version, info.helperVersion.c_str());
+		a_why = Fmt(tr("ReSaverHelper for Starfield %s was found, but %d or later is needed: install the optional file \"ReSaverHelper for "
+					   "Starfield\" from the ReSaver Plus page, then start the game again."),
+			info.helperVersion.c_str(), a_version);
 		return false;
 	}
 	if (!info.inGame) {
-		a_why = tr("Load a save in the game first.");
+		a_why = info.state == "loading"
+		            ? Fmt(tr("ReSaverHelper for Starfield %s was found, but the game is on a loading screen."), info.helperVersion.c_str())
+		            : Fmt(tr("ReSaverHelper for Starfield %s was found, but the game is at the main menu: load a save in it."), info.helperVersion.c_str());
 		return false;
 	}
 	a_why.clear();

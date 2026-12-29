@@ -167,7 +167,7 @@ namespace Server
 			auto        err = [](std::string m) { return std::vector<std::string>{ "ERR", std::move(m) }; };
 
 			if (cmd == "HELLO") {
-				return { "OK", "ReSaverHelper", std::to_string(proto::kHelperVersion), Game::GameVersion(), "SF", Game::InGame() ? "1" : "0" };
+				return { "OK", "ReSaverHelper", std::to_string(proto::kHelperVersion), Game::GameVersion(), "SF", Game::InGame() ? "1" : "0", Game::StateName() };
 			}
 			if (cmd == "GETOPTION") {
 				const auto v = Settings::GetOption(arg(0));
@@ -188,7 +188,7 @@ namespace Server
 				return { "OK" };
 			}
 			if (!Game::InGame()) {
-				return err("no game loaded yet (load a save first)");
+				return err(Game::CurrentState() == Game::State::kLoading ? "the game is on a loading screen" : "no game loaded yet (load a save first)");
 			}
 			if (cmd == "QUEST") {
 				const auto formID = ParseHex(arg(0));

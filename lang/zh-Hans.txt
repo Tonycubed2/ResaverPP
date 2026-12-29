@@ -14187,6 +14187,41 @@ tr "飞船所有者已清除"
 en "Ship owner not changed: %s"
 tr "飞船所有者未更改：%s"
 
+# ---- Starfield: why the running game is not ready (ReSaverHelper for Starfield 5) ----
+
+en " (ReSaverHelper %s: update it)"
+tr "（ReSaverHelper %s：请更新）"
+
+en " (loading screen)"
+tr "（加载画面）"
+
+en "Running game: %s"
+tr "运行中的游戏：%s"
+
+en "Remove from fleet (%08X) is waiting: %s"
+tr "“从舰队移除”（%08X）正在等待：%s"
+
+en "Fix my fleet is waiting: %s"
+tr "“修复我的舰队”正在等待：%s"
+
+en "It runs by itself as soon as the game is ready. The helper's own log is Documents\\My Games\\Starfield\\SFSE\\ReSaverHelper.log."
+tr "游戏准备好后会自动执行。助手自己的日志是 Documents\\My Games\\Starfield\\SFSE\\ReSaverHelper.log。"
+
+en "The game was found, but another ReSaver Plus window is already connected to it: close the other window."
+tr "已找到游戏，但另一个 ReSaver Plus 窗口已连接到它：请关闭那个窗口。"
+
+en "The game was not found. Start Starfield with sfse_loader.exe, with ReSaverHelper for Starfield %d or later installed (the optional file \"ReSaverHelper for Starfield\" on the ReSaver Plus page)."
+tr "未找到游戏。请用 sfse_loader.exe 启动 Starfield，并安装 ReSaverHelper for Starfield %d 或更高版本（ReSaver Plus 页面上的可选文件“ReSaverHelper for Starfield”）。"
+
+en "ReSaverHelper for Starfield %s was found, but %d or later is needed: install the optional file \"ReSaverHelper for Starfield\" from the ReSaver Plus page, then start the game again."
+tr "已找到 ReSaverHelper for Starfield %s，但需要 %d 或更高版本：请从 ReSaver Plus 页面安装可选文件“ReSaverHelper for Starfield”，然后重新启动游戏。"
+
+en "ReSaverHelper for Starfield %s was found, but the game is on a loading screen."
+tr "已找到 ReSaverHelper for Starfield %s，但游戏正处于加载画面。"
+
+en "ReSaverHelper for Starfield %s was found, but the game is at the main menu: load a save in it."
+tr "已找到 ReSaverHelper for Starfield %s，但游戏在主菜单：请在游戏中加载存档。"
+
 # ---- Starfield Ships window: the fleet in the running game (ReSaverHelper for Starfield 4) ----
 
 en "Read from the running game: %zu ships are only in the game's list."

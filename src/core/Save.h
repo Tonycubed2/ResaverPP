@@ -455,14 +455,13 @@ namespace ess
 	// sets the level and the XP into it (0 .. what the level needs); also the header's level / XP (the load menu)
 	bool SetPlayerLevelSF(SaveFile& a_save, std::uint16_t a_level, float a_xpIntoLevel, const std::function<bool(std::uint32_t)>& a_isActorValue,
 		std::string* a_why = nullptr);
-	// Starfield: the names the player gave ships (global data type 4, table 1), by the ship reference's form ID. A name
-	// record is `u32 length, name, i32, u32 ship (3-byte reference ID), u16, u32 (reference ID), u32 (reference ID)`; the
-	// surrounding layout of that block is not decoded, so a record counts only when its ship is a reference in the save
-	// whose base object is one of the two IDs after it (true for every record in the 24 saves checked, 0 false hits).
-	// The ship reference can also carry its own ExtraTextDisplayData (extra 0x96: its constructor 0x14054d940 writes type
-	// 0x96), the display name the engine's references use, and the two can differ: Janrith's save, 001322DA's record says
-	// "Frontier" and its ExtraTextDisplayData "Golden Eagle"; Save1471, 001FB2B8 "Razorleaf" and "Rooster". Which one the
-	// game's ship menus show is not checked in the exe yet, so the Ships window shows both when they differ.
+	// Starfield: the names the player gave ships (global data type 4, table 1), by the ship reference's form ID. The block:
+	//   u32 n, n x { u32 ship, u16, u32 base, u32 m, u32, m x (u32, u32) }                (replaced parts)
+	//   u32 n, n x { u32 ship, u16, u32 plugin base, u32 made base, u32 k, k x u32, u32 parts, parts x 72 bytes (part, position,
+	//                rotation, colours), u32 length, name, i32 }                          (ships built in the ship builder)
+	// The name ends its own ship's record. (Up to 136 this read it as the start of the next ship's, so every name was shown on
+	// the ship after it: Janrith's 0015C8FA "Prototype Ship" was called "Golden Eagle", which is 001322DA.) Read right, the
+	// names are the same as the references' own ExtraTextDisplayData (extra 0x96) in Janrith's save.
 	std::map<std::uint32_t, std::string> ShipNamesSF(const SaveFile& a_save);
 	// a reference's own ExtraTextDisplayData name (extra 0x96 holding a plain name: none of its flags 2/4/8); empty if none
 	std::string TextDisplayNameSF(const SaveFile& a_save, const ChangeForm& a_cf, const SfReferenceData& a_ref);

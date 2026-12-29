@@ -38,7 +38,12 @@ a stuck game.
 Put `ReSaverHelper.dll` (and `ReSaverHelper.ini`) in `Data\SFSE\Plugins` (or install the zip as a mod in your mod
 manager). Start the game with `sfse_loader.exe`.
 
-The helper's log is `Documents\My Games\Starfield\SFSE\ReSaverHelper.log`.
+A new version needs a restart of the game. ReSaver Plus shows the version the running game has.
+
+**Versions 1 to 4 do not work in a loaded game:** they waited for a message SFSE never sends, so they always said "main
+menu" and refused every command. Version 5 asks the game itself whether a save is loaded.
+
+The helper's log (it names the version, and says when a save is loaded) is `Documents\My Games\Starfield\SFSE\ReSaverHelper.log`.
 
 ## Settings (ReSaverHelper.ini)
 
@@ -49,7 +54,8 @@ The helper's log is `Documents\My Games\Starfield\SFSE\ReSaverHelper.log`.
 ## How it works
 
 Everything it does in the game goes through the game's own console (the function Starfield itself uses to run console
-commands) and reads quests straight from the game. Its three addresses come from the Address Library by id, so a game
+commands) and reads quests, the ship lists and whether a save is loaded straight from the game. Its addresses come from the
+Address Library by id, so a game
 update needs only the new Address Library file, as long as Bethesda does not change those functions.
 
 ## License

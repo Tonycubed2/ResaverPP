@@ -1010,7 +1010,7 @@ project; you do the coding, building, delivering and publishing.
   - SQ_PlayerShipScript (Starfield - Misc.ba2) has debugUpdatePlayerShips(): PlayerShips.AddRef for every ship of
     Game.GetPlayerOwnedShips(); RemovePlayerShip(ship) only acts on a ship in PlayerShips that is not the home ship.
     Console: cqf (CallQuestFunction, "second parameter is the function") and cgf exist in the exe's command table.
-  - Names: extra 0x96 is ExtraTextDisplayData (ctor 0x14054d940 writes type byte +0x12 = 0x96). It differs from the global
+  - Names (WRONG, see Helper for Starfield 5 below: ShipNamesSF was off by one ship): extra 0x96 is ExtraTextDisplayData (ctor 0x14054d940 writes type byte +0x12 = 0x96). It differs from the global
     data 4 ship builder record ShipNamesSF reads (001322DA "Golden Eagle" / "Frontier", 0015C8FA "Prototype Ship" /
     "Golden Eagle", FF0FC236 "Black Dragon" / "Prototype Ship"; Save1471 001FB2B8 "Rooster" / "Razorleaf"). Which the game's
     menus show is not checked: the Ships window shows "display (ship builder: record)" when they differ.
@@ -1037,6 +1037,24 @@ project; you do the coding, building, delivering and publishing.
   "Check the game (again)", per-ship "Remove from fleet (in game)" with a confirm (greyed: home ship, not in
   PlayerShips); reply parsing src/core/FleetLiveSF (unit test TestFleetLiveSF). NOT run in game yet: cqf from the helper,
   the memory reads and the REMOVE path are untested in Starfield.
+- **Helper for Starfield 5 / ReSaver 137** (2026-12-29, branch starfield-helper5; Janrith: "Fix my fleet" waits forever, "main
+  menu" with a save loaded). Helpers 1 to 4 NEVER worked in a loaded game: they set "in game" from SFSE's messages 4 to 7, and
+  SFSE 0.2.21 never sends them (sfse_1_16_244.dll: its dispatcher 0x18000b410 is called at 0x1800085b3 / 0x1800085d1 /
+  0x18000d274 / 0x18000d28f only, types 2, 3, 0, 1; the only other reference is the plugins' own Dispatch pointer). Version 5
+  reads it from the game (Game.h, State; ids 937580, 130467, 130404, 130402, 922868, all checked in versionlib-1-16-244-0.bin).
+  0x142544d60 (id 130474) looks like IsMenuOpen but only says the menu is registered; 130467 is the right one.
+  - TESObjectREFR +0xB0 is the PARENT CELL (Papyrus GetParentCell 0x14208b990 returns it): the "ref +0xb0, what it is" left
+    open above.
+  - ReSaver: every Starfield in-game command needs helper 5 (App::kSfHelperMin); sfHelperReady says what is missing, also
+    another ReSaver window holding the pipe (one connection only: CreateFile error 231).
+  - The 231 loop in Tony's 11-11 log: two Starfield.exe ran at once, both writing that log. Not Janrith's case (he was connected).
+  - Which ship: View Ships showed "Prototype Ship, SHIP 11/19". The game's owned-ship list has 19 ships and its 11th is 0015C8FA,
+    display name "Prototype Ship": the menu's count, position and name fit that list and the display name. It is in both lists,
+    so Fix my fleet changes nothing for it (it adds FF0E89E8, FF0B2C4F, FF0CAE20: 17, 18, 19 of the list). Its save data shows
+    no damage: 20 parts, all GBFM records that exist in Starfield.esm. Why the menu does not draw it is not known.
+  - Ship names: ShipNamesSF gave each builder name to the NEXT ship (the name ends a record, it does not start one). Fixed; the
+    "(ship builder: ...)" differences noted above were this bug, not the game's.
+  - NOT run in game.
 - **Starfield Papyrus** (2026-11-10, branch starfield-papyrus; the .sfs container/body/change forms, the game enum and the
   GUI are the parallel branch starfield). `src/core/PapyrusSF.cpp` reads and writes global data type 1001 of a Starfield
   save into the same `ess::Papyrus` model as Skyrim/Fallout 4, so the views, `check()` and the Ops.h edits work on it.

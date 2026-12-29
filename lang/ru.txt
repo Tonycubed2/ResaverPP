@@ -14182,6 +14182,41 @@ tr "Владелец корабля снят"
 en "Ship owner not changed: %s"
 tr "Владелец корабля не изменён: %s"
 
+# ---- Starfield: why the running game is not ready (ReSaverHelper for Starfield 5) ----
+
+en " (ReSaverHelper %s: update it)"
+tr " (ReSaverHelper %s: обновите его)"
+
+en " (loading screen)"
+tr " (экран загрузки)"
+
+en "Running game: %s"
+tr "Запущенная игра: %s"
+
+en "Remove from fleet (%08X) is waiting: %s"
+tr "«Убрать из флота» (%08X) ожидает: %s"
+
+en "Fix my fleet is waiting: %s"
+tr "«Исправить мой флот» ожидает: %s"
+
+en "It runs by itself as soon as the game is ready. The helper's own log is Documents\\My Games\\Starfield\\SFSE\\ReSaverHelper.log."
+tr "Действие выполнится само, как только игра будет готова. Журнал помощника: Documents\\My Games\\Starfield\\SFSE\\ReSaverHelper.log."
+
+en "The game was found, but another ReSaver Plus window is already connected to it: close the other window."
+tr "Игра найдена, но к ней уже подключено другое окно ReSaver Plus: закройте его."
+
+en "The game was not found. Start Starfield with sfse_loader.exe, with ReSaverHelper for Starfield %d or later installed (the optional file \"ReSaverHelper for Starfield\" on the ReSaver Plus page)."
+tr "Игра не найдена. Запустите Starfield через sfse_loader.exe с установленным ReSaverHelper for Starfield версии %d или новее (дополнительный файл «ReSaverHelper for Starfield» на странице ReSaver Plus)."
+
+en "ReSaverHelper for Starfield %s was found, but %d or later is needed: install the optional file \"ReSaverHelper for Starfield\" from the ReSaver Plus page, then start the game again."
+tr "Найден ReSaverHelper for Starfield %s, но нужна версия %d или новее: установите дополнительный файл «ReSaverHelper for Starfield» со страницы ReSaver Plus и перезапустите игру."
+
+en "ReSaverHelper for Starfield %s was found, but the game is on a loading screen."
+tr "ReSaverHelper for Starfield %s найден, но в игре идёт загрузка."
+
+en "ReSaverHelper for Starfield %s was found, but the game is at the main menu: load a save in it."
+tr "ReSaverHelper for Starfield %s найден, но игра в главном меню: загрузите в ней сохранение."
+
 # ---- Starfield Ships window: the fleet in the running game (ReSaverHelper for Starfield 4) ----
 
 en "Read from the running game: %zu ships are only in the game's list."
