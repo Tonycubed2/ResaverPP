@@ -14187,6 +14187,77 @@ tr "飞船所有者已清除"
 en "Ship owner not changed: %s"
 tr "飞船所有者未更改：%s"
 
+# ---- Starfield Ships window: the fleet in the running game (ReSaverHelper for Starfield 4) ----
+
+en "Read from the running game: %zu ships are only in the game's list."
+tr ""
+
+en "Read from the running game: both lists of your ships match."
+tr ""
+
+en "Sent to the game, but its lists do not show the change yet. Press \"Check the game again\" in a moment."
+tr ""
+
+en "Fixed in the game: all %zu ships of the game's list are in PlayerShips now. Save in the game to keep it."
+tr ""
+
+en "Done in the game: %08X is out of your fleet. Save in the game to keep it."
+tr ""
+
+en "1 ship is only in the game's list - the ship scripts don't know it; this can stop a ship showing in View Ships."
+tr ""
+
+en "%zu ships are only in the game's list - the ship scripts don't know them; this can stop a ship showing in View Ships."
+tr ""
+
+en "Fix my fleet (in game)"
+tr ""
+
+en "In the running game, the game's own fix: SQ_PlayerShipScript.debugUpdatePlayerShips adds every ship of the game's list to PlayerShips, the list the ship scripts use. This save file is not changed. Save in the game afterwards."
+tr ""
+
+en "Starfield must be running with the ReSaver helper (ReSaverHelper for Starfield 4 or later) and a save loaded. Waiting for it..."
+tr ""
+
+en "Stop waiting"
+tr ""
+
+en "In the running game now: PlayerShips %zu ships, the game's list %zu ships."
+tr ""
+
+en "Check the game again"
+tr ""
+
+en "Check the game"
+tr ""
+
+en "Reads both lists of your ships from the running game."
+tr ""
+
+en "In the game's owned-ship list, but not in SQ_PlayerShip's PlayerShips list: the game counts it as yours, its scripts do not know it. \"Fix my fleet (in game)\" at the top of this window adds it, with the game's own script function."
+tr ""
+
+en "Remove from fleet (in game)"
+tr ""
+
+en "%s: in the running game, the game's own RemovePlayerShip takes this ship out of your fleet (both lists) and clears its owner, as when a ship is sold, but you get no credits. This save file is not changed. Save in the game to keep it."
+tr ""
+
+en "The ship is not in your fleet."
+tr ""
+
+en "This is your home ship: the game never takes the home ship out of the fleet. Make another ship the home ship first (ship technician or ship builder)."
+tr ""
+
+en "The ship is only in the game's list, not in PlayerShips: the game's RemovePlayerShip does nothing for it. Use \"Fix my fleet (in game)\" first."
+tr ""
+
+en "Waiting for the game's answer to the last fleet action."
+tr ""
+
+en "In the running game: the game's own RemovePlayerShip (what it runs when you sell a ship) takes the ship out of both lists and clears its owner. You get no credits. This save file is not changed."
+tr ""
+
 # AppStarfield.cpp:1509  if (ImGui::MenuItem(tr("Make it mine"), nullptr, false, mineOk)) {
 en "Make it mine"
 tr "归我所有"

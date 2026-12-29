@@ -15,6 +15,7 @@
 #include "Theme.h"
 #include "Tips.h"
 
+#include "core/FleetLiveSF.h"
 #include "core/LoadOrder.h"
 #include "core/Ops.h"
 #include "core/PluginDB.h"
@@ -1265,6 +1266,62 @@ namespace
 		ImGui::TextUnformatted(a_text);
 		ImGui::PopStyleColor();
 	}
+
+	// the fleet as the running game has it (ReSaverHelper for Starfield 4, FLEET): the last lists read and what the last
+	// fleet action did. A fleet action asked for while the game or its helper is not ready waits here and is sent once it is.
+	constexpr int kFleetHelperSF = 4;
+	struct FleetLiveSF
+	{
+		ess::SfLiveFleet live;
+		bool             have = false;  // live holds lists read from the game
+		bool             busy = false;  // a FLEET request is out
+		std::string      note;          // the last result, in words
+		std::string      waitSub;       // "SYNC" / "REMOVE" waiting for the game ("" none)
+		std::uint32_t    waitShip = 0;
+	};
+	FleetLiveSF g_fleetLiveSF;
+}
+
+// Ships window (Starfield), in the running game: FLEET LIST (both lists read), SYNC (SQ_PlayerShipScript.debugUpdatePlayerShips)
+// or REMOVE <ship> (SQ_PlayerShipScript.RemovePlayerShip); the helper reads both lists back afterwards and they are shown
+void App::liveFleetSF(const std::string& a_sub, std::uint32_t a_ship)
+{
+	auto& st = g_fleetLiveSF;
+	std::vector<std::string> cmd{ "FLEET", a_sub };
+	if (a_sub == "REMOVE") {
+		cmd.push_back(Fmt("%08X", a_ship));
+	}
+	if (a_sub != "LIST") {
+		cmd.push_back(liveNotifyMode());
+	}
+	st.busy = true;
+	st.note = tr("Asking the game...");
+	_live.request(cmd, [this, a_sub, a_ship](const LiveLink::Reply& r) {
+		auto&            st = g_fleetLiveSF;
+		ess::SfLiveFleet f;
+		std::string      why;
+		st.busy = false;
+		if (!ess::ParseFleetReplySF(r, f, &why)) {
+			st.note = tr("The game could not do it: ") + why;
+		} else {
+			st.live = f;
+			st.have = true;
+			const auto onlyGame = ess::OnlyInOwnedListSF(f.alias, f.owned).size();
+			if (a_sub == "LIST") {
+				st.note = onlyGame ? Fmt(tr("Read from the running game: %zu ships are only in the game's list."), onlyGame)
+				                   : tr("Read from the running game: both lists of your ships match.");
+			} else if (f.result == "0") {
+				st.note = tr("The game refused: ") + f.text;
+			} else if (f.result == "?") {
+				st.note = tr("Sent to the game, but its lists do not show the change yet. Press \"Check the game again\" in a moment.");
+			} else if (a_sub == "SYNC") {
+				st.note = Fmt(tr("Fixed in the game: all %zu ships of the game's list are in PlayerShips now. Save in the game to keep it."), f.owned.size());
+			} else {
+				st.note = Fmt(tr("Done in the game: %08X is out of your fleet. Save in the game to keep it."), a_ship);
+			}
+		}
+		_status = st.note;
+	});
 }
 
 void App::drawShipsSF()
@@ -1394,12 +1451,71 @@ void App::drawShipsSF()
 		if (ImGui::IsItemHovered()) {
 			ImGui::SetTooltip("%s", howTip);
 		}
-		if (oneList) {
+		// ships only in the game's own list: from the running game when its lists were read, else from this save
+		auto&      st = g_fleetLiveSF;
+		const auto onlyGame = st.have ? ess::OnlyInOwnedListSF(st.live.alias, st.live.owned)
+		                    : fleet.ownedOk ? ess::OnlyInOwnedListSF(fleet.ships, fleet.owned)
+		                                    : std::vector<std::uint32_t>{};
+		std::string why;
+		const bool  ready = sfHelperReady(kFleetHelperSF, why);
+		if (!st.waitSub.empty() && ready && !st.busy) {
+			const auto sub = st.waitSub;
+			st.waitSub.clear();
+			liveFleetSF(sub, st.waitShip);
+		}
+		if (!onlyGame.empty()) {
+			ImGui::PushStyleColor(ImGuiCol_Text, theme::Warn());
+			ImGui::TextWrapped("%s", onlyGame.size() == 1 ? tr("1 ship is only in the game's list - the ship scripts don't know it; this can stop a ship showing in View Ships.")
+			                                        : Fmt(tr("%zu ships are only in the game's list - the ship scripts don't know them; this can stop a ship showing in View Ships."),
+			                                              onlyGame.size()).c_str());
+			ImGui::PopStyleColor();
+			ImGui::BeginDisabled(st.busy);
+			if (ImGui::Button(tr("Fix my fleet (in game)"))) {
+				if (ready) {
+					liveFleetSF("SYNC");
+				} else {
+					st.waitSub = "SYNC";
+					st.waitShip = 0;
+					st.note.clear();
+				}
+			}
+			ImGui::EndDisabled();
+			tips::Tip(tr("In the running game, the game's own fix: SQ_PlayerShipScript.debugUpdatePlayerShips adds every ship of the game's "
+						 "list to PlayerShips, the list the ship scripts use. This save file is not changed. Save in the game afterwards."));
+		} else if (oneList) {
 			ImGui::PushStyleColor(ImGuiCol_Text, theme::Warn());
 			ImGui::TextWrapped(tr("%zu ships are in only one of the game's two lists of your ships (see the Fleet column). A ship missing from "
 								  "PlayerShips is one the game's scripts do not know about."),
 				oneList);
 			ImGui::PopStyleColor();
+		}
+		if (!st.waitSub.empty()) {
+			ImGui::PushStyleColor(ImGuiCol_Text, theme::Caution());
+			ImGui::TextWrapped("%s", tr("Starfield must be running with the ReSaver helper (ReSaverHelper for Starfield 4 or later) and a save loaded. Waiting for it..."));
+			ImGui::PopStyleColor();
+			if (ImGui::SmallButton(tr("Stop waiting"))) {
+				st.waitSub.clear();
+			}
+			if (ImGui::IsItemHovered()) {
+				ImGui::SetTooltip("%s", why.c_str());
+			}
+		}
+		if (st.have) {
+			ImGui::TextDisabled(tr("In the running game now: PlayerShips %zu ships, the game's list %zu ships."), st.live.alias.size(), st.live.owned.size());
+			ImGui::SameLine();
+		}
+		if (st.have || ready) {
+			ImGui::BeginDisabled(st.busy || !ready);
+			if (ImGui::SmallButton(st.have ? tr("Check the game again") : tr("Check the game"))) {
+				liveFleetSF("LIST");
+			}
+			ImGui::EndDisabled();
+			if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+				ImGui::SetTooltip("%s", ready ? tr("Reads both lists of your ships from the running game.") : why.c_str());
+			}
+		}
+		if (!st.note.empty()) {
+			ImGui::TextWrapped("%s", st.note.c_str());
 		}
 		if (fleetShown < fleetSize) {
 			ImGui::TextDisabled(tr("(%zu of them are not in this list: their data is not in this save's format)"), fleetSize - fleetShown);
@@ -1466,9 +1582,8 @@ void App::drawShipsSF()
 			if (ImGui::IsItemHovered()) {
 				ImGui::SetTooltip("%s\n\n%s",
 					r.fleet && fleet.ownedOk && !r.inAlias ? tr("In the game's owned-ship list, but not in SQ_PlayerShip's PlayerShips list: the game "
-																"counts it as yours, its scripts do not know it. In the game, the console command "
-																"cqf SQ_PlayerShip \"SQ_PlayerShipScript.debugUpdatePlayerShips\" adds every ship of the "
-																"game's list to PlayerShips (the game's own script function; save first).")
+																"counts it as yours, its scripts do not know it. \"Fix my fleet (in game)\" at the top of "
+																"this window adds it, with the game's own script function.")
 					: r.fleet && fleet.ownedOk && !r.inList ? tr("In SQ_PlayerShip's PlayerShips list, but not in the game's owned-ship list.")
 					: r.fleet && !r.owned                   ? tr("In the fleet list, but the ship's own ownership data does not name you.")
 					: r.owned                               ? tr("Owner: you")
@@ -1501,7 +1616,7 @@ void App::drawShipsSF()
 				ImGui::OpenPopup("##shipedit");
 			}
 			if (ImGui::BeginPopup("##shipedit")) {
-				drawShipEditMenuSF(r.ref, r.name, r.fid, r.fleet, r.owner);
+				drawShipEditMenuSF(r.ref, r.name, r.fid, r.fleet, g_fleetLiveSF.have ? g_fleetLiveSF.live.inAlias(r.fid) : r.inAlias, r.owner);
 				ImGui::EndPopup();
 			}
 			ImGui::PopID();
@@ -1513,7 +1628,7 @@ void App::drawShipsSF()
 
 // the Ships window's per-ship menu: owner (SetShipOwnerSF, the game's SetOwner as Papyrus SetActorRefOwner does it) and
 // the fleet actions ReSaver does not write (each says why)
-void App::drawShipEditMenuSF(const RefID& a_ref, const std::string& a_name, std::uint32_t a_fid, int a_fleet, const ess::SfShipOwner& a_owner)
+void App::drawShipEditMenuSF(const RefID& a_ref, const std::string& a_name, std::uint32_t a_fid, int a_fleet, bool a_inAlias, const ess::SfShipOwner& a_owner)
 {
 	ImGui::TextDisabled("%s (%08X)", a_name.c_str(), a_fid);
 	ImGui::Separator();
@@ -1556,12 +1671,36 @@ void App::drawShipEditMenuSF(const RefID& a_ref, const std::string& a_name, std:
 												  : tr("Takes out the ship's ownership data that names you, as the game does when a ship's owner is cleared."));
 	}
 	ImGui::Separator();
-	ImGui::MenuItem(tr("Remove from fleet"), nullptr, false, false);
+	// in the running game only (helper 4 FLEET REMOVE: the game's own SQ_PlayerShipScript.RemovePlayerShip, as when a ship is
+	// sold); the save file is not written for it: RemoveRef's side effects depend on the running game's state
+	auto&      st = g_fleetLiveSF;
+	const bool home = st.have ? st.live.home == a_fid : a_fleet == 2;
+	const bool removeOk = a_fleet != 0 && !home && a_inAlias && !st.busy;
+	if (ImGui::MenuItem(tr("Remove from fleet (in game)"), nullptr, false, removeOk)) {
+		confirm(tr("Remove from fleet (in game)"),
+			Fmt(tr("%s: in the running game, the game's own RemovePlayerShip takes this ship out of your fleet (both lists) and clears "
+				   "its owner, as when a ship is sold, but you get no credits. This save file is not changed. Save in the game to keep it."),
+				a_name.c_str()),
+			[this, a_fid] {
+				std::string why;
+				if (sfHelperReady(kFleetHelperSF, why)) {
+					liveFleetSF("REMOVE", a_fid);
+				} else {
+					g_fleetLiveSF.waitSub = "REMOVE";
+					g_fleetLiveSF.waitShip = a_fid;
+					g_fleetLiveSF.note.clear();
+				}
+			});
+	}
 	if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
-		ImGui::SetTooltip("%s", tr("Not written by ReSaver yet. Taking a ship out of the fleet changes more than one place in the save: the "
-								   "PlayerShips list of quest SQ_PlayerShip, the ship's own alias and keyword data that list gives it, the "
-								   "game's own owned-ship list and the ship's owner. Not all of that is checked against the game yet, so "
-								   "ReSaver does not write it. In the game: sell the ship at a ship technician."));
+		ImGui::SetTooltip("%s", !a_fleet ? tr("The ship is not in your fleet.")
+								: home   ? tr("This is your home ship: the game never takes the home ship out of the fleet. Make another ship "
+											  "the home ship first (ship technician or ship builder).")
+								: !a_inAlias ? tr("The ship is only in the game's list, not in PlayerShips: the game's RemovePlayerShip does nothing "
+												  "for it. Use \"Fix my fleet (in game)\" first.")
+								: st.busy ? tr("Waiting for the game's answer to the last fleet action.")
+										  : tr("In the running game: the game's own RemovePlayerShip (what it runs when you sell a ship) takes the "
+											   "ship out of both lists and clears its owner. You get no credits. This save file is not changed."));
 	}
 	ImGui::MenuItem(tr("Make home ship"), nullptr, false, false);
 	if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {

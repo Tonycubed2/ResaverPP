@@ -16,6 +16,12 @@ a stuck game.
 - **Change outfit in the running game (version 3, Find NPCs in ReSaver Plus):** the game's own `setoutfit` on the
   NPC: its default outfit becomes the one you picked and the NPC puts it on. It changes the NPC's base record, so
   every copy of that NPC (a generic guard, say) gets it too. Save in the game to keep it.
+- **Fix my fleet (version 4, Ships window in ReSaver Plus):** the game keeps two lists of your ships: its own
+  owned-ship list and the PlayerShips list of the quest SQ_PlayerShip that the ship scripts use. When a ship is only in
+  the game's list, the helper runs the game's own `SQ_PlayerShipScript.debugUpdatePlayerShips` (every ship of the game's
+  list is added to PlayerShips). **Remove from fleet (in game)** runs the game's own `SQ_PlayerShipScript.RemovePlayerShip`
+  for one ship (what the game runs when you sell a ship; never the home ship). Both lists are read back from the game
+  afterwards and shown in ReSaver Plus.
 - **Ask the AI** can use the same commands (`APPLY` additem / removeitem / addperk / setstage / completequest /
   objective / moveto / setoutfit, `MOVETO`, `GATHER`). Every form id is checked in the game first (it must exist and be the right
   kind: an item, a perk, a quest, an actor or object), so nothing but these fixed commands can run.

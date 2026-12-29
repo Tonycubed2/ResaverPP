@@ -14182,6 +14182,77 @@ tr "Dueño de la nave quitado"
 en "Ship owner not changed: %s"
 tr "Dueño de la nave sin cambiar: %s"
 
+# ---- Starfield Ships window: the fleet in the running game (ReSaverHelper for Starfield 4) ----
+
+en "Read from the running game: %zu ships are only in the game's list."
+tr "Leído del juego en marcha: %zu naves están solo en la lista del juego."
+
+en "Read from the running game: both lists of your ships match."
+tr "Leído del juego en marcha: las dos listas de tus naves coinciden."
+
+en "Sent to the game, but its lists do not show the change yet. Press \"Check the game again\" in a moment."
+tr "Enviado al juego, pero sus listas todavía no muestran el cambio. Dale a \"Revisar el juego otra vez\" en un momento."
+
+en "Fixed in the game: all %zu ships of the game's list are in PlayerShips now. Save in the game to keep it."
+tr "Arreglado en el juego: las %zu naves de la lista del juego ya están en PlayerShips. Guarda en el juego para conservarlo."
+
+en "Done in the game: %08X is out of your fleet. Save in the game to keep it."
+tr "Hecho en el juego: %08X ya no está en tu flota. Guarda en el juego para conservarlo."
+
+en "1 ship is only in the game's list - the ship scripts don't know it; this can stop a ship showing in View Ships."
+tr "1 nave está solo en la lista del juego: los scripts de naves no la conocen; esto puede hacer que una nave no salga en Ver naves."
+
+en "%zu ships are only in the game's list - the ship scripts don't know them; this can stop a ship showing in View Ships."
+tr "%zu naves están solo en la lista del juego: los scripts de naves no las conocen; esto puede hacer que una nave no salga en Ver naves."
+
+en "Fix my fleet (in game)"
+tr "Arreglar mi flota (en el juego)"
+
+en "In the running game, the game's own fix: SQ_PlayerShipScript.debugUpdatePlayerShips adds every ship of the game's list to PlayerShips, the list the ship scripts use. This save file is not changed. Save in the game afterwards."
+tr "En el juego en marcha, el arreglo del propio juego: SQ_PlayerShipScript.debugUpdatePlayerShips añade cada nave de la lista del juego a PlayerShips, la lista que usan los scripts de naves. Este archivo de partida no se cambia. Guarda en el juego después."
+
+en "Starfield must be running with the ReSaver helper (ReSaverHelper for Starfield 4 or later) and a save loaded. Waiting for it..."
+tr "Starfield tiene que estar en marcha con el ayudante de ReSaver (ReSaverHelper para Starfield 4 o más nuevo) y una partida cargada. Esperando..."
+
+en "Stop waiting"
+tr "Dejar de esperar"
+
+en "In the running game now: PlayerShips %zu ships, the game's list %zu ships."
+tr "Ahora en el juego en marcha: PlayerShips %zu naves, la lista del juego %zu naves."
+
+en "Check the game again"
+tr "Revisar el juego otra vez"
+
+en "Check the game"
+tr "Revisar el juego"
+
+en "Reads both lists of your ships from the running game."
+tr "Lee las dos listas de tus naves del juego en marcha."
+
+en "In the game's owned-ship list, but not in SQ_PlayerShip's PlayerShips list: the game counts it as yours, its scripts do not know it. \"Fix my fleet (in game)\" at the top of this window adds it, with the game's own script function."
+tr "En la lista de naves propias del juego, pero no en la lista PlayerShips de SQ_PlayerShip: el juego la cuenta como tuya, sus scripts no la conocen. \"Arreglar mi flota (en el juego)\" arriba en esta ventana la añade, con la propia función de script del juego."
+
+en "Remove from fleet (in game)"
+tr "Quitar de la flota (en el juego)"
+
+en "%s: in the running game, the game's own RemovePlayerShip takes this ship out of your fleet (both lists) and clears its owner, as when a ship is sold, but you get no credits. This save file is not changed. Save in the game to keep it."
+tr "%s: en el juego en marcha, el propio RemovePlayerShip del juego saca esta nave de tu flota (de las dos listas) y le quita el dueño, como cuando se vende una nave, pero no te dan créditos. Este archivo de partida no se cambia. Guarda en el juego para conservarlo."
+
+en "The ship is not in your fleet."
+tr "La nave no está en tu flota."
+
+en "This is your home ship: the game never takes the home ship out of the fleet. Make another ship the home ship first (ship technician or ship builder)."
+tr "Esta es tu nave principal: el juego nunca saca la nave principal de la flota. Primero haz principal otra nave (técnico de naves o constructor de naves)."
+
+en "The ship is only in the game's list, not in PlayerShips: the game's RemovePlayerShip does nothing for it. Use \"Fix my fleet (in game)\" first."
+tr "La nave está solo en la lista del juego, no en PlayerShips: el RemovePlayerShip del juego no hace nada con ella. Usa primero \"Arreglar mi flota (en el juego)\"."
+
+en "Waiting for the game's answer to the last fleet action."
+tr "Esperando la respuesta del juego a la última acción de la flota."
+
+en "In the running game: the game's own RemovePlayerShip (what it runs when you sell a ship) takes the ship out of both lists and clears its owner. You get no credits. This save file is not changed."
+tr "En el juego en marcha: el propio RemovePlayerShip del juego (lo que corre cuando vendes una nave) saca la nave de las dos listas y le quita el dueño. No te dan créditos. Este archivo de partida no se cambia."
+
 # AppStarfield.cpp:1509  if (ImGui::MenuItem(tr("Make it mine"), nullptr, false, mineOk)) {
 en "Make it mine"
 tr "Hacerla mía"

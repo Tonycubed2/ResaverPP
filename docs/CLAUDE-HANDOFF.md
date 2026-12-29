@@ -1019,6 +1019,24 @@ project; you do the coding, building, delivering and publishing.
     only"); "Make it not mine" is refused for a ship in either list; CLI --fleet prints both lists per ship. With Janrith's
     save in RESAVERPP_SF_SAVES two tests fail that are not about ships: the 293 undecoded references and "unattached
     instances removed" (2 unattached instances are named only by removed ones, so one pass leaves them).
+- **Starfield fleet fix in the running game** (2026-12-28, branch starfield-fleet-fix, from janrith-save; Tony: "the tool
+  does the work, no console commands"). ReSaverHelper for Starfield **4** (helper-sf; built on Tony's PC with
+  C:\dllmaker\_buildhelper (request ReSaverHelperSF), installed in F:\SteamLibrary\steamapps\common\Starfield\Data\SFSE\Plugins;
+  the v2 DLL that was there is in C:\dllmaker\_backups\resaverhelpersf2; release/ReSaverHelper.zip NOT updated). New pipe
+  command FLEET LIST | SYNC <notify> | REMOVE <ship> <notify> (Protocol.h): SYNC = console `cqf 000174A2
+  "SQ_PlayerShipScript.debugUpdatePlayerShips"`, REMOVE = `cqf 000174A2 "SQ_PlayerShipScript.RemovePlayerShip" <ship>`
+  (helper refuses the home ship and a ship not in PlayerShips first); afterwards both lists are read back from memory
+  every 250 ms for up to 10 s. The console's cqf prints no return value (its handler 0x140c70f00 has only the 'No quest
+  or function given' string), so the lists are read from memory (Game.h ReadFleet): owned list exactly as
+  Game.GetPlayerOwnedShips 0x14200bd70 / home ship getter 0x141a6be40 do (player global id 922868 -> +0x28 key;
+  id 126578 ()+0x8b0; getter id 83099 (mgr, out16, -, &key); comp +8 count +0x10 handles +0x18 home; release id 126666);
+  PlayerShips as RefCollectionAlias.GetCount/GetAt (quest +0xE0 read lock id 123862, alias index id 68420,
+  quest +0xD8 24-byte entries); handles -> form ids via the handle table (ptr id 883285, lookup id 139363 with a functor,
+  vtable +0x10). IDs found by reverse lookup of the RVAs in versionlib-1-16-244-0.bin (CommonLibSF's ids are NOT the
+  format-5 ids). GUI: Ships window warning row + "Fix my fleet (in game)" (waits for the game/helper if not ready),
+  "Check the game (again)", per-ship "Remove from fleet (in game)" with a confirm (greyed: home ship, not in
+  PlayerShips); reply parsing src/core/FleetLiveSF (unit test TestFleetLiveSF). NOT run in game yet: cqf from the helper,
+  the memory reads and the REMOVE path are untested in Starfield.
 - **Starfield Papyrus** (2026-11-10, branch starfield-papyrus; the .sfs container/body/change forms, the game enum and the
   GUI are the parallel branch starfield). `src/core/PapyrusSF.cpp` reads and writes global data type 1001 of a Starfield
   save into the same `ess::Papyrus` model as Skyrim/Fallout 4, so the views, `check()` and the Ops.h edits work on it.

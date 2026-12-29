@@ -14182,6 +14182,77 @@ tr "Владелец корабля снят"
 en "Ship owner not changed: %s"
 tr "Владелец корабля не изменён: %s"
 
+# ---- Starfield Ships window: the fleet in the running game (ReSaverHelper for Starfield 4) ----
+
+en "Read from the running game: %zu ships are only in the game's list."
+tr "Прочитано из запущенной игры: %zu кораблей есть только в списке игры."
+
+en "Read from the running game: both lists of your ships match."
+tr "Прочитано из запущенной игры: оба списка ваших кораблей совпадают."
+
+en "Sent to the game, but its lists do not show the change yet. Press \"Check the game again\" in a moment."
+tr "Отправлено в игру, но её списки пока не показывают изменение. Через минуту нажмите «Проверить игру снова»."
+
+en "Fixed in the game: all %zu ships of the game's list are in PlayerShips now. Save in the game to keep it."
+tr "Исправлено в игре: все %zu кораблей из списка игры теперь в PlayerShips. Сохранитесь в игре, чтобы это осталось."
+
+en "Done in the game: %08X is out of your fleet. Save in the game to keep it."
+tr "Сделано в игре: %08X больше не в вашем флоте. Сохранитесь в игре, чтобы это осталось."
+
+en "1 ship is only in the game's list - the ship scripts don't know it; this can stop a ship showing in View Ships."
+tr "1 корабль есть только в списке игры — скрипты кораблей о нём не знают; из-за этого корабль может не показываться в «Просмотр кораблей»."
+
+en "%zu ships are only in the game's list - the ship scripts don't know them; this can stop a ship showing in View Ships."
+tr "%zu кораблей есть только в списке игры — скрипты кораблей о них не знают; из-за этого корабль может не показываться в «Просмотр кораблей»."
+
+en "Fix my fleet (in game)"
+tr "Исправить мой флот (в игре)"
+
+en "In the running game, the game's own fix: SQ_PlayerShipScript.debugUpdatePlayerShips adds every ship of the game's list to PlayerShips, the list the ship scripts use. This save file is not changed. Save in the game afterwards."
+tr "В запущенной игре — собственное исправление игры: SQ_PlayerShipScript.debugUpdatePlayerShips добавляет каждый корабль из списка игры в PlayerShips, список, которым пользуются скрипты кораблей. Этот файл сохранения не меняется. Потом сохранитесь в игре."
+
+en "Starfield must be running with the ReSaver helper (ReSaverHelper for Starfield 4 or later) and a save loaded. Waiting for it..."
+tr "Starfield должен быть запущен с помощником ReSaver (ReSaverHelper для Starfield 4 или новее) и с загруженным сохранением. Жду..."
+
+en "Stop waiting"
+tr "Не ждать"
+
+en "In the running game now: PlayerShips %zu ships, the game's list %zu ships."
+tr "Сейчас в запущенной игре: в PlayerShips %zu кораблей, в списке игры %zu кораблей."
+
+en "Check the game again"
+tr "Проверить игру снова"
+
+en "Check the game"
+tr "Проверить игру"
+
+en "Reads both lists of your ships from the running game."
+tr "Читает оба списка ваших кораблей из запущенной игры."
+
+en "In the game's owned-ship list, but not in SQ_PlayerShip's PlayerShips list: the game counts it as yours, its scripts do not know it. \"Fix my fleet (in game)\" at the top of this window adds it, with the game's own script function."
+tr "В списке кораблей игры, но не в списке PlayerShips квеста SQ_PlayerShip: игра считает его вашим, её скрипты о нём не знают. Кнопка «Исправить мой флот (в игре)» вверху этого окна добавляет его собственной функцией скрипта игры."
+
+en "Remove from fleet (in game)"
+tr "Убрать из флота (в игре)"
+
+en "%s: in the running game, the game's own RemovePlayerShip takes this ship out of your fleet (both lists) and clears its owner, as when a ship is sold, but you get no credits. This save file is not changed. Save in the game to keep it."
+tr "%s: в запущенной игре собственная функция игры RemovePlayerShip убирает этот корабль из вашего флота (из обоих списков) и снимает владельца, как при продаже корабля, но кредитов вы не получите. Этот файл сохранения не меняется. Сохранитесь в игре, чтобы это осталось."
+
+en "The ship is not in your fleet."
+tr "Этого корабля нет в вашем флоте."
+
+en "This is your home ship: the game never takes the home ship out of the fleet. Make another ship the home ship first (ship technician or ship builder)."
+tr "Это ваш основной корабль: игра никогда не убирает основной корабль из флота. Сначала сделайте основным другой корабль (у техника кораблей или в конструкторе кораблей)."
+
+en "The ship is only in the game's list, not in PlayerShips: the game's RemovePlayerShip does nothing for it. Use \"Fix my fleet (in game)\" first."
+tr "Этот корабль есть только в списке игры, а не в PlayerShips: функция игры RemovePlayerShip для него ничего не делает. Сначала нажмите «Исправить мой флот (в игре)»."
+
+en "Waiting for the game's answer to the last fleet action."
+tr "Жду ответа игры на последнее действие с флотом."
+
+en "In the running game: the game's own RemovePlayerShip (what it runs when you sell a ship) takes the ship out of both lists and clears its owner. You get no credits. This save file is not changed."
+tr "В запущенной игре: собственная функция игры RemovePlayerShip (то, что она выполняет при продаже корабля) убирает корабль из обоих списков и снимает владельца. Кредитов вы не получите. Этот файл сохранения не меняется."
+
 # AppStarfield.cpp:1509  if (ImGui::MenuItem(tr("Make it mine"), nullptr, false, mineOk)) {
 en "Make it mine"
 tr "Сделать моим"

@@ -18,6 +18,12 @@ namespace Game
 		constexpr std::uint64_t kId_ConsoleObject = 938528;
 		constexpr std::uint64_t kId_LookupByID = 47401;
 
+		// the fleet reads (Game.h, Fleet): optional, a missing one only turns the fleet commands off
+		std::uintptr_t g_playerPtr = 0, g_gameSystems = 0, g_ownedShips = 0, g_sharedRelease = 0, g_handleTablePtr = 0,
+		               g_handleLookup = 0, g_aliasIndex = 0, g_readLock = 0;
+		constexpr std::uint64_t kId_PlayerPtr = 922868, kId_GameSystems = 126578, kId_OwnedShips = 83099, kId_SharedRelease = 126666,
+		                        kId_HandleTablePtr = 883285, kId_HandleLookup = 139363, kId_AliasIndex = 68420, kId_ReadLock = 123862;
+
 
 		std::filesystem::path PluginDir()
 		{
@@ -80,6 +86,26 @@ namespace Game
 			g_executeCommand = g_base + exe;
 			g_consolePtr = g_base + con;
 			g_lookupByID = g_base + look;
+			const std::pair<std::uint64_t, std::uintptr_t*> fleetIds[] = { { kId_PlayerPtr, &g_playerPtr }, { kId_GameSystems, &g_gameSystems },
+				{ kId_OwnedShips, &g_ownedShips }, { kId_SharedRelease, &g_sharedRelease }, { kId_HandleTablePtr, &g_handleTablePtr },
+				{ kId_HandleLookup, &g_handleLookup }, { kId_AliasIndex, &g_aliasIndex }, { kId_ReadLock, &g_readLock } };
+			std::string missing;
+			for (const auto& [id, where] : fleetIds) {
+				const auto off = find(id);
+				*where = off ? g_base + off : 0;
+				if (!off) {
+					missing += (missing.empty() ? "" : ", ") + std::to_string(id);
+				}
+			}
+			if (!missing.empty()) {
+				for (const auto& [id, where] : fleetIds) {
+					*where = 0;
+				}
+				spdlog::warn("fleet: Address Library ids {} not in {}: the fleet commands are off", missing, name);
+			} else {
+				spdlog::info("fleet: player +{:X}, owned ships +{:X}, handle table +{:X}, alias index +{:X}", g_playerPtr - g_base,
+					g_ownedShips - g_base, g_handleTablePtr - g_base, g_aliasIndex - g_base);
+			}
 			return true;
 		}
 
@@ -248,5 +274,134 @@ namespace Game
 			q = QuestState{};
 		}
 		return q;
+	}
+
+	namespace
+	{
+		// 0x1428ccc40 calls the functor's third virtual (vtable +0x10) as (functor, reference, handle) while it holds the
+		// handle table's read lock; the reference is only read there, never kept
+		struct HandleToFormID
+		{
+			virtual void Unused0() {}
+			virtual void Unused1() {}
+			virtual void Found(const void* a_ref, std::uint32_t)
+			{
+				if (a_ref) {
+					formID = Read<std::uint32_t>(a_ref, 0x28);
+				}
+			}
+			std::uint32_t formID = 0;
+		};
+
+		std::uint32_t FormIDOfHandle(std::uint32_t a_handle)
+		{
+			if (!a_handle) {
+				return 0;
+			}
+			void* table = *reinterpret_cast<void**>(g_handleTablePtr);
+			if (!table) {
+				return 0;
+			}
+			HandleToFormID f;
+			using Lookup_t = void (*)(void*, std::uint32_t, void*);
+			reinterpret_cast<Lookup_t>(g_handleLookup)(table, a_handle, &f);
+			return f.formID;
+		}
+	}
+
+	Fleet ReadFleet()
+	{
+		Fleet fl;
+		if (!g_playerPtr || !g_lookupByID) {
+			fl.why = "this game version's Address Library lacks what the fleet commands need (see the helper's log)";
+			return fl;
+		}
+		std::vector<std::uint32_t> aliasHandles, ownedHandles;
+		std::uint32_t              homeHandle = 0;
+		try {
+			// the game's own owned-ship list (as Game.GetPlayerOwnedShips reads it)
+			const void* player = *reinterpret_cast<void**>(g_playerPtr);
+			if (!player) {
+				fl.why = "no player yet";
+				return fl;
+			}
+			std::uint32_t key = Read<std::uint32_t>(player, 0x28);
+			using Systems_t = void* (*)();
+			void* systems = reinterpret_cast<Systems_t>(g_gameSystems)();
+			void* manager = systems ? *reinterpret_cast<void**>(static_cast<std::uint8_t*>(systems) + 0x8b0) : nullptr;
+			if (!manager) {
+				fl.why = "the game's ship list is not set up yet";
+				return fl;
+			}
+			struct Result
+			{
+				const std::uint8_t* component = nullptr;
+				std::uint8_t*       block = nullptr;
+			} res;
+			using Owned_t = Result* (*)(void*, Result*, void*, std::uint32_t*);
+			reinterpret_cast<Owned_t>(g_ownedShips)(manager, &res, nullptr, &key);
+			if (res.component) {
+				const auto count = Read<std::uint32_t>(res.component, 0x08);
+				const auto list = Read<const std::uint32_t*>(res.component, 0x10);
+				for (std::uint32_t i = 0; list && i < count && i < 4096; ++i) {
+					ownedHandles.push_back(list[i]);
+				}
+				homeHandle = Read<std::uint32_t>(res.component, 0x18);
+			}
+			if (res.block) {
+				auto* counts = reinterpret_cast<volatile LONG64*>(res.block - 0x20);
+				if (InterlockedExchangeAdd64(counts, static_cast<LONG64>(0xFFFFFFFEFFFFFFFFull)) == 0x100000001ll) {
+					using Release_t = void (*)(void*);
+					reinterpret_cast<Release_t>(g_sharedRelease)(res.block - 0x20);
+				}
+			}
+
+			// SQ_PlayerShip's PlayerShips (as RefCollectionAlias.GetCount / GetAt read it)
+			using LookupByID_t = std::uint8_t* (*)(std::uint32_t);
+			std::uint8_t* quest = reinterpret_cast<LookupByID_t>(g_lookupByID)(kQuest_SQ_PlayerShip);
+			if (!quest || Read<std::uint8_t>(quest, 0x2E) != kFormType_QUST) {
+				fl.why = "quest SQ_PlayerShip (000174A2) is not in this game";
+				return fl;
+			}
+			std::uint8_t* lock = quest + 0xE0;
+			using ReadLock_t = void (*)(void*);
+			reinterpret_cast<ReadLock_t>(g_readLock)(lock);
+			try {
+				using AliasIndex_t = std::uint32_t (*)(void*, std::uint32_t);
+				const auto idx = reinterpret_cast<AliasIndex_t>(g_aliasIndex)(quest, kAlias_PlayerShips);
+				if (idx != 0xFFFFFFFF) {
+					const std::uint8_t* entry = Read<const std::uint8_t*>(quest, 0xD8) + static_cast<std::size_t>(idx) * 24;
+					const auto          count = Read<std::uint32_t>(entry, 0);
+					const auto* list = Read<std::int32_t>(entry, 8) < 0 ? reinterpret_cast<const std::uint32_t*>(entry + 0x10)
+					                                                    : Read<const std::uint32_t*>(entry, 0x10);
+					for (std::uint32_t i = 0; list && i < count && i < 4096; ++i) {
+						aliasHandles.push_back(list[i]);
+					}
+				}
+			} catch (...) {
+				spdlog::error("fleet: reading PlayerShips failed");
+			}
+			auto* readers = reinterpret_cast<volatile LONG*>(lock + 4);
+			const LONG old = InterlockedExchangeAdd(readers, -1);
+			if ((old & 0xFFC00FFF) == 1 && (old & 0x3FF000)) {
+				WakeByAddressSingle(const_cast<LONG*>(readers));
+			}
+
+			for (const auto h : ownedHandles) {
+				const auto id = FormIDOfHandle(h);
+				id ? fl.owned.push_back(id) : void(++fl.lost);
+			}
+			for (const auto h : aliasHandles) {
+				const auto id = FormIDOfHandle(h);
+				id ? fl.alias.push_back(id) : void(++fl.lost);
+			}
+			fl.home = FormIDOfHandle(homeHandle);
+			fl.ok = true;
+		} catch (...) {
+			spdlog::error("fleet: reading the fleet failed");
+			fl = Fleet{};
+			fl.why = "reading the fleet failed (see the helper's log)";
+		}
+		return fl;
 	}
 }

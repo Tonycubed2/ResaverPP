@@ -49,4 +49,33 @@ namespace Game
 	// the game has no form with that id. Main thread.
 	int FormType(std::uint32_t a_formID);
 	inline constexpr int kFormType_REFR = 0x4A, kFormType_ACHR = 0x4B, kFormType_QUST = 0x5B, kFormType_PERK = 0x6A, kFormType_OTFT = 0x8A;
+
+	// (version 4) The player's fleet as the running game has it: the game keeps two lists of the player's ships.
+	//  - owned: the game's own owned-ship list, the one Game.GetPlayerOwnedShips returns (and the hangar, crew menu and
+	//    ship technician read). Read exactly as that native does (0x14200bd70 in 1.16.244): the player's form id
+	//    (PlayerCharacter* at id 922868, +0x28) as the key, the owned-ship getter (id 83099, 0x14130feb0) on
+	//    (id 126578, 0x1423ff640)()+0x8b0; it fills a 16-byte result {component, shared block}: component +0x08 u32 count,
+	//    +0x10 u32 handles, +0x18 the home ship's handle (as the home ship getter 0x141a6be40 reads it). The block is
+	//    let go as the native does it (64-bit add of 0xFFFFFFFEFFFFFFFF at block-0x20; 0x100000001 before: id 126666,
+	//    0x1424047a0, frees it).
+	//  - alias: SQ_PlayerShip (000174A2) alias 0x12 PlayerShips, read exactly as RefCollectionAlias.GetCount / GetAt
+	//    (0x141ffa5b0 -> 0x140cfc3f0, 0x141ffa410) do: the quest's read lock at +0xE0 (id 123862, 0x1422cc350; let go
+	//    with a 32-bit add of -1 at +0xE4 and WakeByAddressSingle when the game would wake a waiter), the alias's index
+	//    (id 68420, 0x140cf72d0 (quest, alias id)), then the quest's +0xD8 array of 24-byte entries: u32 count, i32 at
+	//    +8 (negative: the handles are kept in the entry at +0x10, else +0x10 points to them), u32 handles.
+	//  - each handle is turned into its reference's form id through the game's reference handle table (pointer at
+	//    id 883285; lookup id 139363, 0x1428ccc40 (table, handle, functor): the functor's third virtual gets the
+	//    reference while the table's read lock is held; TESForm +0x28 form id).
+	struct Fleet
+	{
+		bool                       ok = false;
+		std::string                why;    // when not ok
+		std::vector<std::uint32_t> alias;  // PlayerShips, in the alias's order
+		std::vector<std::uint32_t> owned;  // the game's own list, in its order
+		std::uint32_t              home = 0;  // the home ship (0: none)
+		std::size_t                lost = 0;  // handles that named no reference
+	};
+	Fleet ReadFleet();  // main thread
+	inline constexpr std::uint32_t kQuest_SQ_PlayerShip = 0x000174A2;
+	inline constexpr std::uint32_t kAlias_PlayerShips = 0x12;
 }

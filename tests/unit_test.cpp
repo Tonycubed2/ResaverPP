@@ -17,6 +17,7 @@
 #include "../helper/src/Protocol.h"  // the helper's id list parser (GHOSTREMOVE, F1 page)
 #include "core/Pex.h"
 #include "core/Save.h"
+#include "core/FleetLiveSF.h"
 #include "core/SaveArchive.h"
 #include "core/LoadOrder.h"
 #include "core/PluginEdit.h"
@@ -68,6 +69,25 @@ namespace
 			++g_fail;
 			std::printf("FAIL: %s\n", a_what);
 		}
+	}
+
+	// ReSaverHelper for Starfield 4's FLEET reply (helper-sf Protocol.h) and the two-list comparison the Ships window shows
+	void TestFleetLiveSF()
+	{
+		SfLiveFleet f;
+		std::string why;
+		Check(ParseFleetReplySF({ "OK", "1", "", "0003F7E8,FF0FC236", "0003F7E8,FF0FC236,FF0E89E8", "FF0FC236" }, f, &why), "fleet reply: list read");
+		Check(f.ok && f.result == "1" && f.alias.size() == 2 && f.owned.size() == 3 && f.home == 0xFF0FC236, "fleet reply: fields");
+		Check(f.inAlias(0x0003F7E8) && !f.inAlias(0xFF0E89E8) && f.inOwnedList(0xFF0E89E8), "fleet reply: membership");
+		const auto only = OnlyInOwnedListSF(f.alias, f.owned);
+		Check(only.size() == 1 && only[0] == 0xFF0E89E8, "fleet: ships only in the game's list");
+		Check(OnlyInAliasSF({ 0x0017E6EC, 0x0003F7E8 }, { 0x0003F7E8 }) == std::vector<std::uint32_t>{ 0x0017E6EC }, "fleet: ships only in PlayerShips");
+		Check(ParseFleetReplySF({ "OK", "0", "that is your home ship", "", "", "" }, f, &why) && f.result == "0" && f.alias.empty() && !f.home,
+			"fleet reply: refused, empty lists");
+		Check(!ParseFleetReplySF({ "ERR", "no game loaded yet" }, f, &why) && why == "no game loaded yet" && !f.ok, "fleet reply: ERR");
+		Check(!ParseFleetReplySF({ "OK", "1", "x" }, f, &why), "fleet reply: an older helper's short reply");
+		Check(!ParseFleetReplySF({ "OK", "1", "", "0003F7E8,ZZ", "", "" }, f, &why), "fleet reply: a bad id");
+		Check(!ParseFleetReplySF({ "OK", "2", "", "", "", "" }, f, &why), "fleet reply: a bad result");
 	}
 
 	Variable Ref(EID a_id, VType a_type = VType::kRef)
@@ -6886,6 +6906,7 @@ int main()
 	TestStarfieldQuest();
 	TestStarfieldInventory();
 	TestStarfieldXP();
+	TestFleetLiveSF();
 	std::printf("%d passed, %d failed\n", g_pass, g_fail);
 	return g_fail ? 1 : 0;
 }

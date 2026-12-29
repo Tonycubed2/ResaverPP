@@ -14187,6 +14187,77 @@ tr "飞船所有者已清除"
 en "Ship owner not changed: %s"
 tr "飞船所有者未更改：%s"
 
+# ---- Starfield Ships window: the fleet in the running game (ReSaverHelper for Starfield 4) ----
+
+en "Read from the running game: %zu ships are only in the game's list."
+tr "已从运行中的游戏读取：有 %zu 艘飞船只在游戏的列表中。"
+
+en "Read from the running game: both lists of your ships match."
+tr "已从运行中的游戏读取：你的两个飞船列表一致。"
+
+en "Sent to the game, but its lists do not show the change yet. Press \"Check the game again\" in a moment."
+tr "已发送给游戏，但它的列表还没有显示变化。稍后按“再检查一次游戏”。"
+
+en "Fixed in the game: all %zu ships of the game's list are in PlayerShips now. Save in the game to keep it."
+tr "已在游戏中修复：游戏列表中的全部 %zu 艘飞船现在都在 PlayerShips 中。请在游戏中存档以保留。"
+
+en "Done in the game: %08X is out of your fleet. Save in the game to keep it."
+tr "已在游戏中完成：%08X 已不在你的舰队中。请在游戏中存档以保留。"
+
+en "1 ship is only in the game's list - the ship scripts don't know it; this can stop a ship showing in View Ships."
+tr "有 1 艘飞船只在游戏的列表中——飞船脚本不知道它；这可能导致飞船不在“查看飞船”中显示。"
+
+en "%zu ships are only in the game's list - the ship scripts don't know them; this can stop a ship showing in View Ships."
+tr "有 %zu 艘飞船只在游戏的列表中——飞船脚本不知道它们；这可能导致飞船不在“查看飞船”中显示。"
+
+en "Fix my fleet (in game)"
+tr "修复我的舰队（在游戏中）"
+
+en "In the running game, the game's own fix: SQ_PlayerShipScript.debugUpdatePlayerShips adds every ship of the game's list to PlayerShips, the list the ship scripts use. This save file is not changed. Save in the game afterwards."
+tr "在运行中的游戏里使用游戏自己的修复：SQ_PlayerShipScript.debugUpdatePlayerShips 会把游戏列表中的每艘飞船加入 PlayerShips（飞船脚本使用的列表）。此存档文件不会被更改。之后请在游戏中存档。"
+
+en "Starfield must be running with the ReSaver helper (ReSaverHelper for Starfield 4 or later) and a save loaded. Waiting for it..."
+tr "Starfield 必须在运行，并装有 ReSaver 助手（ReSaverHelper for Starfield 4 或更新版本），且已读取存档。正在等待……"
+
+en "Stop waiting"
+tr "停止等待"
+
+en "In the running game now: PlayerShips %zu ships, the game's list %zu ships."
+tr "运行中的游戏现在：PlayerShips 有 %zu 艘飞船，游戏的列表有 %zu 艘飞船。"
+
+en "Check the game again"
+tr "再检查一次游戏"
+
+en "Check the game"
+tr "检查游戏"
+
+en "Reads both lists of your ships from the running game."
+tr "从运行中的游戏读取你的两个飞船列表。"
+
+en "In the game's owned-ship list, but not in SQ_PlayerShip's PlayerShips list: the game counts it as yours, its scripts do not know it. \"Fix my fleet (in game)\" at the top of this window adds it, with the game's own script function."
+tr "在游戏的已拥有飞船列表中，但不在 SQ_PlayerShip 的 PlayerShips 列表中：游戏算它是你的，它的脚本却不知道它。本窗口顶部的“修复我的舰队（在游戏中）”会用游戏自己的脚本函数把它加进去。"
+
+en "Remove from fleet (in game)"
+tr "从舰队移除（在游戏中）"
+
+en "%s: in the running game, the game's own RemovePlayerShip takes this ship out of your fleet (both lists) and clears its owner, as when a ship is sold, but you get no credits. This save file is not changed. Save in the game to keep it."
+tr "%s：在运行中的游戏里，游戏自己的 RemovePlayerShip 会把这艘飞船移出你的舰队（两个列表都移除）并清除其所有者，就像卖掉飞船一样，但你得不到信用点。此存档文件不会被更改。请在游戏中存档以保留。"
+
+en "The ship is not in your fleet."
+tr "这艘飞船不在你的舰队中。"
+
+en "This is your home ship: the game never takes the home ship out of the fleet. Make another ship the home ship first (ship technician or ship builder)."
+tr "这是你的主舰：游戏从不把主舰移出舰队。请先把另一艘飞船设为主舰（飞船技师或飞船建造器）。"
+
+en "The ship is only in the game's list, not in PlayerShips: the game's RemovePlayerShip does nothing for it. Use \"Fix my fleet (in game)\" first."
+tr "这艘飞船只在游戏的列表中，不在 PlayerShips 中：游戏的 RemovePlayerShip 对它不起作用。请先使用“修复我的舰队（在游戏中）”。"
+
+en "Waiting for the game's answer to the last fleet action."
+tr "正在等待游戏对上一次舰队操作的回应。"
+
+en "In the running game: the game's own RemovePlayerShip (what it runs when you sell a ship) takes the ship out of both lists and clears its owner. You get no credits. This save file is not changed."
+tr "在运行中的游戏里：游戏自己的 RemovePlayerShip（卖飞船时游戏运行的函数）会把飞船移出两个列表并清除其所有者。你得不到信用点。此存档文件不会被更改。"
+
 # AppStarfield.cpp:1509  if (ImGui::MenuItem(tr("Make it mine"), nullptr, false, mineOk)) {
 en "Make it mine"
 tr "归我所有"

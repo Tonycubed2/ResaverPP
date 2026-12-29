@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 
 # ReSaverHelper.dll for Starfield: one 64-bit SFSE plugin. It needs no SFSE sources, CommonLib or vcpkg packages:
 # build with Visual Studio 2022 (x64). It reads its addresses from the Address Library for SFSE Plugins at run time.
-project(ReSaverHelperSF VERSION 3.0.0 LANGUAGES CXX)
+project(ReSaverHelperSF VERSION 4.0.0 LANGUAGES CXX)
 
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
 	message(FATAL_ERROR "The Starfield helper is 64-bit: configure with -A x64 (cmake --preset vs2022-x64)")
@@ -27,5 +27,5 @@ target_compile_features(ReSaverHelper PRIVATE cxx_std_20)
 target_compile_options(ReSaverHelper PRIVATE /EHa /MP /utf-8 /W4 /permissive- $<$<CONFIG:Release>:/Zi>)
 target_compile_definitions(ReSaverHelper PRIVATE UNICODE _UNICODE _CRT_SECURE_NO_WARNINGS)
 target_link_options(ReSaverHelper PRIVATE $<$<CONFIG:Release>:/DEBUG /OPT:REF /OPT:ICF>)
-target_link_libraries(ReSaverHelper PRIVATE advapi32 shell32)
+target_link_libraries(ReSaverHelper PRIVATE advapi32 shell32 synchronization)
 set_target_properties(ReSaverHelper PROPERTIES OUTPUT_NAME "ReSaverHelper")

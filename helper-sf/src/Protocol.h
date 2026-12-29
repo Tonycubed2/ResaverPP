@@ -5,6 +5,14 @@
 // CONTROLS, CONTROLSRESET and RESCUE; version 2 adds APPLY (records: additem, removeitem, addperk, setstage, completequest,
 // objective, moveto - Records.h), MOVETO <ref> <notify> <message> and GATHER <notify> <refs, comma separated> (each one
 // put next to the player). QUEST reads the quest from the game; the others run the game's own console commands (Game.h).
+// Version 4 adds FLEET (the player's ships, as the running game has them):
+//   FLEET LIST                     -> OK 1 "" <PlayerShips ids> <owned-list ids> <home ship id>   (ids 8 hex, comma separated)
+//   FLEET SYNC <notify>            -> SQ_PlayerShipScript.debugUpdatePlayerShips on SQ_PlayerShip (000174A2) through cqf:
+//                                     every ship of the game's owned-ship list is added to PlayerShips
+//   FLEET REMOVE <ship> <notify>   -> SQ_PlayerShipScript.RemovePlayerShip <ship> (what the game runs when a ship is sold);
+//                                     refused (OK 0 <why>) for the home ship and a ship not in PlayerShips
+//   SYNC / REMOVE reply OK <1 done | 0 refused | ? sent, not shown yet> <text> <the lists read again afterwards, as LIST>.
+//   ERR when the lists cannot be read (Game.h, ReadFleet).
 // APPLY / MOVETO / GATHER reply OK 1 <commands run> (GATHER: OK <count> <commands>), OK 0 <why not>, or OK ? when the game
 // was busy. Everything else answers ERR.
 // One request per line, one reply line per request. Fields are separated by tabs; tab, newline and
@@ -62,7 +70,7 @@
 namespace proto
 {
 	inline constexpr const wchar_t* kPipeName = L"\\\\.\\pipe\\ReSaverHelper";
-	inline constexpr int            kHelperVersion = 3;
+	inline constexpr int            kHelperVersion = 4;
 
 	inline std::string Escape(const std::string& a_in)
 	{

@@ -748,6 +748,7 @@ private:
 	int                                   sfMagicKind(std::uint32_t a_formID) const;  // 1 magic item, 0 not, -1 not known
 	bool                                  sfHelperReady(int a_version, std::string& a_why) const;  // Starfield helper a_version+, in game
 	void                                  liveMoveToSF(std::uint32_t a_formID, const std::string& a_name);  // helper 2 MOVETO
+	void                                  liveFleetSF(const std::string& a_sub, std::uint32_t a_ship = 0);  // helper 4 FLEET LIST / SYNC / REMOVE
 	void                                  drawOutfitSF();  // Find NPCs > Outfit...: the game's setoutfit (helper 3)
 	bool                                  _showOutfitSF = false;
 	std::uint32_t                         _outfitActor = 0, _outfitPick = 0;
@@ -886,7 +887,7 @@ private:
 	std::string sfBaseName(std::uint32_t a_formID, const ess::ChangeForm& a_cf) const;  // (AppStarfield.cpp)
 	void        drawAddItemSF(const ess::RefID& a_ref);  // (AppStarfield.cpp)
 	void        drawShipsSF();                           // (AppStarfield.cpp)
-	void        drawShipEditMenuSF(const ess::RefID& a_ref, const std::string& a_name, std::uint32_t a_fid, int a_fleet, const ess::SfShipOwner& a_owner);
+	void        drawShipEditMenuSF(const ess::RefID& a_ref, const std::string& a_name, std::uint32_t a_fid, int a_fleet, bool a_inAlias, const ess::SfShipOwner& a_owner);
 	void        drawOutpostsSF();                        // (AppStarfield.cpp)
 	void        drawQuestsSF();                          // (AppStarfield.cpp)
 	void        drawPlayerLevelSF();                     // (AppStarfield.cpp)

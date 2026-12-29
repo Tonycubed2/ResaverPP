@@ -39,6 +39,127 @@ namespace Server
 			return { "OK", a_result, q.running ? "1" : "0", q.completed ? "1" : "0", std::to_string(q.currentStage) };
 		}
 
+		std::string IdList(const std::vector<std::uint32_t>& a_ids)
+		{
+			std::string o;
+			for (const auto id : a_ids) {
+				o += std::format("{}{:08X}", o.empty() ? "" : ",", id);
+			}
+			return o;
+		}
+
+		bool Has(const std::vector<std::uint32_t>& a_ids, std::uint32_t a_id)
+		{
+			return std::find(a_ids.begin(), a_ids.end(), a_id) != a_ids.end();
+		}
+
+		// the fleet read on the main thread; false when the game did not answer in time
+		bool FleetNow(Game::Fleet& a_out)
+		{
+			auto fl = std::make_shared<Game::Fleet>();
+			if (!Game::RunOnMain([fl] { *fl = Game::ReadFleet(); }, kWait)) {
+				return false;
+			}
+			a_out = *fl;
+			return true;
+		}
+
+		// FLEET reply: OK <result 1 done, 0 refused / not done, ? still busy> <text> <PlayerShips ids> <owned list ids> <home ship>
+		std::vector<std::string> FleetReply(const char* a_result, const std::string& a_text, const Game::Fleet& a_fl)
+		{
+			return { "OK", a_result, a_text, IdList(a_fl.alias), IdList(a_fl.owned), a_fl.home ? std::format("{:08X}", a_fl.home) : std::string() };
+		}
+
+		void LogFleet(const char* a_when, const Game::Fleet& a_fl)
+		{
+			spdlog::info("fleet {}: PlayerShips {} [{}], the game's owned-ship list {} [{}], home ship {:08X}{}", a_when, a_fl.alias.size(),
+				IdList(a_fl.alias), a_fl.owned.size(), IdList(a_fl.owned), a_fl.home,
+				a_fl.lost ? std::format(", {} handles named no reference", a_fl.lost) : std::string());
+		}
+
+		// (version 4) FLEET LIST | FLEET SYNC <notify> | FLEET REMOVE <ref> <notify>: the game's own SQ_PlayerShipScript
+		// functions, run through the console's cqf (CallQuestFunction, "second parameter is the function"), then the two
+		// lists read back from the game (Game::ReadFleet)
+		std::vector<std::string> FleetCommand(const std::vector<std::string>& f)
+		{
+			auto arg = [&](std::size_t i) { return f.size() > i + 2 ? f[i + 2] : std::string(); };
+			const auto sub = arg(0);
+			Game::Fleet before;
+			if (!FleetNow(before)) {
+				return { "ERR", "the game is busy (it did not answer within 30 seconds)" };
+			}
+			if (!before.ok) {
+				return { "ERR", "the fleet could not be read from the game: " + before.why };
+			}
+			LogFleet(sub == "LIST" ? "read" : "before", before);
+			if (sub == "LIST") {
+				return FleetReply("1", "", before);
+			}
+			std::string   line, notifyMode;
+			std::uint32_t ship = 0;
+			if (sub == "SYNC") {
+				// debugUpdatePlayerShips: PlayerShips.AddRef for every ship of Game.GetPlayerOwnedShips()
+				notifyMode = arg(1);
+				std::size_t missing = 0;
+				for (const auto id : before.owned) {
+					missing += !Has(before.alias, id);
+				}
+				if (!missing) {
+					return FleetReply("1", "every ship of the game's list is already in PlayerShips: nothing to do", before);
+				}
+				line = std::format("cqf {:08X} \"SQ_PlayerShipScript.debugUpdatePlayerShips\"", Game::kQuest_SQ_PlayerShip);
+			} else if (sub == "REMOVE") {
+				// RemovePlayerShip(ship): what the game runs when a ship is sold (PlayerShips.RemoveRef, then
+				// Game.RemovePlayerOwnedShip); the script itself does nothing for the home ship or a ship not in PlayerShips
+				notifyMode = arg(2);
+				std::string id;
+				if (!Records::FormID(arg(1), id)) {
+					return { "ERR", "bad ship " + arg(1) };
+				}
+				ship = ParseHex(id);
+				if (ship == before.home) {
+					return FleetReply("0", "that is your home ship: the game never takes the home ship out of the fleet (make another ship the home ship first)", before);
+				}
+				if (!Has(before.alias, ship)) {
+					return FleetReply("0", Has(before.owned, ship) ? "the ship is not in PlayerShips, so the game's RemovePlayerShip does nothing for it: fix the fleet first"
+					                                               : "the ship is not in your fleet", before);
+				}
+				line = std::format("cqf {:08X} \"SQ_PlayerShipScript.RemovePlayerShip\" {:08X}", Game::kQuest_SQ_PlayerShip, ship);
+			} else {
+				return { "ERR", "FLEET LIST, SYNC or REMOVE" };
+			}
+			auto ok = std::make_shared<std::atomic<bool>>(false);
+			if (!Game::RunOnMain([ok, line] { *ok = Game::Console(line); }, kWait)) {
+				return FleetReply("?", "the game is busy: it runs " + line + " when it gets to it", before);
+			}
+			if (!*ok) {
+				return { "ERR", "the console could not run: " + line };
+			}
+			// the console runs it on its next update and the script runs in Papyrus after that: read again until it shows
+			// (up to 10 seconds)
+			Game::Fleet after = before;
+			bool        done = false;
+			for (int i = 0; i < 40 && !done; ++i) {
+				std::this_thread::sleep_for(250ms);
+				Game::Fleet now;
+				if (!FleetNow(now) || !now.ok) {
+					continue;
+				}
+				after = now;
+				if (sub == "SYNC") {
+					done = std::all_of(after.owned.begin(), after.owned.end(), [&](std::uint32_t id) { return Has(after.alias, id); });
+				} else {
+					done = !Has(after.alias, ship) && !Has(after.owned, ship);
+				}
+			}
+			LogFleet("after", after);
+			const auto text = done ? (sub == "SYNC" ? std::string("every ship of the game's list is in PlayerShips now") : std::format("ship {:08X} is out of your fleet", ship))
+			                       : "the game ran " + line + ", but the lists do not show it yet";
+			spdlog::info("fleet {}: {} -> {}", sub, line, text);
+			Game::Notify(notifyMode, "ReSaver Plus: " + (done ? text : std::string("fleet change sent to the game")));
+			return FleetReply(done ? "1" : "?", line + ": " + text, after);
+		}
+
 		std::vector<std::string> Handle(const std::vector<std::string>& f)
 		{
 			const auto& cmd = f.size() > 1 ? f[1] : std::string();
@@ -254,6 +375,9 @@ namespace Server
 					Game::Notify(notifyMode, std::format("ReSaver Plus: brought {} to you", records.size() == 1 ? std::string("1 follower") : std::to_string(records.size()) + " followers"));
 				}
 				return { "OK", cmd == "GATHER" ? std::to_string(records.size()) : std::string("1"), text };
+			}
+			if (cmd == "FLEET") {
+				return FleetCommand(f);
 			}
 			if (cmd == "RESCUE") {
 				const auto line = Rescue::RunAll();
