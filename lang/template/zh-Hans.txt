@@ -17698,3 +17698,12 @@ tr ""
 
 en "Not for Starfield saves yet: moving an actor also needs its saved AI reset, and Starfield's AI data is not decoded yet. In game: open the console, type prid followed by its form id, then moveto player."
 tr ""
+
+en "Read from the running game: every ship the game counts as yours is in PlayerShips. PlayerShips also holds %zu that the game does not count as yours."
+tr ""
+
+en "In PlayerShips only: %zu. The game's scripts still list these ships, but the game does not count them as yours, so the game does not show them in your fleet. To take one out of the list, right-click its name: Remove from fleet (in game)."
+tr ""
+
+en "%zu ships of your two fleet lists. Open one to see and change its cargo (its inventory), or add to it."
+tr ""

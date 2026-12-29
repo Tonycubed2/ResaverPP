@@ -1307,8 +1307,11 @@ void App::liveFleetSF(const std::string& a_sub, std::uint32_t a_ship)
 			st.have = true;
 			const auto onlyGame = ess::OnlyInOwnedListSF(f.alias, f.owned).size();
 			if (a_sub == "LIST") {
-				st.note = onlyGame ? Fmt(tr("Read from the running game: %zu ships are only in the game's list."), onlyGame)
-				                   : tr("Read from the running game: both lists of your ships match.");
+				// (version 138: ships in PlayerShips only used to be passed over here, and the note said "match" for 21 and 19)
+				const auto onlyAlias = ess::OnlyInAliasSF(f.alias, f.owned).size();
+				st.note = onlyGame    ? Fmt(tr("Read from the running game: %zu ships are only in the game's list."), onlyGame)
+				          : onlyAlias ? Fmt(tr("Read from the running game: every ship the game counts as yours is in PlayerShips. PlayerShips also holds %zu that the game does not count as yours."), onlyAlias)
+				                      : tr("Read from the running game: both lists of your ships match.");
 			} else if (f.result == "0") {
 				st.note = tr("The game refused: ") + f.text;
 			} else if (f.result == "?") {
@@ -1430,10 +1433,9 @@ void App::drawShipsSF()
 							"list of its quest SQ_PlayerShip (000174A2), which its scripts use; your home ship is that quest's HomeShip alias. "
 							"Normally both lists hold the same ships. 'Owner: you' means the ship's own ownership data names the player (the "
 							"game sets it when a ship joins your fleet).");
-	std::size_t fleetShown = 0, oneList = 0;
+	std::size_t fleetShown = 0;
 	for (const auto& r : rows) {
 		fleetShown += r.fleet != 0;
-		oneList += r.fleet != 0 && fleet.ownedOk && r.inAlias != r.inList;
 	}
 	std::size_t fleetSize = fleet.ships.size();
 	for (const auto f : fleet.owned) {
@@ -1455,6 +1457,9 @@ void App::drawShipsSF()
 		const auto onlyGame = st.have ? ess::OnlyInOwnedListSF(st.live.alias, st.live.owned)
 		                    : fleet.ownedOk ? ess::OnlyInOwnedListSF(fleet.ships, fleet.owned)
 		                                    : std::vector<std::uint32_t>{};
+		const auto onlyAlias = st.have ? ess::OnlyInAliasSF(st.live.alias, st.live.owned)
+		                     : fleet.ownedOk ? ess::OnlyInAliasSF(fleet.ships, fleet.owned)
+		                                     : std::vector<std::uint32_t>{};
 		std::string why;
 		const bool  ready = sfHelperReady(kFleetHelperSF, why);
 		if (!st.waitSub.empty() && ready && !st.busy) {
@@ -1481,11 +1486,12 @@ void App::drawShipsSF()
 			ImGui::EndDisabled();
 			tips::Tip(tr("In the running game, the game's own fix: SQ_PlayerShipScript.debugUpdatePlayerShips adds every ship of the game's "
 						 "list to PlayerShips, the list the ship scripts use. This save file is not changed. Save in the game afterwards."));
-		} else if (oneList) {
+		}
+		if (!onlyAlias.empty()) {
 			ImGui::PushStyleColor(ImGuiCol_Text, theme::Warn());
-			ImGui::TextWrapped(tr("%zu ships are in only one of the game's two lists of your ships (see the Fleet column). A ship missing from "
-								  "PlayerShips is one the game's scripts do not know about."),
-				oneList);
+			ImGui::TextWrapped(tr("In PlayerShips only: %zu. The game's scripts still list these ships, but the game does not count them as yours, so "
+								  "the game does not show them in your fleet. To take one out of the list, right-click its name: Remove from fleet (in game)."),
+				onlyAlias.size());
 			ImGui::PopStyleColor();
 		}
 		if (!st.waitSub.empty()) {
@@ -1533,7 +1539,9 @@ void App::drawShipsSF()
 	}
 	const bool filter = onlyFleet && fleet.ok;
 	ImGui::SameLine();
-	ImGui::TextWrapped(tr("%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."), filter ? fleetShown : rows.size());
+	ImGui::TextWrapped(filter ? tr("%zu ships of your two fleet lists. Open one to see and change its cargo (its inventory), or add to it.")
+							  : tr("%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."),
+		filter ? fleetShown : rows.size());
 	if (ImGui::BeginTable("##ships", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable,
 			ImVec2(0, -1))) {
 		ImGui::TableSetupScrollFreeze(0, 1);

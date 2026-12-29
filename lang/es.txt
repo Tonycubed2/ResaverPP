@@ -17756,3 +17756,12 @@ tr "Todavía no es para Starfield: lee los plugins y archivos BSA/BA2 de Skyrim 
 
 en "Not for Starfield saves yet: moving an actor also needs its saved AI reset, and Starfield's AI data is not decoded yet. In game: open the console, type prid followed by its form id, then moveto player."
 tr "Todavía no es para partidas de Starfield: mover un actor también necesita restablecer su IA guardada, y los datos de IA de Starfield todavía no se decodifican. En el juego: abre la consola, escribe prid seguido de su form id, y luego moveto player."
+
+en "Read from the running game: every ship the game counts as yours is in PlayerShips. PlayerShips also holds %zu that the game does not count as yours."
+tr "Leído del juego en marcha: todas las naves que el juego cuenta como tuyas están en PlayerShips. PlayerShips tiene además %zu que el juego no cuenta como tuyas."
+
+en "In PlayerShips only: %zu. The game's scripts still list these ships, but the game does not count them as yours, so the game does not show them in your fleet. To take one out of the list, right-click its name: Remove from fleet (in game)."
+tr "Solo en PlayerShips: %zu. Los scripts del juego todavía tienen estas naves en su lista, pero el juego no las cuenta como tuyas, así que no las muestra en tu flota. Para sacar una de la lista, haz clic derecho en su nombre: Quitar de la flota (en el juego)."
+
+en "%zu ships of your two fleet lists. Open one to see and change its cargo (its inventory), or add to it."
+tr "%zu naves de tus dos listas de flota. Abre una para ver y cambiar su carga (su inventario), o añadirle cosas."
