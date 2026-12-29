@@ -724,6 +724,7 @@ namespace ess
 			// 4. TESObjectREFR::SaveGame 0x140b29700
 			r.fid();  // TESForm::SaveGame 0x1405df980: the form's own ID
 			if (f & 0x1) {
+				out.formFlagsOffset = r.p;  // u32 form flags (+0x20), u16 (+0x2c)
 				r.skip(6);
 			}
 			if ((f & 0x80) && !actor) {

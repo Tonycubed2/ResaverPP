@@ -275,6 +275,7 @@ namespace ess
 		// saves checked, and no other ship. Items the player owns name the player's base (0x00000007) in the first form.
 		std::size_t   ownerRef = SIZE_MAX;
 		std::size_t   ownerExtra = SIZE_MAX;  // its index in extras
+		std::size_t   formFlagsOffset = SIZE_MAX;  // change flag 0x1: u32 form flags (TESForm +0x20) and u16 (+0x2c)
 		// the reference's own extra data list (change flags 0xa6031f40, an actor's 0xa6071b40): vsval count at
 		// extrasOffset (its bytes end at extrasCountEnd), the entries, the list ends at extrasEnd / sfRefs[extrasRefEnd]
 		bool          hasExtras = false;

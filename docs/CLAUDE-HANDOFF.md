@@ -974,7 +974,26 @@ project; you do the coding, building, delivering and publishing.
     the quest's handle array and +0x324 count (the saved alias fills), 0x140cfb940 (ref vfunc 0x3d0/0x3d8, quest +0x340
     list when the ref is in no other alias), 0x140cab0c0 (ExtraAliasInstanceArray 0x80 entry, alias data: PlayerShips
     (ALST 0x12) has KWDA 000BB168 00080237, ALPC 002AC978, FNAM 0x802; ship component calls 0x14215a400/0x14215ba40) and,
-    when the quest runs, 0x140b97d80. 0x140cab0c0 and 0x140b97d80 are not read through yet: that is what is missing.
+    when the quest runs, 0x140b97d80.
+  - Read since (same day, still refused): 0x140b97d80 only sends an alias event (no script on the PlayerShips alias:
+    the quest's VMAD has none; SQ_PlayerShipScript has no handler for it). 0x140cab0c0: alias packages taken off the
+    ship's AI (runtime); 0x14052adb0 removes the (quest, alias) entries from ExtraAliasInstanceArray (order kept,
+    0x140562680) and, only if it is then empty, the 0x80 extra, then ref vfunc 0xc0 = RemoveChange (0x1405df8b0 ->
+    0x141806530) of 0x10000 unless functor 0x140b75120 says the ship is 'loaded' (ref +0xb0 set and 0x140aea8b0);
+    0x140b27160 recomputes TESForm +0x2c bit 0x20 from the keywords (AddChange 1 if it changes; no ship in 2 saves has
+    the bit); 0x14215ba40 recomputes ship component byte +0xf0 (saved, 0x1421599af) = any alias with flag 0x40 (PlayerShips
+    FNAM 0x802 has not). The quest's +0x340 list is not written by TESQuest::SaveGame (0x140d0f2e0-0x140d0fefc).
+    ExtraPromotedRef (0x84, vsval n, n x (FORMID, u8)): ProcessLists 0x14061cda0 (0x1461df388) removes a holder by swapping
+    the last entry into its place (0x14052b9a0), removes the extra and RemoveChange(0x2000000) when it empties, then runs
+    a demotion (rest of 0x14061cda0, not read). RemoveRef calls it with the quest when the ship is in no other alias of
+    000174A2, RemovePlayerOwnedShip with the player; both only when ref vfunc 0x3a8 (0x140b36b00: ref +0xb0 null, or
+    0x140aea8b0 false) says so. Most fleet ships do not have the player as a holder (bought while loaded); Save1471's
+    001322DA has (000174A2, player).
+  - Still unknown, why Remove from fleet stays refused: (1) ref +0xb0 (what it is, and so whether the game demotes the
+    ship: holders, flags 0x10000 / 0x2000000, the demotion) is runtime state; (2) whether 0x140aeabf0 marks the ship with
+    0x8002 instead of 0x2: 0x141328600 -> 0x141328180 (by form type 0x56 / 0x49 / 0x75 / other, a location lookup, not
+    read). 0x8000 is common on ships (50 of 403 in Save1471) and would turn a made-in-game ship's initial data from type 5
+    to type 4.
 - **Starfield Papyrus** (2026-11-10, branch starfield-papyrus; the .sfs container/body/change forms, the game enum and the
   GUI are the parallel branch starfield). `src/core/PapyrusSF.cpp` reads and writes global data type 1001 of a Starfield
   save into the same `ess::Papyrus` model as Skyrim/Fallout 4, so the views, `check()` and the Ops.h edits work on it.
