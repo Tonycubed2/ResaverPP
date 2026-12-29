@@ -1279,6 +1279,7 @@ void App::drawShipsSF()
 		bool          built = false, readable = false;
 		int           fleet = 0;  // 0 not in the player's fleet, 1 in it, 2 the home ship
 		bool          owned = false;  // its owner (extra 0x1f) is the player
+		ess::SfShipOwner owner;        // ShipOwnerSF: whether its ownership can be changed here
 	};
 	static const ess::SaveFile* rowsFor = nullptr;
 	static std::uint64_t        rowsGen = UINT64_MAX;
@@ -1339,6 +1340,7 @@ void App::drawShipsSF()
 			r.items = d.items.size();
 			r.fleet = !inFleet ? 0 : fid == fleet.homeShip ? 2 : 1;
 			r.owned = OwnedByPlayerSF(s, c, d);
+			r.owner = ShipOwnerSF(s, c);
 			for (const auto& it : d.items) {
 				r.total += it.total();
 			}
@@ -1402,7 +1404,7 @@ void App::drawShipsSF()
 		ImGui::TableSetupColumn(tr("Reference"), ImGuiTableColumnFlags_WidthFixed, ui::S(80));
 		ImGui::TableSetupColumn(tr("Cargo items"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
 		ImGui::TableSetupColumn(tr("Total"), ImGuiTableColumnFlags_WidthFixed, ui::S(90));
-		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, ui::S(70));
+		ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, ui::S(100));
 		ImGui::TableNextRow(ImGuiTableRowFlags_Headers);
 		for (int col = 0; col < 6; ++col) {
 			ImGui::TableSetColumnIndex(col);
@@ -1425,6 +1427,7 @@ void App::drawShipsSF()
 			} else {
 				ImGui::TextUnformatted(r.name.c_str());
 			}
+			const bool nameRightClicked = ImGui::IsItemClicked(ImGuiMouseButton_Right);
 			ImGui::TableNextColumn();
 			if (r.fleet == 2) {
 				GoodText(tr("Home ship"));
@@ -1456,11 +1459,90 @@ void App::drawShipsSF()
 			if (ImGui::SmallButton(tr("Open"))) {
 				select(Cat::kChangeForms, r.ref.data);
 			}
+			ImGui::SameLine();
+			if (ImGui::SmallButton("...")) {
+				ImGui::OpenPopup("##shipedit");
+			}
+			if (ImGui::IsItemHovered()) {
+				ImGui::SetTooltip("%s", tr("Change this ship: owner, fleet (also: right-click the ship's name)"));
+			}
+			if (nameRightClicked) {
+				ImGui::OpenPopup("##shipedit");
+			}
+			if (ImGui::BeginPopup("##shipedit")) {
+				drawShipEditMenuSF(r.ref, r.name, r.fid, r.fleet, r.owner);
+				ImGui::EndPopup();
+			}
 			ImGui::PopID();
 		}
 		ImGui::EndTable();
 	}
 	ImGui::End();
+}
+
+// the Ships window's per-ship menu: owner (SetShipOwnerSF, the game's SetOwner as Papyrus SetActorRefOwner does it) and
+// the fleet actions ReSaver does not write (each says why)
+void App::drawShipEditMenuSF(const RefID& a_ref, const std::string& a_name, std::uint32_t a_fid, int a_fleet, const ess::SfShipOwner& a_owner)
+{
+	ImGui::TextDisabled("%s (%08X)", a_name.c_str(), a_fid);
+	ImGui::Separator();
+	const bool mineOk = a_owner.editable && !a_owner.player && !_readOnly;
+	const bool notMineOk = a_owner.editable && a_owner.player && !a_fleet && !_readOnly;
+	auto ownerEdit = [this, a_ref, a_name](bool a_mine) {
+		confirm(a_mine ? tr("Make this ship yours") : tr("Make this ship not yours"),
+			Fmt(a_mine ? tr("%s: the player becomes the ship's owner, as the game's SetActorRefOwner does it (the ship's ownership data "
+							"names you). This does not add it to your fleet: the fleet list and the home ship stay as they are.\n\n"
+							"Nothing is written until you save (File > Save As). Keep the original save.")
+					   : tr("%s: the ship's ownership data that names you is taken out, as the game does when it clears a ship's owner. "
+							"The ship is not in your fleet, so nothing else changes.\n\nNothing is written until you save (File > Save As). "
+							"Keep the original save."),
+				a_name.c_str()),
+			[this, a_ref, a_mine] {
+				std::string why;
+				if (auto* cf = _save->findChangeForm(a_ref); cf && SetShipOwnerSF(*_save, *cf, a_mine, &why)) {
+					markChanged(a_mine ? tr("Ship owner set to you") : tr("Ship owner cleared"));
+				} else {
+					_status = Fmt(tr("Ship owner not changed: %s"), why.c_str());
+				}
+			});
+	};
+	if (ImGui::MenuItem(tr("Make it mine"), nullptr, false, mineOk)) {
+		ownerEdit(true);
+	}
+	if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+		ImGui::SetTooltip("%s", a_owner.player ? tr("It is already yours.")
+							   : a_owner.editable ? tr("Makes the player the ship's owner (its ownership data), as the game's SetActorRefOwner does. It does not add the ship to your fleet.")
+												  : Fmt(tr("Not here: %s"), a_owner.why.c_str()).c_str());
+	}
+	if (ImGui::MenuItem(tr("Make it not mine"), nullptr, false, notMineOk)) {
+		ownerEdit(false);
+	}
+	if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+		ImGui::SetTooltip("%s", !a_owner.editable ? Fmt(tr("Not here: %s"), a_owner.why.c_str()).c_str()
+								: !a_owner.player ? tr("The ship's owner is not you.")
+								: a_fleet         ? tr("The ship is in your fleet: the game clears the owner and takes the ship out of the fleet together "
+													   "(Remove from fleet), so the owner alone is not changed here.")
+												  : tr("Takes out the ship's ownership data that names you, as the game does when a ship's owner is cleared."));
+	}
+	ImGui::Separator();
+	ImGui::MenuItem(tr("Remove from fleet"), nullptr, false, false);
+	if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+		ImGui::SetTooltip("%s", tr("Not written by ReSaver yet. Taking a ship out of the fleet changes more than one place in the save: the "
+								   "PlayerShips list of quest SQ_PlayerShip, the ship's own alias and keyword data that list gives it, the "
+								   "game's own owned-ship list and the ship's owner. Not all of that is checked against the game yet, so "
+								   "ReSaver does not write it. In the game: sell the ship at a ship technician."));
+	}
+	ImGui::MenuItem(tr("Make home ship"), nullptr, false, false);
+	if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+		ImGui::SetTooltip("%s", tr("Not written by ReSaver: when the home ship changes, the game's scripts also move crew and passengers, "
+								   "relink the ships, change the interior's owner and more. Set the home ship in the game (ship technician or "
+								   "ship builder)."));
+	}
+	ImGui::MenuItem(tr("Register or sell"), nullptr, false, false);
+	if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
+		ImGui::SetTooltip("%s", tr("In the game only: the ship services technician does more than change one value (credits, the ship's "
+								   "registration, its cargo and crew). ReSaver does not fake that."));
+	}
 }
 
 // the player's outposts (OutpostsSF): one row per beacon, with its name, the cell it is in and its change form

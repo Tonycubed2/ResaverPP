@@ -950,6 +950,31 @@ project; you do the coding, building, delivering and publishing.
     the cursor) not tried. Syntax check: f1check/chk-uuid.sh (chk.sh plus -D__uuidof(x)=..., only because mingw's COM
     headers have no uuid declarations in MSVC mode; SaveDialog.cpp itself uses the named IIDs, not __uuidof).
 
+- **Starfield fleet editing** (2026-12-28, branch starfield-fleet-edit; Janrith's request). Starfield.exe 1.16.244 read:
+  - Ships window per-ship menu ("..." / right-click the name): Make it mine / Make it not mine = the game's SetOwner
+    0x140ba5260 (Papyrus SetActorRefOwner): ExtraDataList::SetOwner 0x14050ced0 changes an existing ExtraOwnership (0x1f)
+    in place or appends a new one (ExtraDataList::Add 0x140500fd0: only 0x0b/0x0d/0x29 go to the head), SetOwner(none)
+    removes it (0x140501450); AddChange(0x40). ExtraOwnership: +0x18 form (none when the owner is a reference), +0x20 the
+    owner reference's form ID, +0x24 u8 (0 from SetOwner); saved as 2 forms + u8; the player's ships: (none, 0x400014, 0)
+    on all 16 fleet ships of 2 players. Extra types are saved when the change flags match the table 0x144a4a620
+    (0x1f: 0x440; 0x80 alias instances 0x80010400; 0x84 ExtraPromotedRef 0x2000000) in list order (0x14051ea30).
+    SetShipOwnerSF refuses a record without an extra data list or without change flag 0x40 (adding 0x40 would make the
+    game write other extras too); "not mine" is refused while the ship is in the fleet. SetOwner's ExtraTeleport (0x29)
+    branch is for doors. DecodeReferenceSF now lists the reference's own top-level extras (SfExtraEntry).
+  - NOT written (refused in the menu, tooltips say why): Remove from fleet, Make home ship, register/sell. What Remove
+    would need (found so far): (1) SQ_PlayerShip's script has no ship arrays (ownedShips / playerOwnedShips are locals);
+    RemovePlayerShip: refuse the home ship, PlayerShips.RemoveRef, Game.RemovePlayerOwnedShip (native 0x14200f670 ->
+    0x14130c360). (2) The game's own owned-ship list is a component of the player's entity (type index 0x1461eea94),
+    saved in global data 6 (SaveGlobalData 0x141825820 type 6 -> 0x141822570 -> 0x14130fba0 / 0x14130ce90): per entity
+    u32 ref (0x400014 player), u16, home ship ref, u32 n + n ship refs (C+8), ref (C+0x30), u32 m + m refs (C+0x20); refs
+    are u32 of the 3-byte RefID (0x14186bd40). Save1471: at gd6 offset 166442, home 0003F7E8, 7 ships = exactly the ships
+    owned (not the unowned prototype 0017E6EC that is in PlayerShips). Remove takes the ship from C+8 only and, for it,
+    SetOwner(none), 0x142122830(handle, 0) (ref +0x48 bit 4, a runtime flag; it may add change flags 0x2 / 0x8002 via
+    0x141805f90), and AI / faction calls for a loaded ship. (3) RefCollectionAlias.RemoveRef 0x141ffa620 -> 0x140cfc210:
+    the quest's handle array and +0x324 count (the saved alias fills), 0x140cfb940 (ref vfunc 0x3d0/0x3d8, quest +0x340
+    list when the ref is in no other alias), 0x140cab0c0 (ExtraAliasInstanceArray 0x80 entry, alias data: PlayerShips
+    (ALST 0x12) has KWDA 000BB168 00080237, ALPC 002AC978, FNAM 0x802; ship component calls 0x14215a400/0x14215ba40) and,
+    when the quest runs, 0x140b97d80. 0x140cab0c0 and 0x140b97d80 are not read through yet: that is what is missing.
 - **Starfield Papyrus** (2026-11-10, branch starfield-papyrus; the .sfs container/body/change forms, the game enum and the
   GUI are the parallel branch starfield). `src/core/PapyrusSF.cpp` reads and writes global data type 1001 of a Starfield
   save into the same `ess::Papyrus` model as Skyrim/Fallout 4, so the views, `check()` and the Ops.h edits work on it.

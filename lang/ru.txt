@@ -14150,6 +14150,94 @@ tr "Владелец: вы"
 en "Not in your fleet."
 tr "Не в вашем флоте."
 
+# AppStarfield.cpp:1467  ImGui::SetTooltip("%s", tr("Change this ship: owner, fleet (also: right-click the ship's name)"));
+en "Change this ship: owner, fleet (also: right-click the ship's name)"
+tr "Изменить этот корабль: владелец, флот (также: щелчок правой кнопкой по названию корабля)"
+
+# AppStarfield.cpp:1492  confirm(a_mine ? tr("Make this ship yours") : tr("Make this ship not yours"),
+en "Make this ship yours"
+tr "Сделать этот корабль вашим"
+
+# AppStarfield.cpp:1492  confirm(a_mine ? tr("Make this ship yours") : tr("Make this ship not yours"),
+en "Make this ship not yours"
+tr "Сделать этот корабль не вашим"
+
+# AppStarfield.cpp:1493  Fmt(a_mine ? tr("%s: the player becomes the ship's owner, as the game's SetActorRefOwner does it (the ship's ownership data "
+en "%s: the player becomes the ship's owner, as the game's SetActorRefOwner does it (the ship's ownership data names you). This does not add it to your fleet: the fleet list and the home ship stay as they are.\n\nNothing is written until you save (File > Save As). Keep the original save."
+tr "%s: игрок становится владельцем корабля — так, как это делает игровая функция SetActorRefOwner (данные о владельце корабля указывают на вас). Корабль не добавляется в ваш флот: список флота и основной корабль остаются как есть.\n\nНичего не записывается, пока вы не сохраните (Файл > Сохранить как). Сохраните исходное сохранение."
+
+# AppStarfield.cpp:1496  : tr("%s: the ship's ownership data that names you is taken out, as the game does when it clears a ship's owner. "
+en "%s: the ship's ownership data that names you is taken out, as the game does when it clears a ship's owner. The ship is not in your fleet, so nothing else changes.\n\nNothing is written until you save (File > Save As). Keep the original save."
+tr "%s: данные о владельце корабля, указывающие на вас, удаляются — так, как это делает игра, когда снимает владельца корабля. Корабля нет в вашем флоте, поэтому больше ничего не меняется.\n\nНичего не записывается, пока вы не сохраните (Файл > Сохранить как). Сохраните исходное сохранение."
+
+# AppStarfield.cpp:1503  markChanged(a_mine ? tr("Ship owner set to you") : tr("Ship owner cleared"));
+en "Ship owner set to you"
+tr "Владельцем корабля назначены вы"
+
+# AppStarfield.cpp:1503  markChanged(a_mine ? tr("Ship owner set to you") : tr("Ship owner cleared"));
+en "Ship owner cleared"
+tr "Владелец корабля снят"
+
+# AppStarfield.cpp:1505  _status = Fmt(tr("Ship owner not changed: %s"), why.c_str());
+en "Ship owner not changed: %s"
+tr "Владелец корабля не изменён: %s"
+
+# AppStarfield.cpp:1509  if (ImGui::MenuItem(tr("Make it mine"), nullptr, false, mineOk)) {
+en "Make it mine"
+tr "Сделать моим"
+
+# AppStarfield.cpp:1513  ImGui::SetTooltip("%s", a_owner.player ? tr("It is already yours.")
+en "It is already yours."
+tr "Он уже ваш."
+
+# AppStarfield.cpp:1514  : a_owner.editable ? tr("Makes the player the ship's owner (its ownership data), as the game's SetActorRefOwner does. It does not add the ship to your fleet.")
+en "Makes the player the ship's owner (its ownership data), as the game's SetActorRefOwner does. It does not add the ship to your fleet."
+tr "Делает игрока владельцем корабля (его данные о владельце) — так, как это делает игровая SetActorRefOwner. Корабль не добавляется в ваш флот."
+
+# AppStarfield.cpp:1515  : Fmt(tr("Not here: %s"), a_owner.why.c_str()).c_str());
+en "Not here: %s"
+tr "Здесь нельзя: %s"
+
+# AppStarfield.cpp:1517  if (ImGui::MenuItem(tr("Make it not mine"), nullptr, false, notMineOk)) {
+en "Make it not mine"
+tr "Сделать не моим"
+
+# AppStarfield.cpp:1522  : !a_owner.player ? tr("The ship's owner is not you.")
+en "The ship's owner is not you."
+tr "Владелец корабля — не вы."
+
+# AppStarfield.cpp:1523  : a_fleet         ? tr("The ship is in your fleet: the game clears the owner and takes the ship out of the fleet together "
+en "The ship is in your fleet: the game clears the owner and takes the ship out of the fleet together (Remove from fleet), so the owner alone is not changed here."
+tr "Корабль в вашем флоте: игра снимает владельца и убирает корабль из флота одновременно («Убрать из флота»), поэтому здесь владелец отдельно не меняется."
+
+# AppStarfield.cpp:1525  : tr("Takes out the ship's ownership data that names you, as the game does when a ship's owner is cleared."));
+en "Takes out the ship's ownership data that names you, as the game does when a ship's owner is cleared."
+tr "Удаляет данные о владельце корабля, указывающие на вас, — так, как это делает игра, когда снимает владельца корабля."
+
+# AppStarfield.cpp:1524  "(Remove from fleet), so the owner alone is not changed here.")
+en "Remove from fleet"
+tr "Убрать из флота"
+
+# AppStarfield.cpp:1530  ImGui::SetTooltip("%s", tr("Not written by ReSaver yet. Taking a ship out of the fleet changes more than one place in the save: the "
+en "Not written by ReSaver yet. Taking a ship out of the fleet changes more than one place in the save: the PlayerShips list of quest SQ_PlayerShip, the ship's own alias and keyword data that list gives it, the game's own owned-ship list and the ship's owner. Not all of that is checked against the game yet, so ReSaver does not write it. In the game: sell the ship at a ship technician."
+tr "ReSaver пока этого не записывает. Убрать корабль из флота — значит изменить в сохранении несколько мест: список PlayerShips квеста SQ_PlayerShip, собственные данные псевдонима и ключевых слов, которые этот список даёт кораблю, собственный список кораблей игрока в игре и владельца корабля. Не всё это ещё проверено по игре, поэтому ReSaver этого не записывает. В игре: продайте корабль у техника по кораблям."
+
+# AppStarfield.cpp:1535  ImGui::MenuItem(tr("Make home ship"), nullptr, false, false);
+en "Make home ship"
+tr "Сделать основным кораблём"
+
+# AppStarfield.cpp:1537  ImGui::SetTooltip("%s", tr("Not written by ReSaver: when the home ship changes, the game's scripts also move crew and passengers, "
+en "Not written by ReSaver: when the home ship changes, the game's scripts also move crew and passengers, relink the ships, change the interior's owner and more. Set the home ship in the game (ship technician or ship builder)."
+tr "ReSaver этого не записывает: когда меняется основной корабль, скрипты игры также перемещают экипаж и пассажиров, заново связывают корабли, меняют владельца интерьера и многое другое. Назначьте основной корабль в игре (у техника по кораблям или в конструкторе кораблей)."
+
+# AppStarfield.cpp:1541  ImGui::MenuItem(tr("Register or sell"), nullptr, false, false);
+en "Register or sell"
+tr "Зарегистрировать или продать"
+
+# AppStarfield.cpp:1543  ImGui::SetTooltip("%s", tr("In the game only: the ship services technician does more than change one value (credits, the ship's "
+en "In the game only: the ship services technician does more than change one value (credits, the ship's registration, its cargo and crew). ReSaver does not fake that."
+tr "Только в игре: техник корабельных услуг делает больше, чем меняет одно значение (кредиты, регистрация корабля, его груз и экипаж). ReSaver это не подделывает."
+
 # AppStarfield.cpp:1339  ImGui::TextWrapped(tr("%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."), rows.size());
 en "%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."
 tr "Кораблей и станций: %zu. Откройте любой, чтобы посмотреть и изменить его груз (инвентарь) или добавить в него."

@@ -143,6 +143,136 @@ void TestStarfield()
 			}
 		}
 		{
+			// ship ownership edits (SetShipOwnerSF): a fleet ship made "not mine" and the save written and read again: only its
+			// ExtraOwnership entry (2 bytes, 2 forms) and the list count are gone, every other change form, global data and the
+			// Papyrus data read as before; made "mine" again it is the player's (none, 0x14, 0). An unowned ship made "mine" and
+			// back again is byte for byte what it was.
+			const auto fl = PlayerFleetSF(*s);
+			auto sameForms = [](const SaveFile& a_a, const SaveFile& a_b, std::uint32_t a_skip) {
+				if (a_a.changeForms.size() != a_b.changeForms.size() || a_a.table1.size() != a_b.table1.size() || a_a.table2.size() != a_b.table2.size()) {
+					return false;
+				}
+				for (std::size_t i = 0; i < a_a.changeForms.size(); ++i) {
+					const auto& x = a_a.changeForms[i];
+					const auto& y = a_b.changeForms[i];
+					if (!(x.refID == y.refID) || x.changeFlags != y.changeFlags || x.typeField != y.typeField) {
+						return false;
+					}
+					if (a_a.formIDOf(x.refID) == a_skip) {
+						continue;
+					}
+					if (x.data != y.data || x.sfStrings != y.sfStrings || x.sfRefs.size() != y.sfRefs.size()) {
+						return false;
+					}
+					for (std::size_t k = 0; k < x.sfRefs.size(); ++k) {
+						if (!(x.sfRefs[k] == y.sfRefs[k])) {
+							return false;
+						}
+					}
+				}
+				for (std::size_t i = 0; i < a_a.table1.size(); ++i) {
+					if (a_a.table1[i].raw != a_b.table1[i].raw) {
+						return false;
+					}
+				}
+				for (std::size_t i = 0; i < a_a.table2.size(); ++i) {
+					if (a_a.table2[i].raw != a_b.table2[i].raw) {
+						return false;
+					}
+				}
+				return a_a.formIDs == a_b.formIDs && a_a.sfStrings == a_b.sfStrings;
+			};
+			auto writeRead = [&](SaveFile& a_s, const char* a_tag) {
+				const auto bytes = a_s.serialize();
+				const auto out = fs::temp_directory_path() / ("rs_sf_own_" + std::string(a_tag) + std::to_string(n) + ".sfs");
+				{
+					std::ofstream o(out, std::ios::binary);
+					o.write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(bytes.size()));
+				}
+				auto back = SaveFile::load(out);
+				std::error_code ec;
+				fs::remove(out, ec);
+				return back;
+			};
+			auto findCf = [](SaveFile& a_s, std::uint32_t a_fid) -> ChangeForm* {
+				for (auto& c : a_s.changeForms) {
+					if (a_s.formIDOf(c.refID) == a_fid) {
+						return &c;
+					}
+				}
+				return nullptr;
+			};
+			std::uint32_t ship = 0, other = 0;
+			bool          fleet153 = false;  // (a save of form version 110 keeps its records in the old layout: nothing to edit)
+			for (const auto& c : s->changeForms) {
+				const auto fid = s->formIDOf(c.refID);
+				if (c.typeCode() != 0 || c.version != 153) {
+					continue;
+				}
+				fleet153 |= fl.ok && fl.has(fid);
+				const auto o = ShipOwnerSF(*s, c);
+				if (!ship && fl.ok && fl.has(fid) && fid != fl.homeShip && o.editable && o.player) {
+					ship = fid;
+				}
+				if (!other && !fl.has(fid) && o.editable && !o.hasOwner && DecodeReferenceSF(fid, c).components) {
+					other = fid;
+				}
+			}
+			if (fleet153 && !ship) {
+				fail("ship owner: no fleet ship whose ownership can be edited");
+			}
+			std::printf("(starfield ship owner %s: fleet ship %08X, unowned ship %08X)\n", name.c_str(), ship, other);
+			if (ship) {
+				auto ed = SaveFile::load(f);
+				auto* cf = findCf(*ed, ship);
+				const auto before = *cf;
+				const auto d0 = DecodeReferenceSF(ship, before);
+				std::string why;
+				if (const bool ok_ = cf && SetShipOwnerSF(*ed, *cf, false, &why); Check(ok_, "sf: a fleet ship made not mine"), !ok_) {
+					std::printf("  (%s)\n", why.c_str());
+				}
+				Check(!SetShipOwnerSF(*ed, *cf, false), "sf: a ship with no owner is not made 'not mine' again");
+				auto back = writeRead(*ed, "a");
+				const auto* bc = findCf(*back, ship);
+				const auto o = bc ? ShipOwnerSF(*back, *bc) : SfShipOwner{};
+				const auto d1 = bc ? DecodeReferenceSF(ship, *bc) : SfReferenceData{};
+				Check(bc && o.editable && !o.hasOwner && !OwnedByPlayerSF(*back, *bc, d1) && d1.ok && d1.extras.size() + 1 == d0.extras.size() &&
+						  bc->data.size() + 2 + (d0.extrasCountEnd - d0.extrasOffset) - (d1.extrasCountEnd - d1.extrasOffset) == before.data.size() &&
+						  bc->sfRefs.size() + 2 == before.sfRefs.size() && bc->sfStrings == before.sfStrings && bc->changeFlags == before.changeFlags,
+					"sf: not mine: the ship's ExtraOwnership entry (2 bytes, 2 forms) is gone and nothing else of it changed");
+				Check(sameForms(*s, *back, ship) && back->problems.empty() && back->papyrus() && !back->sfPapyrusRaw() &&
+						  back->papyrus()->instances.size() == s->papyrus()->instances.size(),
+					"sf: not mine: every other change form, the global data and the Papyrus data read as before");
+				Check(PlayerFleetSF(*back).ships == fl.ships, "sf: not mine: the fleet list is not changed by an ownership edit");
+				auto* bc2 = findCf(*back, ship);
+				if (const bool ok_ = bc2 && SetShipOwnerSF(*back, *bc2, true, &why); Check(ok_, "sf: made mine again"), !ok_) {
+					std::printf("  (%s)\n", why.c_str());
+				}
+				auto back2 = writeRead(*back, "b");
+				const auto* bc3 = findCf(*back2, ship);
+				const auto o2 = bc3 ? ShipOwnerSF(*back2, *bc3) : SfShipOwner{};
+				Check(bc3 && o2.player && OwnedByPlayerSF(*back2, *bc3, DecodeReferenceSF(ship, *bc3)) && bc3->data.size() == before.data.size() &&
+						  bc3->sfRefs.size() == before.sfRefs.size() && sameForms(*s, *back2, ship),
+					"sf: mine again: the player owns it (none, 0x14, 0), the record the same size, every other form as before");
+				Check(!SetShipOwnerSF(*back2, *findCf(*back2, ship), true), "sf: a ship already mine is refused");
+			}
+			if (other) {
+				auto ed = SaveFile::load(f);
+				auto* cf = findCf(*ed, other);
+				const auto before = *cf;
+				std::string why;
+				if (const bool ok_ = SetShipOwnerSF(*ed, *cf, true, &why); Check(ok_, "sf: an unowned ship made mine"), !ok_) {
+					std::printf("  (%s)\n", why.c_str());
+				}
+				auto back = writeRead(*ed, "c");
+				auto* bc = findCf(*back, other);
+				Check(bc && ShipOwnerSF(*back, *bc).player && sameForms(*s, *back, other), "sf: unowned ship made mine reads back, nothing else changed");
+				Check(bc && SetShipOwnerSF(*back, *bc, false, &why) && bc->data == before.data && bc->sfRefs.size() == before.sfRefs.size() &&
+						  std::equal(bc->sfRefs.begin(), bc->sfRefs.end(), before.sfRefs.begin()),
+					"sf: and made not mine again it is byte for byte what it was");
+			}
+		}
+		{
 			// every reference's data (version 153) reads to its last byte with its reference list count; actors to the end
 			// of their reference part, the player's inventory included
 			std::size_t rn = 0, rbad = 0, an = 0, aok = 0, sbad = 0;

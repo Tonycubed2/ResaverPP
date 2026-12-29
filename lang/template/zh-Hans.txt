@@ -14155,6 +14155,94 @@ tr "所有者：你"
 en "Not in your fleet."
 tr "不在你的舰队中。"
 
+# AppStarfield.cpp:1467  ImGui::SetTooltip("%s", tr("Change this ship: owner, fleet (also: right-click the ship's name)"));
+en "Change this ship: owner, fleet (also: right-click the ship's name)"
+tr "更改这艘飞船：所有者、舰队（也可以：右键单击飞船名称）"
+
+# AppStarfield.cpp:1492  confirm(a_mine ? tr("Make this ship yours") : tr("Make this ship not yours"),
+en "Make this ship yours"
+tr "让这艘飞船归你"
+
+# AppStarfield.cpp:1492  confirm(a_mine ? tr("Make this ship yours") : tr("Make this ship not yours"),
+en "Make this ship not yours"
+tr "让这艘飞船不再归你"
+
+# AppStarfield.cpp:1493  Fmt(a_mine ? tr("%s: the player becomes the ship's owner, as the game's SetActorRefOwner does it (the ship's ownership data "
+en "%s: the player becomes the ship's owner, as the game's SetActorRefOwner does it (the ship's ownership data names you). This does not add it to your fleet: the fleet list and the home ship stay as they are.\n\nNothing is written until you save (File > Save As). Keep the original save."
+tr "%s：玩家成为这艘飞船的所有者，与游戏的 SetActorRefOwner 做法相同（飞船的所有权数据指向你）。这不会把它加入你的舰队：舰队列表和母舰保持不变。\n\n在你保存之前不会写入任何内容（文件 > 另存为）。请保留原始存档。"
+
+# AppStarfield.cpp:1496  : tr("%s: the ship's ownership data that names you is taken out, as the game does when it clears a ship's owner. "
+en "%s: the ship's ownership data that names you is taken out, as the game does when it clears a ship's owner. The ship is not in your fleet, so nothing else changes.\n\nNothing is written until you save (File > Save As). Keep the original save."
+tr "%s：去掉飞船中指向你的所有权数据，与游戏清除飞船所有者时的做法相同。这艘飞船不在你的舰队中，所以其他都不变。\n\n在你保存之前不会写入任何内容（文件 > 另存为）。请保留原始存档。"
+
+# AppStarfield.cpp:1503  markChanged(a_mine ? tr("Ship owner set to you") : tr("Ship owner cleared"));
+en "Ship owner set to you"
+tr "飞船所有者已设为你"
+
+# AppStarfield.cpp:1503  markChanged(a_mine ? tr("Ship owner set to you") : tr("Ship owner cleared"));
+en "Ship owner cleared"
+tr "飞船所有者已清除"
+
+# AppStarfield.cpp:1505  _status = Fmt(tr("Ship owner not changed: %s"), why.c_str());
+en "Ship owner not changed: %s"
+tr "飞船所有者未更改：%s"
+
+# AppStarfield.cpp:1509  if (ImGui::MenuItem(tr("Make it mine"), nullptr, false, mineOk)) {
+en "Make it mine"
+tr "归我所有"
+
+# AppStarfield.cpp:1513  ImGui::SetTooltip("%s", a_owner.player ? tr("It is already yours.")
+en "It is already yours."
+tr "它已经归你了。"
+
+# AppStarfield.cpp:1514  : a_owner.editable ? tr("Makes the player the ship's owner (its ownership data), as the game's SetActorRefOwner does. It does not add the ship to your fleet.")
+en "Makes the player the ship's owner (its ownership data), as the game's SetActorRefOwner does. It does not add the ship to your fleet."
+tr "让玩家成为飞船的所有者（其所有权数据），与游戏的 SetActorRefOwner 做法相同。不会把飞船加入你的舰队。"
+
+# AppStarfield.cpp:1515  : Fmt(tr("Not here: %s"), a_owner.why.c_str()).c_str());
+en "Not here: %s"
+tr "此处不行：%s"
+
+# AppStarfield.cpp:1517  if (ImGui::MenuItem(tr("Make it not mine"), nullptr, false, notMineOk)) {
+en "Make it not mine"
+tr "不归我所有"
+
+# AppStarfield.cpp:1522  : !a_owner.player ? tr("The ship's owner is not you.")
+en "The ship's owner is not you."
+tr "这艘飞船的所有者不是你。"
+
+# AppStarfield.cpp:1523  : a_fleet         ? tr("The ship is in your fleet: the game clears the owner and takes the ship out of the fleet together "
+en "The ship is in your fleet: the game clears the owner and takes the ship out of the fleet together (Remove from fleet), so the owner alone is not changed here."
+tr "这艘飞船在你的舰队中：游戏会同时清除所有者并把飞船移出舰队（移出舰队），所以这里不单独更改所有者。"
+
+# AppStarfield.cpp:1525  : tr("Takes out the ship's ownership data that names you, as the game does when a ship's owner is cleared."));
+en "Takes out the ship's ownership data that names you, as the game does when a ship's owner is cleared."
+tr "去掉飞船中指向你的所有权数据，与游戏清除飞船所有者时的做法相同。"
+
+# AppStarfield.cpp:1524  "(Remove from fleet), so the owner alone is not changed here.")
+en "Remove from fleet"
+tr "移出舰队"
+
+# AppStarfield.cpp:1530  ImGui::SetTooltip("%s", tr("Not written by ReSaver yet. Taking a ship out of the fleet changes more than one place in the save: the "
+en "Not written by ReSaver yet. Taking a ship out of the fleet changes more than one place in the save: the PlayerShips list of quest SQ_PlayerShip, the ship's own alias and keyword data that list gives it, the game's own owned-ship list and the ship's owner. Not all of that is checked against the game yet, so ReSaver does not write it. In the game: sell the ship at a ship technician."
+tr "ReSaver 暂不写入此项。把飞船移出舰队会更改存档中的多个位置：任务 SQ_PlayerShip 的 PlayerShips 列表、该列表赋予飞船的别名和关键字数据、游戏自己的已拥有飞船列表以及飞船的所有者。这些还没有全部对照游戏核实，所以 ReSaver 不写入。在游戏中：到飞船技师处出售这艘飞船。"
+
+# AppStarfield.cpp:1535  ImGui::MenuItem(tr("Make home ship"), nullptr, false, false);
+en "Make home ship"
+tr "设为母舰"
+
+# AppStarfield.cpp:1537  ImGui::SetTooltip("%s", tr("Not written by ReSaver: when the home ship changes, the game's scripts also move crew and passengers, "
+en "Not written by ReSaver: when the home ship changes, the game's scripts also move crew and passengers, relink the ships, change the interior's owner and more. Set the home ship in the game (ship technician or ship builder)."
+tr "ReSaver 不写入此项：更换母舰时，游戏的脚本还会移动船员和乘客、重新链接飞船、更改内部空间的所有者等等。请在游戏中设置母舰（飞船技师或飞船建造器）。"
+
+# AppStarfield.cpp:1541  ImGui::MenuItem(tr("Register or sell"), nullptr, false, false);
+en "Register or sell"
+tr "登记或出售"
+
+# AppStarfield.cpp:1543  ImGui::SetTooltip("%s", tr("In the game only: the ship services technician does more than change one value (credits, the ship's "
+en "In the game only: the ship services technician does more than change one value (credits, the ship's registration, its cargo and crew). ReSaver does not fake that."
+tr "仅限游戏内：飞船服务技师做的不只是更改一个数值（信用点、飞船登记、货物和船员）。ReSaver 不会伪造这些。"
+
 # AppStarfield.cpp:1339  ImGui::TextWrapped(tr("%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."), rows.size());
 en "%zu ships and stations. Open one to see and change its cargo (its inventory), or add to it."
 tr ""

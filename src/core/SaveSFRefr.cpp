@@ -31,7 +31,6 @@ namespace ess
 			std::size_t                      refs = 0;
 			std::size_t                      strs = 0;  // strings the data writes (the string list), counted like refs
 			std::string*                     why = nullptr;
-			std::size_t*                     ownerSink = nullptr;  // set while the reference's own extra data is read
 
 			void need(std::size_t n)
 			{
@@ -317,9 +316,6 @@ namespace ess
 				r.skip(32);
 				return;
 			case 0x1f:  // ExtraOwnership (type byte 0x1f: its constructor 0x14050cff0): 2 forms, u8
-				if (r.ownerSink && *r.ownerSink == SIZE_MAX) {
-					*r.ownerSink = r.refs;
-				}
 				r.fid(2);
 				r.skip(1);
 				return;
@@ -740,9 +736,31 @@ namespace ess
 				r.skip(4);
 			}
 			if (f & (actor ? 0xa6071b40u : 0xa6031f40u)) {
-				r.ownerSink = &out.ownerRef;
-				Extras(r);
-				r.ownerSink = nullptr;
+				// the reference's own extra data list (vsval n, n x (u8 type, its data)), read here
+				// rather than with Extras() so that each top-level entry's bytes and forms are known (an editor
+				// may take one out or put one in)
+				out.hasExtras = true;
+				out.extrasOffset = r.p;
+				const auto n = r.count(r.vsval(), 1);
+				out.extrasCountEnd = r.p;
+				for (std::uint32_t i = 0; i < n; ++i) {
+					SfExtraEntry e;
+					e.begin = r.p;
+					e.refBegin = r.refs;
+					e.strBegin = r.strs;
+					e.type = r.u8();
+					Extra(r, e.type);
+					e.end = r.p;
+					e.refEnd = r.refs;
+					e.strEnd = r.strs;
+					if (e.type == 0x1f && out.ownerRef == SIZE_MAX) {
+						out.ownerRef = e.refBegin;
+						out.ownerExtra = out.extras.size();
+					}
+					out.extras.push_back(e);
+				}
+				out.extrasEnd = r.p;
+				out.extrasRefEnd = r.refs;
 			}
 			out.hasInventory = (f & 0x8000020u) != 0;
 			out.inventoryBegin = r.p;
@@ -865,6 +883,143 @@ namespace ess
 		if (a_save.formIDOf(a_cf.refID) == 0x7) {
 			a_save.header.playerName = a_name;  // (the name the game's load menu shows)
 		}
+		return true;
+	}
+
+	namespace
+	{
+		// a vsval as the game writes it (0x141868770): the smallest of 1 / 2 / 4 bytes, value << 2 | width code
+		std::vector<std::uint8_t> VsvalBytes(std::uint32_t a_v)
+		{
+			if (a_v < 0x40) {
+				return { static_cast<std::uint8_t>(a_v << 2) };
+			}
+			if (a_v < 0x4000) {
+				const auto w = static_cast<std::uint16_t>((a_v << 2) | 1);
+				return { static_cast<std::uint8_t>(w), static_cast<std::uint8_t>(w >> 8) };
+			}
+			const auto w = (a_v << 2) | 2;
+			return { static_cast<std::uint8_t>(w), static_cast<std::uint8_t>(w >> 8), static_cast<std::uint8_t>(w >> 16), static_cast<std::uint8_t>(w >> 24) };
+		}
+	}
+
+	SfShipOwner ShipOwnerSF(const SaveFile& a_save, const ChangeForm& a_cf)
+	{
+		SfShipOwner o;
+		const auto fid = a_save.formIDOf(a_cf.refID);
+		if (a_cf.typeCode() != 0) {
+			o.why = "not a placed object (REFR)";
+			return o;
+		}
+		const auto d = DecodeReferenceSF(fid, a_cf);
+		if (!d.ok) {
+			o.why = "the reference's data is not read: " + d.error;
+			return o;
+		}
+		if (!d.hasExtras) {
+			o.why = "the save keeps no extra data for this ship (the game would write extra data from its plugin as well)";
+			return o;
+		}
+		if (!(a_cf.changeFlags & 0x40)) {
+			o.why = "the ship's ownership is not saved for it (change flag 0x40 not set)";
+			return o;
+		}
+		o.editable = true;
+		if (d.ownerExtra != SIZE_MAX) {
+			const auto& e = d.extras[d.ownerExtra];
+			if (e.end - e.begin != 2 || e.refEnd - e.refBegin != 2) {
+				o.editable = false;
+				o.why = "its ownership data has an unexpected size";
+				return o;
+			}
+			o.hasOwner = true;
+			o.ownerForm = a_save.formIDOf(a_cf.sfRefs[e.refBegin]);
+			o.ownerRef = a_save.formIDOf(a_cf.sfRefs[e.refBegin + 1]);
+			o.flag = a_cf.data[e.begin + 1];
+			o.player = a_cf.sfRefs[e.refBegin].data == 0 && o.ownerRef == 0x14 && o.flag == 0;
+		}
+		return o;
+	}
+
+	bool SetShipOwnerSF(SaveFile& a_save, ChangeForm& a_cf, bool a_mine, std::string* a_why)
+	{
+		const auto fail = [&](const std::string& a_msg) {
+			if (a_why) {
+				*a_why = a_msg;
+			}
+			return false;
+		};
+		const auto fid = a_save.formIDOf(a_cf.refID);
+		const auto cur = ShipOwnerSF(a_save, a_cf);
+		if (!cur.editable) {
+			return fail(cur.why);
+		}
+		if (a_mine && cur.player) {
+			return fail("the ship is already yours");
+		}
+		if (!a_mine && !cur.player) {
+			return fail(cur.hasOwner ? "the ship's owner is not you" : "the ship has no owner");
+		}
+		const auto d = DecodeReferenceSF(fid, a_cf);
+		const auto player = RefIDForFormSF(a_save, 0x14);
+		if (player.data != ((1u << 22) | 0x14)) {
+			return fail("the player's reference could not be written");
+		}
+		auto copy = a_cf;
+		std::size_t n = d.extras.size();
+		if (a_mine && cur.hasOwner) {
+			// ExtraDataList::SetOwner 0x14050ced0 changes an ExtraOwnership the reference already has in place:
+			// no form (+0x18), the owner reference's form ID (+0x20, the player 0x14), u8 0 (+0x24)
+			const auto& e = d.extras[d.ownerExtra];
+			copy.sfRefs[e.refBegin] = RefID{};
+			copy.sfRefs[e.refBegin + 1] = player;
+			copy.data[e.begin + 1] = 0;
+		} else if (a_mine) {
+			// a new ExtraOwnership goes to the end of the list (ExtraDataList::Add 0x140500fd0 puts only types 0x0b, 0x0d and
+			// 0x29 at the head) and the list is saved in its order (0x14051ea30)
+			copy.data.insert(copy.data.begin() + static_cast<std::ptrdiff_t>(d.extrasEnd), { 0x1f, 0x00 });
+			copy.sfRefs.insert(copy.sfRefs.begin() + static_cast<std::ptrdiff_t>(d.extrasRefEnd), { RefID{}, player });
+			++n;
+		} else {
+			// SetOwner(none) removes the ExtraOwnership (0x14050d0b5 -> 0x140501450 type 0x1f)
+			const auto& e = d.extras[d.ownerExtra];
+			copy.data.erase(copy.data.begin() + static_cast<std::ptrdiff_t>(e.begin), copy.data.begin() + static_cast<std::ptrdiff_t>(e.end));
+			copy.sfRefs.erase(copy.sfRefs.begin() + static_cast<std::ptrdiff_t>(e.refBegin), copy.sfRefs.begin() + static_cast<std::ptrdiff_t>(e.refEnd));
+			--n;
+		}
+		if (n != d.extras.size()) {
+			const auto bytes = VsvalBytes(static_cast<std::uint32_t>(n));
+			copy.data.erase(copy.data.begin() + static_cast<std::ptrdiff_t>(d.extrasOffset), copy.data.begin() + static_cast<std::ptrdiff_t>(d.extrasCountEnd));
+			copy.data.insert(copy.data.begin() + static_cast<std::ptrdiff_t>(d.extrasOffset), bytes.begin(), bytes.end());
+		}
+		// the record must read back exactly, with every other extra entry byte for byte as it was
+		const auto chk = DecodeReferenceSF(fid, copy);
+		const auto now = ShipOwnerSF(a_save, copy);
+		if (!chk.ok || chk.extras.size() != n || now.player != a_mine || (!a_mine && now.hasOwner)) {
+			return fail("the changed record would not read back as intended");
+		}
+		for (std::size_t i = 0, j = 0; i < d.extras.size(); ++i) {
+			if (i == d.ownerExtra) {
+				if (!a_mine) {
+					continue;
+				}
+			}
+			const auto& a = d.extras[i];
+			const auto& b = chk.extras[j++];
+			if (a.type != b.type || a.end - a.begin != b.end - b.begin || a.refEnd - a.refBegin != b.refEnd - b.refBegin) {
+				return fail("the changed record would not read back as intended");
+			}
+			if (i == d.ownerExtra) {
+				continue;  // (the one changed in place)
+			}
+			if (!std::equal(a_cf.data.begin() + static_cast<std::ptrdiff_t>(a.begin), a_cf.data.begin() + static_cast<std::ptrdiff_t>(a.end),
+					copy.data.begin() + static_cast<std::ptrdiff_t>(b.begin)) ||
+				!std::equal(a_cf.sfRefs.begin() + static_cast<std::ptrdiff_t>(a.refBegin), a_cf.sfRefs.begin() + static_cast<std::ptrdiff_t>(a.refEnd),
+					copy.sfRefs.begin() + static_cast<std::ptrdiff_t>(b.refBegin))) {
+				return fail("the changed record would not read back as intended");
+			}
+		}
+		a_cf = std::move(copy);
 		return true;
 	}
 

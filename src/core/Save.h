@@ -247,6 +247,13 @@ namespace ess
 			return n;
 		}
 	};
+	// one entry of a reference's own extra data list: its bytes [begin, end) (the type byte first), its forms
+	// sfRefs[refBegin, refEnd) and strings sfStrings[strBegin, strEnd)
+	struct SfExtraEntry
+	{
+		std::uint8_t type = 0;
+		std::size_t  begin = 0, end = 0, refBegin = 0, refEnd = 0, strBegin = 0, strEnd = 0;
+	};
 	struct SfReferenceData
 	{
 		bool          ok = false;
@@ -267,9 +274,34 @@ namespace ess
 		// has none. A ship the player owns names the player (0x00000014) there: every ship the game's fleet list holds in two
 		// saves checked, and no other ship. Items the player owns name the player's base (0x00000007) in the first form.
 		std::size_t   ownerRef = SIZE_MAX;
+		std::size_t   ownerExtra = SIZE_MAX;  // its index in extras
+		// the reference's own extra data list (change flags 0xa6031f40, an actor's 0xa6071b40): vsval count at
+		// extrasOffset (its bytes end at extrasCountEnd), the entries, the list ends at extrasEnd / sfRefs[extrasRefEnd]
+		bool          hasExtras = false;
+		std::size_t   extrasOffset = SIZE_MAX, extrasCountEnd = SIZE_MAX, extrasEnd = SIZE_MAX, extrasRefEnd = SIZE_MAX;
+		std::vector<SfExtraEntry> extras;
 		std::vector<SfInventoryItem> items;
 	};
 	SfReferenceData DecodeReferenceSF(std::uint32_t a_formID, const ChangeForm& a_cf);
+	// Starfield: a ship reference's owner as the game's SetOwner (0x140ba5260, Papyrus SetActorRefOwner) keeps it: its own
+	// ExtraOwnership (0x1f: form +0x18, owner reference +0x20, u8 +0x24; the player's ships: none, 0x14, 0), saved in its
+	// extra data list when change flag 0x40 or 0x400 is set (the type table 0x144a4a620). editable: the record is read, it
+	// has an extra data list and change flag 0x40 (SetOwner adds 0x40; with it already set the edit writes no other extra
+	// than this one). Owning a ship is not being in the fleet: the fleet (SQ_PlayerShip's PlayerShips and the game's own
+	// owned-ship list) is separate and not changed by these.
+	struct SfShipOwner
+	{
+		bool          editable = false;
+		std::string   why;  // when not editable
+		bool          hasOwner = false, player = false;
+		std::uint32_t ownerForm = 0, ownerRef = 0;
+		std::uint8_t  flag = 0;
+	};
+	SfShipOwner ShipOwnerSF(const SaveFile& a_save, const ChangeForm& a_cf);
+	// makes the player the owner (none, 0x14, 0; an ExtraOwnership the ship has is changed in place, a new one goes to the end
+	// of the list) or takes the player's ownership away (the entry is removed, as SetOwner(none) does). Refuses anything
+	// ShipOwnerSF does not call editable; the record must read back with every other entry unchanged.
+	bool SetShipOwnerSF(SaveFile& a_save, ChangeForm& a_cf, bool a_mine, std::string* a_why = nullptr);
 	// the reference's own owner (extra 0x1f) is the player (0x14) or the player's base (0x7)
 	bool OwnedByPlayerSF(const SaveFile& a_save, const ChangeForm& a_cf, const SfReferenceData& a_ref);
 	// Starfield: an NPC_ change form (TESNPC::SaveGame 0x140cdf140, version 153), read to its end; the same layout is
