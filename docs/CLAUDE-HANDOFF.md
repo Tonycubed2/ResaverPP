@@ -1827,3 +1827,9 @@ for c in $(curl -sS $A/runs/$id/jobs | python3 -c "import json,sys;[print(j['id'
   BGSLoadFormBuffer; save: PageFileWriter / BGSSaveFormBuffer / BGSSaveGameBuffer) and areas (plain words from register
   types). drawCrashLogSF shows where (game or SFSE plugin), mod DLLs on the stack, load/save + Open this save, areas, types,
   plugins. Crash log un-greyed on Starfield. Logs analysis counts any .log in a Crashlogs folder as a crash log.
+- **ReSaver 140** (2026-12-29; Ruby96, SE: "invalid change form length width (at byte 12931497)"): the save is complete; one change form (index
+  91512 of 95330, REFR 00101594 Skyrim.esm, change flags 1, version 78) has type byte 0xFF: width code 3, no length fields, no data, the next record
+  right behind the 9-byte header. SkyrimSE.exe 1.6.1170: length reader 0x140601900 reads nothing for code 3 (lengths stay 0), the loader (0x140605f90)
+  skips a record whose type is not the form's, and the writer of kept records (0x140627c90) copies the type byte and writes no lengths. The game's own
+  width function (0x140601810) never gives 3, so what first made the 0xFF is not known. ReSaver reads it as an empty record (type NONE) and writes it
+  back unchanged. LE and Fallout 4 not checked: still refused.

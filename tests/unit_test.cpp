@@ -6571,6 +6571,53 @@ namespace
 	}
 }
 
+// Ruby96's save: a change form with type byte 0xFF, width code 3: a 9-byte header, no length fields, no data
+void TestChangeFormNoLengths()
+{
+	const auto dir = std::filesystem::temp_directory_path() / "rs_nolengths";
+	std::filesystem::create_directories(dir);
+	auto add = [](SaveFile& s, std::uint32_t a_id, std::uint8_t a_type, std::vector<std::uint8_t> a_data) {
+		ChangeForm c;
+		c.refID.data = (1u << 22) | a_id;
+		c.changeFlags = 1;
+		c.typeField = a_type;
+		c.version = 78;
+		c.length1 = static_cast<std::uint32_t>(a_data.size());
+		c.data = std::move(a_data);
+		s.changeForms.push_back(std::move(c));
+	};
+	auto s = MakeSave();
+	s->header.magic = "TESV_SAVEGAME";
+	s->header.version = 12;
+	s->formVersion = 78;
+	s->plugins.hasLite = true;
+	add(*s, 0x101593, 0, { 9, 8, 0, 0, 0, 0 });
+	add(*s, 0x101594, 0xFF, {});
+	add(*s, 0x101595, 0, { 9, 8, 0, 0, 0, 0 });
+	s->reindexChangeForms();
+	const auto p = dir / "a.ess";
+	s->write(p, false);
+	const auto n = s->changeForms.size();
+	auto       r = SaveFile::load(p);
+	Check(r->problems.empty() && r->changeForms.size() == n, "no-length change form: the save opens, nothing unaccounted for");
+	const auto& e = r->changeForms[n - 2];
+	Check(e.noLengths() && e.typeField == 0xFF && e.data.empty() && r->formIDOf(e.refID) == 0x101594 && std::string(r->cfTypeName(e)) == "NONE",
+		"no-length change form: read as an empty record without a type");
+	Check(r->formIDOf(r->changeForms[n - 1].refID) == 0x101595 && r->changeForms[n - 1].data.size() == 6,
+		"no-length change form: the next record is read right behind it");
+	Check(r->buildBody() == s->buildBody(), "no-length change form: written back the same");
+	bool threw = false;
+	try {
+		cf::SetBody(r->changeForms[n - 2], { 1, 2, 3 });
+	} catch (const cf::BodyError&) {
+		threw = true;
+	}
+	Check(threw && r->changeForms[n - 2].data.empty(), "no-length change form: an edit cannot put data in it");
+	Check(ops::DeleteChangeForms(*r, { r->changeForms[n - 2].refID.data }) == 1 && r->changeForms.size() == n - 1, "no-length change form: can be deleted");
+	std::error_code ec;
+	std::filesystem::remove_all(dir, ec);
+}
+
 void TestDamagedChangeForms()
 {
 	for (const bool fo4 : { false, true }) {
@@ -6898,6 +6945,7 @@ int main()
 	TestJournalLeftovers();
 	TestQuestInfo();
 	TestDamagedChangeForms();
+	TestChangeFormNoLengths();
 	TestStarfield();
 	TestStarfieldNames();
 	TestStarfieldModManager();

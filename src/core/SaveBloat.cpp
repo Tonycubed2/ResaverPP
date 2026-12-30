@@ -55,7 +55,7 @@ namespace ess::bloat
 
 		std::uint64_t HeaderBytes(const ChangeForm& c)
 		{
-			const int w = (c.typeField >> 6) == 0 ? 1 : (c.typeField >> 6) == 1 ? 2 : 4;
+			const int w = (c.typeField >> 6) == 0 ? 1 : (c.typeField >> 6) == 1 ? 2 : (c.typeField >> 6) == 2 ? 4 : 0;
 			return 3 + 4 + 1 + 1 + 2u * w;
 		}
 		std::uint64_t ChangeFormBytes(const ChangeForm& c) { return HeaderBytes(c) + (c.length2 ? c.length2 : c.length1); }

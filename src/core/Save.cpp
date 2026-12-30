@@ -350,7 +350,15 @@ namespace ess
 				c.length2 = r.u32();
 				break;
 			default:
-				throw FormatError("invalid change form length width", r.pos());
+				// 140: width code 3 = no length fields and no data (SkyrimSE.exe 1.6.1170). The game's length reader (0x140601900)
+				// reads nothing for it and the lengths stay 0; writing such a kept record back (0x140627c90) copies its type byte
+				// and writes no lengths. The game never makes one itself (0x140601810 gives 0, 1 or 2): seen once, type byte 0xFF,
+				// Ruby96's save (REFR 00101594), the next record right behind the 9-byte header. Such a type matches no form, so
+				// the game skips it. Skyrim LE and Fallout 4: not checked, refused as before.
+				if (r.le || r.fo4) {
+					throw FormatError("invalid change form length width", r.pos());
+				}
+				break;
 			}
 			c.data = r.bytes(c.length1);
 			return c;
@@ -371,6 +379,11 @@ namespace ess
 				w.u16(static_cast<std::uint16_t>(c.data.size()));
 				w.u16(static_cast<std::uint16_t>(c.length2));
 				break;
+			case 3:  // no length fields, no data (see ReadChangeForm)
+				if (!c.data.empty() || c.length2 != 0) {
+					throw std::runtime_error("change form with no length fields has data");
+				}
+				return;
 			default:
 				w.u32(static_cast<std::uint32_t>(c.data.size()));
 				w.u32(c.length2);

@@ -142,6 +142,8 @@ namespace ess
 		std::vector<std::uint16_t> sfStrings;  // indices into SaveFile::sfStrings
 
 		std::uint8_t typeCode() const { return typeField & 0x3F; }
+		// Skyrim SE: an empty record the game wrote with width code 3: no length fields, no data (Save.cpp ReadChangeForm)
+		bool noLengths() const { return (typeField >> 6) == 3; }
 	};
 
 	// Starfield: a placed reference's change form (types REFR, ACHR, PMIS, PGRE, PBEA, PFLA, PHZD, PBAR, PCON, PARW, PPLA,
@@ -560,7 +562,7 @@ namespace ess
 		const char*               cosaveExt() const { return isSF() ? ".sfse" : isFNV() ? ".nvse" : isFO4() ? ".f4se" : ".skse"; }
 		const char*               saveExt() const { return isSF() ? ".sfs" : (isFO4() || isFNV()) ? ".fos" : ".ess"; }
 		const char*               gameTitle() const { return isSF() ? "Starfield" : isFNV() ? "Fallout New Vegas" : isFO4() ? "Fallout 4" : isLE() ? "Skyrim Legendary Edition" : "Skyrim Special Edition"; }
-		const char*               cfTypeName(const ChangeForm& a_cf) const { return isSF() ? ChangeFormTypeNameSF(a_cf.typeCode()) : isFNV() ? ChangeFormTypeNameFNV(a_cf.typeCode()) : ChangeFormTypeName(a_cf.typeCode(), isFO4()); }
+		const char*               cfTypeName(const ChangeForm& a_cf) const { return isSF() ? ChangeFormTypeNameSF(a_cf.typeCode()) : isFNV() ? ChangeFormTypeNameFNV(a_cf.typeCode()) : a_cf.noLengths() ? "NONE" : ChangeFormTypeName(a_cf.typeCode(), isFO4()); }
 		// Fallout New Vegas: bytes between the parts, kept as read (the padding after the file location table, and any
 		// gaps after global data 1, the change forms, global data 2 and the visited worldspaces)
 		struct FnvGaps

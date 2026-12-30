@@ -3762,6 +3762,9 @@ namespace ess::cf
 
 	void SetBody(ChangeForm& a_cf, const std::vector<std::uint8_t>& a_body)
 	{
+		if (a_cf.noLengths() && !a_body.empty()) {
+			throw BodyError("this change form is an empty record the game wrote without a type: it cannot hold data");
+		}
 		if (a_cf.length2 > 0) {
 			a_cf.data = CompressZlib(a_body);
 			a_cf.length2 = static_cast<std::uint32_t>(a_body.size());
