@@ -1,6 +1,7 @@
 // ReSaver++ - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
 #include "Placeholder.h"
 
+#include "ModRemove.h"
 #include "Ops.h"
 #include "PluginDB.h"
 
@@ -125,12 +126,37 @@ namespace ess::placeholder
 		}
 	}
 
-	std::string NameFor(const std::string& a_plugin)
+	std::string NameFor(const std::string& a_plugin, int a_number)
 	{
 		const auto dot = a_plugin.rfind('.');
 		const auto stem = dot == std::string::npos ? a_plugin : a_plugin.substr(0, dot);
 		const auto ext = dot == std::string::npos ? std::string(".esp") : a_plugin.substr(dot);
-		return stem + " (placeholder)" + ext;
+		return stem + (a_number > 1 ? " (placeholder " + std::to_string(a_number) + ")" : " (placeholder)") + ext;
+	}
+
+	bool IsPlaceholder(const std::string& a_plugin)
+	{
+		auto low = Low(a_plugin);
+		if (!low.ends_with(".esm") && !low.ends_with(".esp") && !low.ends_with(".esl")) {
+			return false;
+		}
+		low.resize(low.size() - 4);
+		if (low.ends_with(" (placeholder)")) {
+			return true;
+		}
+		const std::string mark = " (placeholder ";
+		const auto        at = low.rfind(mark);
+		if (at == std::string::npos || !low.ends_with(")")) {
+			return false;
+		}
+		const auto number = low.substr(at + mark.size(), low.size() - at - mark.size() - 1);
+		return !number.empty() && std::all_of(number.begin(), number.end(), [](unsigned char c) { return std::isdigit(c) != 0; });
+	}
+
+	bool IsGameFile(const SaveFile& s, const std::string& a_plugin)
+	{
+		const auto low = Low(a_plugin);
+		return s.isSF() ? IsStarfieldBaseFile(low) : modremove::IsBaseGamePluginName(low);
 	}
 
 	Made Make(SaveFile& s, const std::string& a_plugin, bool a_apply)
@@ -153,25 +179,31 @@ namespace ess::placeholder
 			m.error = "the save has no plugin named " + a_plugin;
 			return m;
 		}
-		if (s.isSF() && IsStarfieldBaseFile(low)) {
+		if (IsGameFile(s, a_plugin)) {
 			m.error = a_plugin + " is one of the game's own files: the game always loads it";
 			return m;
 		}
-		if (low.ends_with(" (placeholder).esm") || low.ends_with(" (placeholder).esp") || low.ends_with(" (placeholder).esl")) {
+		if (IsPlaceholder(a_plugin)) {
 			m.error = a_plugin + " is already a placeholder";
 			return m;
 		}
-		m.name = NameFor(a_plugin);
-		m.kind = kind == 0 ? "full" : kind == 1 ? "light" : "medium";
-		for (const auto* list : lists) {
-			for (const auto& p : *list) {
-				if (Low(p) == Low(m.name)) {
-					m.error = "the save already lists " + m.name;
-					m.name.clear();
-					return m;
+		// the same mod can be replaced again later (it was loaded anew after the last time): the next free number
+		auto listed = [&](const std::string& a_name) {
+			for (const auto* list : lists) {
+				for (const auto& p : *list) {
+					if (Low(p) == Low(a_name)) {
+						return true;
+					}
 				}
 			}
+			return false;
+		};
+		int number = 1;
+		while (listed(NameFor(a_plugin, number))) {
+			++number;
 		}
+		m.name = NameFor(a_plugin, number);
+		m.kind = kind == 0 ? "full" : kind == 1 ? "light" : "medium";
 		if (!a_apply) {
 			m.file = File(s, kind, m.name, a_plugin);
 			return m;

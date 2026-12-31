@@ -689,10 +689,10 @@ void App::drawMissingModal()
 			} else {
 				ImGui::TextUnformatted(tr("not installed"));
 			}
-			if (m.renamedTo.empty() && !m.installed) {
+			if (m.renamedTo.empty()) {
 				ImGui::SameLine();
 				if (ImGui::SmallButton(tr("Replace with a placeholder"))) {
-					replaceWithPlaceholder(m.plugin);
+					replaceWithPlaceholder(m.plugin, m.installed);
 				}
 				tips::Tip(tr("Rename this plugin's entry in the save to an empty placeholder plugin and make that plugin, so the game stops asking "
 						  "for the removed mod. Nothing in the save is renumbered. Remove the mod's leftovers first (tick it, then Remove)."));
@@ -854,7 +854,7 @@ void App::drawMissingModal()
 
 // "Replace with a placeholder": the save's entry for a removed plugin becomes an empty placeholder plugin of the same kind,
 // whose file is made where the game (or Mod Organizer) will load it from
-void App::replaceWithPlaceholder(const std::string& a_plugin)
+void App::replaceWithPlaceholder(const std::string& a_plugin, bool a_installed)
 {
 	if (!_save) {
 		return;
@@ -883,14 +883,24 @@ void App::replaceWithPlaceholder(const std::string& a_plugin)
 		how = Fmt(tr("Copy %s into the game's Data folder and enable it in your plugin list. Keep it enabled for this save."), pre.name.c_str());
 	}
 	const auto file = dir / platform::FromUtf8(pre.name);
+	const char* kind = std::string(pre.kind) == "light" ? tr("light") : std::string(pre.kind) == "medium" ? tr("medium") : tr("full");
 	confirm(tr("Replace with a placeholder"),
+		a_installed ? Fmt(tr("The save's entry %s becomes %s, an empty %s plugin (no records) that ReSaver Plus makes in:\n    %s\n\n"
+			   "The save then no longer lists the mod, so the game loads it, if it is still installed, as a newly added mod that starts from the beginning. You do "
+			   "not have to hide or remove the mod's file.\n\n"
+			   "LOST: everything this save holds from the mod: its quests and settings, its objects placed in the world and its items you "
+			   "carry. Other mods that use it can break, because what they remember of it points at the empty plugin. The placeholder also "
+			   "takes one more place in your load order. Keep the original save.\n\n"
+			   "After this: save (File > Save As), then:\n%s\n\nIf the game is running, close it and start it again before you load the "
+			   "new save: it reads the plugins only when it starts."),
+			a_plugin.c_str(), pre.name.c_str(), kind, platform::ToUtf8(dir).c_str(), how.c_str()) :
 		Fmt(tr("The save's entry %s becomes %s, an empty %s plugin (no records) that ReSaver Plus makes in:\n    %s\n\n"
 			   "With it installed the game finds every plugin the save lists, so it stops asking for %s. Nothing in the save is "
 			   "renumbered, so everything else keeps working. Whatever the save still holds from %s is dropped by the game, as "
 			   "before: remove the mod's leftovers first (tick it, then \"Remove and write new save\").\n\n"
 			   "After this: save (File > Save As), then:\n%s\n\nIf the placeholder is removed later, the game asks for it "
 			   "instead (only a warning)."),
-			a_plugin.c_str(), pre.name.c_str(), std::string(pre.kind) == "light" ? tr("light") : std::string(pre.kind) == "medium" ? tr("medium") : tr("full"), platform::ToUtf8(dir).c_str(), a_plugin.c_str(), a_plugin.c_str(), how.c_str()),
+			a_plugin.c_str(), pre.name.c_str(), kind, platform::ToUtf8(dir).c_str(), a_plugin.c_str(), a_plugin.c_str(), how.c_str()),
 		[this, a_plugin, dir, file, how, bytes = pre.file] {
 			std::error_code e;
 			std::filesystem::create_directories(dir, e);
@@ -909,6 +919,7 @@ void App::replaceWithPlaceholder(const std::string& a_plugin)
 			}
 			markChanged(Fmt(tr("The save now lists %s where it had %s (placeholder written to %s). %s"), m.name.c_str(), a_plugin.c_str(),
 				platform::ToUtf8(dir).c_str(), how.c_str()));
+			_modsDirty = true;  // (the Mods view shows the new name)
 			checkMissingPlugins();
 		});
 }

@@ -1,3 +1,4 @@
+#include "core/Placeholder.h"
 #include "core/QuestInfo.h"
 #include "core/SkyrimLogs.h"
 #include "core/AiGame.h"
@@ -6863,6 +6864,31 @@ void TestJournalLeftovers()
 
 // quest_info (v110): a CTDA of Skyrim.esm's MS13 "The Golden Claw" (objective 40's target condition, bytes as in the file:
 // GetItemCount MS13GoldenClaw on the player == 1), alias fill types, and CONSOLE (ReSaverHelper 25) in the AI's rules
+// Replace with a placeholder: any plugin of the save, the same one again later, never the game's own files
+void TestPlaceholder()
+{
+	auto s = MakeSave();
+	s->header.magic = "FO4_SAVEGAME";
+	s->plugins.full = { "Fallout4.esm", "DLCCoast.esm", "WorkshopFramework.esm", "Other.esp" };
+	s->plugins.lite = { "Light.esl" };
+	s->plugins.hasLite = true;
+	Check(!placeholder::Make(*s, "Fallout4.esm").error.empty(), "placeholder: the game's own file is refused");
+	Check(!placeholder::Make(*s, "dlccoast.esm").error.empty(), "placeholder: a DLC is refused");
+	Check(s->plugins.full[0] == "Fallout4.esm" && s->plugins.full[1] == "DLCCoast.esm", "placeholder: a refusal changes nothing");
+	const auto dry = placeholder::Make(*s, "WorkshopFramework.esm", false);
+	Check(dry.error.empty() && dry.name == "WorkshopFramework (placeholder).esm" && s->plugins.full[2] == "WorkshopFramework.esm", "placeholder: the dry run changes nothing");
+	const auto one = placeholder::Make(*s, "WorkshopFramework.esm");
+	Check(one.error.empty() && one.file == dry.file && s->plugins.full[2] == "WorkshopFramework (placeholder).esm", "placeholder: the entry keeps its place");
+	// loaded as a new mod since: the save lists it again, at the end
+	s->plugins.full.push_back("WorkshopFramework.esm");
+	const auto two = placeholder::Make(*s, "workshopframework.esm");
+	Check(two.error.empty() && s->plugins.full.size() == 5 && s->plugins.full[2] == "WorkshopFramework (placeholder).esm", "placeholder: the same mod again gets number 2");
+	Check(placeholder::IsPlaceholder(two.name) && two.name == "workshopframework (placeholder 2).esm" && s->plugins.full[4] == two.name, "placeholder: number 2 is known as a placeholder");
+	Check(!placeholder::Make(*s, two.name).error.empty() && !placeholder::Make(*s, one.name).error.empty(), "placeholder: a placeholder is not replaced");
+	Check(std::string(placeholder::Make(*s, "Light.esl").kind) == "light" && s->plugins.lite[0] == "Light (placeholder).esl", "placeholder: a light plugin stays light");
+	Check(!placeholder::IsPlaceholder("Mod (placeholder x).esp") && !placeholder::IsPlaceholder("Mod (2).esp") && !placeholder::IsPlaceholder("Mod"), "placeholder: other names are not placeholders");
+}
+
 void TestQuestInfo()
 {
 	const std::uint8_t ctda[32] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x3f, 0x2f, 0x00, 0x00, 0x00, 0x47, 0x96, 0x03, 0x00, 0x00, 0x00,
@@ -6943,6 +6969,7 @@ int main()
 	TestGhostActors();
 	TestGhostRemove();
 	TestJournalLeftovers();
+	TestPlaceholder();
 	TestQuestInfo();
 	TestDamagedChangeForms();
 	TestChangeFormNoLengths();

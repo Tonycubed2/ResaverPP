@@ -22,8 +22,15 @@ namespace ess::placeholder
 		const char*               kind = "";  // "full", "light" or "medium"
 	};
 
-	// the placeholder's file name for a_plugin: "<name> (placeholder)<extension>"
-	std::string NameFor(const std::string& a_plugin);
+	// the placeholder's file name for a_plugin: "<name> (placeholder)<extension>"; a_number 2 and up (the save already has a
+	// placeholder from this mod): "<name> (placeholder 2)<extension>"
+	std::string NameFor(const std::string& a_plugin, int a_number = 1);
+
+	// a name NameFor made
+	bool IsPlaceholder(const std::string& a_plugin);
+
+	// one of the game's own files (base game, DLC): never replaced, the game always loads it
+	bool IsGameFile(const SaveFile& s, const std::string& a_plugin);
 
 	// renames a_plugin's entry in s to its placeholder and returns the placeholder's file (s unchanged on error);
 	// a_apply false: only checks it can be done and makes the file (s unchanged)

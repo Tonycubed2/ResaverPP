@@ -634,7 +634,8 @@ private:
 	const void*                 _cellIdxSources = nullptr;
 	bool                        _cellIdxDismissed = false;
 	void drawMissingModal();
-	void replaceWithPlaceholder(const std::string& a_plugin);  // AppMissing.cpp
+	// AppMissing.cpp; a_installed: the mod is still installed (the game then loads it as a newly added mod)
+	void replaceWithPlaceholder(const std::string& a_plugin, bool a_installed = false);
 	struct MissingMod
 	{
 		std::string plugin, folder;

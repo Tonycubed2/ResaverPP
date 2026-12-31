@@ -10013,6 +10013,26 @@ tr "已安装但未启用"
 en "Replace with a placeholder"
 tr "用占位插件替换"
 
+# App.cpp:3974
+en "Replace with a placeholder..."
+tr "用占位插件替换..."
+
+# App.cpp:3974
+en "One of the game's own files: the game always loads it."
+tr "这是游戏自带的文件：游戏总会加载它。"
+
+# App.cpp:3974
+en "This is already an empty placeholder."
+tr "这已经是空的占位插件。"
+
+# App.cpp:3974
+en "The save lists an empty plugin in this mod's place. A mod that is still installed then starts from the beginning, as if newly added, without hiding its file first. Everything the save holds from it is lost."
+tr "存档会在这个模组的位置列出一个空插件。如果模组仍然安装着，它会像新添加的一样从头开始，不必先隐藏它的文件。存档中保存的该模组的所有内容都会丢失。"
+
+# AppMissing.cpp:890
+en "The save's entry %s becomes %s, an empty %s plugin (no records) that ReSaver Plus makes in:\n    %s\n\nThe save then no longer lists the mod, so the game loads it, if it is still installed, as a newly added mod that starts from the beginning. You do not have to hide or remove the mod's file.\n\nLOST: everything this save holds from the mod: its quests and settings, its objects placed in the world and its items you carry. Other mods that use it can break, because what they remember of it points at the empty plugin. The placeholder also takes one more place in your load order. Keep the original save.\n\nAfter this: save (File > Save As), then:\n%s\n\nIf the game is running, close it and start it again before you load the new save: it reads the plugins only when it starts."
+tr "存档中的条目 %s 将变为 %s，一个空的%s插件（没有记录），由 ReSaver Plus 生成在：\n    %s\n\n之后存档不再列出该模组，因此如果它仍然安装着，游戏会把它当作新添加的模组加载，从头开始。不必隐藏或移除模组的文件。\n\n将会丢失：此存档中保存的该模组的一切：它的任务和设置、放置在世界中的物体，以及你携带的它的物品。使用它的其他模组可能会出错，因为它们记住的内容会指向空插件。占位插件还会在加载顺序中多占一个位置。请保留原来的存档。\n\n之后：保存（文件 > 另存为），然后：\n%s\n\n如果游戏正在运行，请先关闭并重新启动，再加载新存档：游戏只在启动时读取插件。"
+
 # AppMissing.cpp:697  tips::Tip(tr("Rename this plugin's entry in the save to an empty placeholder plugin and make that plugin, so the game stops asking "
 en "Rename this plugin's entry in the save to an empty placeholder plugin and make that plugin, so the game stops asking for the removed mod. Nothing in the save is renumbered. Remove the mod's leftovers first (tick it, then Remove)."
 tr "把存档中这个插件的条目改名为一个空的占位插件并生成该插件，让游戏不再要求已移除的模组。存档中的任何内容都不会重新编号。请先移除该模组的残留（勾选它，然后点“移除”）。"

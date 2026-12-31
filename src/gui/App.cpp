@@ -8,6 +8,7 @@
 #include "Theme.h"
 #include "Tips.h"
 
+#include "core/Placeholder.h"
 #include "core/Text.h"
 
 #include "imgui.h"
@@ -3966,6 +3967,21 @@ void App::detailMod(std::uint64_t k)
 		ImGui::PopStyleColor(2);
 		tips::Tip(tr("Safety check first, then removes its scripts, threads, queued calls and the saved state of its forms,\n"
 							  "and writes the result to a NEW save file. Your current save is not overwritten."));
+	}
+	if (r.kind == mods::Kind::kPlugin || r.kind == mods::Kind::kLight || r.kind == mods::Kind::kMedium) {
+		// any mod of the save, installed or not (one that is gone also has the button in Mods no longer installed)
+		const bool game = placeholder::IsGameFile(*_save, r.name);
+		const bool already = placeholder::IsPlaceholder(r.name);
+		const bool gone = std::any_of(_missing.begin(), _missing.end(), [&](const MissingMod& m) { return m.plugin == r.name && !m.installed; });
+		ImGui::BeginDisabled(game || already);
+		if (ImGui::Button(tr("Replace with a placeholder..."))) {
+			replaceWithPlaceholder(r.name, !gone);
+		}
+		ImGui::EndDisabled();
+		tips::Tip(game    ? tr("One of the game's own files: the game always loads it.") :
+				  already ? tr("This is already an empty placeholder.") :
+							tr("The save lists an empty plugin in this mod's place. A mod that is still installed then starts from the beginning, as if "
+							   "newly added, without hiding its file first. Everything the save holds from it is lost."));
 	}
 
 	ImGui::SeparatorText(tr("Scripts running on this mod's objects"));

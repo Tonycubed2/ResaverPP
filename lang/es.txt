@@ -10008,6 +10008,26 @@ tr "instalado pero no activado"
 en "Replace with a placeholder"
 tr "Reemplazar con un marcador"
 
+# App.cpp:3974
+en "Replace with a placeholder..."
+tr "Reemplazar con un marcador..."
+
+# App.cpp:3974
+en "One of the game's own files: the game always loads it."
+tr "Uno de los archivos propios del juego: el juego siempre lo carga."
+
+# App.cpp:3974
+en "This is already an empty placeholder."
+tr "Esto ya es un marcador vacío."
+
+# App.cpp:3974
+en "The save lists an empty plugin in this mod's place. A mod that is still installed then starts from the beginning, as if newly added, without hiding its file first. Everything the save holds from it is lost."
+tr "La partida lista un plugin vacío en lugar de este mod. Si el mod sigue instalado, empieza desde el principio, como recién añadido, sin tener que ocultar antes su archivo. Se pierde todo lo que la partida guarda de él."
+
+# AppMissing.cpp:890
+en "The save's entry %s becomes %s, an empty %s plugin (no records) that ReSaver Plus makes in:\n    %s\n\nThe save then no longer lists the mod, so the game loads it, if it is still installed, as a newly added mod that starts from the beginning. You do not have to hide or remove the mod's file.\n\nLOST: everything this save holds from the mod: its quests and settings, its objects placed in the world and its items you carry. Other mods that use it can break, because what they remember of it points at the empty plugin. The placeholder also takes one more place in your load order. Keep the original save.\n\nAfter this: save (File > Save As), then:\n%s\n\nIf the game is running, close it and start it again before you load the new save: it reads the plugins only when it starts."
+tr "La entrada %s de la partida pasa a ser %s, un plugin %s vacío (sin registros) que ReSaver Plus crea en:\n    %s\n\nLa partida ya no lista el mod, así que el juego lo carga, si sigue instalado, como un mod recién añadido que empieza desde el principio. No tienes que ocultar ni quitar el archivo del mod.\n\nSE PIERDE: todo lo que esta partida guarda del mod: sus misiones y ajustes, sus objetos colocados en el mundo y los que llevas encima. Otros mods que lo usan pueden romperse, porque lo que recuerdan de él apunta al plugin vacío. El marcador también ocupa un lugar más en tu orden de carga. Conserva la partida original.\n\nDespués: guarda (Archivo > Guardar como) y luego:\n%s\n\nSi el juego está abierto, ciérralo y ábrelo de nuevo antes de cargar la partida nueva: solo lee los plugins al arrancar."
+
 # AppMissing.cpp:697  tips::Tip(tr("Rename this plugin's entry in the save to an empty placeholder plugin and make that plugin, so the game stops asking "
 en "Rename this plugin's entry in the save to an empty placeholder plugin and make that plugin, so the game stops asking for the removed mod. Nothing in the save is renumbered. Remove the mod's leftovers first (tick it, then Remove)."
 tr "Renombra la entrada de este plugin en la partida a un plugin marcador vacío y crea ese plugin, para que el juego deje de pedir el mod quitado. Nada de la partida se renumera. Quita primero los restos del mod (márcalo y luego Quitar)."
