@@ -950,7 +950,7 @@ project; you do the coding, building, delivering and publishing.
     the cursor) not tried. Syntax check: f1check/chk-uuid.sh (chk.sh plus -D__uuidof(x)=..., only because mingw's COM
     headers have no uuid declarations in MSVC mode; SaveDialog.cpp itself uses the named IIDs, not __uuidof).
 
-- **Placeholder for any mod** (2026-12-30, branch placeholder-any-mod, not published; aoinanaya, Fallout 4 page): "Replace with a
+- **Placeholder for any mod** (2026-12-30, branch placeholder-any-mod, published as v141; aoinanaya, Fallout 4 page): "Replace with a
   placeholder..." is in the Mods view (selected mod, under Remove mod from save) for every plugin of the save, installed or not, and
   in Mods no longer in your load order also for installed but not enabled ones. For an installed mod it is a restart of that mod: the
   save lists the placeholder, so the game loads the real plugin as newly added. A second time on the same mod gives "(placeholder 2)"
