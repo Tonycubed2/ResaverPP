@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(ReSaverPP VERSION 141 LANGUAGES C CXX)
+project(ReSaverPP VERSION 142 LANGUAGES C CXX)
 add_compile_definitions(RESAVERPP_VERSION="${PROJECT_VERSION}")
 
 # ReSaver++ : C++ port of ReSaver (FallrimTools) by Mark Fairchild. Apache License 2.0.
@@ -182,7 +182,7 @@ if (RESAVERPP_GUI AND EXISTS ${CMAKE_SOURCE_DIR}/src/gui/main.cpp)
 	target_link_libraries(ReSaverPP PRIVATE rs_core rs_imgui)
 	rs_add_version_info(ReSaverPP ReSaverPP "ReSaver++ - Skyrim save editor")
 	if (WIN32)
-		target_link_libraries(ReSaverPP PRIVATE comdlg32 shell32 ole32 advapi32 winmm winhttp crypt32 dbghelp)
+		target_link_libraries(ReSaverPP PRIVATE comdlg32 shell32 ole32 advapi32 winmm winhttp crypt32 dbghelp windowscodecs uuid)
 		if (MSVC)
 			target_link_options(ReSaverPP PRIVATE /ENTRY:wWinMainCRTStartup)
 		else()

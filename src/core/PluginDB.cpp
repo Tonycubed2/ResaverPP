@@ -489,6 +489,10 @@ namespace ess
 					// enchant / cast type and flags in ENIT (Fallout4.exe 1.11.240: EnchantmentItem +0xd0, AlchemyItem +0x1a8)
 					const bool     isSpell = Is(h, "SPEL");
 					const bool     isMgef = Is(h, "MGEF");
+					const bool     isScene = !a_in.fo4 && Is(h, "SCEN");
+					SceneDef       scene;
+					int            scenePart = 0;       // in a phase: 1 its start conditions, 2 its completion conditions
+					bool           inAction = false;    // between an action's ANAM (2 bytes: its type) and its empty ANAM
 					// Skyrim's SPIT / ENIT have the type fields at the same places (UESP, xEdit tes5: SPIT type +8, cast type +0x10;
 					// ENIT cast type +8, enchant type +0x14), checked on Skyrim.esm (EnchArmorFortifyHealth01: constant effect 0,
 					// enchantment 6; AbVampireFloatBodies: ability 4)
@@ -577,6 +581,53 @@ namespace ess
 							std::uint32_t b;
 							if (toRuntime(U32(d + p), b)) {
 								base = b;
+							}
+						} else if (isScene) {
+							if (Is(st, "FNAM") && len == 4 && !inAction) {
+								scene.flags = U32(d + p);
+							} else if (Is(st, "NAM0") && !inAction) {
+								scene.phases.push_back({ GameTextToUtf8(std::string(reinterpret_cast<const char*>(d + p), strnlen(reinterpret_cast<const char*>(d + p), len))), {}, {} });
+								scenePart = 1;
+							} else if (Is(st, "NEXT") && scenePart) {
+								++scenePart;
+							} else if (Is(st, "HNAM")) {
+								scenePart = 0;
+							} else if (Is(st, "CTDA") && (scenePart == 1 || scenePart == 2) && !scene.phases.empty()) {
+								(scenePart == 1 ? scene.phases.back().start : scene.phases.back().done).push_back(quests::ReadCondition(d + p, len, toRuntime, false));
+							} else if (Is(st, "ANAM")) {
+								inAction = len >= 2;
+								if (inAction) {
+									SceneAction a;
+									std::memcpy(&a.type, d + p, 2);
+									scene.actions.push_back(std::move(a));
+								}
+							} else if (Is(st, "ALID") && len == 4) {
+								if (inAction) {
+									scene.actions.back().actor = static_cast<std::int32_t>(U32(d + p));
+								} else {
+									scene.actors.push_back(U32(d + p));
+								}
+							} else if (Is(st, "SNAM") && len == 4 && inAction) {
+								// the start phase comes first; a timer's seconds are a second SNAM
+								if (scene.actions.back().type == 2 && scene.actions.back().gotStart) {
+									std::memcpy(&scene.actions.back().seconds, d + p, 4);
+								} else {
+									scene.actions.back().start = U32(d + p);
+									scene.actions.back().gotStart = true;
+								}
+							} else if (Is(st, "ENAM") && len == 4 && inAction) {
+								scene.actions.back().end = U32(d + p);
+							} else if (Is(st, "DATA") && len == 4 && inAction) {
+								toRuntime(U32(d + p), scene.actions.back().topic);
+							} else if (Is(st, "PNAM") && len == 4) {
+								std::uint32_t x = 0;
+								if (toRuntime(U32(d + p), x)) {
+									if (inAction) {
+										scene.actions.back().packages.push_back(x);
+									} else {
+										scene.quest = x;
+									}
+								}
 							}
 						} else if (isQuest) {
 							auto text = [&](std::uint32_t& a_id) {
@@ -802,6 +853,11 @@ namespace ess
 					if (hasEffects) {
 						_effects[id] = std::move(effs);
 					}
+					if (isScene) {
+						scene.id = id;
+						scene.edid = GameTextToUtf8(edid);
+						_scenes[id] = std::move(scene);
+					}
 					if (isQuest) {
 						qd.edid = GameTextToUtf8(edid);
 						qd.name = GameTextToUtf8(full);
@@ -880,6 +936,18 @@ namespace ess
 				_cellAt[GridKey(c.worldspace, c.x, c.y)] = id;
 			}
 		}
+	}
+
+	std::vector<const PluginDB::SceneDef*> PluginDB::scenesOf(std::uint32_t a_quest) const
+	{
+		std::vector<const SceneDef*> out;
+		for (const auto& [id, s] : _scenes) {
+			if (s.quest == a_quest) {
+				out.push_back(&s);
+			}
+		}
+		std::sort(out.begin(), out.end(), [](const SceneDef* a, const SceneDef* b) { return a->id < b->id; });
+		return out;
 	}
 
 	std::uint32_t PluginDB::cellAt(std::uint32_t a_worldspace, std::int32_t a_x, std::int32_t a_y) const

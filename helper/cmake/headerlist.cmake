@@ -9,6 +9,7 @@ set(headers ${headers}
     src/SkyFix.h
     src/GhostRemove.h
     src/LiveInfo.h
+    src/Nearby.h
     src/MenuPage.h
     src/MenuGuard.h
     src/SaveDialog.h

@@ -8,6 +8,7 @@ set(sources ${sources}
     src/SkyFix.cpp
     src/GhostRemove.cpp
     src/LiveInfo.cpp
+    src/Nearby.cpp
     src/MenuPage.cpp
     src/MenuGuard.cpp
     src/SaveDialog.cpp

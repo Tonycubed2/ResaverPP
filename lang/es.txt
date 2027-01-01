@@ -17806,3 +17806,10 @@ tr "Solo para una nave que ya fue tuya: una que PlayerShips todavía tiene en su
 
 en "In the running game: the game's own AddPlayerOwnedShip (what it runs when a quest gives you a ship) puts the ship back into your fleet. Needs ReSaverHelper for Starfield 7. This save file is not changed."
 tr "En el juego en marcha: la propia función AddPlayerOwnedShip del juego (la que usa cuando una misión te da una nave) devuelve la nave a tu flota. Necesita ReSaverHelper for Starfield 7. Este archivo de guardado no cambia."
+
+# AiGame.cpp (version 142)
+en "The scene next to me is stuck. Restart it."
+tr "La escena junto a mí está atascada. Reiníciala."
+
+en "Look at the picture I just took. What quest is this, and how do I move it on?"
+tr "Mira la imagen que acabo de tomar. ¿Qué misión es esta y cómo la hago avanzar?"

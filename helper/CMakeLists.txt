@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 # DLL name: ReSaverHelper.dll - the live-game companion of ReSaver++ (ReSaver Plus)
-project(ReSaverHelper VERSION 30.0.0 LANGUAGES C CXX)
+project(ReSaverHelper VERSION 31.0.0 LANGUAGES C CXX)
 
 if("${PROJECT_SOURCE_DIR}" STREQUAL "${PROJECT_BINARY_DIR}")
 	message(FATAL_ERROR "in-source builds are not allowed")
@@ -69,11 +69,13 @@ set(HELPER_AI_SOURCES
 	"${RESAVERPP_SRC}/gui/Net.cpp"
 	"${RESAVERPP_SRC}/core/Json.cpp"
 	"${RESAVERPP_SRC}/core/Text.cpp"
-	"${RESAVERPP_SRC}/core/AiGame.cpp")
+	"${RESAVERPP_SRC}/core/AiGame.cpp"
+	"${RESAVERPP_SRC}/core/SnapshotDigest.cpp"
+	"${RESAVERPP_SRC}/gui/AiPicture.cpp")
 target_sources(${PROJECT_NAME} PRIVATE ${HELPER_AI_SOURCES})
 set_source_files_properties(${HELPER_AI_SOURCES} PROPERTIES SKIP_PRECOMPILE_HEADERS ON COMPILE_DEFINITIONS "RESAVERPP_VERSION=\"helper\"")
 target_include_directories(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/aishim" "${RESAVERPP_SRC}")
-target_link_libraries(${PROJECT_NAME} PRIVATE winhttp crypt32)
+target_link_libraries(${PROJECT_NAME} PRIVATE winhttp crypt32 windowscodecs)
 
 # miniz (deflate) for the F1 page's "Save all game data" zip (Collect.cpp, Zip.cpp): a small C library of its own, so the
 # plugin's C++ settings and precompiled header do not touch it

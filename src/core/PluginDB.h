@@ -106,6 +106,33 @@ namespace ess
 		}
 		const std::unordered_map<std::uint32_t, quests::QuestDef>& questDefs() const { return _quests; }
 
+		// SCEN records, as the last plugin that defines them has them (Skyrim: xEdit wbDefinitionsTES5; checked on Skyrim.esm)
+		struct SceneAction
+		{
+			std::uint16_t type = 0;  // 0 dialogue, 1 package, 2 timer
+			std::int32_t  actor = -1;
+			std::uint32_t start = 0, end = 0;  // phases, from 0
+			std::uint32_t topic = 0;           // dialogue: DIAL
+			std::vector<std::uint32_t> packages;
+			float         seconds = 0;         // timer
+			bool          gotStart = false;    // (while reading)
+		};
+		struct SceneDef
+		{
+			std::uint32_t            id = 0, quest = 0, flags = 0;
+			std::string              edid;
+			struct Phase
+			{
+				std::string name;  // often empty
+				std::vector<quests::Condition> start, done;  // what it needs to begin, and what it waits for to end
+			};
+			std::vector<Phase>       phases;
+			std::vector<std::uint32_t> actors;  // alias ids
+			std::vector<SceneAction> actions;
+		};
+		const std::unordered_map<std::uint32_t, SceneDef>& scenes() const { return _scenes; }
+		std::vector<const SceneDef*> scenesOf(std::uint32_t a_quest) const;  // by form id
+
 		// Magic effects (MGEF DATA) and the effects of spells, enchantments, potions, ingredients and scrolls
 		// (EFID + EFIT), as the last plugin that defines them has them: what an active effect does.
 		struct MagicEffectDef
@@ -198,6 +225,7 @@ namespace ess
 		std::unordered_map<std::uint32_t, CellDef> _cells;
 		std::unordered_map<std::uint64_t, std::uint32_t> _cellAt;  // (worldspace, x, y) key -> cell
 		std::unordered_map<std::uint32_t, quests::QuestDef> _quests;
+		std::unordered_map<std::uint32_t, SceneDef>         _scenes;
 		std::unordered_set<std::uint32_t>                   _questRefs;  // ALFR targets (kept although the save does not name them)
 		std::unordered_map<std::uint32_t, MagicEffectDef>   _mgef;
 		std::unordered_map<std::uint32_t, float>            _globals;  // GLOB FLTV

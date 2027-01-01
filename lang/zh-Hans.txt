@@ -17748,3 +17748,10 @@ tr "仅适用于曾经属于你的飞船：PlayerShips 中仍列出的飞船。"
 
 en "In the running game: the game's own AddPlayerOwnedShip (what it runs when a quest gives you a ship) puts the ship back into your fleet. Needs ReSaverHelper for Starfield 7. This save file is not changed."
 tr "在运行中的游戏里：游戏自带的 AddPlayerOwnedShip（任务奖励飞船时使用的函数）会将飞船放回你的舰队。需要 ReSaverHelper for Starfield 7。此存档文件不会被修改。"
+
+# AiGame.cpp (version 142)
+en "The scene next to me is stuck. Restart it."
+tr "我旁边的场景卡住了，请重新启动它。"
+
+en "Look at the picture I just took. What quest is this, and how do I move it on?"
+tr "看看我刚截的图。这是什么任务，怎样推进它？"

@@ -55,6 +55,10 @@
 //                                         why it did not run>   (version 25: lines as typed in the game's console, run one after
 //                                         another on the main thread; ';' also separates lines; "prid <ref id>" picks the
 //                                         reference the next lines run on. OK ? when the game did not answer in 30 seconds)
+//   NEARBY [<radius>] [<quests>]          -> OK  <text>   (version 31: what goes on around the player, see Nearby.h)
+//   SCENE <formid hex>                    -> OK  <text>   (version 31: one scene: its quest, phase, actors, actions)
+//   SCENE <formid hex> <start|stop|force|restart>
+//                                         -> OK  1 <text> | OK  0 <why not> | OK  ? (the game is paused: done when it runs on)
 // <notify>: hud (top-left notification), box (message box), none, or ini (the helper's own setting).
 #include <algorithm>
 #include <cstdint>
@@ -64,7 +68,7 @@
 namespace proto
 {
 	inline constexpr const wchar_t* kPipeName = L"\\\\.\\pipe\\ReSaverHelper";
-	inline constexpr int            kHelperVersion = 30;
+	inline constexpr int            kHelperVersion = 31;
 
 	inline std::string Escape(const std::string& a_in)
 	{

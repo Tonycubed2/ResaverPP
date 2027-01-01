@@ -8,6 +8,7 @@
 #include "App.h"
 #include "Ui.h"
 
+#include "AiPicture.h"
 #include "Net.h"
 #include "Platform.h"
 #include "Theme.h"
@@ -149,7 +150,7 @@ namespace
 
 	std::vector<ai::Tool> ToolList()
 	{
-		return {
+		std::vector<ai::Tool> out{
 			{ "get_app_state",
 				"What ReSaver Plus has open right now: the save (path, character, game), unsaved edits, the saves folder, the mods "
 				"folder / MO2 profile / game folder settings, and whether the running game is connected through ReSaverHelper.",
@@ -222,6 +223,10 @@ namespace
 				"archives or DLLs.",
 				R"J({"type":"object","properties":{"path":{"type":"string"},"content":{"type":"string","description":"the whole new content"},"why":{"type":"string","description":"one plain sentence for the user: what this does"}},"required":["path","content"]})J" },
 		};
+		for (auto& x : ai::LookTools()) {
+			out.push_back(std::move(x));
+		}
+		return out;
 	}
 
 	const char* const kSpecialNames[7] = { "Strength", "Perception", "Endurance", "Charisma", "Intelligence", "Agility", "Luck" };
@@ -777,6 +782,36 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 		return fail(why);
 	}
 
+	// sends a command to ReSaverHelper and waits for its answer
+	auto askGame = [&](const std::vector<std::string>& cmd) -> std::string {
+		auto p = std::make_shared<std::promise<LiveLink::Reply>>();
+		auto f = p->get_future();
+		_ai.runOnUi([this, cmd, p] {
+			_live.request(cmd, [p](const LiveLink::Reply& r) {
+				try {
+					p->set_value(r);
+				} catch (...) {
+				}
+			});
+			return std::string();
+		});
+		for (int i = 0; i < 1200; ++i) {
+			if (f.wait_for(std::chrono::milliseconds(100)) == std::future_status::ready) {
+				const auto r = f.get();
+				std::string o;
+				for (std::size_t k = 0; k < r.size(); ++k) {
+					o += (k ? " | " : "") + r[k];
+				}
+				a_error = !LiveLink::Ok(r);
+				return o.empty() ? "no reply" : o;
+			}
+			if (_ai.stopping()) {
+				return fail("stopped by the user");
+			}
+		}
+		return fail("no reply from the game in 2 minutes (a menu open? the game paused?)");
+	};
+
 	if (name == "get_app_state") {
 		a_shown = "looked at what is open";
 		std::string o;
@@ -980,36 +1015,43 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 		if (const auto why = ess::aigame::HelperRefusal(st.live.runtime, cmd.front(), st.live.helperVersion.empty() ? -1 : std::atoi(st.live.helperVersion.c_str())); !why.empty()) {
 			return fail(why);
 		}
-		if (!ess::aigame::HelperReadOnly(cmd.front()) &&
+		if (!ess::aigame::HelperReadOnly(cmd) &&
 			!_ai.approve(args.str("why").empty() ? tr("Change something in the running game") : args.str("why"), shown)) {
 			return fail("the user did not allow this change");
 		}
-		auto p = std::make_shared<std::promise<LiveLink::Reply>>();
-		auto f = p->get_future();
-		_ai.runOnUi([this, cmd, p] {
-			_live.request(cmd, [p](const LiveLink::Reply& r) {
-				try {
-					p->set_value(r);
-				} catch (...) {
-				}
-			});
-			return std::string();
-		});
-		for (int i = 0; i < 1200; ++i) {
-			if (f.wait_for(std::chrono::milliseconds(100)) == std::future_status::ready) {
-				const auto r = f.get();
-				std::string o;
-				for (std::size_t k = 0; k < r.size(); ++k) {
-					o += (k ? " | " : "") + r[k];
-				}
-				a_error = !LiveLink::Ok(r);
-				return o.empty() ? "no reply" : o;
-			}
-			if (_ai.stopping()) {
-				return fail("stopped by the user");
-			}
+		return askGame(cmd);
+	}
+
+	if (name == "view_picture" || name == "read_snapshot" || name == "look_around") {
+		std::vector<std::filesystem::path> dirs;
+		for (const auto& m : st.myGames) {
+			dirs.push_back(m / "SKSE");
+			dirs.push_back(m / "F4SE");
 		}
-		return fail("no reply from the game in 2 minutes (a menu open? the game paused?)");
+		if (name == "view_picture") {
+			return ai::ViewPicture(_ai, args.v, dirs, st.gameDir, a_shown, a_error);
+		}
+		if (name == "read_snapshot") {
+			return ai::ReadSnapshot(args.v, dirs, a_shown, a_error);
+		}
+		std::string why;
+		if (!st.live.connected) {
+			why = "the game is not connected (not running, or ReSaverHelper.dll is not installed)";
+		} else if (!st.live.inGame) {
+			why = "no save is loaded in the game";
+		} else {
+			why = ess::aigame::HelperRefusal(st.live.runtime, "NEARBY", st.live.helperVersion.empty() ? -1 : std::atoi(st.live.helperVersion.c_str()));
+		}
+		if (why.empty()) {
+			a_shown = "looked around the player in the running game";
+			return askGame({ "NEARBY", std::to_string(args.num("radius", 4000)), std::to_string(args.num("quests", 10)) });
+		}
+		// not live: the newest snapshot, said plainly
+		const auto text = ai::ReadSnapshot(args.v, dirs, a_shown, a_error);
+		return "NOT LIVE: " + why + ". " +
+		       (a_error ? "And there is no snapshot to go by: "
+		                : "This is the newest Snapshot report instead, so check its age; nothing can be changed in the game until it is connected.\n") +
+		       text;
 	}
 
 	if (name == "analyze_logs") {

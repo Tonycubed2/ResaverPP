@@ -4,6 +4,7 @@
 #include "AiPage.h"
 #include "Game.h"
 #include "GhostRemove.h"
+#include "Nearby.h"
 #include "Protocol.h"
 #include "Report.h"
 #include "Rescue.h"
@@ -349,6 +350,36 @@ namespace Server
 				}
 				return { "OK", fut.get() ? "1" : "0" };
 			}
+			if (cmd == "NEARBY") {  // version 31
+				const float radius = arg(0).empty() ? 4000.0f : std::clamp(static_cast<float>(std::atof(arg(0).c_str())), 200.0f, 30000.0f);
+				const auto  quests = arg(1).empty() ? std::size_t{ 10 } : static_cast<std::size_t>(std::clamp(std::atoi(arg(1).c_str()), 1, 40));
+				auto        text = std::make_shared<std::string>();
+				if (!Game::RunOnMain([text, radius, quests] { *text = Nearby::Look(radius, quests); }, kWait)) {
+					return err("the game is busy (it did not answer in time)");
+				}
+				return text->empty() ? err("could not look around (see ReSaverHelper.log)") : std::vector<std::string>{ "OK", *text };
+			}
+			if (cmd == "SCENE") {  // version 31
+				const auto id = static_cast<RE::FormID>(std::strtoul(arg(0).c_str(), nullptr, 16));
+				if (arg(1).empty()) {
+					auto text = std::make_shared<std::string>();
+					if (!Game::RunOnMain([text, id] { *text = Nearby::Scene(id); }, kWait)) {
+						return err("the game is busy (it did not answer in time)");
+					}
+					return text->empty() ? err("no scene with this form ID") : std::vector<std::string>{ "OK", *text };
+				}
+				const auto what = arg(1);
+				if (what != "start" && what != "stop" && what != "force" && what != "restart") {
+					return err("SCENE <form id> [start|stop|force|restart]");
+				}
+				auto done = std::make_shared<std::promise<std::string>>();
+				auto fut = done->get_future();
+				std::thread([done, id, what] { done->set_value(Nearby::SceneDo(id, what)); }).detach();
+				if (fut.wait_for(20s) != std::future_status::ready) {
+					return { "OK", "? the game is paused (a menu is open): it is done as soon as the menu is closed; ask SCENE again then" };
+				}
+				return { "OK", fut.get() };
+			}
 			if (cmd == "SNAPSHOT") {
 				struct State
 				{
@@ -544,7 +575,7 @@ namespace Server
 							}
 							auto reply = Handle(fields);
 							if (!quiet || (!reply.empty() && reply[0] != "OK")) {
-								spdlog::info("Reply to {}: {}{}", cmd, reply.empty() ? "?" : reply[0], reply.size() > 1 ? " " + reply[1] : "");
+								spdlog::info("Reply to {}: {}{}", cmd, reply.empty() ? "?" : reply[0], reply.size() > 1 ? " " + reply[1].substr(0, 300) : "");
 							}
 							reply.insert(reply.begin(), fields.empty() ? std::string("0") : fields[0]);
 							const auto out = proto::Join(reply) + "\n";

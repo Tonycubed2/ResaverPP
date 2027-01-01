@@ -1,0 +1,19 @@
+#pragma once
+
+// Version 31: what goes on around the player, for "Ask the AI" (here and in ReSaver Plus), so the player can say "restart
+// this scene" or "move this quest on" without knowing any name or form ID.
+namespace Nearby
+{
+	// The player's place, the people near by (their scene, package and the quest aliases they fill), the trigger boxes and
+	// objects near by that belong to quests, and every quest that has something here, the likeliest first: stages,
+	// objectives with the distance to their targets, scenes (playing or not, phase, each actor and what is wrong with it).
+	// Main thread; it only reads.
+	std::string Look(float a_radius, std::size_t a_quests);
+
+	// One scene, in full (main thread; only reads)
+	std::string Scene(RE::FormID a_scene);
+
+	// Papyrus Scene.Stop / Scene.Start / Scene.ForceStart. a_what: start, stop, force (stops what its actors play), restart
+	// (Stop, then ForceStart). Call from a worker thread: it waits for the game. Returns one line: what happened.
+	std::string SceneDo(RE::FormID a_scene, const std::string& a_what);
+}

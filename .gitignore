@@ -1,5 +1,6 @@
 build/
 build-win/
+build-test/
 build-static/
 prebuilt/
 out/

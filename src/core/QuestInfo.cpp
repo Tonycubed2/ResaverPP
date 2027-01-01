@@ -623,6 +623,38 @@ namespace ess::questinfo
 			}
 		}
 
+		// ---- scenes (what its people say and do by themselves)
+		if (const auto scenes = a_db.scenesOf(a_quest); !scenes.empty()) {
+			line("");
+			line("SCENES (" + std::to_string(scenes.size()) + "; in the running game: game_command SCENE <form id> [restart|start|stop|force]):");
+			const std::size_t most = a_opt.detail ? 60 : 25;
+			auto conds = [&](const std::vector<quests::Condition>& a_c) {
+				std::string c;
+				for (std::size_t i = 0; i < a_c.size() && i < 4; ++i) c += (i ? "; " : "") + cx.condition(a_c[i]);
+				return c + (a_c.size() > 4 ? "; ..." : "");
+			};
+			for (std::size_t i = 0; i < scenes.size() && i < most; ++i) {
+				const auto& sc = *scenes[i];
+				std::string who;
+				for (const auto al : sc.actors) who += (who.empty() ? "" : ", ") + cx.aliasName(static_cast<std::int32_t>(al));
+				line("- " + Hex8(sc.id) + " " + sc.edid + ": " + std::to_string(sc.phases.size()) + " phases" + ((sc.flags & 1) ? ", starts with the quest" : "") +
+					 (who.empty() ? "" : "; actors: " + who));
+				for (std::size_t k = 0; k < sc.phases.size() && k < (a_opt.detail ? 60u : 12u); ++k) {
+					const auto& ph = sc.phases[k];
+					std::string acts;
+					for (const auto& a : sc.actions) {
+						if (k >= a.start && k <= a.end && acts.size() < 300 && (a.type != 0 || a.topic)) {  // (no topic: only looks at somebody)
+							acts += (acts.empty() ? "" : ", ") + cx.aliasName(a.actor) + (a.type == 0 ? " speaks" : a.type == 1 ? " follows a package" : " waits (timer)");
+						}
+					}
+					if (acts.empty() && ph.name.empty() && ph.start.empty() && ph.done.empty()) continue;
+					line("    phase " + std::to_string(k + 1) + (ph.name.empty() ? "" : " \"" + ph.name + "\"") + (acts.empty() ? "" : ": " + acts) +
+						 (ph.start.empty() ? "" : "; only if " + conds(ph.start)) + (ph.done.empty() ? "" : "; waits until " + conds(ph.done)));
+				}
+			}
+			if (scenes.size() > most) line("  ... " + std::to_string(scenes.size() - most) + " more");
+		}
+
 		// ---- fragment script properties
 		if (!def.properties.empty()) {
 			line("");

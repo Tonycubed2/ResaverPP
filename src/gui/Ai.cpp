@@ -201,11 +201,46 @@ namespace ai
 			return "{}";
 		}
 
-		std::string OpenAIBody(const Settings& a_s, const std::string& a_system, const std::vector<Message>& a_msgs,
-			const std::vector<Tool>& a_tools)
+		// Only the newest pictures go along: the whole chat is sent again every time, and each picture costs as much as a
+		// few pages of text. A message's pictures: sent (true) or only mentioned.
+		constexpr std::size_t kPicturesSent = 3;
+		std::vector<bool>     PicturesSent(const std::vector<Message>& a_msgs, bool a_pictures)
 		{
+			std::vector<bool> out(a_msgs.size(), false);
+			std::size_t       n = 0;
+			for (std::size_t i = a_msgs.size(); a_pictures && i-- > 0;) {
+				if (!a_msgs[i].pictures.empty() && n < kPicturesSent) {
+					out[i] = true;
+					n += a_msgs[i].pictures.size();
+				}
+			}
+			return out;
+		}
+		std::string PictureText(const Message& a_m, bool a_sent, bool a_pictures)
+		{
+			return a_m.pictures.empty() || a_sent ? a_m.text
+			       : a_pictures                   ? a_m.text + "\n(the picture is not attached any more: view_picture shows it again)"
+			                                      : a_m.text + "\n(the picture could NOT be shown: this AI model does not take pictures. Tell the user; a model "
+			                                                   "that can look at pictures is needed for it. Go on with look_around and the other tools.)";
+		}
+
+		std::string OpenAIBody(const Settings& a_s, const std::string& a_system, const std::vector<Message>& a_msgs,
+			const std::vector<Tool>& a_tools, bool a_pictures)
+		{
+			const auto  sent = PicturesSent(a_msgs, a_pictures);
+			std::string shown;  // tool answers are text only here: their pictures follow in a user message
 			std::string m = "[{\"role\":\"system\",\"content\":" + Quote(a_system) + "}";
-			for (const auto& msg : a_msgs) {
+			auto flush = [&] {
+				if (!shown.empty()) {
+					m += ",{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"(the picture(s) view_picture was asked for)\"}" + shown + "]}";
+					shown.clear();
+				}
+			};
+			for (std::size_t n = 0; n < a_msgs.size(); ++n) {
+				const auto& msg = a_msgs[n];
+				if (msg.role == Message::Role::kUser || msg.role == Message::Role::kAssistant) {
+					flush();
+				}
 				switch (msg.role) {
 				case Message::Role::kUser:
 					m += ",{\"role\":\"user\",\"content\":" + Quote(msg.text) + "}";
@@ -240,11 +275,17 @@ namespace ai
 					m += "}";
 					break;
 				case Message::Role::kTool:
-					m += ",{\"role\":\"tool\",\"tool_call_id\":" + Quote(msg.callId) + ",\"content\":" + Quote(msg.text) + "}";
+					m += ",{\"role\":\"tool\",\"tool_call_id\":" + Quote(msg.callId) + ",\"content\":" + Quote(PictureText(msg, sent[n], a_pictures)) + "}";
+					for (const auto& p : msg.pictures) {
+						if (sent[n]) {
+							shown += ",{\"type\":\"image_url\",\"image_url\":{\"url\":\"data:" + p.mime + ";base64," + p.data + "\"}}";
+						}
+					}
 					break;
 				default: break;
 				}
 			}
+			flush();
 			m += "]";
 			std::string body = "{\"model\":" + Quote(a_s.model) + ",\"messages\":" + m;
 			if (!a_tools.empty()) {
@@ -254,8 +295,9 @@ namespace ai
 		}
 
 		std::string AnthropicBody(const Settings& a_s, const std::string& a_system, const std::vector<Message>& a_msgs,
-			const std::vector<Tool>& a_tools)
+			const std::vector<Tool>& a_tools, bool a_pictures)
 		{
+			const auto sent = PicturesSent(a_msgs, a_pictures);
 			// content blocks per role; the same role twice in a row is one message
 			std::vector<std::pair<std::string, std::vector<std::string>>> turns;
 			auto add = [&](const char* a_role, std::string a_block) {
@@ -264,7 +306,8 @@ namespace ai
 				}
 				turns.back().second.push_back(std::move(a_block));
 			};
-			for (const auto& msg : a_msgs) {
+			for (std::size_t n = 0; n < a_msgs.size(); ++n) {
+				const auto& msg = a_msgs[n];
 				switch (msg.role) {
 				case Message::Role::kUser:
 					add("user", "{\"type\":\"text\",\"text\":" + Quote(msg.text.empty() ? std::string("(empty)") : msg.text) + "}");
@@ -282,8 +325,17 @@ namespace ai
 					}
 					break;
 				case Message::Role::kTool:
-					add("user", "{\"type\":\"tool_result\",\"tool_use_id\":" + Quote(msg.callId) + ",\"content\":" +
-					                Quote(msg.text.empty() ? std::string("(no output)") : msg.text) + (msg.error ? ",\"is_error\":true" : "") + "}");
+					{
+						std::string content = Quote(msg.text.empty() ? std::string("(no output)") : PictureText(msg, sent[n], a_pictures));
+						if (sent[n]) {
+							content = "[{\"type\":\"text\",\"text\":" + content + "}";
+							for (const auto& p : msg.pictures) {
+								content += ",{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":" + Quote(p.mime) + ",\"data\":\"" + p.data + "\"}}";
+							}
+							content += "]";
+						}
+						add("user", "{\"type\":\"tool_result\",\"tool_use_id\":" + Quote(msg.callId) + ",\"content\":" + content + (msg.error ? ",\"is_error\":true" : "") + "}");
+					}
 					break;
 				default: break;
 				}
@@ -613,16 +665,32 @@ namespace ai
 	bool Chat::step(const std::string& a_system, std::string& a_error)
 	{
 		std::string body;
-		{
+		bool        pictures = false;  // this request has some
+		auto        build = [&] {
 			std::lock_guard l(_m);
-			body = _settings.api == Api::kAnthropic ? AnthropicBody(_settings, a_system, _messages, _tools)
-			                                         : OpenAIBody(_settings, a_system, _messages, _tools);
+			const bool ok = _noPicturesFor.empty() || _noPicturesFor != _settings.model;
+			pictures = ok && std::any_of(_messages.begin(), _messages.end(), [](const Message& m) { return !m.pictures.empty(); });
+			body = _settings.api == Api::kAnthropic ? AnthropicBody(_settings, a_system, _messages, _tools, ok)
+			                                         : OpenAIBody(_settings, a_system, _messages, _tools, ok);
 			_status = tr("Thinking...");
-		}
+		};
+		build();
 		++_revision;
 		net::Response r;
 		for (int attempt = 0;; ++attempt) {
 			r = Send("POST", Endpoint(_settings, "chat"), HeadersFor(_settings), body, _stop, _settings.timeoutSeconds);
+			if (pictures && !_stop && (r.status == 400 || r.status == 404 || r.status == 415 || r.status == 422)) {
+				// a model that cannot look at pictures answers with an error: again without them
+				Log("  the engine refused a request with a picture (HTTP " + std::to_string(r.status) + "): sent again without");
+				const auto model = _settings.model;
+				_noPicturesFor = model;
+				build();
+				auto again = Send("POST", Endpoint(_settings, "chat"), HeadersFor(_settings), body, _stop, _settings.timeoutSeconds);
+				if (again.status != 200) {
+					_noPicturesFor.clear();  // it was something else
+				}
+				r = std::move(again);
+			}
 			const bool busyServer = r.status == 429 || r.status == 529 || r.status == 503 || r.status == 502;
 			if (!busyServer || attempt >= 3 || _stop) {
 				break;
@@ -674,7 +742,10 @@ namespace ai
 			t.toolName = c.name;
 			try {
 				Log("tool " + c.name + " " + c.args.substr(0, 1000));
+				_attached.clear();
 				t.text = _exec ? _exec(c, t.shown, t.error) : "no tools";
+				t.pictures = std::move(_attached);
+				_attached.clear();
 				Log("  -> " + std::string(t.error ? "FAILED " : "") + std::to_string(t.text.size()) + " chars: " + t.text.substr(0, 400));
 			} catch (const std::exception& e) {
 				t.text = std::string("error: ") + e.what();

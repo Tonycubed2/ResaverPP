@@ -12,6 +12,7 @@
 #include "core/AiGame.h"
 #include "core/Json.h"
 #include "gui/Ai.h"
+#include "gui/AiPicture.h"
 #include "gui/Net.h"
 
 #include <algorithm>
@@ -207,6 +208,8 @@ namespace AiPage
 				"it is always connected here. HELLO tells whether a save is loaded.\n"
 				"- list_logs, read_log, search_logs: the game's logs (SKSE's log folder with the plugins' logs and crash logs, and the "
 				"Papyrus log).\n"
+				"- look_around: who and what is around the player, which quests and scenes are at work here. view_picture: the newest screenshot "
+				"the player took (you see the picture). read_snapshot: a report of the Snapshot mod.\n"
 				"- NOT here: save files. You cannot open, check, clean or edit a save, run resaverpp-cli, read plugins or write files. "
 				"Of the tools the text below names, get_app_state, run_cli, analyze_logs, suggest_save_name, open_save, find_form, quest_info and "
 				"the rest do not exist here. When a question needs them, say so plainly and tell the player to open ReSaver Plus and ask its AI "
@@ -215,8 +218,10 @@ namespace AiPage
 				"- The player has the F1 menu open while talking to you, and the game is paused then. Reading (QUEST, FOLLOWERS, HELLO) "
 				"works at once. What runs game scripts (SETSTAGE, STOP, RESET, COMPLETE and the like) may answer \"?\" (still running): "
 				"it finishes when the player closes the menu. Say so, and check afterwards with QUEST when asked.\n"
-				"- Form IDs: the game's own load-order form IDs (as QUEST and FOLLOWERS show them). If the player names a quest by its "
-				"title, say you need its form ID or editor ID (the helper's Quests page on F1 lists them with search) - do not guess IDs. "
+				"- Form IDs: the game's own load-order form IDs (as QUEST and FOLLOWERS show them). Find them yourself with "
+				"look_around when the player means something near them. A quest that is nowhere near: ask for its editor ID or form ID (the helper's "
+				"Quests page on F1 lists them with search) - do not guess IDs. What a stage does is in the plugins, which you cannot read here: go "
+				"by the objectives and the stage list, set the next stage only, and say that ReSaver Plus's own AI can read the stage scripts. "
 				"Console commands (CONSOLE) you run yourself; never tell the player to type them.\n"
 				"\nHOW TO WORK\n"
 				"- Look before you answer: run the commands or read the logs the question is about. Never guess what a command would show.\n"
@@ -290,7 +295,7 @@ namespace AiPage
 
 		std::vector<ai::Tool> Tools()
 		{
-			return {
+			std::vector<ai::Tool> out{
 				{ "game_command", "Send a command to ReSaverHelper in the running game (see THE RUNNING GAME) and get its reply.",
 					R"J({"type":"object","properties":{"command":{"type":"array","items":{"type":"string"},"description":"the command and its arguments, e.g. [\"QUEST\", \"0001F7A3\"] or [\"SETSTAGE\", \"0001F7A3\", \"20\", \"hud\", \"\"]"},"why":{"type":"string","description":"one plain sentence for the player: what this does"}},"required":["command"]})J" },
 				{ "list_logs", "The game's log files (SKSE's log folder: the plugins' logs and crash logs; the Papyrus log), newest first.",
@@ -300,6 +305,10 @@ namespace AiPage
 				{ "search_logs", "Find lines containing a text (not case-sensitive) in the game's logs.",
 					R"J({"type":"object","properties":{"text":{"type":"string"},"days":{"type":"integer","description":"only logs written in the last days (0 = all, default 0)"}},"required":["text"]})J" },
 			};
+			for (auto& t : ai::LookTools()) {
+				out.push_back(std::move(t));
+			}
+			return out;
 		}
 
 		struct LogFile
@@ -411,7 +420,7 @@ namespace AiPage
 				if (cmd.front() == "AICONFIG") {
 					return fail("not a command for the AI");
 				}
-				if (!ess::aigame::HelperReadOnly(cmd.front()) &&
+				if (!ess::aigame::HelperReadOnly(cmd) &&
 					!Chat().approve(args.str("why").empty() ? std::string("Change something in the running game") : args.str("why"), shown)) {
 					return fail("the player did not allow this change");
 				}
@@ -425,6 +434,24 @@ namespace AiPage
 				}
 				a_error = r.empty() || r[0] != "OK";
 				return o.empty() ? "no reply" : o;
+			}
+
+			if (name == "look_around") {
+				a_shown = "looked around you";
+				const auto r = Server::Run({ "0", "NEARBY", std::to_string(args.num("radius", 4000)), std::to_string(args.num("quests", 10)) });
+				a_error = r.empty() || r[0] != "OK";
+				return r.size() > 1 ? r[1] : std::string("no reply");
+			}
+
+			if (name == "view_picture" || name == "read_snapshot") {
+				std::vector<std::filesystem::path> dirs;
+				if (const auto d = SKSE::log::log_directory()) {
+					dirs.push_back(*d);
+				}
+				wchar_t exe[MAX_PATH]{};
+				GetModuleFileNameW(nullptr, exe, MAX_PATH);
+				return name == "view_picture" ? ai::ViewPicture(Chat(), args.v, dirs, std::filesystem::path(exe).parent_path(), a_shown, a_error)
+				                              : ai::ReadSnapshot(args.v, dirs, a_shown, a_error);
 			}
 
 			if (name == "list_logs") {
@@ -722,7 +749,7 @@ namespace AiPage
 		Help("On: anything that changes the game (setting a quest stage, stopping a quest, moving followers...) waits for your OK "
 			 "here. Reading never asks.");
 		im::TextWrapped("%s",
-			"Ask about your game in plain English. The AI can look at quests and followers, fix them in the running game, and read "
+			"Ask about your game in plain English. The AI sees who and which quests are around you, can look at a picture you took, at quests and followers, fix them in the running game, and read "
 			"the logs. It cannot open save files: for that, ask ReSaver Plus's AI. The game is paused while this menu is open, so "
 			"some fixes finish when you close it.");
 		im::Separator();
@@ -733,7 +760,7 @@ namespace AiPage
 		im::BeginChild("##aichat", im::ImVec2(0, -(inputH + barH)), im::ImGuiChildFlags_Border, 0);
 		chat.read([](const std::vector<ai::Message>& a_msgs) {
 			if (a_msgs.empty()) {
-				im::TextDisabled("%s", "For example: \"Is the quest Blood on the Ice stuck?\"  \"Why did my game crash?\"  \"Bring my followers back.\"");
+				im::TextDisabled("%s", "For example: \"Restart the scene next to me.\"  \"Is the quest Blood on the Ice stuck?\"  \"Why did my game crash?\"  \"Bring my followers back.\"");
 			}
 			int n = 0;
 			for (const auto& m : a_msgs) {

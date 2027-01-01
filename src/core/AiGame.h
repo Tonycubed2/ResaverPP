@@ -49,6 +49,7 @@ namespace ess::aigame
 	std::string HelperRefusal(const std::string& a_runtime, const std::string& a_command, int a_version = -1);
 	// the commands that only read (no approval needed)
 	bool        HelperReadOnly(const std::string& a_command);
+	bool HelperReadOnly(const std::vector<std::string>& a_command);  // with its arguments (SCENE alone only looks)
 
 	// the logs window and the AI chat's texts
 	std::string              LogsTitle(Game a_game);  // "Skyrim logs" / "Fallout 4 logs"

@@ -17806,3 +17806,10 @@ tr "Только для корабля, который раньше был ва�
 
 en "In the running game: the game's own AddPlayerOwnedShip (what it runs when a quest gives you a ship) puts the ship back into your fleet. Needs ReSaverHelper for Starfield 7. This save file is not changed."
 tr "В запущенной игре: собственная функция игры AddPlayerOwnedShip (её игра вызывает, когда корабль даёт задание) вернёт корабль в ваш флот. Нужен ReSaverHelper for Starfield 7. Этот файл сохранения не меняется."
+
+# AiGame.cpp (version 142)
+en "The scene next to me is stuck. Restart it."
+tr "Сцена рядом со мной зависла. Перезапусти её."
+
+en "Look at the picture I just took. What quest is this, and how do I move it on?"
+tr "Посмотри на снимок, который я только что сделал. Что это за задание и как продвинуть его дальше?"

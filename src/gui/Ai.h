@@ -57,6 +57,11 @@ namespace ai
 		std::string extra;           // OpenAI kind: the call's other fields as the engine sent them (JSON object text), sent back
 		                             // as they were (Gemini's thought signature is in extra_content and must come back)
 	};
+	// a picture a tool shows the AI (view_picture); sent to engines that can look at pictures
+	struct Picture
+	{
+		std::string mime, data;  // data: base64
+	};
 	struct Message
 	{
 		enum class Role
@@ -73,6 +78,7 @@ namespace ai
 		std::string           toolName;  // tool: for the chat
 		std::string           shown;     // tool: what the chat shows as the action ("resaverpp-cli Save89.ess --quests")
 		bool                  error = false;
+		std::vector<Picture>  pictures;  // tool: what it shows the AI
 	};
 	struct Tool
 	{
@@ -109,6 +115,7 @@ namespace ai
 
 		// from the executor (background thread)
 		bool        approve(const std::string& a_what, const std::string& a_command);  // false: denied or stopped
+		void        attach(Picture a_picture) { _attached.push_back(std::move(a_picture)); }  // goes with this tool's answer
 		std::string runOnUi(std::function<std::string()> a_fn);                          // waits until the UI ran it
 		bool        stopping() const { return _stop; }
 		const std::atomic<bool>& stopFlag() const { return _stop; }
@@ -136,6 +143,8 @@ namespace ai
 		std::atomic<bool>     _busy{ false }, _stop{ false };
 		std::string           _status;
 		bool                  _allowAll = false;
+		std::vector<Picture>  _attached;             // (background thread only)
+		std::string           _noPicturesFor;        // the model that refused a picture: none are sent to it
 		// approval asked from the background thread
 		Approval                     _approval;
 		std::promise<int>            _approvalAnswer;
