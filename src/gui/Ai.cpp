@@ -758,13 +758,12 @@ namespace ai
 		return true;
 	}
 
-	std::vector<std::string> Chat::ListModels(const Settings& a_settings, std::string& a_error)
+	std::vector<std::string> Chat::ListModels(const Settings& a_settings, std::string& a_error, const std::atomic<bool>& a_cancel)
 	{
 		std::vector<std::string> out;
-		std::atomic<bool>        never{ false };
 		auto h = HeadersFor(a_settings);
 		h.erase(h.begin());  // no body
-		const auto r = Send("GET", Endpoint(a_settings, "models"), h, "", never, 30);
+		const auto r = Send("GET", Endpoint(a_settings, "models"), h, "", a_cancel, 30);
 		if (r.status != 200) {
 			a_error = ErrorText(r) + tr("\n(asked ") + Endpoint(a_settings, "models") + ")";
 			return out;

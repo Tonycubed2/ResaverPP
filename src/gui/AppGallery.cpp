@@ -199,6 +199,21 @@ struct App::Gallery
 	}
 };
 
+const char* App::stopGalleryJobs()
+{
+	if (!_gallery) {
+		return nullptr;
+	}
+	auto& g = *_gallery;
+	g.cancel = true;
+	if (g.ai) {
+		g.ai->stop();
+	}
+	return (g.thread.joinable() && !g.pluginsDone) || (g.topicThread.joinable() && !g.topicsReady) ? "the saves' pictures and plugin lists"
+	       : g.ai && g.ai->busy()                                                                   ? "the AI's answer for the saves filter"
+	                                                                                                : nullptr;
+}
+
 void App::freeGallery()
 {
 	if (!_gallery) {

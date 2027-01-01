@@ -7,6 +7,7 @@
 #include "core/Text.h"
 
 #include "Platform.h"
+#include "Shutdown.h"
 #include "Theme.h"
 #include "Tips.h"
 
@@ -1293,6 +1294,7 @@ void App::startCompile(ScriptDoc& d)
 	job->started = std::time(nullptr);
 	CompileJob* raw = job.get();
 	job->thread = std::thread([raw, req] {
+		closing::WriteGuard writing("the compiled script", 30);  // (the compiler's own process: ended with this one)
 		raw->result = papc::Compile(req);
 		raw->done = true;
 	});

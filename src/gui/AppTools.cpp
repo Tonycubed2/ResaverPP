@@ -11,6 +11,7 @@
 #include "core/FNVTools.h"
 
 #include "Platform.h"
+#include "Shutdown.h"
 #include "Theme.h"
 #include "Tips.h"
 
@@ -59,7 +60,6 @@ namespace
 
 App::~App()
 {
-	_ai.clear();  // stops the chat's thread before the rest of the app goes
 	stopPathJob();
 	stopBackgroundJobs();  // (the watch, open and analysis workers own their data and end on their own)
 	if (_dbProgress) {
@@ -75,19 +75,39 @@ App::~App()
 	if (_assetsProgress) {
 		_assetsProgress->cancel = true;
 	}
-	// Background work only reads files. Give it a moment to stop, then leave without it: inside Mod
-	// Organizer reading one large archive can take long, and MO2 stays locked while this process exists.
-	auto busy = [&] {
-		return (_dbThread.joinable() && !_dbDone) || (_scanThread.joinable() && !_scanDone) || scriptJobsBusy() || _historyBusy || _mergeBusy || _assetsBusy;
+	// what still runs (every thread joined below or by a member's destructor): told to stop, nullptr when all are done
+	auto busy = [&]() -> const char* {
+		_live.stop();
+		const char* const ai = stopAiJobs();
+		const char* const gallery = stopGalleryJobs();
+		const char* const bsa = stopBsaJob();
+		return _dbThread.joinable() && !_dbDone     ? "the plugin names"
+		       : _scanThread.joinable() && !_scanDone ? "the mods scan"
+		       : scriptJobsBusy()                     ? "compiling a script"
+		       : _historyBusy                         ? "the save history"
+		       : _mergeBusy                           ? "building the merged patch"
+		       : _assetsBusy                          ? "finding file conflicts"
+		       : collecting()                         ? "collecting the logs"
+		       : ai                                   ? ai
+		       : gallery                              ? gallery
+		       : bsa                                  ? bsa
+		       : _live.running()                      ? "the connection to the game"
+		                                              : nullptr;
 	};
-	const auto until = std::chrono::steady_clock::now() + std::chrono::seconds(2);
-	while (busy() && std::chrono::steady_clock::now() < until) {
+	// Background work mostly reads files. Give it a moment to stop, then leave without it: inside Mod Organizer reading one
+	// large archive can take long, and MO2 stays locked while this process exists. What is being written is finished first.
+	auto until = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+	while (const char* what = busy()) {
+		closing::Part(what);
+		if (closing::Writing()) {
+			until = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+		} else if (std::chrono::steady_clock::now() > until) {
+			closing::End("background work did not stop in time");
+		}
 		std::this_thread::sleep_for(std::chrono::milliseconds(20));
 	}
-	if (busy()) {
-		std::fflush(nullptr);
-		std::_Exit(0);
-	}
+	closing::Part("freeing the save and the lists");
+	_ai.clear();
 	if (_dbThread.joinable()) {
 		_dbThread.join();
 	}

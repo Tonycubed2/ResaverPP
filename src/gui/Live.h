@@ -30,6 +30,8 @@ public:
 	LiveLink() = default;
 	~LiveLink();
 
+	void stop();   // ends the thread's work (also a read or write it waits in); call until running() is false
+	bool running() const { return _running; }
 	void start();  // starts the background thread (Windows only; elsewhere it never connects)
 	void setEnabled(bool a_enabled) { _enabled = a_enabled; }
 	Info info() const;
@@ -59,8 +61,8 @@ private:
 	std::deque<Pending>                      _queue;
 	std::vector<std::pair<Done, Reply>>      _finished;
 	std::thread                              _thread;
-	std::atomic<bool>                        _stop{ false }, _enabled{ true }, _busy{ false };
-	void*                                    _pipe = nullptr;  // HANDLE
+	std::atomic<bool>                        _stop{ false }, _enabled{ true }, _busy{ false }, _running{ false };
+	std::atomic<void*>                       _pipe{ nullptr };  // HANDLE
 	unsigned                                 _nextId = 1;
 	std::string                              _readBuf;
 };

@@ -11,6 +11,7 @@
 #include "App.h"
 #include "Fonts.h"
 #include "Watchdog.h"
+#include "Shutdown.h"
 #include "core/Lang.h"
 #include "core/Text.h"
 
@@ -339,6 +340,9 @@ namespace
 		}
 		char code[16];
 		std::snprintf(code, sizeof(code), "%08lX", rec ? rec->ExceptionCode : 0ul);
+		if (closing::Started()) {  // the window is gone: no message box that keeps the process (and Mod Organizer) waiting
+			closing::End("crashed (exception " + std::string(code) + " in " + where + ")");
+		}
 		Fatal("ReSaver++ crashed while " + g_step + " (exception " + code + " in " + where + ").");
 		return EXCEPTION_EXECUTE_HANDLER;
 	}
@@ -776,6 +780,7 @@ int RunApp(int argc, char** argv)
 			Log("state: " + l);
 		}
 	}
+	closing::Begin();  // from here on the process ends, whatever is still running
 #ifdef _WIN32
 	timeEndPeriod(1);
 #endif
@@ -804,7 +809,11 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
 		argv.push_back(a.data());
 	}
 	try {
-		return RunApp(static_cast<int>(argv.size()), argv.data());
+		const int r = RunApp(static_cast<int>(argv.size()), argv.data());
+		if (closing::Started()) {
+			closing::Done();
+		}
+		return r;
 	} catch (const std::exception& e) {
 		Fatal("ReSaver++ stopped while " + g_step + ": " + e.what());
 	} catch (...) {

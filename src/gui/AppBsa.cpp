@@ -6,6 +6,7 @@
 #include "Ui.h"
 
 #include "Platform.h"
+#include "Shutdown.h"
 #include "Theme.h"
 #include "Tips.h"
 #include "core/Bsa.h"
@@ -69,6 +70,15 @@ struct App::BsaView
 		}
 	}
 };
+
+const char* App::stopBsaJob()
+{
+	if (!_bsaView || !_bsaView->running) {
+		return nullptr;
+	}
+	_bsaView->cancel = true;  // (stops after the file it is writing)
+	return "unpacking the archive";
+}
 
 void App::openBsa(const std::filesystem::path& a_path)
 {
@@ -178,6 +188,7 @@ void App::drawBsa()
 		auto* vp = &v;
 		const std::string filter = a_all ? std::string() : f;
 		v.thread = std::thread([vp, filter] {
+			closing::WriteGuard writing("the files unpacked from the archive");
 			vp->result = ExtractBsa(*vp->bsa, vp->resultFolder, filter, vp->overwrite, [vp](std::size_t d, std::size_t) {
 				vp->done = d;
 				return !vp->cancel;

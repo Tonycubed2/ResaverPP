@@ -11,14 +11,23 @@
 #	include <windows.h>
 #endif
 
-LiveLink::~LiveLink()
+void LiveLink::stop()
 {
 	_stop = true;
 #ifdef _WIN32
-	if (_pipe) {
-		CancelIoEx(static_cast<HANDLE>(_pipe), nullptr);  // ends a read or write the worker waits in
+	if (void* const h = _pipe) {
+		CancelIoEx(static_cast<HANDLE>(h), nullptr);  // ends a read or write the worker waits in
 	}
 #endif
+}
+
+LiveLink::~LiveLink()
+{
+	stop();
+	while (_running) {  // (again and again: it may just have been about to start reading)
+		std::this_thread::sleep_for(std::chrono::milliseconds(10));
+		stop();
+	}
 	if (_thread.joinable()) {
 		_thread.join();
 	}
@@ -31,7 +40,11 @@ void LiveLink::start()
 		return;
 	}
 #ifdef _WIN32
-	_thread = std::thread([this] { run(); });
+	_running = true;
+	_thread = std::thread([this] {
+		run();
+		_running = false;
+	});
 #endif
 }
 
@@ -68,9 +81,8 @@ void LiveLink::poll()
 void LiveLink::disconnect()
 {
 #ifdef _WIN32
-	if (_pipe) {
-		CloseHandle(static_cast<HANDLE>(_pipe));
-		_pipe = nullptr;
+	if (void* const h = _pipe.exchange(nullptr)) {
+		CloseHandle(static_cast<HANDLE>(h));
 	}
 #endif
 	_readBuf.clear();
@@ -90,7 +102,7 @@ bool LiveLink::exchange(const std::vector<std::string>& a_command, Reply& a_repl
 	fields.insert(fields.end(), a_command.begin(), a_command.end());
 	const auto line = proto::Join(fields) + "\n";
 	DWORD      wrote = 0;
-	if (!WriteFile(static_cast<HANDLE>(_pipe), line.data(), static_cast<DWORD>(line.size()), &wrote, nullptr)) {
+	if (!WriteFile(static_cast<HANDLE>(_pipe.load()), line.data(), static_cast<DWORD>(line.size()), &wrote, nullptr)) {
 		return false;
 	}
 	// one reply line per request
@@ -107,7 +119,7 @@ bool LiveLink::exchange(const std::vector<std::string>& a_command, Reply& a_repl
 		}
 		char  buf[4096];
 		DWORD got = 0;
-		if (!ReadFile(static_cast<HANDLE>(_pipe), buf, sizeof(buf), &got, nullptr) || !got) {
+		if (!ReadFile(static_cast<HANDLE>(_pipe.load()), buf, sizeof(buf), &got, nullptr) || !got) {
 			return false;
 		}
 		_readBuf.append(buf, got);

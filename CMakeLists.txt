@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(ReSaverPP VERSION 145 LANGUAGES C CXX)
+project(ReSaverPP VERSION 146 LANGUAGES C CXX)
 add_compile_definitions(RESAVERPP_VERSION="${PROJECT_VERSION}")
 
 # ReSaver++ : C++ port of ReSaver (FallrimTools) by Mark Fairchild. Apache License 2.0.
@@ -102,6 +102,9 @@ if (RESAVERPP_TESTS)
 	target_link_libraries(rs_filter_test PRIVATE rs_core)
 	add_executable(rs_sfpap_test tests/sf_papyrus_test.cpp)  # Starfield Papyrus section (real saves: RESAVERPP_SF_SAVES)
 	target_link_libraries(rs_sfpap_test PRIVATE rs_core)
+	add_executable(rs_shutdown_test tests/shutdown_test.cpp src/gui/Shutdown.cpp)  # (146) closing always ends the process
+	target_include_directories(rs_shutdown_test PRIVATE src)
+	target_link_libraries(rs_shutdown_test PRIVATE rs_core)
 
 	# ---- CTest ------------------------------------------------------------------------------
 	enable_testing()
@@ -114,6 +117,7 @@ if (RESAVERPP_TESTS)
 	# text encodings of game text: UTF-8 / GBK / Big5 / Shift-JIS / 949 / 1251 / 1252, writing back, the PDF's CJK font
 	add_test(NAME text COMMAND rs_text_test)
 	add_test(NAME cosave COMMAND rs_cosave_test)
+	add_test(NAME shutdown COMMAND rs_shutdown_test)
 	# Starfield Papyrus (global data 1001): synthetic, then real saves with RESAVERPP_SF_SAVES (.sfs files or folders, ';')
 	add_test(NAME sf_papyrus COMMAND rs_sfpap_test)
 	# save bloat by mod and the load order check (real saves / plugins: RESAVERPP_FO4_SAVES, RESAVERPP_SKYRIM_SAVES, RESAVERPP_FO4_DATA)

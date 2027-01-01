@@ -1,10 +1,13 @@
 // ReSaver++ - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
 #include "Net.h"
+#include "Shutdown.h"
+#include "core/ChildProcess.h"
 
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
+#include <optional>
 #include <thread>
 
 #ifdef _WIN32
@@ -224,9 +227,13 @@ namespace net
 	}
 
 	RunResult Run(const std::filesystem::path& a_exe, const std::vector<std::string>& a_args, const std::filesystem::path& a_workDir,
-		int a_timeoutSeconds, const std::atomic<bool>& a_cancel, std::size_t a_maxOutput)
+		int a_timeoutSeconds, const std::atomic<bool>& a_cancel, std::size_t a_maxOutput, bool a_writes)
 	{
 		RunResult r;
+		std::optional<closing::WriteGuard> writing;
+		if (a_writes) {
+			writing.emplace("the file resaverpp-cli writes");
+		}
 		std::wstring cmd = QuoteArg(a_exe.wstring());
 		for (const auto& a : a_args) {
 			cmd += L" " + QuoteArg(Wide(a));
@@ -253,6 +260,7 @@ namespace net
 			CloseHandle(wr);
 			return r;
 		}
+		ess::EndWithUs(pi.hProcess);
 		CloseHandle(wr);
 		const auto  t0 = std::chrono::steady_clock::now();
 		std::string out;
@@ -278,7 +286,7 @@ namespace net
 				drain();
 				break;
 			}
-			if (a_cancel) {
+			if (a_cancel && !(a_writes && closing::Started())) {
 				r.cancelled = true;
 			} else if (a_timeoutSeconds > 0 &&
 					   std::chrono::steady_clock::now() - t0 > std::chrono::seconds(a_timeoutSeconds)) {
@@ -403,9 +411,13 @@ namespace net
 	}
 
 	RunResult Run(const std::filesystem::path& a_exe, const std::vector<std::string>& a_args, const std::filesystem::path& a_workDir,
-		int a_timeoutSeconds, const std::atomic<bool>&, std::size_t a_maxOutput)
+		int a_timeoutSeconds, const std::atomic<bool>&, std::size_t a_maxOutput, bool a_writes)
 	{
 		RunResult   r;
+		std::optional<closing::WriteGuard> writing;
+		if (a_writes) {
+			writing.emplace("the file resaverpp-cli writes");
+		}
 		std::string cmd;
 		if (!a_workDir.empty()) {
 			cmd = "cd " + ShellQuote(a_workDir.string()) + " && ";

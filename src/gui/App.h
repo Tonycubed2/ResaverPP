@@ -1360,6 +1360,11 @@ private:
 	void setMods(std::unique_ptr<ess::mods::Table> a_table);
 	bool opening() const { return _openJob != nullptr; }
 	void stopBackgroundJobs();
+	// closing: each tells its jobs to stop and returns what is still running (nullptr: nothing); called until all are done
+	const char* stopAiJobs();       // AppAi.cpp
+	const char* stopGalleryJobs();  // AppGallery.cpp
+	const char* stopBsaJob();       // AppBsa.cpp
+	bool        collecting() const;  // AppCollect.cpp: the zip of the logs is being written
 	void stopOpenAndAnalysis();  // AppBackground.cpp
 	static std::shared_ptr<SkyFollowersView> ComputeSkyf(const ess::SaveFile& a_save, const ess::PluginDB* a_db);
 	std::string skyfGameNote() const;

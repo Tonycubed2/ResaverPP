@@ -11,6 +11,7 @@
 #include "AiPicture.h"
 #include "Net.h"
 #include "Platform.h"
+#include "Shutdown.h"
 #include "Theme.h"
 #include "Tips.h"
 #include "core/AiGame.h"
@@ -577,11 +578,12 @@ void App::drawSkyrimLogs()
 struct App::AiModels
 {
 	std::thread              thread;
-	std::atomic<bool>        done{ false };
+	std::atomic<bool>        done{ false }, cancel{ false };
 	std::vector<std::string> list;
 	std::string              error;
 	~AiModels()
 	{
+		cancel = true;
 		if (thread.joinable()) {
 			thread.join();
 		}
@@ -639,6 +641,15 @@ void App::shareAiSettings()
 			ai::Log(LiveLink::Ok(r) ? std::string("AI settings handed to ReSaverHelper (F1 > Ask the AI)")
 			                        : "ReSaverHelper did not take the AI settings: " + LiveLink::Error(r));
 		});
+}
+
+const char* App::stopAiJobs()
+{
+	_ai.stop();
+	if (_aiModels) {
+		_aiModels->cancel = true;
+	}
+	return _ai.busy() ? "the AI chat" : _aiModels && !_aiModels->done ? "the list of AI models" : _logsJob && !_logsJob->done ? "reading the game's logs" : nullptr;
 }
 
 void App::pollAi()
@@ -919,7 +930,11 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 		if (!std::filesystem::exists(exe, ec)) {
 			return fail("resaverpp-cli is not next to ReSaverPP (" + platform::ToUtf8(exe) + "): it comes in the same download; put it back there.");
 		}
-		const auto r = net::Run(exe, a, workDir, 1800, _ai.stopFlag(), 40000);
+		// closing the program lets a command that writes files finish, and ends one that only reads
+		static const std::set<std::string> writers = { "-o", "--merged-patch", "--plugin-property", "--file-conflicts", "--fix-load-order", "--repair",
+			"--placeholder", "--compile", "--json" };
+		const bool writes = change || std::any_of(a.begin(), a.end(), [](const std::string& x) { return writers.contains(x); });
+		const auto r = net::Run(exe, a, workDir, 1800, _ai.stopFlag(), 40000, writes);
 		if (!r.error.empty()) {
 			return fail(r.error);
 		}
@@ -1152,6 +1167,7 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 		if (!_ai.approve(args.str("why").empty() ? tr("Write a text file") : args.str("why"), "write " + platform::ToUtf8(p))) {
 			return fail("the user did not allow this change");
 		}
+		closing::WriteGuard writing("the text file the AI chat writes");
 		std::error_code ec;
 		std::string     backup;
 		if (std::filesystem::exists(p, ec)) {
@@ -1227,6 +1243,7 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 		           : std::string();
 	};
 	auto writeSave = [&](ess::SaveFile& a_sv, const std::filesystem::path& a_out) -> std::string {
+		closing::WriteGuard writing("the save the AI chat writes");
 		try {
 			a_sv.save(a_out);  // staged, read back, then put in place (and its co-save next to it)
 		} catch (const std::exception& e) {
@@ -2079,7 +2096,7 @@ void App::drawAiSettings()
 		auto job = std::make_shared<AiModels>();
 		auto* j = job.get();
 		job->thread = std::thread([j, settings = s] {
-			j->list = ai::Chat::ListModels(settings, j->error);
+			j->list = ai::Chat::ListModels(settings, j->error, j->cancel);
 			j->done = true;
 		});
 		_aiModels = std::move(job);

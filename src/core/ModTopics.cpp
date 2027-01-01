@@ -694,7 +694,9 @@ namespace ess::topics
 
 		void SaveCache(const std::filesystem::path& a_file, const std::unordered_map<std::string, CacheLine>& a_c)
 		{
-			std::ofstream f(a_file, std::ios::trunc);
+			// written beside it, then put in place: closing the program may cut this off
+			const auto    tmp = std::filesystem::path(a_file) += ".tmp";
+			std::ofstream f(tmp, std::ios::trunc);
 			for (const auto& [k, v] : a_c) {
 				std::string s;
 				for (const auto& [t, n] : v.stats.records) {
@@ -702,6 +704,11 @@ namespace ess::topics
 					s += (s.empty() ? "" : ",") + t + "=" + std::to_string(n) + "/" + std::to_string(it == v.stats.newRecords.end() ? 0 : it->second);
 				}
 				f << k << '\t' << v.size << '\t' << v.time << '\t' << (v.stats.ok ? (s.empty() ? std::string("none") : s) : std::string("-")) << '\n';
+			}
+			f.close();
+			std::error_code ec;
+			if (f) {
+				std::filesystem::rename(tmp, a_file, ec);
 			}
 		}
 	}

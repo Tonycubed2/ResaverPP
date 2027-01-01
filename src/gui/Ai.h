@@ -126,7 +126,7 @@ namespace ai
 		void     answer(int a_choice);  // 0 deny, 1 allow, 2 allow every change in this chat
 
 		// lists the engine's models (GET <base>/models); blocking, call from a thread
-		static std::vector<std::string> ListModels(const Settings& a_settings, std::string& a_error);
+		static std::vector<std::string> ListModels(const Settings& a_settings, std::string& a_error, const std::atomic<bool>& a_cancel);
 
 	private:
 		void run(std::string a_system);

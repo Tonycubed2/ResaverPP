@@ -21,6 +21,7 @@
 #include "Ui.h"
 
 #include "Platform.h"
+#include "Shutdown.h"
 #include "Theme.h"
 #include "Tips.h"
 #include "core/Report.h"
@@ -77,6 +78,8 @@ struct App::CollectJob
 		}
 	}
 };
+
+bool App::collecting() const { return _collectJob && !_collectJob->finished; }
 
 void App::startCollectLogs()
 {
@@ -340,6 +343,7 @@ void App::collectZip(const std::filesystem::path& a_report, const std::string& a
 	job->header = what + " collected by ReSaver Plus on " + when + "\r\n\r\n";
 	auto* jp = job.get();
 	job->thread = std::thread([jp] {
+		closing::WriteGuard writing("the zip of the logs");
 		try {
 			ess::zip::Writer z(jp->zip);
 			std::string      readme = jp->header + jp->sysInfo + "\r\nFiles:\r\n";

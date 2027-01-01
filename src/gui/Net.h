@@ -30,8 +30,9 @@ namespace net
 		bool        timedOut = false, cancelled = false;
 		std::string error;     // could not start it
 	};
+	// a_writes: it writes a file, so closing ReSaver Plus (which also sets a_cancel) lets it finish
 	RunResult Run(const std::filesystem::path& a_exe, const std::vector<std::string>& a_args, const std::filesystem::path& a_workDir,
-		int a_timeoutSeconds, const std::atomic<bool>& a_cancel, std::size_t a_maxOutput);
+		int a_timeoutSeconds, const std::atomic<bool>& a_cancel, std::size_t a_maxOutput, bool a_writes = false);
 
 	// "dpapi:<hex>" on Windows (only this Windows user can read it back), "plain:<text>" elsewhere
 	std::string ProtectSecret(const std::string& a_secret);

@@ -954,6 +954,19 @@ project; you do the coding, building, delivering and publishing.
   (NEARBY / look_around, helper Nearby.cpp, SceneLive.cpp), screenshots (view_picture), Snapshot reports; the F1 AI reads quests from the plugins itself
   (QuestBook.cpp); scenes: live conditions, skip / finish, SceneWatch.cpp remembers cut-off scenes (hook on BGSScene 24140), SCENES, SCENE resume, F1 Scenes page.
   Not tested in game when published.
+- **v146** (2027-01-01): closing always ends the process (MadMaxx97 18 Nov, marckusgromhol 1 Jan: started from MO2, the process stays after
+  every close and MO2 stays locked). `gui/Shutdown.*` (`closing::`): Begin() when the window loop ends starts a watcher, 5 s, then
+  End() (hard end, ReSaverPP-startup.log: "closing: ..., stuck in: <part>"). WriteGuard = a background thread writes a file: always
+  finished first (compile: 30 s at most). New background threads: add them to `busy()` in ~App (AppTools.cpp), a WriteGuard if they write.
+  - Found: ~App joined the AI chat's thread (`_ai.clear()`) BEFORE its 2 s guard; gallery, AI model list, logs, archive and game pipe threads
+    were joined by member destructors with no guard. Reproduced under Wine with v145: a server that never answers = still there after
+    76 s; v146 2.1 s (3.5 s with usvfs). On real Windows closing the WinHTTP handle should end that call, so this is NOT proven to be the reporters' case.
+  - NOT reproduced: "every time". Rig: Wine + MO2's real usvfs_x64.dll, 800 mods: v60, v73, v145 all ended by themselves in 1-4 s.
+    Likely (from usvfs's source, not seen): ExitProcess / TerminateProcess are hooked and free usvfs's hooks while our threads are in them.
+    So HardEnd() puts the process in a job of its own and ends the job (no hooks, no DLL detach). Ask the reporters for
+    ReSaverPP-startup.log if v146 still stays.
+  - `core/ChildProcess.h` EndWithUs: the Papyrus compiler and resaverpp-cli end with us; programs the user opens are not tied.
+  - A crash after the window closed shows no message box (it would hold MO2), only the log line. Test: rs_shutdown_test.
 - **v145** (2027-01-01, Fallout 4 page only): Edit player > Stat modifiers: getvalueinfo's Temp / Perm / Damage (slots 1 / 0 / 2, Fallout4.exe 0x5ee6e2)
   read and written (fo4cf::StatModifiers, SetStatModifier; CLI --fo4-modifiers, --fo4-set-modifier; AI fo4_edit_player modifiers). In real saves Perm is exactly
   the sum of the running effects; Temp also holds the object mods of worn gear. Screenshot: RESAVERPP_TEST_SHORTCUT=10 RESAVERPP_TEST_MODS=1, build-gui under xvfb-run.

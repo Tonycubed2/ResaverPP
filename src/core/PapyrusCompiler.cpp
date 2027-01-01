@@ -1,5 +1,6 @@
 // ReSaver++ - C++ port of ReSaver (FallrimTools) by Mark Fairchild, Apache License 2.0.
 #include "PapyrusCompiler.h"
+#include "ChildProcess.h"
 
 #include <cctype>
 #include <cstdio>
@@ -156,6 +157,7 @@ namespace ess::papc
 				CloseHandle(wr);
 				return -1;
 			}
+			EndWithUs(pi.hProcess);
 			CloseHandle(wr);
 			std::string pending, raw;
 			char        buf[4096];
