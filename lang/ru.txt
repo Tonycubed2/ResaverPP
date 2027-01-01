@@ -17813,3 +17813,67 @@ tr "Сцена рядом со мной зависла. Перезапусти �
 
 en "Look at the picture I just took. What quest is this, and how do I move it on?"
 tr "Посмотри на снимок, который я только что сделал. Что это за задание и как продвинуть его дальше?"
+
+# AppPlayerFO4.cpp, Stat modifiers (version 145)
+en "Stat modifiers (action points, health, ...)"
+tr "Модификаторы характеристик (очки действия, здоровье...)"
+
+en "The numbers the console command getvalueinfo shows as Temp, Perm and Damage. For a stat that stays too high or too low."
+tr "Числа, которые консольная команда getvalueinfo показывает как Temp, Perm и Damage. Для характеристики, которая застряла слишком высокой или низкой."
+
+en "What the console command getvalueinfo shows as Temp, Perm and Damage. To find a stuck Temp: in the game take off all armor, clothes and weapons, let chems and food run out, and save. Nothing gives Temp then, so what it still shows here is stuck: press Clear Temp. While you wear gear, Temp also holds what the gear's mods give (pockets, legendary bonuses), and that is not stuck. If an effect is stuck, remove it first (Active effects, above)."
+tr "То, что консольная команда getvalueinfo показывает как Temp, Perm и Damage. Чтобы найти застрявший Temp: в игре снимите всю броню, одежду и оружие, дождитесь конца действия препаратов и еды и сохранитесь. Тогда Temp ничем не даётся, и всё, что здесь осталось, застряло: нажмите «Очистить Temp». Пока снаряжение надето, в Temp входит и то, что дают его модификации (карманы, легендарные бонусы), это не застрявшее. Если застрял эффект, сначала удалите его (Активные эффекты, выше)."
+
+en "Be careful with Perm: perks and mods' scripts also write it, and they do not write it again. Keep the original save."
+tr "Осторожно с Perm: его пишут также способности и скрипты модов, и второй раз они этого не делают. Сохраните исходный файл."
+
+en "Plugin names are not loaded, so what your effects add up to is not known. Load them (Tools > Read plugin names)."
+tr "Имена из плагинов не загружены, поэтому неизвестно, сколько дают ваши эффекты. Загрузите их (Инструменты > Прочитать имена из плагинов)."
+
+en "The player's saved data does not read completely, so modifiers cannot be changed: "
+tr "Сохранённые данные игрока читаются не полностью, поэтому модификаторы изменить нельзя: "
+
+en "filter (e.g. action, health)"
+tr "фильтр (например action, health)"
+
+en "Show those that are all 0"
+tr "Показать те, где всё 0"
+
+en "Not from effects (gear you wear, or stuck)"
+tr "Не от эффектов (надетое снаряжение или застряло)"
+
+en "Temp: bonuses of chems and food, and of the mods on gear you wear. 0 when you wear nothing and nothing runs."
+tr "Temp: бонусы препаратов и еды, а также модификаций надетого снаряжения. 0, когда ничего не надето и ничего не действует."
+
+en "Perm: what perks, abilities and mods gave you. Usually right as it is."
+tr "Perm: то, что дали способности, умения и моды. Обычно здесь всё верно."
+
+en "Damage: what is used up or hurt right now, a number below 0. 0 = full."
+tr "Damage: что сейчас потрачено или повреждено, число меньше 0. 0 = полностью."
+
+en "Write the numbers you typed into the loaded save."
+tr "Записать введённые числа в загруженное сохранение."
+
+en "Clear Temp"
+tr "Очистить Temp"
+
+en "Set Temp to 0. Do this with your gear taken off and no chems running: else the game takes the gear's bonus off again later and Temp goes below 0."
+tr "Установить Temp в 0. Делайте это со снятым снаряжением и без действующих препаратов: иначе игра позже снова вычтет бонус снаряжения и Temp станет меньше 0."
+
+en "not known"
+tr "неизвестно"
+
+en "An effect on you changes a stat in a way that could not be worked out, or the plugin names are not loaded."
+tr "Один из эффектов меняет характеристику так, что это не удалось вычислить, или имена из плагинов не загружены."
+
+en "Temp: nothing"
+tr "Temp: ничего"
+
+en "Temp: %+g"
+tr "Temp: %+g"
+
+en "Set Temp to %g"
+tr "Установить Temp: %g"
+
+en "What the effects running on you add up to. Right only when you wear no gear that changes this stat."
+tr "Сумма действующих на вас эффектов. Верно, только если на вас нет снаряжения, меняющего эту характеристику."

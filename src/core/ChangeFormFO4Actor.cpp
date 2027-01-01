@@ -798,6 +798,138 @@ namespace ess::fo4cf
 		return out;
 	}
 
+	const char* KnownActorValue(std::uint32_t a_avif)
+	{
+		switch (a_avif) {
+		case 0x2C2: return "Strength";
+		case 0x2C3: return "Perception";
+		case 0x2C4: return "Endurance";
+		case 0x2C5: return "Charisma";
+		case 0x2C6: return "Intelligence";
+		case 0x2C7: return "Agility";
+		case 0x2C8: return "Luck";
+		case 0x2D4: return "Health";
+		case 0x2D5: return "ActionPoints";
+		case 0x2D6: return "UnusedStamina";
+		case 0x2E1: return "Rads";
+		default: return "";
+		}
+	}
+
+	std::vector<StatModifier> StatModifiers(const Actor& a_actor, const std::vector<EffectSource>& a_sources)
+	{
+		std::vector<StatModifier> out;
+		for (int k = 0; k < 4; ++k) {
+			StatModifier m;
+			m.actorValue = kVitalAV[k];
+			m.vital = true;
+			for (std::uint32_t i = 0; i < 3 && i < a_actor.vitals[k].count; ++i) m.value[i] = a_actor.vitals[k].mod[i];
+			out.push_back(m);
+		}
+		for (const auto& x : a_actor.modifiers) {
+			StatModifier m;
+			m.actorValue = x.formID;
+			for (int i = 0; i < 3; ++i) m.value[i] = x.mod[i];
+			out.push_back(m);
+		}
+		bool allSure = a_actor.complete;
+		for (std::size_t i = 0; i < a_actor.effects.size(); ++i) {
+			const auto* src = a_sources.size() == a_actor.effects.size() ? &a_sources[i] : nullptr;
+			const auto  u = PlanEffectRemoval(a_actor, a_actor.effects[i], src);
+			if (!u.ok) {
+				const auto type = a_actor.effects[i].archetype;
+				bool       known = false;
+				if (src && src->known && (type == 0 || type == 34)) {
+					for (auto& m : out) {
+						if (m.actorValue == src->actorValue) m.sure = false;
+					}
+					known = true;
+				}
+				allSure = allSure && known;
+			} else if (u.modifier && u.slot >= 0 && u.slot < 3) {
+				for (auto& m : out) {
+					if (m.actorValue == u.actorValue) {
+						m.effects[u.slot] += u.amount;
+						break;
+					}
+				}
+			}
+		}
+		for (auto& m : out) m.sure = m.sure && allSure;
+		return out;
+	}
+
+	std::string SetStatModifier(SaveFile& a_save, ChangeForm& a_cf, std::uint32_t a_avif, int a_slot, float a_value)
+	{
+		if (a_slot < 0 || a_slot > 2) {
+			return "the modifier must be temporary, permanent or damage";
+		}
+		if (!std::isfinite(a_value)) {
+			return "not a number";
+		}
+		const auto d = DecodeActor(a_save, a_cf);
+		if (!d.complete) {
+			return "the actor's saved data does not read completely (" + d.error + "): nothing changed";
+		}
+		const auto  old = cf::Body(a_cf);
+		auto        body = old;
+		std::size_t begin = 0, end = 0;  // the part of the old body that is rewritten
+		std::vector<std::uint8_t> enc;
+		for (int k = 0; k < 4; ++k) {
+			if (kVitalAV[k] != a_avif) continue;
+			const auto& v = d.vitals[k];
+			float       mods[3] = { v.mod[0], v.mod[1], v.mod[2] };
+			mods[a_slot] = a_value;
+			const auto n = std::max<std::uint32_t>(std::min<std::uint32_t>(v.count, 3), static_cast<std::uint32_t>(a_slot) + 1);
+			const auto count = std::max(n, v.count);  // a count above 3 is kept as the game saved it
+			enc.resize(4 + 4 * n);
+			std::memcpy(enc.data(), &count, 4);
+			std::memcpy(enc.data() + 4, mods, 4 * n);
+			begin = v.range.begin;
+			end = v.range.end;
+		}
+		if (enc.empty()) {
+			for (const auto& m : d.modifiers) {
+				if (m.formID != a_avif) continue;
+				begin = m.range.end - 12 + 4 * static_cast<std::size_t>(a_slot);
+				end = begin + 4;
+				enc.resize(4);
+				std::memcpy(enc.data(), &a_value, 4);
+				break;
+			}
+		}
+		if (enc.empty()) {
+			return "the actor has no saved modifiers for this actor value, so there is nothing to change";
+		}
+		body.erase(body.begin() + static_cast<std::ptrdiff_t>(begin), body.begin() + static_cast<std::ptrdiff_t>(end));
+		body.insert(body.begin() + static_cast<std::ptrdiff_t>(begin), enc.begin(), enc.end());
+		ChangeForm copy = a_cf;
+		cf::SetBody(copy, body);
+		// read it back: complete, this one modifier changed, every other one and every list as before
+		const auto again = DecodeActor(a_save, copy);
+		bool ok = again.complete && again.effects.size() == d.effects.size() && again.values.size() == d.values.size() &&
+		          again.modifiers.size() == d.modifiers.size() && again.perks.size() == d.perks.size();
+		if (ok) {
+			auto       was = StatModifiers(d, {});
+			const auto now = StatModifiers(again, {});
+			ok = was.size() == now.size();
+			for (auto& m : was) {
+				if (m.actorValue == a_avif) {
+					m.value[a_slot] = a_value;
+					break;
+				}
+			}
+			for (std::size_t i = 0; ok && i < was.size(); ++i) {
+				ok = was[i].actorValue == now[i].actorValue && std::memcmp(was[i].value, now[i].value, sizeof(was[i].value)) == 0;
+			}
+		}
+		if (!ok) {
+			return "the edited actor does not read back exactly: nothing changed";
+		}
+		a_cf = std::move(copy);
+		return {};
+	}
+
 	std::string RemoveActiveEffects(SaveFile& a_save, ChangeForm& a_cf, const std::vector<std::size_t>& a_indexes,
 		const std::vector<EffectSource>& a_sources, std::vector<std::string>* a_changes)
 	{

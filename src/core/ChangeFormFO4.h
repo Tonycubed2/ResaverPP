@@ -149,7 +149,7 @@ namespace ess::fo4cf
 	{
 		RefID         av;
 		std::uint32_t formID = 0;
-		float         mod[3] = {};  // the three modifier slots (temporary, permanent, damage)
+		float         mod[3] = {};  // the three modifier slots: 0 permanent, 1 temporary, 2 damage (kModifierNames)
 		Range         range;
 	};
 	struct Perk
@@ -297,6 +297,27 @@ namespace ess::fo4cf
 		float         amount = 0;         // taken off
 		std::string   why;
 	};
+	// The three modifier slots as the console's GetValueInfo prints them (Fallout4.exe 1.11.240, 0x5ee6e2: it asks for slot 1,
+	// 0, 2 and prints them as "Temp", "Perm", "Damage").
+	constexpr const char* kModifierNames[3] = { "permanent", "temporary", "damage" };
+	// One actor value's saved modifiers, and how much of each the effects running on the actor account for (the sum of what
+	// PlanEffectRemoval would take off). What is left over was put there by something else: for the
+	// temporary one first of all the mods on worn armor and weapons (real saves: carry weight +10, Luck +2 from them, while the
+	// permanent ones are exactly the effects' sums), else a script, a console command, or an effect that did not take its strength off. sure: false when a running effect could not be judged.
+	struct StatModifier
+	{
+		std::uint32_t actorValue = 0;
+		bool          vital = false;  // one of kVitalAV
+		float         value[3] = {};
+		float         effects[3] = {};
+		bool          sure = true;
+	};
+	std::vector<StatModifier> StatModifiers(const Actor& a_actor, const std::vector<EffectSource>& a_sources);
+	// The name of the actor values the game's own file defines and people ask for ("" for the others)
+	const char* KnownActorValue(std::uint32_t a_avif);
+	// Writes one modifier of an actor value the actor has modifiers saved for (the four vitals always). Everything else of the
+	// actor must read back unchanged, or nothing is changed.
+	std::string SetStatModifier(SaveFile& a_save, ChangeForm& a_cf, std::uint32_t a_avif, int a_slot, float a_value);
 	EffectUndo PlanEffectRemoval(const Actor& a_actor, const ActiveEffect& a_effect, const EffectSource* a_source);
 	// Removes these entries (indexes into DecodeActor().effects) from the actor's active effect list: the entries go, the
 	// vsval count in front of them is rewritten, and each one's started value modifier is taken off its modifier

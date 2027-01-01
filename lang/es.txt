@@ -17813,3 +17813,67 @@ tr "La escena junto a mí está atascada. Reiníciala."
 
 en "Look at the picture I just took. What quest is this, and how do I move it on?"
 tr "Mira la imagen que acabo de tomar. ¿Qué misión es esta y cómo la hago avanzar?"
+
+# AppPlayerFO4.cpp, Stat modifiers (version 145)
+en "Stat modifiers (action points, health, ...)"
+tr "Modificadores de atributos (puntos de acción, salud...)"
+
+en "The numbers the console command getvalueinfo shows as Temp, Perm and Damage. For a stat that stays too high or too low."
+tr "Los números que el comando de consola getvalueinfo muestra como Temp, Perm y Damage. Para un atributo que se queda demasiado alto o bajo."
+
+en "What the console command getvalueinfo shows as Temp, Perm and Damage. To find a stuck Temp: in the game take off all armor, clothes and weapons, let chems and food run out, and save. Nothing gives Temp then, so what it still shows here is stuck: press Clear Temp. While you wear gear, Temp also holds what the gear's mods give (pockets, legendary bonuses), and that is not stuck. If an effect is stuck, remove it first (Active effects, above)."
+tr "Lo que el comando de consola getvalueinfo muestra como Temp, Perm y Damage. Para encontrar un Temp atascado: en el juego quítate toda la armadura, la ropa y las armas, deja que se acaben las drogas y la comida, y guarda. Entonces nada da Temp, así que lo que aún se vea aquí está atascado: pulsa Borrar Temp. Mientras llevas equipo, Temp también contiene lo que dan los mods del equipo (bolsillos, bonos legendarios), y eso no está atascado. Si hay un efecto atascado, quítalo primero (Efectos activos, arriba)."
+
+en "Be careful with Perm: perks and mods' scripts also write it, and they do not write it again. Keep the original save."
+tr "Cuidado con Perm: las ventajas y los scripts de mods también lo escriben, y no lo vuelven a escribir. Conserva la partida original."
+
+en "Plugin names are not loaded, so what your effects add up to is not known. Load them (Tools > Read plugin names)."
+tr "Los nombres de los plugins no están cargados, así que no se sabe cuánto suman tus efectos. Cárgalos (Herramientas > Leer nombres de plugins)."
+
+en "The player's saved data does not read completely, so modifiers cannot be changed: "
+tr "Los datos guardados del jugador no se leen por completo, así que no se pueden cambiar los modificadores: "
+
+en "filter (e.g. action, health)"
+tr "filtro (p. ej. action, health)"
+
+en "Show those that are all 0"
+tr "Mostrar los que están todos a 0"
+
+en "Not from effects (gear you wear, or stuck)"
+tr "No viene de efectos (equipo puesto, o atascado)"
+
+en "Temp: bonuses of chems and food, and of the mods on gear you wear. 0 when you wear nothing and nothing runs."
+tr "Temp: bonos de drogas y comida, y de los mods del equipo que llevas. 0 cuando no llevas nada y nada está activo."
+
+en "Perm: what perks, abilities and mods gave you. Usually right as it is."
+tr "Perm: lo que te dieron ventajas, habilidades y mods. Normalmente está bien como está."
+
+en "Damage: what is used up or hurt right now, a number below 0. 0 = full."
+tr "Damage: lo gastado o herido ahora mismo, un número menor que 0. 0 = lleno."
+
+en "Write the numbers you typed into the loaded save."
+tr "Escribe en la partida cargada los números que has puesto."
+
+en "Clear Temp"
+tr "Borrar Temp"
+
+en "Set Temp to 0. Do this with your gear taken off and no chems running: else the game takes the gear's bonus off again later and Temp goes below 0."
+tr "Pone Temp a 0. Hazlo sin equipo puesto y sin drogas activas: si no, el juego vuelve a restar luego el bono del equipo y Temp baja de 0."
+
+en "not known"
+tr "no se sabe"
+
+en "An effect on you changes a stat in a way that could not be worked out, or the plugin names are not loaded."
+tr "Un efecto cambia un atributo de una forma que no se pudo calcular, o no están cargados los nombres de los plugins."
+
+en "Temp: nothing"
+tr "Temp: nada"
+
+en "Temp: %+g"
+tr "Temp: %+g"
+
+en "Set Temp to %g"
+tr "Poner Temp a %g"
+
+en "What the effects running on you add up to. Right only when you wear no gear that changes this stat."
+tr "Lo que suman los efectos activos. Solo es correcto si no llevas equipo que cambie este atributo."

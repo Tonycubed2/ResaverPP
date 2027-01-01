@@ -17755,3 +17755,67 @@ tr "我旁边的场景卡住了，请重新启动它。"
 
 en "Look at the picture I just took. What quest is this, and how do I move it on?"
 tr "看看我刚截的图。这是什么任务，怎样推进它？"
+
+# AppPlayerFO4.cpp, Stat modifiers (version 145)
+en "Stat modifiers (action points, health, ...)"
+tr "属性修正值（行动点数、生命值等）"
+
+en "The numbers the console command getvalueinfo shows as Temp, Perm and Damage. For a stat that stays too high or too low."
+tr "控制台命令 getvalueinfo 显示为 Temp、Perm 和 Damage 的数值。用于一直过高或过低的属性。"
+
+en "What the console command getvalueinfo shows as Temp, Perm and Damage. To find a stuck Temp: in the game take off all armor, clothes and weapons, let chems and food run out, and save. Nothing gives Temp then, so what it still shows here is stuck: press Clear Temp. While you wear gear, Temp also holds what the gear's mods give (pockets, legendary bonuses), and that is not stuck. If an effect is stuck, remove it first (Active effects, above)."
+tr "控制台命令 getvalueinfo 显示为 Temp、Perm 和 Damage 的数值。查找卡住的 Temp：在游戏中脱下所有护甲、衣服和武器，等药物和食物效果结束，然后存档。此时没有任何东西提供 Temp，因此这里仍显示的数值就是卡住的：点击“清除 Temp”。穿着装备时，Temp 还包含装备改件提供的数值（口袋、传奇加成），那不是卡住。如果有卡住的效果，请先移除它（上方的“生效中的效果”）。"
+
+en "Be careful with Perm: perks and mods' scripts also write it, and they do not write it again. Keep the original save."
+tr "请谨慎修改 Perm：技能和模组脚本也会写入它，而且不会再次写入。请保留原存档。"
+
+en "Plugin names are not loaded, so what your effects add up to is not known. Load them (Tools > Read plugin names)."
+tr "未加载插件名称，因此不知道各效果的总和。请加载（工具 > 读取插件名称）。"
+
+en "The player's saved data does not read completely, so modifiers cannot be changed: "
+tr "玩家的存档数据未能完整读取，因此无法更改修正值："
+
+en "filter (e.g. action, health)"
+tr "筛选（例如 action、health）"
+
+en "Show those that are all 0"
+tr "显示全为 0 的项"
+
+en "Not from effects (gear you wear, or stuck)"
+tr "非效果来源（所穿装备，或已卡住）"
+
+en "Temp: bonuses of chems and food, and of the mods on gear you wear. 0 when you wear nothing and nothing runs."
+tr "Temp：药物和食物的加成，以及所穿装备改件的加成。什么都没穿且没有效果时为 0。"
+
+en "Perm: what perks, abilities and mods gave you. Usually right as it is."
+tr "Perm：技能、能力和模组提供的数值。通常无需更改。"
+
+en "Damage: what is used up or hurt right now, a number below 0. 0 = full."
+tr "Damage：当前已消耗或受损的数值，小于 0。0 = 满。"
+
+en "Write the numbers you typed into the loaded save."
+tr "将您输入的数值写入已加载的存档。"
+
+en "Clear Temp"
+tr "清除 Temp"
+
+en "Set Temp to 0. Do this with your gear taken off and no chems running: else the game takes the gear's bonus off again later and Temp goes below 0."
+tr "将 Temp 设为 0。请在脱下装备且没有药物生效时操作：否则游戏之后会再次减去装备加成，使 Temp 低于 0。"
+
+en "not known"
+tr "未知"
+
+en "An effect on you changes a stat in a way that could not be worked out, or the plugin names are not loaded."
+tr "某个效果以无法计算的方式改变属性，或未加载插件名称。"
+
+en "Temp: nothing"
+tr "Temp：无"
+
+en "Temp: %+g"
+tr "Temp：%+g"
+
+en "Set Temp to %g"
+tr "将 Temp 设为 %g"
+
+en "What the effects running on you add up to. Right only when you wear no gear that changes this stat."
+tr "当前生效效果的总和。仅当未穿戴会改变该属性的装备时才正确。"

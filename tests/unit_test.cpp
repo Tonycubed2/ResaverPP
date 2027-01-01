@@ -4115,6 +4115,33 @@ void TestFo4ActiveEffects()
 		Check(f4::PlanEffectRemoval(pc, dual, nullptr).ok, "fo4 effects: archetype 36 (a plain ActiveEffect) is removed");
 	}
 
+	{
+		// Stat modifiers: what the effects add up to, and what is not sure
+		f4::Actor a;
+		a.player = true;
+		a.complete = true;
+		a.vitals[1].count = 3;
+		a.vitals[1].mod[1] = 50;
+		f4::ActiveEffect e;
+		e.data = { 0, 40 };
+		e.archetype = 34;
+		e.flags = 0x14200;
+		e.magnitude = 20;
+		a.effects = { e };
+		f4::EffectSource s;
+		s.known = true;
+		s.mgefFlags = 0x2;
+		s.actorValue = 0x2D5;
+		std::memcpy(s.itemType, "ALCH", 4);
+		s.spellType = 7;
+		s.castType = 1;
+		auto m = f4::StatModifiers(a, { s });
+		Check(m.size() == 4 && m[1].actorValue == 0x2D5 && m[1].value[1] == 50 && m[1].effects[1] == 20 && m[1].sure && m[0].sure,
+			"fo4 modifiers: action points 50 temporary, 20 of it from a running chem");
+		m = f4::StatModifiers(a, {});
+		Check(!m[1].sure && m[1].value[1] == 50, "fo4 modifiers: without the plugins it is not sure");
+	}
+
 	const char* env = std::getenv("RESAVERPP_FO4_SAVES");
 	if (!env || !*env) {
 		std::printf("(fo4 effects: RESAVERPP_FO4_SAVES not set, real saves skipped)\n");
@@ -4137,6 +4164,30 @@ void TestFo4ActiveEffects()
 	}
 	std::sort(files.begin(), files.end());
 	const auto  tmp = fs::temp_directory_path() / "rs_unit_fo4fx.fos";
+	for (const auto& f : files) {  // every modifier of every actor written and read back (SetStatModifier compares all the others)
+		std::unique_ptr<SaveFile> s;
+		try {
+			s = SaveFile::load(f);
+		} catch (const std::exception&) {
+			continue;
+		}
+		if (!s->isFO4()) continue;
+		std::size_t n = 0, bad = 0, actors = 0;
+		for (auto& c : s->changeForms) {
+			if (c.typeCode() != 1) continue;
+			const auto a = f4::DecodeActor(*s, c);
+			if (!a.complete || ++actors > 60) continue;
+			std::set<std::uint32_t> seen;
+			for (const auto& m : f4::StatModifiers(a, {})) {
+				if (!seen.insert(m.actorValue).second) continue;
+				for (int i = 0; i < 3; ++i) {
+					++n;
+					bad += !f4::SetStatModifier(*s, c, m.actorValue, i, m.value[i] + 7.5f).empty();
+				}
+			}
+		}
+		Check(bad == 0 && n > 0, ("fo4 modifiers: " + f.filename().string() + ": " + std::to_string(n) + " written and read back, " + std::to_string(bad) + " refused").c_str());
+	}
 	std::size_t tested = 0, removedAll = 0, statsAll = 0, scriptsAll = 0, threadsAll = 0, keptAll = 0;
 	for (const auto& f : files) {
 		std::unique_ptr<SaveFile> s;

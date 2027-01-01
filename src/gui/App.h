@@ -1429,6 +1429,8 @@ private:
 	int                        _f4AddRank = 1;
 	std::vector<ess::fo4cf::EffectSource> _f4FxSources;  // per active effect, from the plugins
 	const ess::PluginDB*       _f4FxSourcesDb = nullptr;
+	std::map<std::uint32_t, std::array<float, 3>> _f4ModEdit;  // Stat modifiers: what is typed, by actor value
+	bool                       _f4ModZero = false;
 	int                        _pvGold = 0;
 	float                      _pvSkills[18]{};
 	std::vector<std::array<int, 2>> _pvBounty;

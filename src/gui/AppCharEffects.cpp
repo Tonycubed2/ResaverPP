@@ -108,7 +108,7 @@ namespace
 		switch (a_e.whyKind) {
 		case W::kStat:
 			return Fmt(tr("%s %+g (%s)"), a_v.fo4 ? a_v.name(static_cast<std::uint32_t>(a_e.actorValue)).c_str() : a_e.whyText.c_str(), a_e.statAmount,
-				a_v.fo4 ? Fmt(tr("modifier %d"), a_e.statSlot).c_str() : a_e.statSlot ? tr("temporary") : tr("permanent"));
+				a_e.statSlot ? tr("temporary") : tr("permanent"));
 		case W::kPluginNotRead:
 			return Fmt(tr("it changes a stat, and which one is in its plugin (%s), which was not found here"), a_e.whyText.c_str());
 		case W::kNamesNotLoaded:

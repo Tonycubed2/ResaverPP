@@ -2,6 +2,9 @@
 // Active effects and the AI's fo4_edit_player).
 //   resaverpp-cli <save.fos> --fo4-effects <actor> [--sources <Data or MO2 mods folder>]
 //   resaverpp-cli <save.fos> --fo4-remove-effects <actor>:<what> [--sources <folder>] -o <out.fos>
+//   resaverpp-cli <save.fos> --fo4-modifiers <actor> [--sources <folder>]      (what the console's GetValueInfo calls Temp, Perm, Damage)
+//   resaverpp-cli <save.fos> --fo4-set-modifier <actor>:<stat>:<temp|perm|damage>:<number|effects> [--sources <folder>] -o <out.fos>
+//     <stat>: ActionPoints, Health, Rads, Strength ... or the actor value's form id (hex); effects: what the running effects add up to
 //     <actor>: player, or the actor's reference form id (hex)
 //     <what>:  #n[,#m...] (numbers as --fo4-effects lists them, from 0), all, from:<magic item form id hex>, from:<plugin file>
 // Without --sources the plugins are not read: running effects that change a stat are refused (which stat is in the plugins).
@@ -11,6 +14,7 @@
 #include "core/ScriptSources.h"
 
 #include <algorithm>
+#include <cctype>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
@@ -62,7 +66,7 @@ bool IsFo4EffectsCommand(int argc, char** argv)
 {
 	for (int i = 2; i < argc; ++i) {
 		const std::string a = argv[i];
-		if (a == "--fo4-effects" || a == "--fo4-remove-effects") {
+		if (a == "--fo4-effects" || a == "--fo4-remove-effects" || a == "--fo4-modifiers" || a == "--fo4-set-modifier") {
 			return true;
 		}
 	}
@@ -71,7 +75,7 @@ bool IsFo4EffectsCommand(int argc, char** argv)
 
 int Fo4EffectsMain(int argc, char** argv)
 {
-	std::string list, remove, sources, out;
+	std::string list, remove, mods, setMod, sources, out;
 	for (int i = 2; i < argc; ++i) {
 		const std::string a = argv[i];
 		auto              next = [&]() -> std::string {
@@ -85,6 +89,10 @@ int Fo4EffectsMain(int argc, char** argv)
 			list = next();
 		} else if (a == "--fo4-remove-effects") {
 			remove = next();
+		} else if (a == "--fo4-modifiers") {
+			mods = next();
+		} else if (a == "--fo4-set-modifier") {
+			setMod = next();
 		} else if (a == "--sources") {
 			sources = next();
 		} else if (a == "-o") {
@@ -94,7 +102,22 @@ int Fo4EffectsMain(int argc, char** argv)
 			return 1;
 		}
 	}
-	std::string actorText = list, what;
+	std::string actorText = list.empty() ? mods : list, what, modText;
+	int         slot = -1;
+	if (!setMod.empty()) {
+		std::vector<std::string> p(1);
+		for (const char c : setMod) {
+			if (c == ':') p.emplace_back(); else p.back() += c;
+		}
+		slot = p.size() != 4 ? -1 : p[2] == "perm" || p[2] == "permanent" ? 0 : p[2] == "temp" || p[2] == "temporary" ? 1 : p[2] == "damage" ? 2 : -1;
+		if (slot < 0 || p[3].empty() || out.empty() || !remove.empty()) {
+			std::fprintf(stderr, "--fo4-set-modifier needs <actor>:<stat>:<temp|perm|damage>:<number|effects> and -o <out.fos>\n");
+			return 1;
+		}
+		actorText = p[0];
+		what = p[1];
+		modText = p[3];
+	}
 	if (!remove.empty()) {
 		const auto c = remove.find(':');
 		if (c == std::string::npos || c == 0 || c + 1 >= remove.size()) {
@@ -173,6 +196,78 @@ int Fo4EffectsMain(int argc, char** argv)
 					save->pluginOf(id).c_str(), e.effectIndex, e.archetype, state.c_str(), when.c_str(),
 					scripts.empty() ? "" : (", " + std::to_string(scripts.size()) + " script instance(s) go with it").c_str());
 			}
+		}
+		const auto stat = [&](std::uint32_t a_id) {
+			const std::string k = fo4cf::KnownActorValue(a_id);
+			return !k.empty() ? k : name(a_id).empty() ? std::string("actor value") : name(a_id);
+		};
+		if (!mods.empty()) {
+			std::printf("actor %08X: modifiers (temp / perm / damage), then how much of it the running effects add up to\n", actorID);
+			for (const auto& m : fo4cf::StatModifiers(actor, fxSources)) {
+				std::printf("%08X %s: %g / %g / %g; effects %g / %g / %g%s\n", m.actorValue, stat(m.actorValue).c_str(), m.value[1], m.value[0], m.value[2],
+					m.effects[1], m.effects[0], m.effects[2], m.sure ? "" : " (not sure: an effect could not be judged, give --sources)");
+			}
+		}
+		if (!setMod.empty()) {
+			const auto    all = fo4cf::StatModifiers(actor, fxSources);
+			std::uint32_t id = 0;
+			auto          same = [](const std::string& a, const std::string& b) {
+				return a.size() == b.size() && std::equal(a.begin(), a.end(), b.begin(), [](char x, char y) { return std::tolower(static_cast<unsigned char>(x)) == std::tolower(static_cast<unsigned char>(y)); });
+			};
+			const fo4cf::StatModifier* m = nullptr;
+			for (const auto& x : all) {
+				if (same(what, fo4cf::KnownActorValue(x.actorValue)) || (Hex(what, id) && x.actorValue == id)) {
+					m = &x;
+					break;
+				}
+			}
+			if (!m) {
+				std::fprintf(stderr, "error: the actor has no saved modifiers for \"%s\" (--fo4-modifiers lists them)\n", what.c_str());
+				return 1;
+			}
+			float value = 0;
+			if (modText == "effects") {
+				if (!m->sure) {
+					std::fprintf(stderr, "error: what the effects add up to is not known for sure (give --sources)\n");
+					return 1;
+				}
+				value = m->effects[slot];
+			} else {
+				char* end = nullptr;
+				value = std::strtof(modText.c_str(), &end);
+				if (*end) {
+					std::fprintf(stderr, "error: not a number: %s\n", modText.c_str());
+					return 1;
+				}
+			}
+			if (!save->problems.empty()) {
+				std::fprintf(stderr, "error: not editing a damaged save\n");
+				return 3;
+			}
+			if (const auto e = fo4cf::SetStatModifier(*save, *cf, m->actorValue, slot, value); !e.empty()) {
+				std::fprintf(stderr, "could not change the modifier: %s\n", e.c_str());
+				return 1;
+			}
+			std::error_code ec;
+			save->write(out, std::filesystem::exists(out, ec));
+			auto        check = SaveFile::load(out);
+			std::string why2;
+			auto*       c2 = FindActor(*check, actorText, why2);
+			bool        good = false;
+			if (c2) {
+				const auto again = fo4cf::DecodeActor(*check, *c2);
+				for (const auto& x : fo4cf::StatModifiers(again, {})) {
+					if (x.actorValue == m->actorValue) {
+						good = again.complete && x.value[slot] == value;
+						break;
+					}
+				}
+			}
+			if (!good) {
+				std::fprintf(stderr, "error: the written save does not read back with the change\n");
+				return 2;
+			}
+			std::printf("%s %s modifier: %g -> %g\nwritten %s and verified\n", stat(m->actorValue).c_str(), fo4cf::kModifierNames[slot], m->value[slot], value, out.c_str());
 		}
 		if (!remove.empty()) {
 			std::vector<std::size_t> pick;

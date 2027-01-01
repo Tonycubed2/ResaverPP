@@ -954,6 +954,9 @@ project; you do the coding, building, delivering and publishing.
   (NEARBY / look_around, helper Nearby.cpp, SceneLive.cpp), screenshots (view_picture), Snapshot reports; the F1 AI reads quests from the plugins itself
   (QuestBook.cpp); scenes: live conditions, skip / finish, SceneWatch.cpp remembers cut-off scenes (hook on BGSScene 24140), SCENES, SCENE resume, F1 Scenes page.
   Not tested in game when published.
+- **v145** (2027-01-01, Fallout 4 page only): Edit player > Stat modifiers: getvalueinfo's Temp / Perm / Damage (slots 1 / 0 / 2, Fallout4.exe 0x5ee6e2)
+  read and written (fo4cf::StatModifiers, SetStatModifier; CLI --fo4-modifiers, --fo4-set-modifier; AI fo4_edit_player modifiers). In real saves Perm is exactly
+  the sum of the running effects; Temp also holds the object mods of worn gear. Screenshot: RESAVERPP_TEST_SHORTCUT=10 RESAVERPP_TEST_MODS=1, build-gui under xvfb-run.
 - **Placeholder for any mod** (2026-12-30, branch placeholder-any-mod, published as v141; aoinanaya, Fallout 4 page): "Replace with a
   placeholder..." is in the Mods view (selected mod, under Remove mod from save) for every plugin of the save, installed or not, and
   in Mods no longer in your load order also for installed but not enabled ones. For an installed mod it is a restart of that mod: the

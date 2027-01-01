@@ -7,6 +7,8 @@
 #include "imgui.h"
 #include "core/ChangeFormFO4.h"
 #include <algorithm>
+#include <array>
+#include <cmath>
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
@@ -72,6 +74,7 @@ void App::drawPlayerFO4()
 		_f4XPEdit = static_cast<float>(_f4XP < 0 ? 0 : _f4XP);
 		_f4PerkEdit.clear();
 		_f4FxSources.clear();
+		_f4ModEdit.clear();
 		for (const auto& k : _f4Actor.perks) {
 			_f4PerkEdit[k.formID] = k.rank;
 		}
@@ -102,7 +105,7 @@ void App::drawPlayerFO4()
 	};
 
 	// ---- character: level, XP, caps ----
-	if (std::getenv("RESAVERPP_TEST_FX")) {  // test: only the active effects open
+	if (std::getenv("RESAVERPP_TEST_FX") || std::getenv("RESAVERPP_TEST_MODS")) {  // test: only the active effects open
 		ImGui::SetNextItemOpen(false, ImGuiCond_Once);
 	}
 	const bool hChar = ImGui::CollapsingHeader(trId("Character"), ImGuiTreeNodeFlags_DefaultOpen);
@@ -166,7 +169,7 @@ void App::drawPlayerFO4()
 	}
 
 	// ---- S.P.E.C.I.A.L. ----
-	if (std::getenv("RESAVERPP_TEST_FX")) {  // test: only the active effects open
+	if (std::getenv("RESAVERPP_TEST_FX") || std::getenv("RESAVERPP_TEST_MODS")) {  // test: only the active effects open
 		ImGui::SetNextItemOpen(false, ImGuiCond_Once);
 	}
 	const bool hSpecial = ImGui::CollapsingHeader("S.P.E.C.I.A.L.", ImGuiTreeNodeFlags_DefaultOpen);
@@ -202,7 +205,7 @@ void App::drawPlayerFO4()
 	}
 
 	// ---- perks ----
-	if (std::getenv("RESAVERPP_TEST_FX")) {  // test: only the active effects open
+	if (std::getenv("RESAVERPP_TEST_FX") || std::getenv("RESAVERPP_TEST_MODS")) {  // test: only the active effects open
 		ImGui::SetNextItemOpen(false, ImGuiCond_Once);
 	}
 	const bool hPerks = ImGui::CollapsingHeader(Fmt(tr("Perks (%zu)###perks"), _f4Actor.perks.size()).c_str(), ImGuiTreeNodeFlags_DefaultOpen);
@@ -361,7 +364,7 @@ void App::drawPlayerFO4()
 				if (!plan.ok) {
 					when = tr("cannot be removed: ") + plan.why;
 				} else if (plan.modifier && plan.amount != 0) {
-					when = Fmt(tr("%s %+g (modifier %d)"), nameOf(plan.actorValue).c_str(), -plan.amount, plan.slot);
+					when = Fmt(tr("%s %+g (%s)"), nameOf(plan.actorValue).c_str(), -plan.amount, plan.slot ? tr("temporary") : tr("permanent"));
 				} else {
 					when = tr("no stat changes");
 				}
@@ -448,6 +451,149 @@ void App::drawPlayerFO4()
 					}
 					done(why, what);
 				});
+		}
+	}
+
+	// ---- stat modifiers (version 145) ----
+	if (std::getenv("RESAVERPP_TEST_MODS")) {  // test: open this section
+		ImGui::SetNextItemOpen(true, ImGuiCond_Once);
+	}
+	const bool hMods = ImGui::CollapsingHeader(trId("Stat modifiers (action points, health, ...)"));
+	tips::Tip(tr("The numbers the console command getvalueinfo shows as Temp, Perm and Damage. For a stat that stays too high or too low."));
+	if (hMods) {
+		ImGui::TextWrapped("%s", tr("What the console command getvalueinfo shows as Temp, Perm and Damage. To find a stuck Temp: in the game take off all armor, "
+						   "clothes and weapons, let chems and food run out, and save. Nothing gives Temp then, so what it still shows here is stuck: "
+						   "press Clear Temp. While you wear gear, Temp also holds what the gear's mods give (pockets, legendary bonuses), and that is not "
+						   "stuck. If an effect is stuck, remove it first (Active effects, above)."));
+		ImGui::TextWrapped("%s", tr("Be careful with Perm: perks and mods' scripts also write it, and they do not write it again. Keep the original save."));
+		if (_f4FxSources.size() != _f4Actor.effects.size() || _f4FxSourcesDb != _db.get()) {
+			_f4FxSources = fo4cf::EffectSources(*_save, _f4Actor, _db.get());
+			_f4FxSourcesDb = _db.get();
+		}
+		if (!_db) {
+			TextColored(theme::Warn(), tr("Plugin names are not loaded, so what your effects add up to is not known. Load them (Tools > Read plugin names)."));
+		}
+		if (!_f4Actor.complete) {
+			TextColored(theme::Warn(), tr("The player's saved data does not read completely, so modifiers cannot be changed: ") + _f4Actor.error);
+		}
+		ImGui::SetNextItemWidth(ui::S(250));
+		ImGui::InputTextWithHint("##f4modf", tr("filter (e.g. action, health)"), _pvAVFilter, sizeof(_pvAVFilter));
+		ImGui::SameLine();
+		ImGui::Checkbox(tr("Show those that are all 0"), &_f4ModZero);
+		std::string f = _pvAVFilter;
+		std::transform(f.begin(), f.end(), f.begin(), [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+		if (ImGui::BeginTable("f4mods", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable,
+				ImVec2(0, ui::S(340)))) {
+			ImGui::TableSetupScrollFreeze(0, 1);
+			ImGui::TableSetupColumn(tr("Stat"));
+			ImGui::TableSetupColumn("Temp", ImGuiTableColumnFlags_WidthFixed);
+			ImGui::TableSetupColumn("Perm", ImGuiTableColumnFlags_WidthFixed);
+			ImGui::TableSetupColumn("Damage", ImGuiTableColumnFlags_WidthFixed);
+			ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed);
+			ImGui::TableSetupColumn(tr("Not from effects (gear you wear, or stuck)"));
+			ImGui::TableHeadersRow();
+			for (const auto& m : fo4cf::StatModifiers(_f4Actor, _f4FxSources)) {
+				const bool zero = m.value[0] == 0 && m.value[1] == 0 && m.value[2] == 0;
+				const auto found = nameOf(m.actorValue);
+				const std::string known = fo4cf::KnownActorValue(m.actorValue);
+				const auto name = known.empty() || _db ? found : known;
+				if (!f.empty()) {
+					std::string t = name + " " + known + Fmt(" %08X", m.actorValue);
+					std::transform(t.begin(), t.end(), t.begin(), [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+					if (t.find(f) == std::string::npos) {
+						continue;
+					}
+				} else if (zero && !_f4ModZero && m.actorValue != 0x2D5) {
+					continue;  // action points always: the one people look for
+				}
+				auto it = _f4ModEdit.find(m.actorValue);
+				if (it == _f4ModEdit.end()) {
+					it = _f4ModEdit.emplace(m.actorValue, std::array<float, 3>{ m.value[0], m.value[1], m.value[2] }).first;
+				}
+				auto& e = it->second;
+				auto  set = [&](int a_slot, float a_value) {
+					auto* c = [this]() -> ChangeForm* {
+						const auto* pc = fo4cf::FindPlayer(*_save);
+						return pc ? _save->findChangeForm(pc->refID) : nullptr;
+					}();
+					static const char* const label[3] = { "Perm", "Temp", "Damage" };
+					done(c ? fo4cf::SetStatModifier(*_save, *c, m.actorValue, a_slot, a_value) : std::string(tr("the player's saved data is not in this save")),
+						Fmt("%s, %s: %g -> %g", name.c_str(), label[a_slot], m.value[a_slot], a_value));
+				};
+				ImGui::PushID(static_cast<int>(m.actorValue));
+				ImGui::TableNextRow();
+				ImGui::TableNextColumn();
+				ImGui::TextUnformatted(name.c_str());
+				static const int order[3] = { 1, 0, 2 };
+				for (const int s : order) {
+					ImGui::TableNextColumn();
+					ImGui::PushID(s);
+					ImGui::SetNextItemWidth(ui::S(90));
+					ImGui::InputFloat("##m", &e[s], 0, 0, "%g");
+					ImGui::PopID();
+					tips::Tip(s == 1   ? tr("Temp: bonuses of chems and food, and of the mods on gear you wear. 0 when you wear nothing and nothing runs.")
+					          : s == 0 ? tr("Perm: what perks, abilities and mods gave you. Usually right as it is.")
+					                   : tr("Damage: what is used up or hurt right now, a number below 0. 0 = full."));
+				}
+				ImGui::TableNextColumn();
+				int changed = -1;
+				for (int s = 0; s < 3; ++s) {
+					if (e[s] != m.value[s]) {
+						changed = s;
+					}
+				}
+				ImGui::BeginDisabled(changed < 0 || !_f4Actor.complete);
+				if (ImGui::SmallButton(tr("Set"))) {
+					const auto want = e;
+					const auto had = m;
+					std::string why;
+					std::string what = name;
+					auto*       c = [this]() -> ChangeForm* {
+                        const auto* pc = fo4cf::FindPlayer(*_save);
+                        return pc ? _save->findChangeForm(pc->refID) : nullptr;
+					}();
+					static const char* const label[3] = { "Perm", "Temp", "Damage" };
+					for (int s = 0; s < 3 && why.empty(); ++s) {
+						if (want[s] != had.value[s]) {
+							why = c ? fo4cf::SetStatModifier(*_save, *c, m.actorValue, s, want[s]) : std::string(tr("the player's saved data is not in this save"));
+							what += Fmt(", %s: %g -> %g", label[s], had.value[s], want[s]);
+						}
+					}
+					done(why, what);
+				}
+				tips::Tip(tr("Write the numbers you typed into the loaded save."));
+				ImGui::EndDisabled();
+				ImGui::SameLine();
+				ImGui::BeginDisabled(m.value[1] == 0 || !_f4Actor.complete);
+				if (ImGui::SmallButton(tr("Clear Temp"))) {
+					set(1, 0);
+				}
+				tips::Tip(tr("Set Temp to 0. Do this with your gear taken off and no chems running: else the game takes the gear's bonus off again later and Temp goes below 0."));
+				ImGui::EndDisabled();
+				ImGui::TableNextColumn();
+				if (!m.sure) {
+					ImGui::TextDisabled("%s", tr("not known"));
+					tips::Tip(tr("An effect on you changes a stat in a way that could not be worked out, or the plugin names are not loaded."));
+				} else {
+					const float over = m.value[1] - m.effects[1];
+					if (std::fabs(over) < 0.001f) {
+						ImGui::TextDisabled("%s", tr("Temp: nothing"));
+					} else {
+						ImGui::TextUnformatted(Fmt(tr("Temp: %+g"), over).c_str());
+						if (m.effects[1] != 0) {  // (else it is Clear Temp)
+							ImGui::SameLine();
+							ImGui::BeginDisabled(!_f4Actor.complete);
+							if (ImGui::SmallButton(Fmt(tr("Set Temp to %g"), m.effects[1]).c_str())) {
+								set(1, m.effects[1]);
+							}
+							tips::Tip(tr("What the effects running on you add up to. Right only when you wear no gear that changes this stat."));
+							ImGui::EndDisabled();
+						}
+					}
+				}
+				ImGui::PopID();
+			}
+			ImGui::EndTable();
 		}
 	}
 

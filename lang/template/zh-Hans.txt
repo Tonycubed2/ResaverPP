@@ -17755,3 +17755,67 @@ tr "我旁边的场景卡住了，请重新启动它。"
 
 en "Look at the picture I just took. What quest is this, and how do I move it on?"
 tr "看看我刚截的图。这是什么任务，怎样推进它？"
+
+# AppPlayerFO4.cpp, Stat modifiers (version 145)
+en "Stat modifiers (action points, health, ...)"
+tr ""
+
+en "The numbers the console command getvalueinfo shows as Temp, Perm and Damage. For a stat that stays too high or too low."
+tr ""
+
+en "What the console command getvalueinfo shows as Temp, Perm and Damage. To find a stuck Temp: in the game take off all armor, clothes and weapons, let chems and food run out, and save. Nothing gives Temp then, so what it still shows here is stuck: press Clear Temp. While you wear gear, Temp also holds what the gear's mods give (pockets, legendary bonuses), and that is not stuck. If an effect is stuck, remove it first (Active effects, above)."
+tr ""
+
+en "Be careful with Perm: perks and mods' scripts also write it, and they do not write it again. Keep the original save."
+tr ""
+
+en "Plugin names are not loaded, so what your effects add up to is not known. Load them (Tools > Read plugin names)."
+tr ""
+
+en "The player's saved data does not read completely, so modifiers cannot be changed: "
+tr ""
+
+en "filter (e.g. action, health)"
+tr ""
+
+en "Show those that are all 0"
+tr ""
+
+en "Not from effects (gear you wear, or stuck)"
+tr ""
+
+en "Temp: bonuses of chems and food, and of the mods on gear you wear. 0 when you wear nothing and nothing runs."
+tr ""
+
+en "Perm: what perks, abilities and mods gave you. Usually right as it is."
+tr ""
+
+en "Damage: what is used up or hurt right now, a number below 0. 0 = full."
+tr ""
+
+en "Write the numbers you typed into the loaded save."
+tr ""
+
+en "Clear Temp"
+tr ""
+
+en "Set Temp to 0. Do this with your gear taken off and no chems running: else the game takes the gear's bonus off again later and Temp goes below 0."
+tr ""
+
+en "not known"
+tr ""
+
+en "An effect on you changes a stat in a way that could not be worked out, or the plugin names are not loaded."
+tr ""
+
+en "Temp: nothing"
+tr ""
+
+en "Temp: %+g"
+tr ""
+
+en "Set Temp to %g"
+tr ""
+
+en "What the effects running on you add up to. Right only when you wear no gear that changes this stat."
+tr ""

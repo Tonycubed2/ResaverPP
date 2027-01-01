@@ -216,8 +216,8 @@ namespace
 				"Fallout 4 saves only: change the player's level, experience, caps, S.P.E.C.I.A.L. (1-100), perk ranks (1-255; a perk the "
 				"player does not have is added, if the save already refers to it), remove perks, or remove active effects (by their "
 				"number in fo4_player's list, or all from one item or plugin; a running effect that changes a stat has the stat put "
-				"back as when it ends), and write a NEW save. Give only what changes.",
-				R"J({"type":"object","properties":{"save":{"type":"string","description":"the .fos save (default: the open save)"},"out":{"type":"string","description":"the new save's path (from suggest_save_name)"},"level":{"type":"integer"},"experience":{"type":"number"},"caps":{"type":"integer"},"special":{"type":"object","description":"e.g. {\"Strength\": 6, \"Luck\": 3}","properties":{"Strength":{"type":"integer"},"Perception":{"type":"integer"},"Endurance":{"type":"integer"},"Charisma":{"type":"integer"},"Intelligence":{"type":"integer"},"Agility":{"type":"integer"},"Luck":{"type":"integer"}}},"perks":{"type":"array","items":{"type":"string"},"description":"perk form id and rank, e.g. [\"0004D88B:2\"]"},"remove_perks":{"type":"array","items":{"type":"string"},"description":"perk form ids"},"remove_effects":{"type":"array","items":{"type":"integer"},"description":"active effect numbers as fo4_player lists them (#n)"},"remove_effects_from":{"type":"array","items":{"type":"string"},"description":"remove every active effect from these magic items (form id hex) or plugins (file name)"},"why":{"type":"string","description":"one plain sentence for the user: what this does"}},"required":["out"]})J" },
+				"back as when it ends), set a stat's saved modifier (getvalueinfo's Temp, Perm, Damage), and write a NEW save. Give only what changes.",
+				R"J({"type":"object","properties":{"save":{"type":"string","description":"the .fos save (default: the open save)"},"out":{"type":"string","description":"the new save's path (from suggest_save_name)"},"level":{"type":"integer"},"experience":{"type":"number"},"caps":{"type":"integer"},"special":{"type":"object","description":"e.g. {\"Strength\": 6, \"Luck\": 3}","properties":{"Strength":{"type":"integer"},"Perception":{"type":"integer"},"Endurance":{"type":"integer"},"Charisma":{"type":"integer"},"Intelligence":{"type":"integer"},"Agility":{"type":"integer"},"Luck":{"type":"integer"}}},"perks":{"type":"array","items":{"type":"string"},"description":"perk form id and rank, e.g. [\"0004D88B:2\"]"},"remove_perks":{"type":"array","items":{"type":"string"},"description":"perk form ids"},"remove_effects":{"type":"array","items":{"type":"integer"},"description":"active effect numbers as fo4_player lists them (#n)"},"remove_effects_from":{"type":"array","items":{"type":"string"},"description":"remove every active effect from these magic items (form id hex) or plugins (file name)"},"modifiers":{"type":"array","items":{"type":"string"},"description":"<stat name or actor value form id>:<temp|perm|damage>:<number>, as fo4_player lists them, e.g. [\"ActionPoints:temp:0\"]"},"why":{"type":"string","description":"one plain sentence for the user: what this does"}},"required":["out"]})J" },
 			{ "write_text_file",
 				"Write a text file (an .ini setting, a plugins list, notes). An existing file is backed up first. Not for saves, plugins, "
 				"archives or DLLs.",
@@ -1572,6 +1572,22 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 			if (actor.effects.size() > 80) {
 				o += "  ... " + std::to_string(actor.effects.size() - 80) + " more\n";
 			}
+			o += "stat modifiers (what the console's getvalueinfo shows: temp / perm / damage), and what the running effects add up to:\n";
+			for (const auto& m : f4::StatModifiers(actor, srcs)) {
+				if (m.value[0] == 0 && m.value[1] == 0 && m.value[2] == 0 && m.effects[0] == 0 && m.effects[1] == 0) {
+					continue;
+				}
+				const std::string known = f4::KnownActorValue(m.actorValue);
+				std::snprintf(b, sizeof(b), ": %g / %g / %g", m.value[1], m.value[0], m.value[2]);
+				o += "  " + (known.empty() ? Hex8(m.actorValue) : known) + b;
+				if (m.sure) {
+					std::snprintf(b, sizeof(b), "; effects %g / %g", m.effects[1], m.effects[0]);
+					o += b;
+				} else {
+					o += "; effects: not known for sure";
+				}
+				o += "\n";
+			}
 			if (!openSave) {
 				o += "(names are given for the save open in the app only)\n";
 			}
@@ -1637,6 +1653,35 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 			}
 			removePerks.push_back(id);
 			plan.push_back("remove perk " + Hex8(id));
+		}
+		struct ModEdit
+		{
+			std::uint32_t av;
+			int           slot;
+			float         value;
+		};
+		std::vector<ModEdit> modEdits;
+		for (const auto& x : args.list("modifiers")) {
+			const auto a = x.find(':'), c = a == std::string::npos ? a : x.find(':', a + 1);
+			const auto stat = LowerA(x.substr(0, a)), kind = c == std::string::npos ? std::string() : LowerA(x.substr(a + 1, c - a - 1));
+			const int  slot = kind == "perm" || kind == "permanent" ? 0 : kind == "temp" || kind == "temporary" ? 1 : kind == "damage" ? 2 : -1;
+			char*      end = nullptr;
+			const auto num = c == std::string::npos ? std::string() : x.substr(c + 1);
+			const float value = std::strtof(num.c_str(), &end);
+			if (slot < 0 || num.empty() || *end) {
+				return fail("modifiers: \"" + x + "\" is not <stat>:<temp|perm|damage>:<number>");
+			}
+			std::uint32_t id = 0;
+			ParseHexId(stat, id);
+			const auto all = f4::StatModifiers(actor, {});
+			const auto it = std::find_if(all.begin(), all.end(), [&](const f4::StatModifier& m) { return LowerA(f4::KnownActorValue(m.actorValue)) == stat || (id && m.actorValue == id); });
+			if (it == all.end()) {
+				return fail("modifiers: the player has no saved modifiers for \"" + x.substr(0, a) + "\" (fo4_player lists them)");
+			}
+			modEdits.push_back({ it->actorValue, slot, value });
+			char b[96];
+			std::snprintf(b, sizeof(b), " %s modifier %g -> %g", f4::kModifierNames[slot], it->value[slot], value);
+			plan.push_back(x.substr(0, a) + b);
 		}
 		// active effects: by number, or all from an item / plugin; checked (PlanEffectRemoval) before asking
 		std::vector<std::size_t> fxPick;
@@ -1757,6 +1802,14 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 			}
 			ok = step("active effects", same ? f4::RemoveActiveEffects(*sv, *pcf, fxPick, fxSources, &fxChanges)
 			                                  : std::string("the player's active effects read differently after the other changes"));
+		}
+		for (const auto& m : modEdits) {
+			if (!ok) {
+				break;
+			}
+			const auto* p = f4::FindPlayer(*sv);
+			auto*       pcf = p ? sv->findChangeForm(p->refID) : nullptr;
+			ok = step("stat modifier " + Hex8(m.av), pcf ? f4::SetStatModifier(*sv, *pcf, m.av, m.slot, m.value) : std::string("the player's saved data is not in this save"));
 		}
 		if (!ok) {
 			return fail("not changed (nothing was written): " + why);
