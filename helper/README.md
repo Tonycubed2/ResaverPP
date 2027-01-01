@@ -67,6 +67,11 @@ refresh the quest journal (brings back quests and objectives the journal stopped
 - The F1 "Ask the AI" chat can be selected and copied (version 27): drag over any message and press Ctrl+C, use the Copy
   button beside it, or "Copy whole chat".
 - The F1 "Ask the AI" answers in the language you write in (version 28).
+- The AI sees what is around you (versions 31 to 33): who is near, which quests and scenes are at work there, what a scene waits for, your newest
+  screenshot and Snapshot reports, and it reads the quests from your own plugins, in the F1 page too. It can restart a scene or end a stuck phase.
+- Scenes that were cut off (version 34): a fight, a conversation or a script can end a scene, and the game then forgets it. The helper remembers it;
+  F1 > ReSaver Plus > Scenes has Continue where it stopped and Start over. bContinueScenes=1 (or the checkbox there): quest scenes go on by
+  themselves after a fight. One more hook, on the function that ends a scene (Skyrim 1.6.x); it only looks. Kept in SKSE\ReSaverHelper\CutOffScenes.txt.
 - SE 1.5.97, AE 1.6.x / 1.7.x and VR 1.4.15 from one DLL (CommonLibSSE-NG).
 - Log: Documents\My Games\Skyrim Special Edition\SKSE\ReSaverHelper.log
 - In-game page (version 15): a "ReSaver Plus" page in SKSE Menu Framework's Mod Control Panel (F1), when that mod

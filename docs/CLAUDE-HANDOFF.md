@@ -950,6 +950,10 @@ project; you do the coding, building, delivering and publishing.
     the cursor) not tried. Syntax check: f1check/chk-uuid.sh (chk.sh plus -D__uuidof(x)=..., only because mingw's COM
     headers have no uuid declarations in MSVC mode; SaveDialog.cpp itself uses the named IIDs, not __uuidof).
 
+- **v144 + ReSaverHelper 34** (2027-01-01, SE page only; 142, 143 and helpers 31 to 33 were never uploaded): Ask the AI sees the player's surroundings
+  (NEARBY / look_around, helper Nearby.cpp, SceneLive.cpp), screenshots (view_picture), Snapshot reports; the F1 AI reads quests from the plugins itself
+  (QuestBook.cpp); scenes: live conditions, skip / finish, SceneWatch.cpp remembers cut-off scenes (hook on BGSScene 24140), SCENES, SCENE resume, F1 Scenes page.
+  Not tested in game when published.
 - **Placeholder for any mod** (2026-12-30, branch placeholder-any-mod, published as v141; aoinanaya, Fallout 4 page): "Replace with a
   placeholder..." is in the Mods view (selected mod, under Remove mod from save) for every plugin of the save, installed or not, and
   in Mods no longer in your load order also for installed but not enabled ones. For an installed mod it is a restart of that mod: the
