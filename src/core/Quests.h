@@ -150,6 +150,21 @@ namespace ess::quests
 	// Reads the VMAD of a QUST record (scripts, their properties, the stage fragments). False if it
 	// cannot be read; whatever was read before the problem is kept.
 	bool ParseQuestVMAD(const std::uint8_t* a_data, std::size_t a_size, const ToRuntime& a_toRuntime, QuestDef& a_out);
+	// A SCEN record's VMAD (Skyrim; xEdit wbScriptFragmentsScene, checked on every scene of Skyrim.esm): what runs at the
+	// scene's begin and end and when a phase begins or ends. Scenes move their quest on there.
+	struct SceneFragment
+	{
+		enum class When : std::uint8_t
+		{
+			kSceneBegins,
+			kSceneEnds,
+			kPhaseBegins,
+			kPhaseEnds
+		} when = When::kSceneBegins;
+		std::uint32_t phase = 0;  // from 0
+		std::string   script, function;
+	};
+	bool ParseSceneVMAD(const std::uint8_t* a_data, std::size_t a_size, const ToRuntime& a_toRuntime, std::vector<SceneFragment>& a_out, std::vector<Property>& a_properties);
 	// The same for Fallout 4's QUST VMAD (xEdit wbVMADFragmentedQUST: structs, the fragment script's own properties,
 	// fragments keyed by stage and stage index)
 	bool ParseQuestVMADFO4(const std::uint8_t* a_data, std::size_t a_size, const ToRuntime& a_toRuntime, QuestDef& a_out);

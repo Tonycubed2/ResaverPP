@@ -147,6 +147,7 @@ namespace ess::snapshot
 			kFollowers,
 			kPeople,
 			kQuests,
+			kScenes,
 			kOther
 		} in = In::kTop;
 		const std::string        bar(80, '='), dash(80, '-');
@@ -157,6 +158,7 @@ namespace ess::snapshot
 		Place                    where;
 		std::string              line;
 		bool                     title = false;  // a section title stands between two bars
+		std::string              scenes;  // Snapshot 21: SCENES NEAR YOU, as it is
 		std::size_t              n = 0;
 		bool                     fresh = false;  // the next line starts a block (after a line of dashes)
 		Person*                  person = nullptr;
@@ -173,7 +175,7 @@ namespace ess::snapshot
 				if (!line.empty() && line[0] != ' ') {
 					sections.push_back(std::to_string(n) + ": " + Cut(line, 100));
 					in = Starts(line, "PLAYER") ? In::kPlayer : Starts(line, "FOLLOWERS") ? In::kFollowers : Starts(line, "NPCs") || Starts(line, "NPCS") ? In::kPeople
-					     : Starts(line, "RUNNING QUESTS") ? In::kQuests : In::kOther;
+					     : Starts(line, "RUNNING QUESTS") ? In::kQuests : Starts(line, "SCENES NEAR YOU") ? In::kScenes : In::kOther;
 					person = nullptr;
 				}
 				continue;
@@ -224,6 +226,11 @@ namespace ess::snapshot
 					} else if (Starts(line, "  scene") || Starts(line, "  CURRENT SCENE")) {
 						person->scene = Cut(line.substr(2), 200);
 					}
+				}
+				break;
+			case In::kScenes:
+				if (scenes.size() < 16000) {
+					scenes += line + "\n";
 				}
 				break;
 			case In::kQuests:
@@ -326,6 +333,9 @@ namespace ess::snapshot
 			if (!p.package.empty()) {
 				o += "    package" + p.package + "\n";
 			}
+		}
+		if (!scenes.empty()) {
+			o += "\nSCENES NEAR THE PLAYER (playing ones first)\n" + scenes;
 		}
 		o += "\nRUNNING QUESTS WITH SOMETHING NEAR THE PLAYER (" + std::to_string(order.size()) + " of " + std::to_string(quests.size()) + " running), the likeliest first\n";
 		for (std::size_t i = 0; i < order.size() && i < a_quests && o.size() < 45000; ++i) {

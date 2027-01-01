@@ -223,6 +223,10 @@ namespace
 				"archives or DLLs.",
 				R"J({"type":"object","properties":{"path":{"type":"string"},"content":{"type":"string","description":"the whole new content"},"why":{"type":"string","description":"one plain sentence for the user: what this does"}},"required":["path","content"]})J" },
 		};
+		out.push_back({ "find_line",
+				"Who says this line? Finds a subtitle (from a picture, or as the user remembers it; small mistakes do not matter) among everything people say in "
+				"the player's plugins: the quest, and when it is a scene's line the scene, its phase and who says it. Skyrim.",
+				R"J({"type":"object","properties":{"text":{"type":"string","description":"the subtitle, or a good part of it"}},"required":["text"]})J" });
 		for (auto& x : ai::LookTools()) {
 			out.push_back(std::move(x));
 		}
@@ -1256,6 +1260,14 @@ std::string App::aiTool(const ai::ToolCall& a_call, std::string& a_shown, bool& 
 				++n;
 			}
 			return n ? o : "nothing found for \"" + t + "\" in " + std::to_string(_db->plugins().size()) + " plugins";
+		});
+	}
+
+	if (name == "find_line") {
+		const auto q = args.str("text");
+		a_shown = "looked for who says \"" + q + "\"";
+		return _ai.runOnUi([this, q]() -> std::string {
+			return _db ? ess::questinfo::FindLine(*_db, q) : std::string("the plugins are not read yet: open a save (open_save) or wait a moment and try again.");
 		});
 	}
 

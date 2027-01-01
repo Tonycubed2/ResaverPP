@@ -372,6 +372,28 @@ namespace ess::questinfo
 			return {};
 		}
 		const auto& def = *defp;
+		// a compiled script's source, by name; each is read once
+		std::map<std::string, std::vector<std::string>> sceneCode;
+		auto codeOf = [&](const std::string& a_script) -> const std::vector<std::string>& {
+			const auto [it, fresh] = sceneCode.try_emplace(Lower(a_script));
+			if (fresh) {
+				try {
+					std::vector<std::uint8_t> bytes;
+					if (a_opt.readPex) {
+						bytes = a_opt.readPex(a_script);
+					} else if (a_opt.sources) {
+						if (const auto px = a_opt.sources->findPex(a_script)) {
+							bytes = ScriptSources::readPex(*px);
+						}
+					}
+					if (!bytes.empty()) {
+						it->second = pex::Decompile(pex::Read(bytes));
+					}
+				} catch (const std::exception&) {
+				}
+			}
+			return it->second;
+		};
 		Ctx         cx{ a_db, def, a_opt.fo4, &a_opt.formName };
 		std::string o;
 		auto        line = [&](const std::string& s) { o += s + "\n"; };
@@ -653,6 +675,24 @@ namespace ess::questinfo
 				for (const auto al : sc.actors) who += (who.empty() ? "" : ", ") + cx.aliasName(static_cast<std::int32_t>(al));
 				line("- " + Hex8(sc.id) + " " + sc.edid + ": " + std::to_string(sc.phases.size()) + " phases" + ((sc.flags & 1) ? ", starts with the quest" : "") +
 					 (who.empty() ? "" : "; actors: " + who));
+				// what the scene's own script does (this is where a scene moves its quest on)
+				auto script = [&](quests::SceneFragment::When a_when, std::uint32_t a_phase, const char* a_what) {
+					for (const auto& f : sc.fragments) {
+						if (f.when != a_when || (a_when >= quests::SceneFragment::When::kPhaseBegins && f.phase != a_phase)) continue;
+						const auto& src = codeOf(f.script);
+						if (src.empty()) {
+							line(std::string("    ") + a_what + ": " + f.script + "." + f.function + (a_opt.readPex || a_opt.sources ? " (script not found)" : " (scripts not read)"));
+							continue;
+						}
+						const auto body = quests::FunctionBody(src, f.function);
+						const auto sum = a_opt.detail || a_opt.fullScripts ? body : Summary(body);
+						std::string o2;
+						for (std::size_t z = 0; z < sum.size() && z < 8; ++z) o2 += (z ? "; " : "") + sum[z];
+						line(std::string("    ") + a_what + ": " + (o2.empty() ? std::string("nothing that changes the quest") : o2) + (sum.size() > 8 ? "; ..." : ""));
+					}
+				};
+				using When = quests::SceneFragment::When;
+				script(When::kSceneBegins, 0, "WHEN THE SCENE BEGINS");
 				for (std::size_t k = 0; k < sc.phases.size() && k < (a_opt.detail ? 60u : 12u); ++k) {
 					const auto& ph = sc.phases[k];
 					std::string acts;
@@ -661,10 +701,27 @@ namespace ess::questinfo
 							acts += (acts.empty() ? "" : ", ") + cx.aliasName(a.actor) + (a.type == 0 ? " speaks" : a.type == 1 ? " follows a package" : " waits (timer)");
 						}
 					}
-					if (acts.empty() && ph.name.empty() && ph.start.empty() && ph.done.empty()) continue;
+					const bool hasScript = std::any_of(sc.fragments.begin(), sc.fragments.end(), [&](const auto& f) { return f.when >= When::kPhaseBegins && f.phase == k; });
+					if (acts.empty() && ph.name.empty() && ph.start.empty() && ph.done.empty() && !hasScript) continue;
 					line("    phase " + std::to_string(k + 1) + (ph.name.empty() ? "" : " \"" + ph.name + "\"") + (acts.empty() ? "" : ": " + acts) +
 						 (ph.start.empty() ? "" : "; only if " + conds(ph.start)) + (ph.done.empty() ? "" : "; waits until " + conds(ph.done)));
+					for (const auto& a : sc.actions) {
+						const auto* tp = a.type == 0 && a.topic && a.start == k ? a_db.topic(a.topic) : nullptr;
+						std::size_t shown = 0;
+						for (std::size_t z = 0; tp && z < tp->infos.size() && shown < 3; ++z) {
+							std::string t;
+							for (const auto& x : tp->infos[z].second) t += (t.empty() ? "" : " ") + x;
+							if (!t.empty()) {
+								++shown;
+								line("      " + cx.aliasName(a.actor) + " says: \"" + OneLine(t.size() > 160 ? t.substr(0, 160) + "..." : t) + "\"" + (tp->infos.size() > 1 ? " (or another line)" : ""));
+								if (!a_opt.detail) break;
+							}
+						}
+					}
+					script(When::kPhaseBegins, static_cast<std::uint32_t>(k), "  when it begins");
+					script(When::kPhaseEnds, static_cast<std::uint32_t>(k), "  WHEN IT ENDS");
 				}
+				script(When::kSceneEnds, 0, "WHEN THE SCENE ENDS");
 			}
 			if (scenes.size() > most) line("  ... " + std::to_string(scenes.size() - most) + " more");
 		}
@@ -723,6 +780,103 @@ namespace ess::questinfo
 			}
 			line(std::string("IN THE SAVE: ") + state->statusText() + "; highest stage done " + std::to_string(state->highestDoneStage()) +
 				 "; stages done: " + (done.empty() ? "none" : done) + (fillsFound ? "" : "; alias fills not saved"));
+		}
+		return o;
+	}
+
+	std::string FindLine(const PluginDB& a_db, const std::string& a_text, std::size_t a_max)
+	{
+		if (!a_db.linesLoaded()) {
+			return "the dialogue lines are not read yet";
+		}
+		// words only, lower case
+		auto words = [](const std::string& a_s) {
+			std::vector<std::string> out;
+			std::string              cur;
+			for (const unsigned char c : a_s) {
+				if (std::isalnum(c) || c >= 0x80) {
+					cur += static_cast<char>(std::tolower(c));
+				} else if (c != '\'' && !cur.empty()) {
+					out.push_back(std::move(cur));
+					cur.clear();
+				}
+			}
+			if (!cur.empty()) {
+				out.push_back(std::move(cur));
+			}
+			return out;
+		};
+		const auto want = words(a_text);
+		if (want.empty()) {
+			return "no text given";
+		}
+		std::string joined;
+		for (const auto& w : want) {
+			joined += " " + w;
+		}
+		joined += " ";
+		const std::set<std::string> wantSet(want.begin(), want.end());
+		struct Hit
+		{
+			double        score;
+			std::uint32_t topic;
+			std::string   text;
+		};
+		std::vector<Hit> hits;
+		for (const auto& [id, tp] : a_db.topics()) {
+			for (const auto& [info, texts] : tp.infos) {
+				for (const auto& t : texts) {
+					const auto  w = words(t);
+					std::string j;
+					std::size_t same = 0;
+					for (const auto& x : w) {
+						j += " " + x;
+					}
+					j += " ";
+					const std::set<std::string> ws(w.begin(), w.end());
+					for (const auto& x : wantSet) {
+						same += ws.contains(x);
+					}
+					double score = static_cast<double>(same) / static_cast<double>(wantSet.size());
+					if (j.find(joined) != std::string::npos) {
+						score += 1.0;
+					}
+					if (score < 0.6) {
+						continue;
+					}
+					score += 0.3 * static_cast<double>(same) / static_cast<double>(std::max<std::size_t>(1, ws.size()));  // rather the line that is only this
+					hits.push_back({ score, id, t });
+				}
+			}
+		}
+		if (hits.empty()) {
+			return "no dialogue line like \"" + a_text + "\" in the plugins (a line made up by an AI mod is in none)";
+		}
+		std::sort(hits.begin(), hits.end(), [](const Hit& a, const Hit& b) { return a.score != b.score ? a.score > b.score : a.topic < b.topic; });
+		std::erase_if(hits, [best = hits.front().score](const Hit& h) { return h.score < best * 0.7; });
+		std::string o;
+		for (std::size_t i = 0; i < hits.size() && i < a_max; ++i) {
+			const auto& h = hits[i];
+			const auto* tp = a_db.topic(h.topic);
+			const auto* q = a_db.quest(tp->quest);
+			o += "\"" + OneLine(h.text) + "\"\n  quest " + Hex8(tp->quest) + (q ? " " + q->edid + (q->name.empty() ? "" : " '" + q->name + "'") : "") + "\n";
+			for (const auto& [sid, sc] : a_db.scenes()) {
+				for (const auto& a : sc.actions) {
+					if (a.type == 0 && a.topic == h.topic) {
+						const auto* sq = a_db.quest(sc.quest);
+						std::string who = "alias " + std::to_string(a.actor);
+						if (sq) {
+							if (const auto it = sq->aliases.find(static_cast<std::uint32_t>(a.actor)); it != sq->aliases.end()) {
+								who = it->second;
+							}
+						}
+						o += "  scene " + Hex8(sid) + " " + sc.edid + ", phase " + std::to_string(a.start + 1) + " of " + std::to_string(sc.phases.size()) + ", said by " + who + "\n";
+					}
+				}
+			}
+		}
+		if (hits.size() > a_max) {
+			o += "(" + std::to_string(hits.size() - a_max) + " more lines match less well)\n";
 		}
 		return o;
 	}

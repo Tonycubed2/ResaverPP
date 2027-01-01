@@ -15,6 +15,8 @@ namespace QuestBook
 	};
 	// a quest by name, editor ID or form ID: stages, objectives, aliases, scenes, items, and where it stands now
 	std::string Quest(const Ask& a_ask, bool& a_error);
+	// who says this subtitle: the quest, the scene and its phase
+	std::string Line(const std::string& a_text, bool& a_error);
 	// items, NPCs, quests, spells... whose name or editor ID contains the text
 	std::string Find(const std::string& a_text, std::size_t a_max, bool& a_error);
 }

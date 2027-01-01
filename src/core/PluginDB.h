@@ -136,9 +136,28 @@ namespace ess
 			std::vector<Phase>       phases;
 			std::vector<std::uint32_t> actors;  // alias ids
 			std::vector<SceneAction> actions;
+			std::vector<quests::SceneFragment> fragments;
+			std::vector<quests::Property>      properties;  // of their script
 		};
 		const std::unordered_map<std::uint32_t, SceneDef>& scenes() const { return _scenes; }
 		std::vector<const SceneDef*> scenesOf(std::uint32_t a_quest) const;  // by form id
+
+		// What people say: the responses (INFO NAM1) of every dialogue topic (DIAL), as the last plugin that has each INFO has it.
+		// Read by loadLines (Skyrim), after load. Scene actions name their topic, so a subtitle leads to its scene and phase.
+		struct Topic
+		{
+			std::uint32_t quest = 0;  // QNAM
+			std::string   edid;
+			std::vector<std::pair<std::uint32_t, std::vector<std::string>>> infos;  // INFO id, its texts
+		};
+		void         loadLines(const Input& a_in, Progress& a_progress);
+		bool         linesLoaded() const { return _linesLoaded; }
+		const Topic* topic(std::uint32_t a_formID) const
+		{
+			const auto it = _topics.find(a_formID);
+			return it == _topics.end() ? nullptr : &it->second;
+		}
+		const std::unordered_map<std::uint32_t, Topic>& topics() const { return _topics; }
 
 		// Magic effects (MGEF DATA) and the effects of spells, enchantments, potions, ingredients and scrolls
 		// (EFID + EFIT), as the last plugin that defines them has them: what an active effect does.
@@ -233,6 +252,8 @@ namespace ess
 		std::unordered_map<std::uint64_t, std::uint32_t> _cellAt;  // (worldspace, x, y) key -> cell
 		std::unordered_map<std::uint32_t, quests::QuestDef> _quests;
 		std::unordered_map<std::uint32_t, SceneDef>         _scenes;
+		std::unordered_map<std::uint32_t, Topic>            _topics;
+		bool                                                _linesLoaded = false;
 		std::unordered_set<std::uint32_t>                   _questRefs;  // ALFR targets (kept although the save does not name them)
 		std::unordered_map<std::uint32_t, MagicEffectDef>   _mgef;
 		std::unordered_map<std::uint32_t, float>            _globals;  // GLOB FLTV

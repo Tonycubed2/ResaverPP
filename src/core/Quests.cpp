@@ -456,6 +456,50 @@ namespace ess::quests
 		}
 	}
 
+	bool ParseSceneVMAD(const std::uint8_t* a_data, std::size_t a_size, const ToRuntime& a_rt, std::vector<SceneFragment>& a_out, std::vector<Property>& a_properties)
+	{
+		try {
+			Reader     r(a_data, a_size);
+			const auto version = r.i16();
+			const auto objFormat = r.i16();
+			const auto scripts = ReadScripts(r, version, objFormat, a_rt);
+			for (const auto& s : scripts) {
+				a_properties.insert(a_properties.end(), s.props.begin(), s.props.end());
+			}
+			if (r.remaining() == 0) {
+				return true;
+			}
+			r.u8();  // extra bind data version
+			const auto flags = r.u8();
+			WString(r);  // the file's name
+			for (const int bit : { 1, 2 }) {
+				if (flags & bit) {
+					SceneFragment f;
+					f.when = bit == 1 ? SceneFragment::When::kSceneBegins : SceneFragment::When::kSceneEnds;
+					r.u8();
+					f.script = WString(r);
+					f.function = WString(r);
+					a_out.push_back(std::move(f));
+				}
+			}
+			const auto n = r.u16();
+			for (std::uint16_t i = 0; i < n; ++i) {
+				SceneFragment f;
+				f.when = (r.u8() & 1) ? SceneFragment::When::kPhaseBegins : SceneFragment::When::kPhaseEnds;
+				f.phase = r.u8();
+				r.i16();
+				r.u8();
+				r.u8();
+				f.script = WString(r);
+				f.function = WString(r);
+				a_out.push_back(std::move(f));
+			}
+			return true;
+		} catch (const std::exception&) {
+			return false;
+		}
+	}
+
 	bool ParseQuestVMADFO4(const std::uint8_t* a_data, std::size_t a_size, const ToRuntime& a_rt, QuestDef& a_out)
 	{
 		// xEdit wbVMADFragmentedQUST (Fallout 4): version, object format, scripts; then the fragments: extra bind

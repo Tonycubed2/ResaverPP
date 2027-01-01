@@ -232,6 +232,7 @@ void App::startNames(bool a_force)
 		in->language = gameLanguage();
 		_dbThread = std::thread([this, in] {
 			_dbBuilding->load(*in, *_dbProgress);
+			_dbBuilding->loadLines(*in, *_dbProgress);  // what people say (Ask the AI: find_line, quest_info)
 			_dbDone = true;
 		});
 		return;
@@ -275,6 +276,7 @@ void App::startNames(bool a_force)
 	}
 	_dbThread = std::thread([this, in] {
 		_dbBuilding->load(*in, *_dbProgress);
+		_dbBuilding->loadLines(*in, *_dbProgress);  // what people say (Ask the AI: find_line, quest_info)
 		_dbDone = true;
 	});
 }

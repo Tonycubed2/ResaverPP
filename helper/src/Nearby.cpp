@@ -2,6 +2,7 @@
 #include "Nearby.h"
 
 #include "Game.h"
+#include "SceneLive.h"
 
 #include <algorithm>
 #include <map>
@@ -14,170 +15,14 @@ namespace Nearby
 	namespace
 	{
 		using VM = RE::BSScript::Internal::VirtualMachine;
+		using namespace SceneLive;
 
 		std::string S(const char* a) { return a ? a : ""; }
-
-		// The editor ID: the game keeps it for quests only; powerofthree's Tweaks keeps it for every form.
-		std::string EditorID(const RE::TESForm* a_form)
-		{
-			if (!a_form) {
-				return {};
-			}
-			auto ed = S(a_form->GetFormEditorID());
-			if (ed.empty()) {
-				using Fn = const char* (*)(std::uint32_t);
-				static const auto fn = [] {
-					const auto m = GetModuleHandleW(L"po3_Tweaks.dll");
-					return m ? reinterpret_cast<Fn>(GetProcAddress(m, "GetFormEditorID")) : nullptr;
-				}();
-				if (fn) {
-					ed = S(fn(a_form->GetFormID()));
-				}
-			}
-			return ed;
-		}
-
-		std::string Label(const RE::TESForm* a_form)
-		{
-			if (!a_form) {
-				return "(none)";
-			}
-			std::string o = std::format("{:08X}", a_form->GetFormID());
-			if (const auto ed = EditorID(a_form); !ed.empty()) {
-				o += " " + ed;
-			}
-			if (const auto n = S(a_form->GetName()); !n.empty()) {
-				o += " \"" + n + "\"";
-			}
-			return o;
-		}
-
-		std::string RefName(RE::TESObjectREFR* a_ref)
-		{
-			auto n = S(a_ref->GetDisplayFullName());
-			if (n.empty()) {
-				const auto* base = a_ref->GetBaseObject();
-				n = base ? EditorID(base) : std::string();
-				if (n.empty()) {
-					n = base ? std::string(RE::FormTypeToString(base->GetFormType())) : "?";
-				}
-			}
-			return std::format("{} (ref {:08X})", n, a_ref->GetFormID());
-		}
 
 		std::string Plugin(const RE::TESForm* a_form)
 		{
 			const auto* f = a_form ? a_form->GetFile(0) : nullptr;
 			return f ? std::string(f->GetFilename()) : std::string("made in game");
-		}
-
-		constexpr float kFar = 1.0e9f;
-
-		// distance to the player; kFar when the reference is somewhere else (another interior, another worldspace)
-		float Distance(RE::TESObjectREFR* a_ref)
-		{
-			auto* player = RE::PlayerCharacter::GetSingleton();
-			if (!a_ref || !player) {
-				return kFar;
-			}
-			const auto* pc = player->GetParentCell();
-			if (pc && pc->IsInteriorCell()) {
-				auto* cell = a_ref->GetParentCell() ? a_ref->GetParentCell() : a_ref->GetSaveParentCell();
-				if (cell != pc) {
-					return kFar;
-				}
-			} else {
-				if (!player->GetWorldspace() || a_ref->GetWorldspace() != player->GetWorldspace()) {
-					return kFar;
-				}
-			}
-			return a_ref->GetPosition().GetDistance(player->GetPosition());
-		}
-
-		std::string DistText(RE::TESObjectREFR* a_ref)
-		{
-			const auto d = Distance(a_ref);
-			if (d < kFar) {
-				return std::format("{:.0f} units away", d);
-			}
-			const auto* cell = a_ref->GetParentCell();
-			const auto  n = cell ? S(cell->GetName()) : std::string();
-			return n.empty() ? std::string("somewhere else") : "somewhere else: " + n;
-		}
-
-		// what can keep a person from doing their part ("" when nothing)
-		std::string Trouble(RE::TESObjectREFR* a_ref)
-		{
-			std::string o;
-			auto        add = [&](const char* t) { o += (o.empty() ? "" : ", ") + std::string(t); };
-			if (a_ref->IsDeleted()) {
-				add("DELETED");
-			}
-			if (a_ref->IsDisabled()) {
-				add("DISABLED");
-			}
-			auto* a = a_ref->As<RE::Actor>();
-			if (a && a->IsDead()) {
-				add("DEAD");
-			}
-			if (!a_ref->IsDisabled() && !a_ref->Is3DLoaded()) {
-				add("not loaded");
-			}
-			if (a) {
-				if (a->IsInCombat()) {
-					add("in combat");
-				}
-				if (!a->IsAIEnabled()) {
-					add("AI SWITCHED OFF");
-				}
-				if (a->AsActorState()->GetLifeState() == RE::ACTOR_LIFE_STATE::kUnconcious) {
-					add("unconscious");
-				}
-				if (a->AsActorState()->GetKnockState() != RE::KNOCK_STATE_ENUM::kNormal) {
-					add("knocked down");
-				}
-			}
-			return o;
-		}
-
-		const RE::BGSBaseAlias* AliasOf(const RE::TESQuest* a_quest, std::uint32_t a_id)
-		{
-			for (const auto* al : a_quest->aliases) {
-				if (al && al->aliasID == a_id) {
-					return al;
-				}
-			}
-			return nullptr;
-		}
-
-		std::string AliasName(const RE::TESQuest* a_quest, std::uint32_t a_id)
-		{
-			const auto* al = AliasOf(a_quest, a_id);
-			const auto  n = al ? S(al->aliasName.c_str()) : std::string();
-			return n.empty() ? "alias " + std::to_string(a_id) : n;
-		}
-
-		using Fills = std::vector<std::pair<std::uint32_t, RE::NiPointer<RE::TESObjectREFR>>>;
-		Fills FillsOf(const RE::TESQuest* a_quest)
-		{
-			Fills               out;
-			RE::BSReadLockGuard l{ a_quest->aliasAccessLock };
-			for (const auto& [id, handle] : a_quest->refAliasMap) {
-				if (auto r = handle.get()) {
-					out.emplace_back(id, r);
-				}
-			}
-			return out;
-		}
-
-		RE::NiPointer<RE::TESObjectREFR> FillOf(const Fills& a_fills, std::uint32_t a_id)
-		{
-			for (const auto& [id, r] : a_fills) {
-				if (id == a_id) {
-					return r;
-				}
-			}
-			return nullptr;
 		}
 
 		// "ms13 alias Arvel" for every alias the reference fills
@@ -286,20 +131,6 @@ namespace Nearby
 			}
 		}
 
-		const char* ActionName(const RE::BGSSceneAction* a_a)
-		{
-			switch (a_a->GetType()) {
-			case RE::BGSSceneAction::Type::kDialogue:
-				return static_cast<const RE::BGSSceneActionDialogue*>(a_a)->topic ? "speaks" : "looks on";
-			case RE::BGSSceneAction::Type::kPackage:
-				return "follows a package";
-			case RE::BGSSceneAction::Type::kTimer:
-				return "a timer runs";
-			default:
-				return "acts";
-			}
-		}
-
 		bool SceneNear(const RE::BGSScene* a_scene, const Fills& a_fills, float a_radius)
 		{
 			for (const auto id : a_scene->actors) {
@@ -308,58 +139,6 @@ namespace Nearby
 				}
 			}
 			return false;
-		}
-
-		// the scene's lines, each starting with a_pad
-		std::string SceneText(const RE::BGSScene* a_scene, const Fills& a_fills, const std::string& a_pad, bool a_full)
-		{
-			const auto* q = a_scene->parentQuest;
-			std::string o = a_pad + "scene " + Label(a_scene) + ": ";
-			const auto  phase = a_scene->currentPhaseIndex;
-			if (a_scene->isPlaying) {
-				o += std::format("PLAYING, phase {} of {}", phase == 0xFFFFFFFF ? 0 : phase + 1, a_scene->phases.size());
-				if (a_scene->isShuttingDown) {
-					o += ", ending";
-				}
-			} else {
-				o += std::format("not playing ({} phases)", a_scene->phases.size());
-			}
-			if (a_scene->flags.any(RE::BGSScene::Flag::kBeginOnQuestStart)) {
-				o += ", starts with its quest";
-			}
-			o += "\n";
-			for (std::uint32_t i = 0; i < a_scene->actors.size(); ++i) {
-				const auto id = a_scene->actors[i];
-				const auto r = FillOf(a_fills, id);
-				o += a_pad + "  actor " + (q ? AliasName(q, id) : std::to_string(id)) + ": ";
-				if (!r) {
-					o += "NOBODY (the alias is empty)\n";
-					continue;
-				}
-				o += r->IsPlayerRef() ? std::string("the player") : RefName(r.get()) + ", " + DistText(r.get());
-				if (!r->IsPlayerRef()) {
-					if (const auto t = Trouble(r.get()); !t.empty()) {
-						o += "  <-- " + t;
-					}
-					if (const auto* other = r->GetCurrentScene(); other && other != a_scene) {
-						o += "  (is playing another scene now: " + Label(other) + ")";
-					}
-				}
-				o += "\n";
-			}
-			for (const auto* a : a_scene->actions) {
-				if (!a) {
-					continue;
-				}
-				const bool now = a_scene->isPlaying && phase != 0xFFFFFFFF && phase >= a->startPhase && phase <= a->endPhase;
-				if (!now && !a_full) {
-					continue;
-				}
-				o += std::format("{}  {}phase {}{}: {} {}\n", a_pad, now ? "NOW " : "", a->startPhase + 1,
-					a->endPhase != a->startPhase ? "-" + std::to_string(a->endPhase + 1) : std::string(), q ? AliasName(q, a->actorID) : std::to_string(a->actorID),
-					ActionName(a));
-			}
-			return o;
 		}
 
 		// the quest's stages: one list with its first node inside TESQuest (see LiveInfo::ReadQuest); flag 1 = done
@@ -448,7 +227,7 @@ namespace Nearby
 				}
 				if ((sc->isPlaying || SceneNear(sc, fills, a_radius)) && nearScenes < 12) {
 					++nearScenes;
-					o += SceneText(sc, fills, "  ", false);
+					o += SceneLive::Text(sc, fills, "  ", false);
 				} else {
 					++others;
 				}
@@ -699,11 +478,164 @@ namespace Nearby
 		const auto* q = sc->parentQuest;
 		std::string o = q ? std::format("of quest {}: {}, stage {}\n", Label(q), Game::Running(q) ? "running" : "NOT RUNNING (its scenes cannot start)", q->GetCurrentStageID())
 		                  : std::string("no quest owns it\n");
-		return o + SceneText(sc, q ? FillsOf(q) : Fills{}, "", true);
+		return o + SceneLive::Text(sc, q ? FillsOf(q) : Fills{}, "", true);
 	}
 
-	std::string SceneDo(RE::FormID a_scene, const std::string& a_what)
+	namespace
 	{
+		// A completion condition that is always met (GetRandomPercent >= -1). A phase with completion conditions ends when they are
+		// true (24305); with this one in their place the game ends the phase itself: it runs the phase's script, then goes on.
+		RE::TESConditionItem* AlwaysTrue()
+		{
+			static RE::TESConditionItem* item = [] {
+				static std::byte raw[sizeof(RE::TESConditionItem)]{};
+				auto*            c = reinterpret_cast<RE::TESConditionItem*>(raw);
+				c->data.comparisonValue.f = -1.0f;
+				c->data.dataID = 0xFFFFFFFF;
+				c->data.functionData.function = static_cast<RE::FUNCTION_DATA::FunctionID>(77);
+				c->data.flags.opCode = RE::CONDITION_ITEM_DATA::OpCode::kGreaterThanOrEqualTo;
+				c->data.object = RE::CONDITIONITEMOBJECT::kSelf;
+				return c;
+			}();
+			return item;
+		}
+
+		std::string SkipPhases(RE::FormID a_scene, std::uint32_t a_to, bool a_finish)
+		{
+			struct Now
+			{
+				bool          ok = false, playing = false, paused = false, held = false, waitsScript = false;
+				std::uint32_t phase = 0, count = 0;
+				int           stage = -1;
+			};
+			auto look = [a_scene] {
+				auto s = std::make_shared<Now>();
+				Game::RunOnMain([a_scene, s] {
+					const auto* sc = RE::TESForm::LookupByID<RE::BGSScene>(a_scene);
+					if (!sc) {
+						return;
+					}
+					const auto* raw = reinterpret_cast<const std::uint8_t*>(sc);
+					s->ok = true;
+					s->playing = sc->isPlaying;
+					s->phase = sc->currentPhaseIndex;
+					s->count = sc->phases.size();
+					s->held = raw[0xB2] && (raw[0xB6] || raw[0xB7] || raw[0xB8]);
+					s->stage = sc->parentQuest ? sc->parentQuest->GetCurrentStageID() : -1;
+					if (s->phase < s->count && sc->phases[s->phase]) {
+						const auto* ph = reinterpret_cast<const std::uint8_t*>(sc->phases[s->phase]);
+						s->waitsScript = ph[0x11] && !ph[0x12];
+					}
+					auto* ui = RE::UI::GetSingleton();
+					s->paused = ui && ui->GameIsPaused();
+				});
+				return *s;
+			};
+			const auto first = look();
+			if (!first.ok) {
+				return "0 no scene with this form ID";
+			}
+			if (!first.playing) {
+				return "0 the scene does not play, so there is no phase to skip";
+			}
+			if (first.phase == 0xFFFFFFFF) {
+				return "0 the scene has not begun yet: it waits for its actors. Use force, or free / bring the actors SCENE shows";
+			}
+			const auto target = a_finish ? first.count : a_to ? std::min(a_to - 1, first.count) : first.phase + 1;
+			if (target <= first.phase) {
+				return std::format("0 the scene is in phase {} already; it can only go forward (restart begins again)", first.phase + 1);
+			}
+			auto now = first;
+			auto stageText = [&] {
+				return now.stage != first.stage ? std::format("; its quest went from stage {} to {}", first.stage, now.stage) : std::format("; its quest is at stage {}", now.stage);
+			};
+			while (now.playing && now.phase < target) {
+				// the phase's own conditions are put back as soon as the game has gone on
+				struct Swap
+				{
+					RE::BGSScenePhase*    phase = nullptr;
+					RE::TESConditionItem* own = nullptr;
+				};
+				auto       swap = std::make_shared<Swap>();
+				const auto at = now.phase;
+				Game::RunOnMain([a_scene, at, swap] {
+					auto* sc = RE::TESForm::LookupByID<RE::BGSScene>(a_scene);
+					if (sc && sc->isPlaying && sc->currentPhaseIndex == at && at < sc->phases.size() && sc->phases[at]) {
+						swap->phase = sc->phases[at];
+						swap->own = swap->phase->completionConditions.head;
+						swap->phase->completionConditions.head = AlwaysTrue();
+						spdlog::info("Scene {:08X}: phase {} is ended", a_scene, at + 1);
+					}
+				});
+				std::string why;
+				double      ran = 0, heldFor = 0, pausedFor = 0;  // seconds
+				while (true) {
+					std::this_thread::sleep_for(100ms);
+					now = look();
+					if (!now.playing || now.phase != at) {
+						break;
+					}
+					if (now.paused) {
+						if ((pausedFor += 0.1) > 900) {
+							why = "the game stayed paused";
+							break;
+						}
+						continue;
+					}
+					if (now.held) {
+						if ((heldFor += 0.1) > 20) {
+							why = "the scene is held up (combat, or somebody talking to one of its actors): end that first";
+							break;
+						}
+						continue;
+					}
+					ran += 0.1;
+					if (now.waitsScript && ran > 8 && ran < 8.15 && REL::Module::get().version() == REL::Version(1, 6, 1170, 0)) {
+						// its script was sent off and never came back: say it is done, as the script machine's own callback does (24306)
+						spdlog::warn("Scene {:08X}: the script of phase {} never finished, going on without it", a_scene, at + 1);
+						Game::RunOnMain([swap] {
+							if (swap->phase) {
+								reinterpret_cast<std::uint8_t*>(swap->phase)[0x12] = 1;
+							}
+						});
+					}
+					if (ran > 15) {
+						why = "the game did not go on from this phase";
+						break;
+					}
+				}
+				Game::RunOnMain([swap] {
+					if (swap->phase && swap->phase->completionConditions.head == AlwaysTrue()) {
+						swap->phase->completionConditions.head = swap->own;
+					}
+				}, 10min);
+				if (now.playing && now.phase != 0xFFFFFFFF && now.phase < at) {
+					return "1 the scene came to its end and began again by itself: it repeats as long as its conditions are met (stop ends it)" + stageText();
+				}
+				if (!why.empty()) {
+					return std::format("0 stopped in phase {} of {}: {}", at + 1, now.count, why) + stageText();
+				}
+			}
+			if (a_finish || target >= first.count) {
+				for (int i = 0; i < 60 && now.playing; ++i) {
+					std::this_thread::sleep_for(250ms);
+					now = look();
+				}
+			}
+			if (!now.playing) {
+				std::this_thread::sleep_for(1s);  // its last script may set the stage
+				now = look();
+				return "1 the scene ran to its end, with the scripts of its phases" + stageText();
+			}
+			return std::format("1 the scene is in phase {} of {} now", now.phase + 1, now.count) + stageText();
+		}
+	}
+
+	std::string SceneDo(RE::FormID a_scene, const std::string& a_what, std::uint32_t a_phase)
+	{
+		if (a_what == "skip" || a_what == "finish") {
+			return SkipPhases(a_scene, a_phase, a_what == "finish");
+		}
 		// calls a Papyrus function of the scene; false when the script machine did not take it or did not answer in time
 		auto call = [a_scene](const char* a_fn) {
 			class Done : public RE::BSScript::IStackCallbackFunctor

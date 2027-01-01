@@ -46,10 +46,15 @@ namespace ess
 
 		// Only the groups of record types quests are about, one after the other behind the plugin's header: the same layout
 		// as a whole plugin, without the 95% that is cells, landscape and dialogue
+		bool ReadGroups(const std::filesystem::path& p, std::vector<std::uint8_t>& out, const std::vector<const char*>& wanted);
 		bool ReadQuestGroups(const std::filesystem::path& p, std::vector<std::uint8_t>& out)
 		{
-			static const char* const wanted[] = { "QUST", "SCEN", "NPC_", "MISC", "WEAP", "ARMO", "AMMO", "BOOK", "KEYM", "ALCH", "INGR", "SCRL", "SLGM", "LVLI", "LVLN",
+			static const std::vector<const char*> wanted = { "QUST", "SCEN", "NPC_", "MISC", "WEAP", "ARMO", "AMMO", "BOOK", "KEYM", "ALCH", "INGR", "SCRL", "SLGM", "LVLI", "LVLN",
 				"LCTN", "LCRT", "KYWD", "FACT", "PACK", "GLOB", "SPEL", "SHOU", "WOOP", "PERK", "ENCH", "FLST", "ACTI", "CONT", "DOOR", "FURN", "RACE", "OTFT", "FLOR", "LIGH", "TACT" };
+			return ReadGroups(p, out, wanted);
+		}
+		bool ReadGroups(const std::filesystem::path& p, std::vector<std::uint8_t>& out, const std::vector<const char*>& wanted)
+		{
 			std::ifstream f(p, std::ios::binary);
 			out.resize(24);
 			if (!f || !f.read(reinterpret_cast<char*>(out.data()), 24) || !Is(out.data(), "TES4")) {
@@ -651,6 +656,8 @@ namespace ess
 								scenePart = 0;
 							} else if (Is(st, "CTDA") && (scenePart == 1 || scenePart == 2) && !scene.phases.empty()) {
 								(scenePart == 1 ? scene.phases.back().start : scene.phases.back().done).push_back(quests::ReadCondition(d + p, len, toRuntime, false));
+							} else if (Is(st, "VMAD")) {
+								quests::ParseSceneVMAD(d + p, len, toRuntime, scene.fragments, scene.properties);
 							} else if (Is(st, "ANAM")) {
 								inAction = len >= 2;
 								if (inAction) {
@@ -993,6 +1000,181 @@ namespace ess
 				_cellAt[GridKey(c.worldspace, c.x, c.y)] = id;
 			}
 		}
+	}
+
+	void PluginDB::loadLines(const Input& a_in, Progress& a_progress)
+	{
+		_topics.clear();
+		_linesLoaded = false;
+		if (a_in.fo4 || a_in.sf) {
+			return;
+		}
+		struct Slot
+		{
+			bool          light;
+			std::uint32_t index;
+		};
+		std::unordered_map<std::string, Slot>     slots;
+		std::vector<std::pair<std::string, Slot>> order;
+		for (std::size_t i = 0; i < a_in.full.size(); ++i) {
+			order.push_back({ a_in.full[i], { false, static_cast<std::uint32_t>(i) } });
+		}
+		for (std::size_t i = 0; i < a_in.lite.size(); ++i) {
+			order.push_back({ a_in.lite[i], { true, static_cast<std::uint32_t>(i) } });
+		}
+		for (const auto& [n, s] : order) {
+			slots.emplace(Lower(n), s);
+		}
+		a_progress.done = 0;
+		a_progress.total = order.size();
+		// INFO id -> its topic and place there: an override replaces the earlier texts
+		std::unordered_map<std::uint32_t, std::pair<std::uint32_t, std::size_t>> where;
+		std::vector<std::uint8_t>                                                file, inflated;
+		for (const auto& [name, self] : order) {
+			if (a_progress.cancel) {
+				return;
+			}
+			++a_progress.done;
+			const auto path = a_in.findPlugin ? a_in.findPlugin(name) : a_in.src().pluginPath(name);
+			if (!path || !ReadGroups(*path, file, { "DIAL" })) {
+				continue;
+			}
+			const auto head = 24 + std::size_t(U32(file.data() + 4));
+			if (file.size() <= head) {
+				continue;  // no dialogue
+			}
+			const bool               localized = U32(file.data() + 8) & 0x80;
+			std::vector<const Slot*> masters;
+			for (std::size_t p = 24; p + 6 <= head;) {
+				const std::size_t len = file[p + 4] | (file[p + 5] << 8);
+				if (p + 6 + len > head) {
+					break;
+				}
+				if (Is(file.data() + p, "MAST")) {
+					const std::string m(reinterpret_cast<const char*>(file.data() + p + 6), strnlen(reinterpret_cast<const char*>(file.data() + p + 6), len));
+					const auto        it = slots.find(Lower(m));
+					masters.push_back(it == slots.end() ? nullptr : &it->second);
+				}
+				p += 6 + len;
+			}
+			auto toRuntime = [&](std::uint32_t a_raw) -> std::uint32_t {
+				const auto  m = a_raw >> 24;
+				const Slot* s = m < masters.size() ? masters[m] : &self;
+				return !s ? 0 : s->light ? (0xFE000000u | (s->index << 12) | (a_raw & 0xFFF)) : ((s->index << 24) | (a_raw & 0xFFFFFF));
+			};
+			std::unordered_map<std::uint32_t, std::string> strings;
+			if (localized) {
+				const auto stem = Lower(U8(text::PathFrom(name).stem()));
+				for (const auto& lang : { Lower(a_in.language), std::string("english") }) {
+					std::vector<std::uint8_t> data;
+					const auto                key = stem + "_" + lang + ".ilstrings";
+					try {
+						if (a_in.readAsset) {
+							data = a_in.readAsset("strings\\" + key);
+						} else if (const auto it = a_in.src().stringsFiles.find(key); it != a_in.src().stringsFiles.end()) {
+							if (it->second.bsaEntry.empty()) {
+								ReadFile(it->second.file, data);
+							} else {
+								BsaArchive bsa(it->second.file);
+								if (const auto* e = bsa.find(it->second.bsaEntry)) {
+									data = bsa.extract(*e);
+								}
+							}
+						}
+						if (!data.empty()) {
+							strings = ReadLengthStrings(data);
+						}
+					} catch (const std::exception&) {
+					}
+					if (!strings.empty()) {
+						const unsigned cp = text::LanguageCodePage(lang);
+						for (auto& [id, t] : strings) {
+							t = text::ToUtf8(t, cp);
+						}
+						break;
+					}
+				}
+			}
+			std::uint32_t topicId = 0;
+			for (std::size_t pos = head; pos + 24 <= file.size();) {
+				const auto* h = file.data() + pos;
+				if (Is(h, "GRUP")) {
+					std::int32_t type;
+					std::memcpy(&type, h + 12, 4);
+					if (type == 7) {
+						topicId = toRuntime(U32(h + 8));
+					}
+					pos += 24;
+					continue;
+				}
+				const auto size = U32(h + 4), flags = U32(h + 8);
+				if (pos + 24 + size > file.size()) {
+					break;
+				}
+				pos += 24 + std::size_t(size);
+				const bool dial = Is(h, "DIAL");
+				if (!dial && !Is(h, "INFO")) {
+					continue;
+				}
+				const auto          id = toRuntime(U32(h + 12));
+				const std::uint8_t* d = h + 24;
+				std::size_t         n = size;
+				if (flags & 0x40000) {
+					if (n < 4) {
+						continue;
+					}
+					try {
+						inflated = DecompressZlib(d + 4, n - 4, U32(d));
+					} catch (const std::exception&) {
+						continue;
+					}
+					d = inflated.data();
+					n = inflated.size();
+				}
+				std::vector<std::string> texts;
+				std::uint32_t            big = 0;
+				for (std::size_t p = 0; p + 6 <= n;) {
+					const auto*         st = d + p;
+					const std::uint32_t len = big ? big : st[4] | (st[5] << 8);
+					big = 0;
+					p += 6;
+					if (p + len > n) {
+						break;
+					}
+					if (Is(st, "XXXX") && len == 4) {
+						big = U32(d + p);
+					} else if (dial && Is(st, "QNAM") && len == 4) {
+						_topics[id].quest = toRuntime(U32(d + p));
+					} else if (dial && Is(st, "EDID")) {
+						_topics[id].edid.assign(reinterpret_cast<const char*>(d + p), strnlen(reinterpret_cast<const char*>(d + p), len));
+					} else if (!dial && Is(st, "NAM1")) {
+						std::string t;
+						if (localized && len == 4) {
+							if (const auto it = strings.find(U32(d + p)); it != strings.end()) {
+								t = it->second;
+							}
+						} else {
+							t = GameTextToUtf8(std::string(reinterpret_cast<const char*>(d + p), strnlen(reinterpret_cast<const char*>(d + p), len)));
+						}
+						if (!t.empty() && t != " ") {
+							texts.push_back(std::move(t));
+						}
+					}
+					p += len;
+				}
+				if (dial || !topicId) {
+					continue;
+				}
+				if (const auto it = where.find(id); it != where.end()) {
+					_topics[it->second.first].infos[it->second.second].second = (flags & 0x20) ? std::vector<std::string>{} : std::move(texts);
+				} else if (!(flags & 0x20)) {
+					auto& tp = _topics[topicId];
+					where[id] = { topicId, tp.infos.size() };
+					tp.infos.push_back({ id, std::move(texts) });
+				}
+			}
+		}
+		_linesLoaded = true;
 	}
 
 	std::vector<const PluginDB::SceneDef*> PluginDB::scenesOf(std::uint32_t a_quest) const

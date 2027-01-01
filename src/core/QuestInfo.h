@@ -48,6 +48,10 @@ namespace ess::questinfo
 	// The whole description of one quest (empty when the plugins do not have it).
 	std::string Describe(const PluginDB& a_db, std::uint32_t a_quest, const Options& a_opt);
 
+	// Who says this? Dialogue lines matching a subtitle (punctuation and small reading mistakes do not matter), the best first:
+	// the quest, and for a scene's line the scene, its phase and the actor. Needs PluginDB::loadLines.
+	std::string FindLine(const PluginDB& a_db, const std::string& a_text, std::size_t a_max = 12);
+
 	// Find, then Describe the one quest found (or list the quests found when several match and none is exact).
 	std::string Answer(const PluginDB& a_db, const std::string& a_text, const Options& a_opt);
 

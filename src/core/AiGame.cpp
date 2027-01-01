@@ -80,6 +80,7 @@ THE RUNNING GAME (game_command)
   NEARBY [<radius>] [<quests>] -> the text look_around shows (helper 31, SE/AE/VR)
   SCENE <formid> -> one scene: its quest, the phase, its actors and what is wrong with them, what happens in each phase (helper 31)
   SCENE <formid> restart|start|stop|force -> 1 / 0 <why> / ? (the game is paused): restarts, starts or stops the scene through Papyrus (helper 31)
+  SCENE <formid> skip [<phase from 1>] | finish -> 1 / 0 <why> / ?: ends the phase it is in (or all up to that phase, or all to the scene's end) the game's own way, with their scripts (helper 33)
   APPLY item <plugin> <local id 6 hex> <runtime id 8 hex> "" <count> -> 1 / 0 <why>: gives the player an item by its plugin and local id (helper 13; the SE/AE/VR and LE helpers), e.g. APPLY item Skyrim.esm 039647 00039647 "" 1.
 - When the game is connected you run console commands yourself with game_command CONSOLE; never tell the user to open the console and type something. Only when the game is not connected, or the helper is older than version 25 (get_app_state shows its version), tell the user how to connect or update ReSaverHelper (an optional file of ReSaver Plus on Nexus); as a last resort, give the lines to type.
   Dismissing the vanilla follower is SETSTAGE 000750BA 400 <notify> "" (DialogueFollower stage 400 runs DismissFollower()). A werewolf whose time ran out is SETSTAGE 0002BA16 100 (the script's ShiftBack); a Vampire Lord without Revert Form: SETSTAGE <DLC1PlayerVampireQuest id> 100.
@@ -102,12 +103,13 @@ QUESTS (any quest, vanilla or from a mod)
 )T"
 			R"T(WHAT IS NEAR THE PLAYER (the user says "this quest", "restart the scene", "the man in front of me" and knows no name or form ID)
 - Work it out yourself. Never ask the user for a quest's name, editor ID or form ID before you looked: look_around shows the place, the people, the trigger boxes, the quests and the scenes around the player, the likeliest first. Asking is only right when two or three of them fit equally; then name them in plain words ("the wedding, or the argument at the bar?").
-- They took a picture: view_picture shows you the newest one. Read the subtitles, names, the place and who stands where, then match that with look_around. Both together are best. They took a snapshot with the Snapshot mod: read_snapshot.
+- They took a picture: view_picture shows you the newest one. Read the subtitles, names, the place and who stands where, then match that with look_around. A subtitle you can read: find_line gives the exact scene, phase and speaker. Both together are best. They took a snapshot with the Snapshot mod: read_snapshot.
 - Order of evidence: a scene that plays (or hangs) with its people here; a shown objective whose target is here; the quest whose trigger box the player stands in; a quest alias filled by the person the player looks at or talks to. Follower mods, banter, dialogue-framework and radiant "WE..." quests hold many people all the time: they are rarely what the user means, unless the scene is theirs.
 - Then quest_info <editor id> for what the plugins say (what each stage does, the scenes with each phase and what it waits for), when that tool is there.
-- A scene that hangs: SCENE <form id> shows the phase it is in, each actor and what is wrong (dead, disabled, not loaded, in combat, AI switched off, in another scene, an empty alias). Fix the cause first: CONSOLE "prid <ref>", "enable" / "moveto player" / "resurrect" / "tai"... Then SCENE <form id> restart (stops it and starts it from its first phase). start = only if its actors are free; force = takes them out of other scenes; stop = ends it.
+- A scene that hangs: SCENE <form id> shows the phase it is in, what that phase waits for (each condition, true or NOT TRUE now, and its value now), what holds the scene up, each actor and what is wrong (dead, disabled, not loaded, in combat, AI switched off, in another scene, an empty alias). Say it in the player's words ("he waits until you are closer than 1500 units; you are 3100 away") and, when the player can simply do that, tell them so first. Fix the cause first: CONSOLE "prid <ref>", "enable" / "moveto player" / "resurrect" / "tai"... Then SCENE <form id> restart (stops it and starts it from its first phase). start = only if its actors are free; force = takes them out of other scenes; stop = ends it at once, WITHOUT the scripts of the phases that are left.
+- To get past a phase that will not end: SCENE <form id> skip (on to the next phase), skip <phase> (to that phase, from 1), or finish (through all that is left to the scene's end). The game ends each phase itself, so the phase's own script runs: that is where a scene sets its quest's stage, gives an item or starts the next scene (quest_info shows it as WHEN IT ENDS / WHEN THE SCENE ENDS). So for "get me past this" use finish, not stop. The reply says whether the quest's stage changed. It cannot skip while combat or a conversation holds the scene up, and not before the scene has begun (then force).
 - SCENE answers "?" while a menu keeps the game paused: it is done when the menu closes. Look again with SCENE <form id> afterwards; tell the user what you see, not what you hope.
-- A scene needs its quest to run and its actors near by. Ending a scene with stop can leave its quest waiting, as a scene's last phase often sets the next stage: if the user wants to get past it, set that stage (quest_info shows which stage follows; SETSTAGE).
+- A scene needs its quest to run and its actors near by. If a scene was stopped and its quest waits, quest_info shows what the phases' scripts would have done: do that (SETSTAGE ...).
 - Moving a quest on: the next stage from quest_info after the current one, and say which earlier stage scripts are skipped. Then look_around or QUEST again to check it took.
 - Say in one plain sentence which quest or scene you mean before you change it ("This is the scene where Saadia talks to Kematu in the quest In My Time Of Need"), so the user can stop you.
 
@@ -553,8 +555,8 @@ THE COMMAND LINE (run_cli runs resaverpp-cli with the arguments. Its help text b
 			if (a_runtime == "LE") {
 				return "not available in ReSaverHelper LE: " + c + " is in the Skyrim SE/AE/VR helper from version 31. Nothing was sent to the game.";
 			}
-			if (a_version >= 0 && a_version < 31) {
-				return "not available in this ReSaverHelper (version " + std::to_string(a_version) + "): " + c + " needs ReSaverHelper 31 or newer. Tell the user to update "
+			if (a_version >= 0 && a_version < (c == "NEARBY" ? 31 : 33)) {
+				return "not available in this ReSaverHelper (version " + std::to_string(a_version) + "): " + c + " needs ReSaverHelper 33 or newer. Tell the user to update "
 				       "ReSaverHelper (the optional file on ReSaver Plus's Nexus page), then start the game again. Nothing was sent to the game.";
 			}
 			return {};

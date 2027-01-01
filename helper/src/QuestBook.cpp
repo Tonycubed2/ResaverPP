@@ -104,8 +104,9 @@ namespace QuestBook
 			auto                    db = std::make_unique<ess::PluginDB>();
 			ess::PluginDB::Progress progress;
 			db->load(in, progress);
-			spdlog::info("Quest book: {} plugins read ({} full, {} light in the load order; {} not found, {} with errors), {} quests, {} scenes, {} forms, language {}, {} ms",
-				db->pluginsRead, in.full.size(), in.lite.size(), db->missing.size(), db->errors.size(), db->questDefs().size(), db->scenes().size(), db->size(), in.language,
+			db->loadLines(in, progress);
+			spdlog::info("Quest book: {} plugins read ({} full, {} light in the load order; {} not found, {} with errors), {} quests, {} scenes, {} dialogue topics, {} forms, language {}, {} ms",
+				db->pluginsRead, in.full.size(), in.lite.size(), db->missing.size(), db->errors.size(), db->questDefs().size(), db->scenes().size(), db->topics().size(), db->size(), in.language,
 				std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t).count());
 			for (std::size_t i = 0; i < db->errors.size() && i < 10; ++i) {
 				spdlog::warn("Quest book: {}", db->errors[i]);
@@ -159,6 +160,17 @@ namespace QuestBook
 			return "the game is busy (it did not answer in time)";
 		}
 		return *out;
+	}
+
+	std::string Line(const std::string& a_text, bool& a_error)
+	{
+		std::string why;
+		const auto* db = Db(why);
+		if (!db) {
+			a_error = true;
+			return why;
+		}
+		return ess::questinfo::FindLine(*db, a_text);
 	}
 
 	std::string Find(const std::string& a_text, std::size_t a_max, bool& a_error)

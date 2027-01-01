@@ -224,6 +224,7 @@ int QuestInfoMain(int argc, char** argv)
 	PluginDB::Progress prog;
 	PluginDB           db;
 	db.load(in, prog);
+	db.loadLines(in, prog);
 	if (!db.missing.empty()) {
 		std::fprintf(stderr, "%zu plugin(s) not found, e.g. %s (give the game's Data folder with --game)\n", db.missing.size(), db.missing.front().c_str());
 	}
@@ -234,6 +235,7 @@ int QuestInfoMain(int argc, char** argv)
 	opt.fullScripts = full;
 	opt.detail = detail;
 	opt.stage = stage;
-	std::fputs(questinfo::Answer(db, text, opt).c_str(), stdout);
+	// "say:<subtitle>": who says it
+	std::fputs((text.rfind("say:", 0) == 0 ? questinfo::FindLine(db, text.substr(4)) : questinfo::Answer(db, text, opt)).c_str(), stdout);
 	return 0;
 }

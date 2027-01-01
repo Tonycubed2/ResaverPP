@@ -10,6 +10,7 @@ set(headers ${headers}
     src/GhostRemove.h
     src/LiveInfo.h
     src/Nearby.h
+    src/SceneLive.h
     src/QuestBook.h
     src/MenuPage.h
     src/MenuGuard.h

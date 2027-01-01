@@ -212,7 +212,7 @@ namespace AiPage
 				"- look_around: who and what is around the player, which quests and scenes are at work here. view_picture: the newest screenshot "
 				"the player took (you see the picture). read_snapshot: a report of the Snapshot mod.\n"
 				"- quest_info: everything the player's own plugins say about any quest: what each stage does (its script), objectives, aliases, scenes, "
-				"items, and where the quest stands now. find_form: items, NPCs, spells, quests by name. The first call of a game session reads the "
+				"items, and where the quest stands now. find_form: items, NPCs, spells, quests by name. find_line: who says a subtitle, in which scene. The first call of a game session reads the "
 				"plugins (some seconds).\n"
 				"- NOT here: save files. You cannot open, check, clean or edit a save, run resaverpp-cli or write files. "
 				"Of the tools the text below names, get_app_state, run_cli, analyze_logs, suggest_save_name, open_save and "
@@ -315,6 +315,10 @@ namespace AiPage
 				R"J({"type":"object","properties":{"quest":{"type":"string","description":"name, editor ID or form ID, e.g. \"The Golden Claw\", \"MS13\", \"00039645\""},"stage":{"type":"integer","description":"only this stage, with every line of its script"},"detail":{"type":"boolean","description":"also each alias's conditions, spells, factions, packages, keywords and scripts"},"scripts":{"type":"boolean","description":"every line of every stage script (long)"}},"required":["quest"]})J" });
 			out.push_back({ "find_form", "Find forms (items, NPCs, quests, spells, perks, factions...) by name or editor ID in the player's plugins: form ID, names, plugin.",
 				R"J({"type":"object","properties":{"text":{"type":"string"},"limit":{"type":"integer","description":"how many (default 30)"}},"required":["text"]})J" });
+			out.push_back({ "find_line",
+				"Who says this line? Finds a subtitle (from a picture, or as the user remembers it; small mistakes do not matter) among everything people say in "
+				"the player's plugins: the quest, and when it is a scene's line the scene, its phase and who says it. Skyrim.",
+				R"J({"type":"object","properties":{"text":{"type":"string","description":"the subtitle, or a good part of it"}},"required":["text"]})J" });
 			for (auto& t : ai::LookTools()) {
 				out.push_back(std::move(t));
 			}
@@ -465,6 +469,11 @@ namespace AiPage
 					o = o.substr(0, 60000) + "\n... (cut: ask for one stage)";
 				}
 				return o;
+			}
+
+			if (name == "find_line") {
+				a_shown = "looked for who says \"" + args.str("text") + "\"";
+				return args.str("text").empty() ? fail("no text given") : QuestBook::Line(args.str("text"), a_error);
 			}
 
 			if (name == "find_form") {

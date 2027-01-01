@@ -369,14 +369,15 @@ namespace Server
 					return text->empty() ? err("no scene with this form ID") : std::vector<std::string>{ "OK", *text };
 				}
 				const auto what = arg(1);
-				if (what != "start" && what != "stop" && what != "force" && what != "restart") {
-					return err("SCENE <form id> [start|stop|force|restart]");
+				if (what != "start" && what != "stop" && what != "force" && what != "restart" && what != "skip" && what != "finish") {
+					return err("SCENE <form id> [start|stop|force|restart|skip [<phase>]|finish]");
 				}
 				auto done = std::make_shared<std::promise<std::string>>();
 				auto fut = done->get_future();
-				std::thread([done, id, what] { done->set_value(Nearby::SceneDo(id, what)); }).detach();
+				const auto phase = static_cast<std::uint32_t>(std::max(0, std::atoi(arg(2).c_str())));
+				std::thread([done, id, what, phase] { done->set_value(Nearby::SceneDo(id, what, phase)); }).detach();
 				if (fut.wait_for(20s) != std::future_status::ready) {
-					return { "OK", "? the game is paused (a menu is open): it is done as soon as the menu is closed; ask SCENE again then" };
+					return { "OK", "? not done yet: with a menu open the game is paused, and it is done when the menu is closed; a long scene takes a while. Ask SCENE again then" };
 				}
 				return { "OK", fut.get() };
 			}

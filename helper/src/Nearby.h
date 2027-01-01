@@ -18,5 +18,7 @@ namespace Nearby
 
 	// Papyrus Scene.Stop / Scene.Start / Scene.ForceStart. a_what: start, stop, force (stops what its actors play), restart
 	// (Stop, then ForceStart). Call from a worker thread: it waits for the game. Returns one line: what happened.
-	std::string SceneDo(RE::FormID a_scene, const std::string& a_what);
+	// skip (version 33): on to the next phase, or to a_phase (from 1); finish: through every phase that is left to the scene's
+	// end. The phases end the game's own way, so each one's script fragment runs (that is where a scene moves its quest on).
+	std::string SceneDo(RE::FormID a_scene, const std::string& a_what, std::uint32_t a_phase = 0);
 }
