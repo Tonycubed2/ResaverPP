@@ -88,12 +88,16 @@ namespace ess::questinfo
 			const PluginDB&         db;
 			const quests::QuestDef& def;
 			bool                    fo4;
+			const std::function<std::string(std::uint32_t)>* formName = nullptr;
 			std::string form(std::uint32_t a_id) const
 			{
 				if (!a_id) {
 					return "none";
 				}
-				const auto d = db.describe(a_id);
+				auto d = db.describe(a_id);
+				if (d.empty() && formName && *formName) {
+					d = (*formName)(a_id);
+				}
 				return Hex8(a_id) + (d.empty() ? " (not in the plugins read)" : " " + d);
 			}
 			std::string aliasName(std::int32_t a_id) const
@@ -368,7 +372,7 @@ namespace ess::questinfo
 			return {};
 		}
 		const auto& def = *defp;
-		Ctx         cx{ a_db, def, a_opt.fo4 };
+		Ctx         cx{ a_db, def, a_opt.fo4, &a_opt.formName };
 		std::string o;
 		auto        line = [&](const std::string& s) { o += s + "\n"; };
 
@@ -415,7 +419,17 @@ namespace ess::questinfo
 		std::vector<std::string> code;
 		std::string              codeNote;
 		if (!def.fragmentScript.empty()) {
-			if (!a_opt.sources) {
+			if (a_opt.readPex) {
+				try {
+					if (const auto bytes = a_opt.readPex(def.fragmentScript); !bytes.empty()) {
+						code = pex::Decompile(pex::Read(bytes));
+					} else {
+						codeNote = "(stage script " + def.fragmentScript + ".pex not found in the game's files)";
+					}
+				} catch (const std::exception& e) {
+					codeNote = std::string("(stage script could not be read: ") + e.what() + ")";
+				}
+			} else if (!a_opt.sources) {
 				codeNote = "(stage scripts not read: no mods / Data folder)";
 			} else {
 				try {
@@ -696,7 +710,9 @@ namespace ess::questinfo
 
 		// ---- the save
 		line("");
-		if (!a_opt.save) {
+		if (a_opt.now) {
+			line(a_opt.now(a_quest));
+		} else if (!a_opt.save) {
 			line("IN THE SAVE: no save given");
 		} else if (!state || !state->hasFlags) {
 			line("IN THE SAVE: never started (the save has no state for it)");

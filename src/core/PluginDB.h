@@ -13,6 +13,8 @@
 
 #include <atomic>
 #include <filesystem>
+#include <functional>
+#include <optional>
 #include <cstdint>
 #include <mutex>
 #include <string>
@@ -43,6 +45,11 @@ namespace ess
 			std::vector<std::filesystem::path> sfDataDirs;
 			// only the first bytes of a compressed record are unpacked (its names are at the start; see PluginDBSF.cpp)
 			std::size_t                        sfPrefix = 64 * 1024;
+			// ReSaverHelper (version 32) reads the plugins inside the running game: only the record groups quest_info and
+			// find_form need (no cells, worldspaces, dialogue, meshes), and the files through the game itself
+			bool                              questsOnly = false;
+			std::function<std::optional<std::filesystem::path>(const std::string&)> findPlugin;  // else sources.pluginPath
+			std::function<std::vector<std::uint8_t>(const std::string&)>            readAsset;   // "strings\skyrim_english.strings"; else sources.stringsFiles
 			bool                              fo4 = false;  // Fallout 4 plugins: names, editor IDs, quests (QUST in
 			                                                // Fallout 4's layout) and the magic effect / spell data
 			                                                // (MGEF, SPEL, ENCH, ALCH, INGR effects)

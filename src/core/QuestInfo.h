@@ -11,6 +11,7 @@
 #include "ScriptSources.h"
 
 #include <cstdint>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -36,6 +37,11 @@ namespace ess::questinfo
 		bool                 fo4 = false;
 		bool                 fullScripts = false;  // every line of each stage script, not only a summary
 		bool                 detail = false;       // aliases with conditions, spells, factions, packages, keywords, scripts
+		// inside the running game (ReSaverHelper): a script's .pex ("QF_MS13_0001F7A3") through the game's own files, the name
+		// of a form the plugins' names do not cover (a placed reference), and where the quest stands now, instead of the save
+		std::function<std::vector<std::uint8_t>(const std::string&)> readPex;
+		std::function<std::string(std::uint32_t)>                    formName;
+		std::function<std::string(std::uint32_t)>                    now;
 		int                  stage = -1;           // only this stage (with every line of its script)
 	};
 

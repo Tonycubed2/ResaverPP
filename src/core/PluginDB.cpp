@@ -44,6 +44,50 @@ namespace ess
 
 		bool Is(const std::uint8_t* t, const char* s) { return std::memcmp(t, s, 4) == 0; }
 
+		// Only the groups of record types quests are about, one after the other behind the plugin's header: the same layout
+		// as a whole plugin, without the 95% that is cells, landscape and dialogue
+		bool ReadQuestGroups(const std::filesystem::path& p, std::vector<std::uint8_t>& out)
+		{
+			static const char* const wanted[] = { "QUST", "SCEN", "NPC_", "MISC", "WEAP", "ARMO", "AMMO", "BOOK", "KEYM", "ALCH", "INGR", "SCRL", "SLGM", "LVLI", "LVLN",
+				"LCTN", "LCRT", "KYWD", "FACT", "PACK", "GLOB", "SPEL", "SHOU", "WOOP", "PERK", "ENCH", "FLST", "ACTI", "CONT", "DOOR", "FURN", "RACE", "OTFT", "FLOR", "LIGH", "TACT" };
+			std::ifstream f(p, std::ios::binary);
+			out.resize(24);
+			if (!f || !f.read(reinterpret_cast<char*>(out.data()), 24) || !Is(out.data(), "TES4")) {
+				return false;
+			}
+			auto size = [&](const std::uint8_t* h) {
+				std::uint32_t v;
+				std::memcpy(&v, h + 4, 4);
+				return v;
+			};
+			const auto head = size(out.data());
+			if (head > (1u << 26)) {
+				return false;
+			}
+			out.resize(24 + std::size_t(head));
+			if (head && !f.read(reinterpret_cast<char*>(out.data()) + 24, head)) {
+				return false;
+			}
+			std::uint8_t g[24];
+			while (f.read(reinterpret_cast<char*>(g), 24)) {
+				const auto n = size(g);
+				if (!Is(g, "GRUP") || n < 24) {
+					break;
+				}
+				if (std::any_of(std::begin(wanted), std::end(wanted), [&](const char* w) { return Is(g + 8, w); })) {
+					const auto at = out.size();
+					out.resize(at + n);
+					std::memcpy(out.data() + at, g, 24);
+					if (n > 24 && !f.read(reinterpret_cast<char*>(out.data()) + at + 24, n - 24)) {
+						return false;
+					}
+				} else {
+					f.seekg(static_cast<std::streamoff>(n) - 24, std::ios::cur);
+				}
+			}
+			return true;
+		}
+
 		bool IsPlacedRef(const std::uint8_t* t)
 		{
 			static const char* refs[] = { "REFR", "ACHR", "PGRE", "PMIS", "PHZD", "PARW", "PBAR", "PBEA", "PCON", "PFLA" };
@@ -222,8 +266,8 @@ namespace ess
 				std::lock_guard l(a_progress.m);
 				a_progress.current = pluginName;
 			}
-			const auto path = a_in.src().pluginPath(pluginName);
-			if (!path || !ReadFile(*path, file) || file.size() < 24 || !Is(file.data(), "TES4")) {
+			const auto path = a_in.findPlugin ? a_in.findPlugin(pluginName) : a_in.src().pluginPath(pluginName);
+			if (!path || !(a_in.questsOnly ? ReadQuestGroups(*path, file) : ReadFile(*path, file)) || file.size() < 24 || !Is(file.data(), "TES4")) {
 				missing.push_back(pluginName);
 				++a_progress.done;
 				continue;
@@ -277,6 +321,19 @@ namespace ess
 					}
 					std::sort(langs.begin() + 2, langs.end());  // (the same choice every time)
 					for (const auto& lang : langs) {
+						if (a_in.readAsset) {
+							if (const auto data = a_in.readAsset("strings\\" + prefix + lang + a_ext); !data.empty()) {
+								table = std::strcmp(a_ext, ".strings") != 0 ? ReadLengthStrings(data) : ReadStrings(data);
+							}
+							if (!table.empty()) {
+								const unsigned cp = text::LanguageCodePage(lang);
+								for (auto& [id, t] : table) {
+									t = text::ToUtf8(t, cp);
+								}
+								break;
+							}
+							continue;
+						}
 						auto it = a_in.src().stringsFiles.find(prefix + lang + a_ext);
 						if (it == a_in.src().stringsFiles.end()) {
 							continue;

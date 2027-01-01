@@ -10,6 +10,9 @@ namespace Nearby
 	// Main thread; it only reads.
 	std::string Look(float a_radius, std::size_t a_quests);
 
+	// Where a quest stands in the running game (stages done, objectives, scenes near by, people). Main thread; only reads.
+	std::string QuestNow(RE::FormID a_quest);
+
 	// One scene, in full (main thread; only reads)
 	std::string Scene(RE::FormID a_scene);
 

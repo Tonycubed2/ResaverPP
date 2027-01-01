@@ -415,7 +415,9 @@ namespace Nearby
 			for (const auto& w : a_hit.why) {
 				why += (why.empty() ? "" : "; ") + w;
 			}
-			o += "  here because: " + why + "\n";
+			if (!why.empty()) {
+				o += "  here because: " + why + "\n";
+			}
 			o += "  stages: " + StagesText(q) + "\n";
 			int shown = 0;
 			for (const auto* ob : q->objectives) {
@@ -675,6 +677,17 @@ namespace Nearby
 			}
 		}
 		return o;
+	}
+
+	std::string QuestNow(RE::FormID a_quest)
+	{
+		Hit h;
+		h.quest = RE::TESForm::LookupByID<RE::TESQuest>(a_quest);
+		if (!h.quest) {
+			return "the running game does not have this quest";
+		}
+		h.running = Game::Running(h.quest);
+		return QuestText(h, 6000.0f);
 	}
 
 	std::string Scene(RE::FormID a_scene)

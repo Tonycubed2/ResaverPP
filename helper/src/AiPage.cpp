@@ -3,6 +3,7 @@
 
 #include "Game.h"
 #include "Protocol.h"
+#include "QuestBook.h"
 #include "Server.h"
 #include "Settings.h"
 
@@ -210,8 +211,11 @@ namespace AiPage
 				"Papyrus log).\n"
 				"- look_around: who and what is around the player, which quests and scenes are at work here. view_picture: the newest screenshot "
 				"the player took (you see the picture). read_snapshot: a report of the Snapshot mod.\n"
-				"- NOT here: save files. You cannot open, check, clean or edit a save, run resaverpp-cli, read plugins or write files. "
-				"Of the tools the text below names, get_app_state, run_cli, analyze_logs, suggest_save_name, open_save, find_form, quest_info and "
+				"- quest_info: everything the player's own plugins say about any quest: what each stage does (its script), objectives, aliases, scenes, "
+				"items, and where the quest stands now. find_form: items, NPCs, spells, quests by name. The first call of a game session reads the "
+				"plugins (some seconds).\n"
+				"- NOT here: save files. You cannot open, check, clean or edit a save, run resaverpp-cli or write files. "
+				"Of the tools the text below names, get_app_state, run_cli, analyze_logs, suggest_save_name, open_save and "
 				"the rest do not exist here. When a question needs them, say so plainly and tell the player to open ReSaver Plus and ask its AI "
 				"(the same AI, with the save tools).\n"
 				"- Always answer in the language the player writes in (tool calls, console lines, form IDs and names stay as they are).\n"
@@ -219,9 +223,8 @@ namespace AiPage
 				"works at once. What runs game scripts (SETSTAGE, STOP, RESET, COMPLETE and the like) may answer \"?\" (still running): "
 				"it finishes when the player closes the menu. Say so, and check afterwards with QUEST when asked.\n"
 				"- Form IDs: the game's own load-order form IDs (as QUEST and FOLLOWERS show them). Find them yourself with "
-				"look_around when the player means something near them. A quest that is nowhere near: ask for its editor ID or form ID (the helper's "
-				"Quests page on F1 lists them with search) - do not guess IDs. What a stage does is in the plugins, which you cannot read here: go "
-				"by the objectives and the stage list, set the next stage only, and say that ReSaver Plus's own AI can read the stage scripts. "
+				"look_around when the player means something near them. "
+				"A quest the player names by its title: quest_info finds it. Never ask for an ID and do not guess one. "
 				"Console commands (CONSOLE) you run yourself; never tell the player to type them.\n"
 				"\nHOW TO WORK\n"
 				"- Look before you answer: run the commands or read the logs the question is about. Never guess what a command would show.\n"
@@ -305,6 +308,13 @@ namespace AiPage
 				{ "search_logs", "Find lines containing a text (not case-sensitive) in the game's logs.",
 					R"J({"type":"object","properties":{"text":{"type":"string"},"days":{"type":"integer","description":"only logs written in the last days (0 = all, default 0)"}},"required":["text"]})J" },
 			};
+			out.push_back({ "quest_info",
+				"Everything about one quest, read from the player's own plugins (vanilla and modded): every stage (flags, journal text, what its stage script "
+				"does), objectives, aliases (who or what fills them), scenes with their phases, the items involved, and where it stands in the running game "
+				"now. Give a name, editor ID or form ID; when several match it lists them. Use it before acting on a quest.",
+				R"J({"type":"object","properties":{"quest":{"type":"string","description":"name, editor ID or form ID, e.g. \"The Golden Claw\", \"MS13\", \"00039645\""},"stage":{"type":"integer","description":"only this stage, with every line of its script"},"detail":{"type":"boolean","description":"also each alias's conditions, spells, factions, packages, keywords and scripts"},"scripts":{"type":"boolean","description":"every line of every stage script (long)"}},"required":["quest"]})J" });
+			out.push_back({ "find_form", "Find forms (items, NPCs, quests, spells, perks, factions...) by name or editor ID in the player's plugins: form ID, names, plugin.",
+				R"J({"type":"object","properties":{"text":{"type":"string"},"limit":{"type":"integer","description":"how many (default 30)"}},"required":["text"]})J" });
 			for (auto& t : ai::LookTools()) {
 				out.push_back(std::move(t));
 			}
@@ -434,6 +444,33 @@ namespace AiPage
 				}
 				a_error = r.empty() || r[0] != "OK";
 				return o.empty() ? "no reply" : o;
+			}
+
+			if (name == "quest_info") {
+				QuestBook::Ask q;
+				q.text = args.str("quest");
+				if (q.text.empty()) {
+					return fail("no quest given");
+				}
+				q.stage = static_cast<int>(args.num("stage", -1));
+				auto flag = [&](const char* k) {
+					const auto* x = args.v.get(k);
+					return x && x->type == Value::Type::kBool && x->b;
+				};
+				q.detail = flag("detail");
+				q.scripts = flag("scripts");
+				a_shown = "looked up the quest \"" + q.text + "\" in your plugins";
+				auto o = QuestBook::Quest(q, a_error);
+				if (o.size() > 60000) {
+					o = o.substr(0, 60000) + "\n... (cut: ask for one stage)";
+				}
+				return o;
+			}
+
+			if (name == "find_form") {
+				a_shown = "looked for \"" + args.str("text") + "\" in your plugins";
+				return args.str("text").empty() ? fail("no text given")
+				                                : QuestBook::Find(args.str("text"), static_cast<std::size_t>(std::clamp(args.num("limit", 30), 1LL, 200LL)), a_error);
 			}
 
 			if (name == "look_around") {

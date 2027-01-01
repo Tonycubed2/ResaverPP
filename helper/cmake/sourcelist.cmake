@@ -9,6 +9,7 @@ set(sources ${sources}
     src/GhostRemove.cpp
     src/LiveInfo.cpp
     src/Nearby.cpp
+    src/QuestBook.cpp
     src/MenuPage.cpp
     src/MenuGuard.cpp
     src/SaveDialog.cpp
