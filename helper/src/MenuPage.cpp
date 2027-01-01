@@ -8,11 +8,14 @@
 #include "GhostRemove.h"
 #include "LiveInfo.h"
 #include "MenuGuard.h"
+#include "Nearby.h"
 #include "Protocol.h"
 #include "Report.h"
 #include "Rescue.h"
 #include "Server.h"
 #include "SaveDialog.h"
+#include "SceneLive.h"
+#include "SceneWatch.h"
 #include "Settings.h"
 #include "SkyFix.h"
 
@@ -939,6 +942,154 @@ namespace MenuPage
 			case 5: return "failed";
 			default: return "not shown";
 			}
+		}
+
+		// ------------------------------------------------------------------ Scenes (version 34): the ones that were cut off
+		struct SceneRow
+		{
+			RE::FormID                id = 0;
+			bool                      questScene = false;
+			std::string               title, where, moved;
+			std::vector<std::string>  people;
+		};
+		std::shared_ptr<const std::vector<SceneRow>> g_scenes;  // g.lock
+		clock::time_point                            g_scenesAt{};
+		std::atomic<bool>                            g_sceneBusy{ false };
+		bool                                         g_sceneTalk = false;
+
+		void ReadScenes()
+		{
+			auto rows = std::make_shared<std::vector<SceneRow>>();
+			for (const auto& c : SceneWatch::List()) {
+				const auto* sc = RE::TESForm::LookupByID<RE::BGSScene>(c.scene);
+				if (!sc || !sc->parentQuest) {
+					continue;
+				}
+				SceneRow    r;
+				const char* quest = sc->parentQuest->GetName();
+				const auto  ed = SceneLive::EditorID(sc);
+				const auto  min = (static_cast<std::int64_t>(std::time(nullptr)) - c.when) / 60;
+				r.id = c.scene;
+				r.questScene = c.questScene;
+				r.title = quest && *quest ? std::string(quest) : SceneLive::EditorID(sc->parentQuest);
+				r.title += "  -  " + (ed.empty() ? Hex(c.scene) : std::string(ed));
+				r.where = std::format("Stopped in step {} of {}, {}. Reason: {}.", c.phase + 1, c.phases,
+					min < 1 ? "just now" : min < 120 ? std::format("{} minutes ago", min) : std::format("{} hours ago", min / 60), c.why.empty() ? "not known yet" : c.why);
+				if (const auto stage = static_cast<int>(sc->parentQuest->GetCurrentStageID()); stage != c.stage) {
+					r.moved = std::format("The quest has moved on since (stage {}, it was {}): this scene may not be needed any more.", stage, c.stage);
+				}
+				const auto fills = SceneLive::FillsOf(sc->parentQuest);
+				for (const auto a : sc->actors) {
+					const auto ref = SceneLive::FillOf(fills, a);
+					if (ref && ref->IsPlayerRef()) {
+						continue;
+					}
+					std::string line = ref ? SceneLive::RefName(ref.get()) + ", " + SceneLive::DistText(ref.get()) : std::string("(nobody)");
+					if (ref) {
+						if (const auto t = SceneLive::Trouble(ref.get()); !t.empty()) {
+							line += "  <-- " + t;
+						}
+					}
+					r.people.push_back(std::move(line));
+				}
+				rows->push_back(std::move(r));
+			}
+			std::scoped_lock l(g.lock);
+			g_scenes = std::move(rows);
+		}
+
+		void DoScene(RE::FormID a_id, const char* a_what)
+		{
+			if (g_sceneBusy.exchange(true)) {
+				SetStatus("Another scene is still being started. Close the menu and wait a moment.");
+				return;
+			}
+			SetStatus("Close this menu: the scene goes on then (after the fight, if there is one).");
+			std::thread([a_id, what = std::string(a_what)] {
+				std::string r = "0 it failed";
+				try {
+					r = Nearby::SceneDo(a_id, what);
+				} catch (const std::exception& e) {
+					r = std::string("0 ") + e.what();
+				}
+				const bool ok = r.starts_with("1");
+				auto       text = r.size() > 2 ? r.substr(2) : r;
+				if (!text.empty()) {
+					text[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(text[0])));
+				}
+				SetStatus(text + ".");
+				Queue([text, ok] { Game::Notify(Settings::Get().notify, (ok ? "Scene: " : "Scene not started: ") + text); });
+				g_sceneBusy = false;
+			}).detach();
+		}
+
+		void __stdcall RenderScenes()
+		{
+			StatusLine();
+			if (!NeedGame()) {
+				DrawAsk();
+				return;
+			}
+			if (Due(g_scenesAt, 1000ms)) {
+				Queue(ReadScenes);
+			}
+			std::shared_ptr<const std::vector<SceneRow>> rows;
+			{
+				std::scoped_lock l(g.lock);
+				rows = g_scenes;
+			}
+			Wrapped("Scenes that were cut off near you, by a fight, a conversation or a script. The game forgets them; here you can let them go on.");
+			bool on = Settings::Get().continueScenes;
+			if (im::Checkbox("Continue by itself after a fight", &on)) {
+				Settings::Get().continueScenes = on;
+				SetStatus(Settings::Save() ? (on ? "Quest scenes a fight cuts off now go on by themselves." : "Scenes only go on when you click.") : "ReSaverHelper.ini could not be written.");
+			}
+			Tip("Only scenes of quests, only when a fight cut them off, 5 seconds after the fight, when everybody in them is well and near "
+				"and the quest is still at the same stage. At most twice per scene.");
+			im::SameLine();
+			im::Checkbox("Show town talk too", &g_sceneTalk);
+			Tip("Small talk between townspeople, follower banter: scenes of quests without a journal entry.");
+			im::Separator();
+			std::size_t shown = 0;
+			if (rows) {
+				for (const auto& r : *rows) {
+					if (!r.questScene && !g_sceneTalk) {
+						continue;
+					}
+					++shown;
+					im::PushID(static_cast<int>(r.id));
+					Colored(kYellow, r.title);
+					Wrapped(r.where);
+					if (!r.moved.empty()) {
+						Colored(kRed, r.moved);
+					}
+					for (const auto& p : r.people) {
+						Dim("   " + p);
+					}
+					im::BeginDisabled(g_sceneBusy);
+					if (im::Button("Continue where it stopped")) {
+						DoScene(r.id, "resume");
+					}
+					Tip("Starts the scene again in the step it was in. What was already said and done does not happen twice.");
+					im::SameLine();
+					if (im::Button("Start over")) {
+						AskFirst("Play this scene again from its beginning? Scripts of its first steps run a second time.", [id = r.id] { DoScene(id, "restart"); });
+					}
+					im::EndDisabled();
+					im::SameLine();
+					if (im::Button("Forget it")) {
+						SceneWatch::Forget(r.id);
+						g_scenesAt = {};
+					}
+					im::Spacing();
+					im::Separator();
+					im::PopID();
+				}
+			}
+			if (!shown) {
+				Dim(!rows ? "Looking..." : rows->empty() ? "No scene was cut off." : "No quest scene was cut off (only town talk).");
+			}
+			DrawAsk();
 		}
 
 		void __stdcall RenderQuests()
@@ -1928,6 +2079,7 @@ namespace MenuPage
 		SKSEMenuFramework::AddSectionItem("My character", RenderEffects);
 		SKSEMenuFramework::AddSectionItem("Followers", RenderFollowers);
 		SKSEMenuFramework::AddSectionItem("Quests", RenderQuests);
+		SKSEMenuFramework::AddSectionItem("Scenes", RenderScenes);  // version 34
 		SKSEMenuFramework::AddSectionItem("Troubleshooting/Script health", RenderHealth);
 		SKSEMenuFramework::AddSectionItem("Troubleshooting/Write a report", RenderReport);
 		SKSEMenuFramework::AddSectionItem("Troubleshooting/Ghost actors", RenderGhosts);

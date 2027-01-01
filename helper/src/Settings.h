@@ -12,6 +12,7 @@ namespace Settings
 		bool        listen = true;            // bListen: accept commands from ReSaver++ at all
 		bool        rescueHotkey = true;      // bRescueHotkey: holding Ctrl saves, restores controls, gathers followers
 		int         rescueHoldSeconds = 8;    // iRescueHoldSeconds: how long Ctrl must be held
+		bool        continueScenes = false;   // bContinueScenes (version 34): quest scenes a fight cut off go on when it is over (SceneWatch.h)
 		std::string gatherSkip;               // sGatherSkip: form ids (hex, comma separated) Gather followers leaves alone
 		// version 16, the menu load guard (MenuGuard.h); read when the game starts
 		bool        menuLoadGuard = true;     // bMenuLoadGuard: hook LoadMovie, retry failed loads, close a menu without its movie

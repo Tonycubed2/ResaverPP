@@ -5,6 +5,7 @@
 #include "Game.h"
 #include "GhostRemove.h"
 #include "Nearby.h"
+#include "SceneWatch.h"
 #include "Protocol.h"
 #include "Report.h"
 #include "Rescue.h"
@@ -359,6 +360,13 @@ namespace Server
 				}
 				return text->empty() ? err("could not look around (see ReSaverHelper.log)") : std::vector<std::string>{ "OK", *text };
 			}
+			if (cmd == "SCENES") {  // version 34
+				auto text = std::make_shared<std::string>();
+				if (!Game::RunOnMain([text] { *text = SceneWatch::Text(40); }, kWait)) {
+					return err("the game is busy (it did not answer in time)");
+				}
+				return { "OK", text->empty() ? "no cut-off scene is known (since this game session, and earlier ones of this character with ReSaverHelper 34)" : *text };
+			}
 			if (cmd == "SCENE") {  // version 31
 				const auto id = static_cast<RE::FormID>(std::strtoul(arg(0).c_str(), nullptr, 16));
 				if (arg(1).empty()) {
@@ -369,8 +377,8 @@ namespace Server
 					return text->empty() ? err("no scene with this form ID") : std::vector<std::string>{ "OK", *text };
 				}
 				const auto what = arg(1);
-				if (what != "start" && what != "stop" && what != "force" && what != "restart" && what != "skip" && what != "finish") {
-					return err("SCENE <form id> [start|stop|force|restart|skip [<phase>]|finish]");
+				if (what != "start" && what != "stop" && what != "force" && what != "restart" && what != "skip" && what != "finish" && what != "resume") {
+					return err("SCENE <form id> [start|stop|force|restart|skip [<phase>]|finish|resume [<phase>]]");
 				}
 				auto done = std::make_shared<std::promise<std::string>>();
 				auto fut = done->get_future();

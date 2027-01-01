@@ -45,6 +45,8 @@ namespace Settings
 			"bRescueHotkey=1\n"
 			"; seconds Ctrl must be held (3 to 60)\n"
 			"iRescueHoldSeconds=8\n"
+			"; 1 = a quest scene that a fight cut off goes on by itself when the fight is over (version 34; F1, ReSaver Plus, Scenes)\n"
+			"bContinueScenes=0\n"
 			"; characters Gather followers leaves alone: form ids as the console shows them, separated by commas\n"
 			"sGatherSkip=\n"
 			"; Menu load guard (read when the game starts): when a menu's interface file (Interface\\<name>.swf) does not load,\n"
@@ -101,6 +103,8 @@ namespace Settings
 			g_values.listen = ParseBool(v);
 		} else if (n == "brescuehotkey") {
 			g_values.rescueHotkey = ParseBool(v);
+		} else if (n == "bcontinuescenes") {
+			g_values.continueScenes = ParseBool(v);
 		} else if (n == "sgatherskip") {
 			g_values.gatherSkip = v;
 		} else if (n == "irescueholdseconds") {
@@ -154,6 +158,9 @@ namespace Settings
 		}
 		if (n == "brescuehotkey") {
 			return g_values.rescueHotkey ? "1" : "0";
+		}
+		if (n == "bcontinuescenes") {
+			return g_values.continueScenes ? "1" : "0";
 		}
 		if (n == "irescueholdseconds") {
 			return std::to_string(g_values.rescueHoldSeconds);
@@ -239,7 +246,7 @@ namespace Settings
 				lines.push_back(d.substr(a, b - a));
 			}
 		}
-		for (const char* key : { "sNotify", "bRefreshJournalOnLoad", "iRefreshDelaySeconds", "bListen", "bRescueHotkey", "iRescueHoldSeconds", "sGatherSkip", "bMenuLoadGuard", "iMenuLoadRetries",
+		for (const char* key : { "sNotify", "bRefreshJournalOnLoad", "iRefreshDelaySeconds", "bListen", "bRescueHotkey", "iRescueHoldSeconds", "bContinueScenes", "sGatherSkip", "bMenuLoadGuard", "iMenuLoadRetries",
 				 "bLogAllMovieLoads", "bMenuLoadDiagnostics", "bFixProtonGameDrive", "sTestFailMovies", "sTestFailMode" }) {
 			bool found = false;
 			for (auto& l : lines) {

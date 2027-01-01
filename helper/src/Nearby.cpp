@@ -3,6 +3,7 @@
 
 #include "Game.h"
 #include "SceneLive.h"
+#include "SceneWatch.h"
 
 #include <algorithm>
 #include <map>
@@ -386,6 +387,11 @@ namespace Nearby
 		}
 		o += "\nTRIGGER BOXES AND OBJECTS HERE THAT BELONG TO QUESTS" + (tt.empty() ? std::string(": none\n") : (n > 40 ? std::format(" (40 of {})\n", n) : "\n") + tt);
 
+		// ---- (version 34) the scenes that were cut off
+		if (const auto cut = SceneWatch::Text(6); !cut.empty()) {
+			o += "\nSCENES THAT WERE CUT OFF (SCENE <form id> resume: on from there; restart: from the beginning)\n" + cut;
+		}
+
 		// ---- the quests
 		for (auto* q : dh->GetFormArray<RE::TESQuest>()) {
 			if (!q || !(q->IsEnabled() || q->IsStarting() || q->IsStopping())) {
@@ -693,6 +699,97 @@ namespace Nearby
 		if (a_what != "stop" && !before.questRuns) {
 			return "0 its quest is not running: start the quest first (SETSTAGE to its start-up stage, or CONSOLE startquest)";
 		}
+		const bool fromTop = a_what == "restart" && !before.playing;  // the same way, from phase 1: after the fight
+		if (a_what == "resume" || fromTop) {
+			if (before.playing) {
+				return "0 the scene plays already";
+			}
+			const auto cut = SceneWatch::Find(a_scene);
+			if (!fromTop && !cut && !a_phase) {
+				return "0 this scene was not seen being cut off, so the phase is not known: restart plays it from its beginning, or resume <phase>";
+			}
+			const auto to = fromTop ? 0u : a_phase ? a_phase - 1 : cut->phase;
+			struct Look
+			{
+				bool        fight = false, paused = false, playing = false, set = false;
+				std::uint32_t phase = 0, count = 0;
+				std::string dead;
+			};
+			auto look = [a_scene, to](bool a_jump) {
+				auto s = std::make_shared<Look>();
+				Game::RunOnMain([a_scene, to, a_jump, s] {
+					auto* sc = RE::TESForm::LookupByID<RE::BGSScene>(a_scene);
+					auto* ui = RE::UI::GetSingleton();
+					auto* player = RE::PlayerCharacter::GetSingleton();
+					if (!sc || !sc->parentQuest || !ui || !player) {
+						return;
+					}
+					s->paused = ui->GameIsPaused();
+					s->fight = player->IsInCombat();
+					s->count = sc->phases.size();
+					const auto fills = FillsOf(sc->parentQuest);
+					for (std::uint32_t i = 0; i < sc->actors.size(); ++i) {
+						const auto r = FillOf(fills, sc->actors[i]);
+						auto*      a = r ? r->As<RE::Actor>() : nullptr;
+						if (a && !a->IsPlayerRef()) {
+							s->fight = s->fight || a->IsInCombat();
+							if (a->IsDead() && !(i < sc->actorFlags.size() && sc->actorFlags[i].any(RE::SCENE_ACTOR_FLAG::kOptional))) {
+								s->dead = RefName(a);
+							}
+						}
+					}
+					s->playing = sc->isPlaying;
+					s->phase = sc->currentPhaseIndex;
+					// It begins with phase 0; before that gets going (its begin script runs first) the phase is set to the one
+					// it was in. Nothing of the earlier phases runs again.
+					if (a_jump && sc->isPlaying && !sc->isShuttingDown && s->phase != 0xFFFFFFFF && s->phase < to && to < s->count) {
+						if (auto* ph = sc->phases[s->phase]) {
+							std::memset(reinterpret_cast<std::uint8_t*>(ph) + 0x10, 0, 3);  // begun, script sent, script done
+						}
+						sc->currentPhaseIndex = to;
+						s->phase = to;
+						s->set = true;
+						spdlog::info("Scene {:08X}: goes on in phase {} of {}", a_scene, to + 1, s->count);
+					}
+				});
+				return *s;
+			};
+			auto now = look(false);
+			if (!now.count || to >= now.count) {
+				return std::format("0 the scene has only {} phases", now.count);
+			}
+			if (!now.dead.empty()) {
+				return "0 " + now.dead + " is dead, and the scene needs them";
+			}
+			for (double waited = 0; now.fight || now.paused; now = look(false)) {
+				std::this_thread::sleep_for(500ms);
+				if (!now.paused && (waited += 0.5) > 300) {
+					return "0 the fight did not end: try again when it is over";
+				}
+			}
+			if (!call("ForceStart")) {
+				return "0 the game did not run the scene's start";
+			}
+			double waited = 0;
+			while (true) {
+				now = look(true);
+				if (now.playing && now.phase != 0xFFFFFFFF && now.phase >= to) {
+					break;
+				}
+				std::this_thread::sleep_for(5ms);
+				if (!now.paused && (waited += 0.02) > 60) {
+					return now.playing ? "0 the scene is started, but waits for its actors: SCENE shows who is missing or busy" : "0 the game took the call, but the scene does not play: SCENE shows each actor";
+				}
+			}
+			for (int i = 0; i < 12; ++i) {
+				std::this_thread::sleep_for(250ms);
+				now = look(false);
+				if (!now.playing) {
+					return now.fight ? "0 it went on, but a fight cut it off again" : "0 it went on, but ended at once: what it needs is not there any more (SCENE shows each actor)";
+				}
+			}
+			return std::format("1 the scene {}, in phase {} of {}", fromTop ? "plays from its beginning" : "goes on", now.phase + 1, now.count);
+		}
 		if (a_what == "stop" || a_what == "restart") {
 			if (before.playing && !call("Stop")) {
 				return "0 the game did not run Scene.Stop";
@@ -701,6 +798,7 @@ namespace Nearby
 				std::this_thread::sleep_for(250ms);
 			}
 			if (a_what == "stop") {
+				SceneWatch::Forget(a_scene);
 				return state().playing ? "0 the scene still plays" : "1 the scene is stopped";
 			}
 			std::this_thread::sleep_for(500ms);

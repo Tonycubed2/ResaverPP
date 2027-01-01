@@ -10,6 +10,7 @@ set(sources ${sources}
     src/LiveInfo.cpp
     src/Nearby.cpp
     src/SceneLive.cpp
+    src/SceneWatch.cpp
     src/QuestBook.cpp
     src/MenuPage.cpp
     src/MenuGuard.cpp

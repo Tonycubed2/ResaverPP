@@ -10,6 +10,7 @@
 #include "BodyWatch.h"
 #include "OutfitWatch.h"
 #include "Rescue.h"
+#include "SceneWatch.h"
 #include "Server.h"
 #include "Settings.h"
 
@@ -97,12 +98,14 @@ namespace
 				Rescue::StartHotkey();
 				BodyWatch::Install();  // version 22
 				OutfitWatch::Install();  // version 23
+				SceneWatch::Install();   // version 34
 				AiPage::Load();          // version 23: "Ask the AI" on the F1 page
 				MenuGuard::WrapCreators("after the game data loaded");
 			}
 			break;
 		case SKSE::MessagingInterface::kPreLoadGame:
 			Game::SetInGame(false);
+			SceneWatch::OnPreLoad();
 			break;
 		case SKSE::MessagingInterface::kSaveGame:  // version 30: confirms "Save now"
 			if (a_msg->data && a_msg->dataLen) {
@@ -116,6 +119,7 @@ namespace
 		case SKSE::MessagingInterface::kPostLoadGame:
 			if (a_msg->data) {  // true when the load succeeded
 				Game::OnGameLoaded();
+				SceneWatch::OnLoaded();
 			}
 			if (!Diag(5)) {
 				MenuGuard::WrapCreators("after a save load");  // menus other mods registered later
@@ -123,6 +127,8 @@ namespace
 			break;
 		case SKSE::MessagingInterface::kNewGame:
 			Game::SetInGame(true);
+			SceneWatch::OnPreLoad();
+			SceneWatch::OnLoaded();
 			if (!Diag(5)) {
 				MenuGuard::WrapCreators("new game");
 			}

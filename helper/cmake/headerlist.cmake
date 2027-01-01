@@ -11,6 +11,7 @@ set(headers ${headers}
     src/LiveInfo.h
     src/Nearby.h
     src/SceneLive.h
+    src/SceneWatch.h
     src/QuestBook.h
     src/MenuPage.h
     src/MenuGuard.h

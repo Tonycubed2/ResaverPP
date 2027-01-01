@@ -806,7 +806,7 @@ namespace AiPage
 		im::BeginChild("##aichat", im::ImVec2(0, -(inputH + barH)), im::ImGuiChildFlags_Border, 0);
 		chat.read([](const std::vector<ai::Message>& a_msgs) {
 			if (a_msgs.empty()) {
-				im::TextDisabled("%s", "For example: \"Restart the scene next to me.\"  \"Is the quest Blood on the Ice stuck?\"  \"Why did my game crash?\"  \"Bring my followers back.\"");
+				im::TextDisabled("%s", "For example: \"Continue the scene that was interrupted.\"  \"Is the quest Blood on the Ice stuck?\"  \"Why did my game crash?\"  \"Bring my followers back.\"");
 			}
 			int n = 0;
 			for (const auto& m : a_msgs) {

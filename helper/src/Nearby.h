@@ -20,5 +20,7 @@ namespace Nearby
 	// (Stop, then ForceStart). Call from a worker thread: it waits for the game. Returns one line: what happened.
 	// skip (version 33): on to the next phase, or to a_phase (from 1); finish: through every phase that is left to the scene's
 	// end. The phases end the game's own way, so each one's script fragment runs (that is where a scene moves its quest on).
+	// resume (version 34): a scene that was cut off goes on in the phase it was in (SceneWatch), or in a_phase; it waits for a
+	// fight to end first. The phases before it do not run again, nor do their scripts.
 	std::string SceneDo(RE::FormID a_scene, const std::string& a_what, std::uint32_t a_phase = 0);
 }
